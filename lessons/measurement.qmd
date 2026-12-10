@@ -130,7 +130,7 @@ Each level licenses more claims than the one before, because it allows fewer rel
 
 #### Try it: a box of minerals
 
-The picture has two rulers. The top one is the Mohs scale: the ten minerals sit at equal spacing, because Mohs numbers are all the box tells us. The bottom one is a scale with a unit, of the kind an indentation test gives, and each grey line carries a mineral from the top ruler down to its place on it. Both rulers are cut into ten bins of equal width, and the number under each bin counts the specimens in it. We don't draw real indentation values: the Mohs steps are known to be unequal, and indentation hardness tends to climb much faster toward the hard end, but the steps don't even grow consistently ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)), so no single spacing is right. The slider sets how much the steps grow toward the hard end; at 0 they are equal and the two rulers match. The spacing is stylized.
+The picture has two rulers. The top one is the Mohs scale: the ten minerals sit at equal spacing, because Mohs numbers are all the box tells us. The bottom one is a scale with a unit, of the kind an indentation test gives, and each grey line carries a mineral from the top ruler down to its place on it. Both rulers are cut into ten bins of equal width, and the number under each bin counts the specimens in it. Underneath, the histogram is the box's distribution on the bottom ruler; the dashed line marks the flat one the Mohs counts suggest. We don't draw real indentation values: the Mohs steps are known to be unequal, and indentation hardness tends to climb much faster toward the hard end, but the steps don't even grow consistently ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)), so no single spacing is right. The slider sets how much the steps grow toward the hard end; at 0 they are equal and the two rulers match. The spacing is stylized.
 
 ```{ojs}
 //| echo: false
@@ -148,7 +148,7 @@ mh_bins = d3.range(10).flatMap(b => mh_rows.map(r => ({
   n: 3 * mh_min.filter(m => Math.min(Math.floor(m[r.key] / 10), 9) === b).length
 })))
 mh_counts = mh_bins.filter(d => d.key === "bot").map(d => d.n)
-Plot.plot({
+mh_rulers = Plot.plot({
   width: 720, height: 270, marginLeft: 120, marginTop: 55, marginRight: 55,
   x: {domain: [0, 100], axis: null}, y: {domain: [-0.8, 3.3], axis: null},
   marks: [
@@ -162,6 +162,18 @@ Plot.plot({
     Plot.text(mh_rows, {x: 0, y: d => d.y - 0.42, text: () => "specimens", dx: -10, textAnchor: "end", fontSize: 11, fill: palette.guide})
   ]
 })
+mh_hist = Plot.plot({
+  width: 720, height: 200, marginLeft: 120, marginRight: 55, marginBottom: 40,
+  x: {domain: [0, 100], ticks: d3.range(0, 101, 10), label: "Hardness on the scale with a unit (stylized)", labelAnchor: "center", labelArrow: "none"},
+  y: {domain: [0, 12], ticks: [0, 3, 6, 9, 12], label: "Specimens", labelArrow: "none"},
+  marks: [
+    Plot.rectY(mh_bins.filter(d => d.key === "bot"), {x1: "x1", x2: "x2", y: "n", fill: palette.main, inset: 1}),
+    Plot.ruleY([3], {stroke: palette.contrast, strokeDasharray: "4,3"}),
+    Plot.text([{x: 100, y: 3}], {x: "x", y: "y", text: () => "uniform", dy: -7, textAnchor: "end", fontSize: 11, fill: palette.contrast}),
+    Plot.ruleY([0])
+  ]
+})
+htl.html`<div>${mh_rulers}${mh_hist}</div>`
 ```
 
 ```{ojs}
