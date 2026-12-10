@@ -130,40 +130,58 @@ Each level licenses more claims than the one before, because it allows fewer rel
 
 #### Try it: a box of minerals
 
-On the left, the box on the Mohs scale. On the right, the same thirty specimens on a scale with a unit, of the kind an indentation test gives, cut into ten bins of equal width. We don't draw real indentation values: the Mohs steps are known to be unequal in size, but no single spacing is right, because indentation hardness doesn't even rise consistently with Mohs number ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)). The slider sets how unequal the steps are, and in which direction; at 0 they are equal. The spacing is stylized.
+The picture has two rulers. The top one is the Mohs scale: the ten minerals sit at equal spacing, because Mohs numbers are all the box tells us. The bottom one is a scale with a unit, of the kind an indentation test gives, and each grey line carries a mineral from the top ruler down to its place on it. Both rulers are cut into ten bins of equal width, and the number under each bin counts the specimens in it. Underneath, the histogram is the box's distribution on the bottom ruler; the dashed line marks the flat one the Mohs counts suggest. We don't draw real indentation values: the Mohs steps are known to be unequal, and indentation hardness tends to climb much faster toward the hard end, but the steps don't even grow consistently ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)), so no single spacing is right. The slider sets how much the steps grow toward the hard end; at 0 they are equal and the two rulers match. The spacing is stylized.
 
 ```{ojs}
 //| echo: false
-viewof mh_k = Inputs.range([-4, 4], {value: 2, step: 0.25, label: "How unequal the Mohs steps are"})
+viewof mh_k = Inputs.range([0, 4], {value: 3, step: 0.25, label: "How much the steps grow toward the hard end"})
 ```
 
 ```{ojs}
 //| echo: false
 mh_names = ["talc", "gypsum", "calcite", "fluorite", "apatite", "orthoclase", "quartz", "topaz", "corundum", "diamond"]
-mh_g = h => mh_k === 0 ? h : 1 + 9 * (Math.exp(mh_k * (h - 1) / 9) - 1) / (Math.exp(mh_k) - 1)
-mh_min = mh_names.map((name, i) => ({name, mohs: i + 1, h: mh_g(i + 1)}))
-mh_box = mh_min.flatMap(m => [m, m, m])
-mh_bins = grid(0.5, 10.5, 11)
-mh_counts = mh_bins.slice(0, -1).map((lo, i) => mh_box.filter(m => m.h >= lo && m.h < mh_bins[i + 1]).length)
-mh_panel = (key, xlab, names) => Plot.plot({
-  width: 360, height: 300, marginTop: 50,
-  x: {label: xlab, domain: [0.5, 10.5]}, y: {label: "Specimens", domain: [0, 12]},
+mh_g = m => mh_k === 0 ? m : 1 + 9 * (Math.exp(mh_k * (m - 1) / 9) - 1) / (Math.exp(mh_k) - 1)
+mh_rows = [{y: 3, name: "Mohs scale", key: "top"}, {y: 0, name: "Scale with a unit", key: "bot"}]
+mh_min = mh_names.map((name, i) => ({name, top: 10 * (i + 1) - 5, bot: 10 * mh_g(i + 1) - 5}))
+mh_bins = d3.range(10).flatMap(b => mh_rows.map(r => ({
+  ...r, x1: 10 * b, x2: 10 * b + 10, shade: b % 2,
+  n: 3 * mh_min.filter(m => Math.min(Math.floor(m[r.key] / 10), 9) === b).length
+})))
+mh_counts = mh_bins.filter(d => d.key === "bot").map(d => d.n)
+mh_rulers = Plot.plot({
+  width: 720, height: 270, marginLeft: 120, marginTop: 55, marginRight: 55,
+  x: {domain: [0, 100], axis: null}, y: {domain: [-0.8, 3.3], axis: null},
   marks: [
-    Plot.rectY(mh_box, Plot.binX({y: "count"}, {x: key, thresholds: mh_bins, fill: palette.light, inset: 1})),
-    Plot.ruleX(mh_min, {x: key, y1: 0, y2: 0.8, stroke: palette.main, strokeWidth: 2}),
-    names ? Plot.text(mh_min, {x: key, frameAnchor: "top", dy: -34, text: "name", rotate: -30, fontSize: 9, fill: palette.ink}) : null,
+    Plot.rect(mh_bins, {x1: "x1", x2: "x2", y1: d => d.y - 0.22, y2: d => d.y + 0.22, fill: d => d.shade ? palette.light : palette.white, fillOpacity: 0.5, stroke: palette.rule}),
+    Plot.link(mh_min, {x1: "top", x2: "bot", y1: 2.4, y2: 0.22, stroke: palette.guide}),
+    Plot.dot(mh_min, {x: "top", y: 3, r: 5, fill: palette.main}),
+    Plot.dot(mh_min, {x: "bot", y: 0, r: 5, fill: palette.main, stroke: palette.white}),
+    Plot.text(mh_min, {x: "top", y: 3.3, text: "name", rotate: -30, textAnchor: "start", fontSize: 11, fill: palette.ink}),
+    Plot.text(mh_bins, {x: d => d.x1 + 5, y: d => d.y - 0.42, text: "n", fontSize: 12, fill: d => d.n === 0 ? palette.guide : palette.ink, fontWeight: d => d.n > 3 ? "bold" : "normal"}),
+    Plot.text(mh_rows, {x: 0, y: "y", text: "name", dx: -10, textAnchor: "end", fontSize: 12, fontWeight: "bold"}),
+    Plot.text(mh_rows, {x: 0, y: d => d.y - 0.42, text: () => "specimens", dx: -10, textAnchor: "end", fontSize: 11, fill: palette.guide})
+  ]
+})
+mh_hist = Plot.plot({
+  width: 720, height: 200, marginLeft: 120, marginRight: 55, marginBottom: 40,
+  x: {domain: [0, 100], ticks: d3.range(0, 101, 10), label: "Hardness on the scale with a unit (stylized)", labelAnchor: "center", labelArrow: "none"},
+  y: {domain: [0, 12], ticks: [0, 3, 6, 9, 12], label: "Specimens", labelArrow: "none"},
+  marks: [
+    Plot.rectY(mh_bins.filter(d => d.key === "bot"), {x1: "x1", x2: "x2", y: "n", fill: palette.main, inset: 1}),
+    Plot.ruleY([3], {stroke: palette.contrast, strokeDasharray: "4,3"}),
+    Plot.text([{x: 100, y: 3}], {x: "x", y: "y", text: () => "uniform", dy: -7, textAnchor: "end", fontSize: 11, fill: palette.contrast}),
     Plot.ruleY([0])
   ]
 })
-htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${mh_panel("mohs", "Mohs number", true)}${mh_panel("h", "Hardness on a scale with a unit (stylized)", false)}</div>`
+htl.html`<div>${mh_rulers}${mh_hist}</div>`
 ```
 
 ```{ojs}
 //| echo: false
-md`On the right, the fullest bin holds ${Math.max(...mh_counts)} specimens and ${mh_counts.filter(c => c === 0).length} of the ten bins are empty. The blue stubs along the bottom mark the ten minerals, in Mohs order.`
+md`On the bottom ruler, the fullest bin holds ${Math.max(...mh_counts)} of the thirty specimens and ${mh_counts.filter(c => c === 0).length} of the ten bins are empty.`
 ```
 
-The left panel is flat whatever the slider says, because it counts Mohs labels. The right panel is flat only when the steps are equal; otherwise the same thirty specimens pile up at one end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to decline. What survives every relabelling is order: the median specimen lies between apatite and orthoclase in both panels, at every setting of the slider. Means and the shapes of distributions need a unit.
+The top ruler reads 3 in every bin whatever the slider says, because it counts Mohs labels. The bottom ruler is flat only when the steps are equal; otherwise the same thirty specimens pile up at the soft end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to decline. What survives every relabelling is order: the median specimen lies between apatite and orthoclase on both rulers, at every setting of the slider. Means and the shapes of distributions need a unit.
 
 ```{ojs}
 //| echo: false
@@ -185,13 +203,15 @@ For a difference in group means, the answer can be no. Bond and Lang rescaled th
 
 #### Try it: rescale the scores
 
-Control scores are normal with mean 0 and SD 1; treated scores are normal with the mean and SD the sliders set. The rescaling is $f_k(z) = (e^{kz} - 1)/k$ (just $z$ at $k = 0$): negative $k$ compresses the top of the scale and stretches the bottom, positive $k$ the reverse. Every $f_k$ keeps every respondent's rank. The gap is the treated-minus-control difference in means after restandardizing.
+Two groups take a test. Control scores are normal with mean 0 and SD 1; the first two sliders set the treated group's mean and SD. The third slider rescales everyone's score with $f_k(z) = (e^{kz} - 1)/k$, which is just $z$ at $k = 0$. Negative $k$ squeezes the top of the scale together and spreads the bottom apart; positive $k$ does the reverse. No one changes places: every $f_k$ keeps every respondent's rank, so if the scores are only ordinal, each rescaled version has as good a claim as the original. The **gap** is the treated mean minus the control mean on the rescaled scale, in pooled SD units.
+
+There are three plots. The first shows the two groups on the current scale, with each group's mean as a dashed line; the most extreme 3% of scores at each end run off its edges, which matters most at large $|k|$, where the rescaling stretches one tail a long way. The second shows the gap for every $k$ from −1.5 to 1.5, with the current $k$ in orange. The third, the share of each group at or above each score, is explained below the widget.
 
 ```{ojs}
 //| echo: false
 viewof rs_shift = Inputs.range([0, 1], {value: 0.3, step: 0.05, label: "Treated mean"})
 viewof rs_ratio = Inputs.range([0.5, 2], {value: 1, step: 0.05, label: "Treated SD"})
-viewof rs_k = Inputs.range([-4, 4], {value: 0, step: 0.1, label: "Rescaling k"})
+viewof rs_k = Inputs.range([-1.5, 1.5], {value: 0, step: 0.1, label: "Rescaling k"})
 ```
 
 ```{ojs}
@@ -199,13 +219,45 @@ viewof rs_k = Inputs.range([-4, 4], {value: 0, step: 0.1, label: "Rescaling k"})
 rs_c = normalQuantiles(400, 0, 1)
 rs_t = normalQuantiles(400, rs_shift, rs_ratio)
 rs_gap = k => stdGap(rs_t.map(z => rescaleExp(z, k)), rs_c.map(z => rescaleExp(z, k)))
-rs_curve = grid(-4, 4, 81).map(k => ({k, gap: rs_gap(k)}))
+rs_curve = grid(-1.5, 1.5, 61).map(k => ({k, gap: rs_gap(k)}))
 rs_now = rs_gap(rs_k)
 rs_min = Math.min(...rs_curve.map(d => d.gap))
 rs_max = Math.max(...rs_curve.map(d => d.gap))
+rs_groups = [{group: "control", z: rs_c}, {group: "treated", z: rs_t}].map(g => {
+  const x = g.z.map(z => rescaleExp(z, rs_k));
+  return {...g, x, mean: d3.mean(x)};
+})
+rs_all = rs_groups.flatMap(g => g.x)
+rs_lo = Math.min(d3.quantile(rs_all, 0.03), ...rs_groups.map(g => g.mean))
+rs_hi = Math.max(d3.quantile(rs_all, 0.97), ...rs_groups.map(g => g.mean))
+rs_w = (rs_hi - rs_lo) / 30
+rs_hist = rs_groups.flatMap(g => d3.range(30).map(i => ({
+  group: g.group, x1: rs_lo + i * rs_w, x2: rs_lo + (i + 1) * rs_w,
+  n: g.x.filter(v => v >= rs_lo + i * rs_w && v < rs_lo + (i + 1) * rs_w).length
+})))
+rs_color = ({legend: true, domain: ["control", "treated"], range: [palette.guide, palette.main]})
 Plot.plot({
-  width: 700, height: 250,
-  x: {label: "Rescaling k (negative compresses the top)"}, y: {label: "Gap (SD units)"},
+  width: 700, height: 230,
+  x: {label: "Score on the rescaled scale", domain: [rs_lo, rs_hi]}, y: {label: "Respondents"},
+  color: rs_color,
+  marks: [
+    Plot.rect(rs_hist, {x1: "x1", x2: "x2", y1: 0, y2: "n", fill: "group", mixBlendMode: "multiply", fillOpacity: 0.45, inset: 0.5}),
+    Plot.ruleX(rs_groups, {x: "mean", stroke: "group", strokeWidth: 2.5, strokeDasharray: "5,3"}),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+md`At k = ${rs_k.toFixed(1)} the gap is **${rs_now.toFixed(2)}** SD. Across k from −1.5 to 1.5 it runs from ${rs_min.toFixed(2)} to ${rs_max.toFixed(2)}: ${rs_min > 0 ? "it changes size but never changes sign" : rs_max < 0 ? "negative throughout" : "on some rescalings the treated group is ahead, on others the control group is"}.`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700, height: 220,
+  x: {label: "Rescaling k (negative squeezes the top)"}, y: {label: "Gap (SD units)"},
   marks: [
     Plot.ruleY([0], {stroke: palette.guide, strokeDasharray: "4,3"}),
     Plot.line(rs_curve, {x: "k", y: "gap", stroke: palette.main, strokeWidth: 2.5}),
@@ -221,21 +273,20 @@ rs_surv = grid(-3.5, 4.5, 161).flatMap(x => [
   {x: rescaleExp(x, rs_k), share: 1 - pnorm((x - rs_shift) / rs_ratio), group: "treated"}
 ])
 Plot.plot({
-  width: 700, height: 250,
-  x: {label: "Score on the rescaled scale"}, y: {label: "Share scoring at or above", domain: [0, 1]},
-  color: {legend: true, domain: ["control", "treated"], range: [palette.guide, palette.main]},
+  width: 700, height: 220,
+  x: {label: "Score on the rescaled scale", domain: [rs_lo, rs_hi]}, y: {label: "Share scoring at or above", domain: [0, 1]},
+  color: rs_color, clip: true,
   marks: [Plot.line(rs_surv, {x: "x", y: "share", stroke: "group", strokeWidth: 2.5})]
 })
 ```
 
-```{ojs}
-//| echo: false
-md`At k = ${rs_k.toFixed(1)} the gap is **${rs_now.toFixed(2)}** SD. Across k from −4 to 4 it runs from ${rs_min.toFixed(2)} to ${rs_max.toFixed(2)}: ${rs_min > 0 ? "it changes size but never changes sign" : rs_max < 0 ? "negative throughout" : "on some rescalings the treated group is ahead, on others the control group is"}.`
-```
+Try these in order.
 
-With equal SDs, move $k$: the gap changes size but stays positive, and in the lower plot the treated curve lies above the control curve everywhere. Now set the treated SD to 1.5. The treated group has more high and more low scorers, the curves cross, and stretching the bottom ($k$ well below 0) puts the control group ahead. A rescaling slides the curves sideways but never up or down, so whether they cross doesn't depend on the scale.
+1. **Equal SDs.** With the treated SD at 1, move $k$. In the first plot, the distributions lean one way or the other and the means move, but the treated mean stays to the right. The gap changes size and stays positive.
+2. **Unequal SDs.** Set the treated SD to 1.5. The treated group now has more high scorers *and* more low scorers than the control group. Push $k$ below about −0.5. Squeezing the top shrinks the treated group's advantage among high scorers, spreading the bottom magnifies its extra low scorers, and the control mean ends up ahead.
+3. **The third plot.** Watch it while you move $k$. A rescaling slides the curves sideways but never up or down, so whether they cross can't depend on $k$. With equal SDs they never cross; at SD 1.5 they do.
 
-The lower plot carries the argument: for each score, the share of each group at or above it. If the treated share is at least the control share at every score, the treated group **stochastically dominates** the control group, and then the treated mean is at least the control mean on *every* order-preserving rescaling. If the curves cross anywhere, some rescaling reverses the sign. So on an ordinal scale, the sign of a mean difference is safe exactly when one distribution sits above the other everywhere, and its size is never safe. The callout below proves it.
+The third plot carries the argument: for each score, the share of each group at or above it. If the treated share is at least the control share at every score, the treated group **stochastically dominates** the control group, and then the treated mean is at least the control mean on *every* order-preserving rescaling. If the curves cross anywhere, some rescaling reverses the sign. So on an ordinal scale, the sign of a mean difference is safe exactly when one distribution sits above the other everywhere, and its size is never safe. The callout below proves it.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: when a mean difference survives every rescaling
