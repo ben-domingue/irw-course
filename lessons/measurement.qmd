@@ -130,40 +130,46 @@ Each level licenses more claims than the one before, because it allows fewer rel
 
 #### Try it: a box of minerals
 
-On the left, the box on the Mohs scale. On the right, the same thirty specimens on a scale with a unit, of the kind an indentation test gives, cut into ten bins of equal width. We don't draw real indentation values: the Mohs steps are known to be unequal in size, but no single spacing is right, because indentation hardness doesn't even rise consistently with Mohs number ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)). The slider sets how unequal the steps are, and in which direction; at 0 they are equal. The spacing is stylized.
+The picture has two rulers. The top one is the Mohs scale: the ten minerals sit at equal spacing, because Mohs numbers are all the box tells us. The bottom one is a scale with a unit, of the kind an indentation test gives, and each grey line carries a mineral from the top ruler down to its place on it. Both rulers are cut into ten bins of equal width, and the number under each bin counts the specimens in it. We don't draw real indentation values: the Mohs steps are known to be unequal, and indentation hardness tends to climb much faster toward the hard end, but the steps don't even grow consistently ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)), so no single spacing is right. The slider sets how much the steps grow toward the hard end; at 0 they are equal and the two rulers match. The spacing is stylized.
 
 ```{ojs}
 //| echo: false
-viewof mh_k = Inputs.range([-4, 4], {value: 2, step: 0.25, label: "How unequal the Mohs steps are"})
+viewof mh_k = Inputs.range([0, 4], {value: 3, step: 0.25, label: "How much the steps grow toward the hard end"})
 ```
 
 ```{ojs}
 //| echo: false
 mh_names = ["talc", "gypsum", "calcite", "fluorite", "apatite", "orthoclase", "quartz", "topaz", "corundum", "diamond"]
-mh_g = h => mh_k === 0 ? h : 1 + 9 * (Math.exp(mh_k * (h - 1) / 9) - 1) / (Math.exp(mh_k) - 1)
-mh_min = mh_names.map((name, i) => ({name, mohs: i + 1, h: mh_g(i + 1)}))
-mh_box = mh_min.flatMap(m => [m, m, m])
-mh_bins = grid(0.5, 10.5, 11)
-mh_counts = mh_bins.slice(0, -1).map((lo, i) => mh_box.filter(m => m.h >= lo && m.h < mh_bins[i + 1]).length)
-mh_panel = (key, xlab, names) => Plot.plot({
-  width: 360, height: 300, marginTop: 50,
-  x: {label: xlab, domain: [0.5, 10.5]}, y: {label: "Specimens", domain: [0, 12]},
+mh_g = m => mh_k === 0 ? m : 1 + 9 * (Math.exp(mh_k * (m - 1) / 9) - 1) / (Math.exp(mh_k) - 1)
+mh_rows = [{y: 3, name: "Mohs scale", key: "top"}, {y: 0, name: "Scale with a unit", key: "bot"}]
+mh_min = mh_names.map((name, i) => ({name, top: 10 * (i + 1) - 5, bot: 10 * mh_g(i + 1) - 5}))
+mh_bins = d3.range(10).flatMap(b => mh_rows.map(r => ({
+  ...r, x1: 10 * b, x2: 10 * b + 10, shade: b % 2,
+  n: 3 * mh_min.filter(m => Math.min(Math.floor(m[r.key] / 10), 9) === b).length
+})))
+mh_counts = mh_bins.filter(d => d.key === "bot").map(d => d.n)
+Plot.plot({
+  width: 720, height: 270, marginLeft: 120, marginTop: 55, marginRight: 55,
+  x: {domain: [0, 100], axis: null}, y: {domain: [-0.8, 3.3], axis: null},
   marks: [
-    Plot.rectY(mh_box, Plot.binX({y: "count"}, {x: key, thresholds: mh_bins, fill: palette.light, inset: 1})),
-    Plot.ruleX(mh_min, {x: key, y1: 0, y2: 0.8, stroke: palette.main, strokeWidth: 2}),
-    names ? Plot.text(mh_min, {x: key, frameAnchor: "top", dy: -34, text: "name", rotate: -30, fontSize: 9, fill: palette.ink}) : null,
-    Plot.ruleY([0])
+    Plot.rect(mh_bins, {x1: "x1", x2: "x2", y1: d => d.y - 0.22, y2: d => d.y + 0.22, fill: d => d.shade ? palette.light : palette.white, fillOpacity: 0.5, stroke: palette.rule}),
+    Plot.link(mh_min, {x1: "top", x2: "bot", y1: 2.4, y2: 0.22, stroke: palette.guide}),
+    Plot.dot(mh_min, {x: "top", y: 3, r: 5, fill: palette.main}),
+    Plot.dot(mh_min, {x: "bot", y: 0, r: 5, fill: palette.main, stroke: palette.white}),
+    Plot.text(mh_min, {x: "top", y: 3.3, text: "name", rotate: -30, textAnchor: "start", fontSize: 11, fill: palette.ink}),
+    Plot.text(mh_bins, {x: d => d.x1 + 5, y: d => d.y - 0.42, text: "n", fontSize: 12, fill: d => d.n === 0 ? palette.guide : palette.ink, fontWeight: d => d.n > 3 ? "bold" : "normal"}),
+    Plot.text(mh_rows, {x: 0, y: "y", text: "name", dx: -10, textAnchor: "end", fontSize: 12, fontWeight: "bold"}),
+    Plot.text(mh_rows, {x: 0, y: d => d.y - 0.42, text: () => "specimens", dx: -10, textAnchor: "end", fontSize: 11, fill: palette.guide})
   ]
 })
-htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${mh_panel("mohs", "Mohs number", true)}${mh_panel("h", "Hardness on a scale with a unit (stylized)", false)}</div>`
 ```
 
 ```{ojs}
 //| echo: false
-md`On the right, the fullest bin holds ${Math.max(...mh_counts)} specimens and ${mh_counts.filter(c => c === 0).length} of the ten bins are empty. The blue stubs along the bottom mark the ten minerals, in Mohs order.`
+md`On the bottom ruler, the fullest bin holds ${Math.max(...mh_counts)} of the thirty specimens and ${mh_counts.filter(c => c === 0).length} of the ten bins are empty.`
 ```
 
-The left panel is flat whatever the slider says, because it counts Mohs labels. The right panel is flat only when the steps are equal; otherwise the same thirty specimens pile up at one end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to decline. What survives every relabelling is order: the median specimen lies between apatite and orthoclase in both panels, at every setting of the slider. Means and the shapes of distributions need a unit.
+The top ruler reads 3 in every bin whatever the slider says, because it counts Mohs labels. The bottom ruler is flat only when the steps are equal; otherwise the same thirty specimens pile up at the soft end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to decline. What survives every relabelling is order: the median specimen lies between apatite and orthoclase on both rulers, at every setting of the slider. Means and the shapes of distributions need a unit.
 
 ```{ojs}
 //| echo: false
