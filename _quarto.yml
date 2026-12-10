@@ -9,8 +9,8 @@ project:
     - index.qmd
     - lessons/*.qmd
   # Draft hosting (ben-domingue.github.io/irw-course): reachable by URL, kept out
-  # of search. Remove robots.txt, the noindex header and the announcement when the
-  # course moves into irw_site.
+  # of search. Remove robots.txt, the noindex header, the announcement and its
+  # comment-link script when the course moves into irw_site.
   resources:
     - robots.txt
   preview:
@@ -20,7 +20,7 @@ website:
   title: "Psychometrics with the IRW"
   site-url: https://ben-domingue.github.io/irw-course
   announcement:
-    content: "**Draft.** This course is a work in progress: lessons are incomplete and will change. Comments welcome."
+    content: "**Draft.** This course is a work in progress: lessons are incomplete and will change. [Comments welcome](https://github.com/ben-domingue/irw-course/issues/new) on this page."
     type: warning
     dismissable: false
     position: below-navbar
@@ -52,6 +52,24 @@ format:
     code-fold: true
     include-in-header:
       text: '<meta name="robots" content="noindex, nofollow">'
+    # Draft hosting: point the announcement's comment link at a new GitHub issue
+    # prefilled with this page's title (as lessons/_course.R's link titles it) and
+    # address. Remove with the announcement.
+    include-after-body:
+      text: |
+        <script>
+        document.querySelectorAll('#quarto-announcement a[href="https://github.com/ben-domingue/irw-course/issues/new"]').forEach(a => {
+          const h1 = document.querySelector("h1.title, h1");
+          const page = h1 ? h1.textContent.trim() : document.title;
+          const url = location.origin + location.pathname;
+          a.href += "?" + new URLSearchParams({
+            title: page + ": ",
+            body: "Page: " + url + "\n\n<!-- Your comment here. Quote the passage or name the widget if it helps. -->\n"
+          });
+          a.target = "_blank";
+          a.rel = "noopener";
+        });
+        </script>
 
 execute:
   # Results are rendered locally and committed in _freeze/, so the deploy runner
