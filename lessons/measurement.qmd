@@ -203,13 +203,15 @@ For a difference in group means, the answer can be no. Bond and Lang rescaled th
 
 #### Try it: rescale the scores
 
-Control scores are normal with mean 0 and SD 1; treated scores are normal with the mean and SD the sliders set. The rescaling is $f_k(z) = (e^{kz} - 1)/k$ (just $z$ at $k = 0$): negative $k$ compresses the top of the scale and stretches the bottom, positive $k$ the reverse. Every $f_k$ keeps every respondent's rank. The gap is the treated-minus-control difference in means after restandardizing.
+Two groups take a test. Control scores are normal with mean 0 and SD 1; the first two sliders set the treated group's mean and SD. The third slider rescales everyone's score with $f_k(z) = (e^{kz} - 1)/k$, which is just $z$ at $k = 0$. Negative $k$ squeezes the top of the scale together and spreads the bottom apart; positive $k$ does the reverse. No one changes places: every $f_k$ keeps every respondent's rank, so if the scores are only ordinal, each rescaled version has as good a claim as the original. The **gap** is the treated mean minus the control mean on the rescaled scale, in pooled SD units.
+
+There are three plots. The first shows the two groups on the current scale, with each group's mean as a dashed line; the most extreme 3% of scores at each end run off its edges, which matters most at large $|k|$, where the rescaling stretches one tail a long way. The second shows the gap for every $k$ from −1.5 to 1.5, with the current $k$ in orange. The third, the share of each group at or above each score, is explained below the widget.
 
 ```{ojs}
 //| echo: false
 viewof rs_shift = Inputs.range([0, 1], {value: 0.3, step: 0.05, label: "Treated mean"})
 viewof rs_ratio = Inputs.range([0.5, 2], {value: 1, step: 0.05, label: "Treated SD"})
-viewof rs_k = Inputs.range([-4, 4], {value: 0, step: 0.1, label: "Rescaling k"})
+viewof rs_k = Inputs.range([-1.5, 1.5], {value: 0, step: 0.1, label: "Rescaling k"})
 ```
 
 ```{ojs}
@@ -217,13 +219,45 @@ viewof rs_k = Inputs.range([-4, 4], {value: 0, step: 0.1, label: "Rescaling k"})
 rs_c = normalQuantiles(400, 0, 1)
 rs_t = normalQuantiles(400, rs_shift, rs_ratio)
 rs_gap = k => stdGap(rs_t.map(z => rescaleExp(z, k)), rs_c.map(z => rescaleExp(z, k)))
-rs_curve = grid(-4, 4, 81).map(k => ({k, gap: rs_gap(k)}))
+rs_curve = grid(-1.5, 1.5, 61).map(k => ({k, gap: rs_gap(k)}))
 rs_now = rs_gap(rs_k)
 rs_min = Math.min(...rs_curve.map(d => d.gap))
 rs_max = Math.max(...rs_curve.map(d => d.gap))
+rs_groups = [{group: "control", z: rs_c}, {group: "treated", z: rs_t}].map(g => {
+  const x = g.z.map(z => rescaleExp(z, rs_k));
+  return {...g, x, mean: d3.mean(x)};
+})
+rs_all = rs_groups.flatMap(g => g.x)
+rs_lo = Math.min(d3.quantile(rs_all, 0.03), ...rs_groups.map(g => g.mean))
+rs_hi = Math.max(d3.quantile(rs_all, 0.97), ...rs_groups.map(g => g.mean))
+rs_w = (rs_hi - rs_lo) / 30
+rs_hist = rs_groups.flatMap(g => d3.range(30).map(i => ({
+  group: g.group, x1: rs_lo + i * rs_w, x2: rs_lo + (i + 1) * rs_w,
+  n: g.x.filter(v => v >= rs_lo + i * rs_w && v < rs_lo + (i + 1) * rs_w).length
+})))
+rs_color = ({legend: true, domain: ["control", "treated"], range: [palette.guide, palette.main]})
 Plot.plot({
-  width: 700, height: 250,
-  x: {label: "Rescaling k (negative compresses the top)"}, y: {label: "Gap (SD units)"},
+  width: 700, height: 230,
+  x: {label: "Score on the rescaled scale", domain: [rs_lo, rs_hi]}, y: {label: "Respondents"},
+  color: rs_color,
+  marks: [
+    Plot.rect(rs_hist, {x1: "x1", x2: "x2", y1: 0, y2: "n", fill: "group", mixBlendMode: "multiply", fillOpacity: 0.45, inset: 0.5}),
+    Plot.ruleX(rs_groups, {x: "mean", stroke: "group", strokeWidth: 2.5, strokeDasharray: "5,3"}),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+md`At k = ${rs_k.toFixed(1)} the gap is **${rs_now.toFixed(2)}** SD. Across k from −1.5 to 1.5 it runs from ${rs_min.toFixed(2)} to ${rs_max.toFixed(2)}: ${rs_min > 0 ? "it changes size but never changes sign" : rs_max < 0 ? "negative throughout" : "on some rescalings the treated group is ahead, on others the control group is"}.`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700, height: 220,
+  x: {label: "Rescaling k (negative squeezes the top)"}, y: {label: "Gap (SD units)"},
   marks: [
     Plot.ruleY([0], {stroke: palette.guide, strokeDasharray: "4,3"}),
     Plot.line(rs_curve, {x: "k", y: "gap", stroke: palette.main, strokeWidth: 2.5}),
@@ -239,21 +273,20 @@ rs_surv = grid(-3.5, 4.5, 161).flatMap(x => [
   {x: rescaleExp(x, rs_k), share: 1 - pnorm((x - rs_shift) / rs_ratio), group: "treated"}
 ])
 Plot.plot({
-  width: 700, height: 250,
-  x: {label: "Score on the rescaled scale"}, y: {label: "Share scoring at or above", domain: [0, 1]},
-  color: {legend: true, domain: ["control", "treated"], range: [palette.guide, palette.main]},
+  width: 700, height: 220,
+  x: {label: "Score on the rescaled scale", domain: [rs_lo, rs_hi]}, y: {label: "Share scoring at or above", domain: [0, 1]},
+  color: rs_color, clip: true,
   marks: [Plot.line(rs_surv, {x: "x", y: "share", stroke: "group", strokeWidth: 2.5})]
 })
 ```
 
-```{ojs}
-//| echo: false
-md`At k = ${rs_k.toFixed(1)} the gap is **${rs_now.toFixed(2)}** SD. Across k from −4 to 4 it runs from ${rs_min.toFixed(2)} to ${rs_max.toFixed(2)}: ${rs_min > 0 ? "it changes size but never changes sign" : rs_max < 0 ? "negative throughout" : "on some rescalings the treated group is ahead, on others the control group is"}.`
-```
+Try these in order.
 
-With equal SDs, move $k$: the gap changes size but stays positive, and in the lower plot the treated curve lies above the control curve everywhere. Now set the treated SD to 1.5. The treated group has more high and more low scorers, the curves cross, and stretching the bottom ($k$ well below 0) puts the control group ahead. A rescaling slides the curves sideways but never up or down, so whether they cross doesn't depend on the scale.
+1. **Equal SDs.** With the treated SD at 1, move $k$. In the first plot, the distributions lean one way or the other and the means move, but the treated mean stays to the right. The gap changes size and stays positive.
+2. **Unequal SDs.** Set the treated SD to 1.5. The treated group now has more high scorers *and* more low scorers than the control group. Push $k$ below about −0.5. Squeezing the top shrinks the treated group's advantage among high scorers, spreading the bottom magnifies its extra low scorers, and the control mean ends up ahead.
+3. **The third plot.** Watch it while you move $k$. A rescaling slides the curves sideways but never up or down, so whether they cross can't depend on $k$. With equal SDs they never cross; at SD 1.5 they do.
 
-The lower plot carries the argument: for each score, the share of each group at or above it. If the treated share is at least the control share at every score, the treated group **stochastically dominates** the control group, and then the treated mean is at least the control mean on *every* order-preserving rescaling. If the curves cross anywhere, some rescaling reverses the sign. So on an ordinal scale, the sign of a mean difference is safe exactly when one distribution sits above the other everywhere, and its size is never safe. The callout below proves it.
+The third plot carries the argument: for each score, the share of each group at or above it. If the treated share is at least the control share at every score, the treated group **stochastically dominates** the control group, and then the treated mean is at least the control mean on *every* order-preserving rescaling. If the curves cross anywhere, some rescaling reverses the sign. So on an ordinal scale, the sign of a mean difference is safe exactly when one distribution sits above the other everywhere, and its size is never safe. The callout below proves it.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: when a mean difference survives every rescaling
