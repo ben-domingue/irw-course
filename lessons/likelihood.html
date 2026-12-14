@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a91fed4e7707a54e5b1d6195dbcc134d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1728,19 +1729,18 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1764,10 +1764,11 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <div id="quarto-announcement" data-announcement-id="e97c4faf91dc1117228b5d9cd1903565" class="alert alert-warning hidden"><div class="quarto-announcement-content">
-<p><strong>Draft.</strong> This course is a work in progress: lessons are incomplete and will change. Comments welcome.</p>
+  <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p><strong>Draft.</strong> This course is a work in progress: lessons are incomplete and will change. <a href="https://github.com/ben-domingue/irw-course/issues/new">Comments welcome</a> on this page.</p>
 </div></div>
 </header>
 <!-- content -->
@@ -1776,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2233,7 +2234,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Move the sliders and note two things. The peak always sits at <span class="math inline">\(k/n\)</span>: the proportion of heads is the <strong>maximum likelihood estimate</strong> (MLE). And the height of the peak collapses as <span class="math inline">\(n\)</span> grows. With 200 flips even the most probable sequence is wildly improbable, because any particular sequence of 200 flips is. The height means nothing on its own; the shape is what we use.</p>
+<p>Move the sliders and note two things. The peak always sits at <span class="math inline">\(k/n\)</span>: the proportion of heads is the <strong>maximum likelihood estimate</strong> (MLE). And the height of the peak collapses as <span class="math inline">\(n\)</span> grows. With 200 flips even the most probable sequence is wildly improbable, because any particular sequence of 200 flips is. So a small likelihood is not a sign that a candidate <span class="math inline">\(p\)</span> is a bad one. What tells us about <span class="math inline">\(p\)</span> is how the likelihood at one candidate compares with the likelihood at another, for the same flips. With 7 heads in 10, the likelihood is 0.0022 at <span class="math inline">\(p = 0.7\)</span> and 0.0010 at <span class="math inline">\(p = 0.5\)</span>. Both are small, but the data are about 2.3 times as probable if <span class="math inline">\(p = 0.7\)</span> as if <span class="math inline">\(p = 0.5\)</span>.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2521,7 +2522,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div class="callout-body-container callout-body">
 <p><strong>Assumptions:</strong> independent binary observations <span class="math inline">\(y_i\)</span>; <span class="math inline">\(p_i = \text{logit}^{-1}(\beta_0 + \beta_1 x_i)\)</span>. For simplicity, treat <span class="math inline">\(\beta_0\)</span> as known and write <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 <p><strong>The derivative.</strong> Since <span class="math inline">\(\partial p_i/\partial \eta_i = p_i(1-p_i)\)</span> and <span class="math inline">\(\partial \eta_i/\partial \beta_1 = x_i\)</span>, <span class="math display">\[\frac{\partial \ell}{\partial \beta_1} = \sum_i \left[\frac{y_i}{p_i} - \frac{1-y_i}{1-p_i}\right] p_i(1-p_i)\,x_i = \sum_i \big(y_i(1-p_i) - (1-y_i)p_i\big)x_i = \sum_i (y_i - p_i)\,x_i.\]</span> Setting it to zero gives the <strong>score equation</strong>. It has no closed-form solution, which is why we need <code>optim()</code> or Newton’s method.</p>
-<p><strong>The curvature.</strong> Differentiating again, <span class="math display">\[\frac{\partial^2 \ell}{\partial \beta_1^2} = -\sum_i p_i(1-p_i)\,x_i^2.\]</span> This is always negative, so the log likelihood has a single peak. Its negative is the <strong>Fisher information</strong> for <span class="math inline">\(\beta_1\)</span>, and the standard error of <span class="math inline">\(\hat\beta_1\)</span> is approximately <span class="math display">\[SE(\hat\beta_1) \approx \frac{1}{\sqrt{\sum_i p_i(1-p_i)\,x_i^2}}.\]</span> Two features of this formula recur throughout the course. Observations with <span class="math inline">\(p_i\)</span> near 0 or 1 contribute almost nothing, because <span class="math inline">\(p_i(1-p_i)\)</span> is tiny there. And the standard error shrinks as observations accumulate. With both parameters unknown, the same calculation gives a <span class="math inline">\(2\times 2\)</span> information matrix, and the standard errors come from its inverse; that’s what <code>glm()</code> reports.</p>
+<p><strong>The curvature.</strong> Differentiating again, <span class="math display">\[\frac{\partial^2 \ell}{\partial \beta_1^2} = -\sum_i p_i(1-p_i)\,x_i^2.\]</span> This is always negative (as long as some <span class="math inline">\(x_i \neq 0\)</span>), so the log likelihood has at most one peak. Its negative is the <strong>Fisher information</strong> for <span class="math inline">\(\beta_1\)</span>, and the standard error of <span class="math inline">\(\hat\beta_1\)</span> is approximately <span class="math display">\[SE(\hat\beta_1) \approx \frac{1}{\sqrt{\sum_i p_i(1-p_i)\,x_i^2}}.\]</span> Two features of this formula recur throughout the course. Observations with <span class="math inline">\(p_i\)</span> near 0 or 1 contribute almost nothing, because <span class="math inline">\(p_i(1-p_i)\)</span> is tiny there. And the standard error shrinks as observations accumulate. With both parameters unknown, the same calculation gives a <span class="math inline">\(2\times 2\)</span> information matrix, and the standard errors come from its inverse; that’s what <code>glm()</code> reports.</p>
 <p><strong>When there is no maximum.</strong> If some value of <span class="math inline">\(x\)</span> perfectly separates the successes from the failures, <span class="math inline">\(\ell\)</span> keeps increasing as <span class="math inline">\(\beta_1 \to \infty\)</span> and the MLE doesn’t exist (Albert &amp; Anderson, 1984). A respondent who answers every item correctly is the item-response version of this problem; see <a href="../lessons/ability-estimation.html">Estimating abilities</a>.</p>
 </div>
 </div>
@@ -2666,21 +2667,41 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 cov_elo        0.498      0.021  23.318        0</code></pre>
 </div>
 </div>
-<p>It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by <span class="math inline">\(e^{0.50} \approx 1.6\)</span>. The standard error, 0.021, is small because we have over ten thousand responses. The same slope falls out of the likelihood directly:</p>
+<p>It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by <span class="math inline">\(e^{0.50} \approx 1.6\)</span>. The standard error, 0.021, is small, but it rests on an assumption: that the 10,240 responses are independent once we know Elo. They come from only 256 players, 40 responses each, and two responses from the same player may stay related after accounting for Elo (some players are better at these problems than their rating suggests). One check is to resample whole <em>players</em>, keeping all 40 responses of each, refit, and see how much the slope moves:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same slope by brute force: the log likelihood as a function of b1, with the</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># intercept held at its estimate, and the maximum found by optim().</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(b, x, y) {</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(b[<span class="dv">1</span>] <span class="sc">+</span> b[<span class="dv">2</span>] <span class="sc">*</span> x)</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(y <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> y) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p))</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>b1_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>ll <span class="ot">&lt;-</span> <span class="fu">sapply</span>(b1_grid, <span class="cf">function</span>(b1) <span class="fu">loglik</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m0)[<span class="dv">1</span>], b1), df<span class="sc">$</span>cov_elo, df<span class="sc">$</span>resp))</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(b1_grid, ll, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#2780e3"</span>,</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Candidate slope (beta1)"</span>, <span class="at">ylab =</span> <span class="st">"Log likelihood"</span>)</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">coef</span>(m0)[<span class="dv">2</span>], <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#999"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># glm() treats the 10,240 responses as independent given Elo. Resample whole</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># players instead (each keeps all 40 responses) and refit the pooled model.</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">252</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>by_player <span class="ot">&lt;-</span> <span class="fu">split</span>(df[, <span class="fu">c</span>(<span class="st">"resp"</span>, <span class="st">"cov_elo"</span>)], df<span class="sc">$</span>id)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>boot_slope <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">500</span>, {</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, by_player[<span class="fu">sample</span>(<span class="fu">length</span>(by_player), <span class="at">replace =</span> <span class="cn">TRUE</span>)])</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coef</span>(<span class="fu">glm</span>(resp <span class="sc">~</span> cov_elo, <span class="at">family =</span> binomial, <span class="at">data =</span> d))[[<span class="st">"cov_elo"</span>]]</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">glm_se =</span> <span class="fu">summary</span>(m0)<span class="sc">$</span>coefficients[<span class="st">"cov_elo"</span>, <span class="dv">2</span>], <span class="at">player_bootstrap_se =</span> <span class="fu">sd</span>(boot_slope)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>             glm_se player_bootstrap_se 
+              0.021               0.028 </code></pre>
+</div>
+</div>
+<p>The slope has an SD of about 0.028 across resamples, roughly a third more than 0.021. The conclusion that Elo predicts success doesn’t change, but the number of players matters here as well as the number of responses. (This asks about new players on the same 40 problems; new problems would be another question.)</p>
+<p>The same slope falls out of the likelihood directly:</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same slope by brute force: the log likelihood as a function of b1, with the</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># intercept held at its estimate, and the maximum found by optim().</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(b, x, y) {</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(b[<span class="dv">1</span>] <span class="sc">+</span> b[<span class="dv">2</span>] <span class="sc">*</span> x)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(y <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> y) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p))</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>b1_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>ll <span class="ot">&lt;-</span> <span class="fu">sapply</span>(b1_grid, <span class="cf">function</span>(b1) <span class="fu">loglik</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m0)[<span class="dv">1</span>], b1), df<span class="sc">$</span>cov_elo, df<span class="sc">$</span>resp))</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(b1_grid, ll, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#2780e3"</span>,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Candidate slope (beta1)"</span>, <span class="at">ylab =</span> <span class="st">"Log likelihood"</span>)</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">coef</span>(m0)[<span class="dv">2</span>], <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#999"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -2691,8 +2712,8 @@ cov_elo        0.498      0.021  23.318        0</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="cf">function</span>(b) <span class="sc">-</span><span class="fu">loglik</span>(b, df<span class="sc">$</span>cov_elo, df<span class="sc">$</span>resp))</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">optim =</span> opt<span class="sc">$</span>par, <span class="at">glm =</span> <span class="fu">coef</span>(m0)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="cf">function</span>(b) <span class="sc">-</span><span class="fu">loglik</span>(b, df<span class="sc">$</span>cov_elo, df<span class="sc">$</span>resp))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">optim =</span> opt<span class="sc">$</span>par, <span class="at">glm =</span> <span class="fu">coef</span>(m0)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>      (Intercept) cov_elo
@@ -2708,12 +2729,12 @@ glm        -0.144   0.498</code></pre>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb25" data-startfrom="320" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 319;"><span id="cb25-320"><a href="#cb25-320" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
-<span id="cb25-321"><a href="#cb25-321" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"Every player attempted all 40 problems, so Elo is unrelated to which problem was asked. When we give each problem its own intercept, what happens to the Elo slope (0.50 pooled)?"</span><span class="op">,</span></span>
-<span id="cb25-322"><a href="#cb25-322" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"It gets smaller"</span><span class="op">,</span> <span class="st">"It stays about the same"</span><span class="op">,</span> <span class="st">"It gets larger"</span>]<span class="op">,</span></span>
-<span id="cb25-323"><a href="#cb25-323" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"It gets larger"</span><span class="op">,</span></span>
-<span id="cb25-324"><a href="#cb25-324" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"It rises to 0.83. This isn't confounding: Elo and problem are unrelated here. A logistic slope is a *conditional* effect, the effect for a given problem, and averaging easy and hard problems together flattens it. The average of many steep S-curves at different locations is a shallower S-curve. This is called non-collapsibility (Gail, Wieand &amp; Piantadosi, 1984; Mood, 2010)."</span></span>
-<span id="cb25-325"><a href="#cb25-325" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb27" data-startfrom="329" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 328;"><span id="cb27-329"><a href="#cb27-329" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
+<span id="cb27-330"><a href="#cb27-330" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"Every player attempted all 40 problems, so Elo is unrelated to which problem was asked. When we give each problem its own intercept, what happens to the Elo slope (0.50 pooled)?"</span><span class="op">,</span></span>
+<span id="cb27-331"><a href="#cb27-331" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"It gets smaller"</span><span class="op">,</span> <span class="st">"It stays about the same"</span><span class="op">,</span> <span class="st">"It gets larger"</span>]<span class="op">,</span></span>
+<span id="cb27-332"><a href="#cb27-332" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"It gets larger"</span><span class="op">,</span></span>
+<span id="cb27-333"><a href="#cb27-333" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"It rises to 0.83. This isn't confounding: Elo and problem are unrelated here. A logistic slope is a *conditional* effect, the effect for a given problem, and averaging easy and hard problems together flattens it. The average of many steep S-curves at different locations is a shallower S-curve. This is called non-collapsibility (Gail, Wieand &amp; Piantadosi, 1984; Mood, 2010)."</span></span>
+<span id="cb27-334"><a href="#cb27-334" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-15" data-nodetype="expression">
@@ -2724,16 +2745,96 @@ glm        -0.144   0.498</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chess problems differ a lot in difficulty. Give each its own intercept.</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(resp <span class="sc">~</span> cov_elo <span class="sc">+</span> <span class="fu">factor</span>(item), <span class="at">family =</span> binomial, <span class="at">data =</span> df)</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">pooled =</span> <span class="fu">coef</span>(m0)[[<span class="st">"cov_elo"</span>]], <span class="at">with_item_intercepts =</span> <span class="fu">coef</span>(m1)[[<span class="st">"cov_elo"</span>]]), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chess problems differ a lot in difficulty. Give each its own intercept.</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(resp <span class="sc">~</span> cov_elo <span class="sc">+</span> <span class="fu">factor</span>(item), <span class="at">family =</span> binomial, <span class="at">data =</span> df)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">pooled =</span> <span class="fu">coef</span>(m0)[[<span class="st">"cov_elo"</span>]], <span class="at">with_item_intercepts =</span> <span class="fu">coef</span>(m1)[[<span class="st">"cov_elo"</span>]]), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>              pooled with_item_intercepts 
                 0.50                 0.83 </code></pre>
 </div>
 </div>
-<p>The slope rises from 0.50 to 0.83. In a linear regression, adding a predictor that is unrelated to <span class="math inline">\(x\)</span> leaves the slope on <span class="math inline">\(x\)</span> alone; in a logistic regression it doesn’t. The pooled slope answers a different question, the effect of Elo averaged over problems, and it understates how steeply success rises with skill on any particular problem. A pooled regression treats the items as interchangeable; item intercepts drop that assumption. Which slope we want, the effect averaged over problems or the effect on a given problem, depends on the question being asked.</p>
+<p>The slope rises from 0.50 to 0.83. In a linear regression, adding a predictor that is unrelated to <span class="math inline">\(x\)</span> leaves the slope on <span class="math inline">\(x\)</span> alone; in a logistic regression it doesn’t. The pooled slope answers a different question, the effect of Elo averaged over problems, and it is flatter than the slope of 0.83 that the problems share in the second model. A pooled regression treats the items as interchangeable; item intercepts drop that assumption. Which slope we want, the effect averaged over problems or the effect on a given problem, depends on the question being asked.</p>
+<section id="try-it-why-averaging-flattens-the-curve" class="level4">
+<h4 class="anchored" data-anchor-id="try-it-why-averaging-flattens-the-curve">Try it: why averaging flattens the curve</h4>
+<p>Two made-up problems, one easy and one hard, each with a logit slope of exactly 1. The orange curve is their average: the chance of solving a problem picked at random from the two. The dashed curve is a single logistic curve with slope 1, for comparison.</p>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb30" data-startfrom="350" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 349;"><span id="cb30-350"><a href="#cb30-350" aria-hidden="true" tabindex="-1"></a>viewof av_d <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.25</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Gap in difficulty (logits)"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-16" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb31" data-startfrom="356" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 355;"><span id="cb31-356"><a href="#cb31-356" aria-hidden="true" tabindex="-1"></a>av_names <span class="op">=</span> [<span class="st">"Easy problem"</span><span class="op">,</span> <span class="st">"Hard problem"</span><span class="op">,</span> <span class="st">"Average of the two"</span><span class="op">,</span> <span class="st">"Single curve, slope 1"</span>]</span>
+<span id="cb31-357"><a href="#cb31-357" aria-hidden="true" tabindex="-1"></a>av_data <span class="op">=</span> <span class="fu">grid</span>(<span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">161</span>)<span class="op">.</span><span class="fu">flatMap</span>(x <span class="kw">=&gt;</span> {</span>
+<span id="cb31-358"><a href="#cb31-358" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> e <span class="op">=</span> <span class="fu">logistic</span>(x <span class="op">+</span> av_d <span class="op">/</span> <span class="dv">2</span>)<span class="op">,</span> h <span class="op">=</span> <span class="fu">logistic</span>(x <span class="op">-</span> av_d <span class="op">/</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb31-359"><a href="#cb31-359" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> [e<span class="op">,</span> h<span class="op">,</span> (e <span class="op">+</span> h) <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> <span class="fu">logistic</span>(x)]<span class="op">.</span><span class="fu">map</span>((p<span class="op">,</span> i) <span class="kw">=&gt;</span> ({x<span class="op">,</span> p<span class="op">,</span> <span class="dt">curve</span><span class="op">:</span> av_names[i]}))<span class="op">;</span></span>
+<span id="cb31-360"><a href="#cb31-360" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb31-361"><a href="#cb31-361" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb31-362"><a href="#cb31-362" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">700</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">320</span><span class="op">,</span></span>
+<span id="cb31-363"><a href="#cb31-363" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Skill (standardized)"</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"P(solve)"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]}<span class="op">,</span></span>
+<span id="cb31-364"><a href="#cb31-364" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> av_names<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [palette<span class="op">.</span><span class="at">light</span><span class="op">,</span> palette<span class="op">.</span><span class="at">main</span><span class="op">,</span> palette<span class="op">.</span><span class="at">contrast</span><span class="op">,</span> palette<span class="op">.</span><span class="at">guide</span>]}<span class="op">,</span></span>
+<span id="cb31-365"><a href="#cb31-365" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb31-366"><a href="#cb31-366" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(av_data<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">curve</span> <span class="op">===</span> av_names[<span class="dv">3</span>])<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"p"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"curve"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"5,4"</span>})<span class="op">,</span></span>
+<span id="cb31-367"><a href="#cb31-367" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(av_data<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">curve</span> <span class="op">!==</span> av_names[<span class="dv">3</span>])<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"p"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"curve"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})</span>
+<span id="cb31-368"><a href="#cb31-368" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb31-369"><a href="#cb31-369" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-17-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-17-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-17-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb32" data-startfrom="374" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 373;"><span id="cb32-374"><a href="#cb32-374" aria-hidden="true" tabindex="-1"></a>av_at <span class="op">=</span> x <span class="kw">=&gt;</span> [<span class="fu">logistic</span>(x <span class="op">+</span> av_d <span class="op">/</span> <span class="dv">2</span>)<span class="op">,</span> <span class="fu">logistic</span>(x <span class="op">-</span> av_d <span class="op">/</span> <span class="dv">2</span>)]</span>
+<span id="cb32-375"><a href="#cb32-375" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>([<span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> {</span>
+<span id="cb32-376"><a href="#cb32-376" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [e<span class="op">,</span> h] <span class="op">=</span> <span class="fu">av_at</span>(x)<span class="op">;</span></span>
+<span id="cb32-377"><a href="#cb32-377" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {<span class="dt">Skill</span><span class="op">:</span> x<span class="op">,</span> <span class="st">"Easy"</span><span class="op">:</span> e<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span> <span class="st">"Hard"</span><span class="op">:</span> h<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span> <span class="st">"Average"</span><span class="op">:</span> ((e <span class="op">+</span> h) <span class="op">/</span> <span class="dv">2</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span> <span class="st">"Single curve"</span><span class="op">:</span> <span class="fu">logistic</span>(x)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)}<span class="op">;</span></span>
+<span id="cb32-378"><a href="#cb32-378" aria-hidden="true" tabindex="-1"></a>})<span class="op">,</span> {<span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-18-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-18-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>With the gap at 4, a player of average skill will probably solve the easy problem and probably miss the hard one, and a little more skill changes neither chance much. So the average climbs slowly through the middle, from 0.39 to 0.61 between skill −1 and 1, where the single curve goes from 0.27 to 0.73. Slide the gap to 0 and all four curves coincide. The slopes never changed; only the difficulties did. The forty chess problems differ in the same way, though their slopes also vary, as we see next.</p>
+</section>
 </section>
 <section id="items-differ-in-more-than-difficulty" class="level3">
 <h3 class="anchored" data-anchor-id="items-differ-in-more-than-difficulty">Items differ in more than difficulty</h3>
@@ -2741,11 +2842,11 @@ glm        -0.144   0.498</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Finally, a separate logistic regression for each problem.</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">split</span>(df, df<span class="sc">$</span>item), <span class="cf">function</span>(d)</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coef</span>(<span class="fu">glm</span>(resp <span class="sc">~</span> cov_elo, <span class="at">family =</span> binomial, <span class="at">data =</span> d))[[<span class="st">"cov_elo"</span>]])</span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> <span class="fu">sort</span>(slopes)</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">head</span>(slopes, <span class="dv">3</span>), <span class="fu">tail</span>(slopes, <span class="dv">3</span>)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Finally, a separate logistic regression for each problem.</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">split</span>(df, df<span class="sc">$</span>item), <span class="cf">function</span>(d)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coef</span>(<span class="fu">glm</span>(resp <span class="sc">~</span> cov_elo, <span class="at">family =</span> binomial, <span class="at">data =</span> d))[[<span class="st">"cov_elo"</span>]])</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> <span class="fu">sort</span>(slopes)</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">head</span>(slopes, <span class="dv">3</span>), <span class="fu">tail</span>(slopes, <span class="dv">3</span>)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code> Y15  Y31   Y3  Y30  Y26  Y29 
@@ -2753,8 +2854,8 @@ glm        -0.144   0.498</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Proportion of players solving the problems discussed in the text.</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(df<span class="sc">$</span>resp, df<span class="sc">$</span>item, mean)[<span class="fu">c</span>(<span class="st">"Y31"</span>, <span class="st">"Y15"</span>, <span class="st">"Y29"</span>)], <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Proportion of players solving the problems discussed in the text.</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(df<span class="sc">$</span>resp, df<span class="sc">$</span>item, mean)[<span class="fu">c</span>(<span class="st">"Y31"</span>, <span class="st">"Y15"</span>, <span class="st">"Y29"</span>)], <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code> Y31  Y15  Y29 
@@ -2762,11 +2863,11 @@ glm        -0.144   0.498</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(slopes, <span class="fu">seq_along</span>(slopes), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#2780e3"</span>, <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Slope on Elo (logit per SD of Elo)"</span>, <span class="at">ylab =</span> <span class="st">""</span>)</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> <span class="fu">seq_along</span>(slopes), <span class="at">labels =</span> <span class="fu">names</span>(slopes), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">cex.axis =</span> <span class="fl">0.6</span>)</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">coef</span>(m1)[[<span class="st">"cov_elo"</span>]], <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#999"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(slopes, <span class="fu">seq_along</span>(slopes), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#2780e3"</span>, <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Slope on Elo (logit per SD of Elo)"</span>, <span class="at">ylab =</span> <span class="st">""</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> <span class="fu">seq_along</span>(slopes), <span class="at">labels =</span> <span class="fu">names</span>(slopes), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">cex.axis =</span> <span class="fl">0.6</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">coef</span>(m1)[[<span class="st">"cov_elo"</span>]], <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#999"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -2777,18 +2878,18 @@ glm        -0.144   0.498</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The slopes run from essentially zero to about 2. Two of the flat ones are flat for different reasons. Y31 is the easiest problem in the test (98% of players solve it), and when nearly everyone succeeds there is little room for Elo to matter. Y15 is another matter. It is about as hard as Y29 (8% and 7% of players solve them), yet success on Y29 rises steeply with Elo and success on Y15 barely moves. Hold on to Y15: when we fit the Rasch model to these data in <a href="../lessons/rasch.html">The Rasch model</a>, it is among the items that fit worst. Slopes that differ from item to item are the subject of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
-<p>Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each <em>player</em> an unknown parameter of their own, estimated from their responses alongside the problems’ intercepts? That is a logistic regression with nothing observed on the right-hand side, and it is <a href="../lessons/rasch.html">the Rasch model</a>.</p>
+<p>Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each <em>player</em> an unknown parameter of their own, estimated from their responses alongside the problems’ intercepts? We would still know which player and which problem each response came from, but every effect on the right-hand side would be unknown. That is <a href="../lessons/rasch.html">the Rasch model</a>.</p>
 </section>
 </section>
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">Problems</h2>
 <ol type="1">
 <li><strong>The derivative.</strong> Starting from <span class="math inline">\(\ell = \sum_i [y_i \log p_i + (1-y_i)\log(1-p_i)]\)</span> with <span class="math inline">\(p_i = e^{\beta x_i}/(1+e^{\beta x_i})\)</span> (no intercept), show that <span class="math inline">\(\partial \ell/\partial \beta = \sum_i (y_i - p_i) x_i\)</span>. Then use the simulation with true slopes of 0.5 and 2 and plot this derivative against candidate values of <span class="math inline">\(\beta\)</span> for each. How does the shape of the derivative change as the true <span class="math inline">\(\beta\)</span> grows, and what does that mean for how precisely <span class="math inline">\(\beta\)</span> is estimated? (PS1#5)</li>
-<li><strong>A normal likelihood.</strong> Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the likelihood for the mean over a grid of candidate values; then repeat with 10 and with 1,000 draws. Describe how the surface changes, measure its curvature at the peak, and compare <span class="math inline">\(1/\sqrt{\text{curvature}}\)</span> with the usual standard error of a mean. (PS1#1)</li>
+<li><strong>A normal likelihood.</strong> Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the <em>log</em> likelihood for the mean over a grid of candidate values, subtracting its maximum so that the peak sits at zero; then repeat with 10 and with 1,000 draws. Describe how the curve changes, compute the negative second derivative of the log likelihood at the peak (the curvature), and compare <span class="math inline">\(1/\sqrt{\text{curvature}}\)</span> with the usual standard error of a mean. Why use the log likelihood, and not the likelihood, for the curvature? (PS1#1)</li>
 <li><strong>Chess, your way.</strong> Using <code>chess_lnirt</code>, fit logistic regressions of <code>resp</code> on <code>cov_elo</code> with (a) no item terms, (b) item intercepts, and (c) item intercepts and item-specific slopes (<code>resp ~ factor(item) * cov_elo</code>). Compare the log likelihoods (<code>logLik()</code>). Which step improves the fit more, and is either worth its extra parameters? (PS1#2)</li>
 <li><strong>Two readings.</strong> A colleague looks at the pooled Elo slope and its standard error and says “there is a 95% chance the slope is between 0.46 and 0.54.” What would a frequentist say about that sentence? What would a Bayesian need to add before saying it?</li>
 <li><strong>No maximum.</strong> Construct a dataset of six observations for which the logistic regression MLE doesn’t exist, run <code>glm()</code> on it, and describe what R reports. Then change one observation so that the MLE exists. What is the item-response analogue of your first dataset?</li>
@@ -2867,7 +2968,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgbG9naXN0aWMsIHJuZywgcGFsZXR0ZX0gZnJvbSBcIi4vd2lkZ2V0cy9pcnQuanNcIlxuaW1wb3J0IHtxdWl6LCBwcmVkaWN0fSBmcm9tIFwiLi93aWRnZXRzL3F1aXouanNcIlxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGNmX24gPSBJbnB1dHMucmFuZ2UoWzEsIDIwMF0sIHt2YWx1ZTogMTAsIHN0ZXA6IDEsIGxhYmVsOiBcIkZsaXBzIChuKVwifSlcbnZpZXdvZiBjZl9rMCA9IElucHV0cy5yYW5nZShbMCwgMjAwXSwge3ZhbHVlOiA3LCBzdGVwOiAxLCBsYWJlbDogXCJIZWFkcyAoaylcIn0pXG52aWV3b2YgY2ZfbG9nID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiU2hvdyB0aGUgbG9nIGxpa2VsaWhvb2RcIiwgdmFsdWU6IGZhbHNlfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImNmX2sgPSBNYXRoLm1pbihjZl9rMCwgY2ZfbilcbmNmX2RhdGEgPSBncmlkKDAuMDAxLCAwLjk5OSwgNDAwKS5tYXAocCA9PiB7XG4gIGNvbnN0IGxsID0gY2ZfayAqIE1hdGgubG9nKHApICsgKGNmX24gLSBjZl9rKSAqIE1hdGgubG9nKDEgLSBwKTtcbiAgcmV0dXJuIHtwLCBsbCwgTDogTWF0aC5leHAobGwpfTtcbn0pXG5jZl9tYXggPSBjZl9kYXRhLnJlZHVjZSgoYSwgYikgPT4gKGIubGwgPiBhLmxsID8gYiA6IGEpKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsXG4gIHg6IHtsYWJlbDogXCJDYW5kaWRhdGUgcFwiLCBkb21haW46IFswLCAxXX0sXG4gIHk6IHtsYWJlbDogY2ZfbG9nID8gXCJMb2cgbGlrZWxpaG9vZFwiIDogXCJMaWtlbGlob29kXCIsIC4uLihjZl9sb2cgPyB7ZG9tYWluOiBbY2ZfbWF4LmxsIC0gMjUsIGNmX21heC5sbCArIDFdfSA6IHt9KX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5ydWxlWChbY2ZfayAvIGNmX25dLCB7c3Ryb2tlOiBwYWxldHRlLmd1aWRlLCBzdHJva2VEYXNoYXJyYXk6IFwiNCwzXCJ9KSxcbiAgICBQbG90LmxpbmUoY2ZfZGF0YS5maWx0ZXIoZCA9PiAhY2ZfbG9nIHx8IGQubGwgPiBjZl9tYXgubGwgLSAyNSksIHt4OiBcInBcIiwgeTogY2ZfbG9nID8gXCJsbFwiIDogXCJMXCIsIHN0cm9rZTogcGFsZXR0ZS5tYWluLCBzdHJva2VXaWR0aDogMi41fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYFdpdGggJHtjZl9rfSBoZWFkcyBpbiAke2NmX259IGZsaXBzLCB0aGUgbGlrZWxpaG9vZCBwZWFrcyBhdCBwID0gJHsoY2ZfayAvIGNmX24pLnRvRml4ZWQoMil9LCB0aGUgcHJvcG9ydGlvbiBvZiBoZWFkcy4gSXRzIGhlaWdodCB0aGVyZSBpcyAke2NmX21heC5MLnRvRXhwb25lbnRpYWwoMil9LmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkluIHRoZSBsaWtlbGlob29kICRMKHAgXFxcXG1pZCB5KSQsIHdoYXQgaXMgaGVsZCBmaXhlZCBhbmQgd2hhdCB2YXJpZXM/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCJUaGUgZGF0YSBhcmUgZml4ZWQ7IHRoZSBwYXJhbWV0ZXIgJHAkIHZhcmllc1wiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiV2Ugb2JzZXJ2ZWQgb25lIHNldCBvZiBmbGlwcy4gVGhlIGxpa2VsaWhvb2QgYXNrcyBob3cgcHJvYmFibGUgdGhhdCBzZXQgaXMgdW5kZXIgZWFjaCBjYW5kaWRhdGUgJHAkLlwifSxcbiAgICB7dGV4dDogXCJUaGUgcGFyYW1ldGVyIGlzIGZpeGVkOyB0aGUgZGF0YSB2YXJ5XCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhhdCBpcyB0aGUgcHJvYmFiaWxpdHkgbW9kZWwgcmVhZCBmb3J3YXJkczogZm9yIGEga25vd24gJHAkLCBob3cgcHJvYmFibGUgaXMgZWFjaCBwb3NzaWJsZSBkYXRhc2V0PyBUaGUgbGlrZWxpaG9vZCByZWFkcyBpdCBiYWNrd2FyZHMuXCJ9LFxuICAgIHt0ZXh0OiBcIkJvdGggdmFyeVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIklmIGJvdGggdmFyaWVkIHdlJ2QgYmUgYmFjayB0byBhIGpvaW50IHByb2JhYmlsaXR5LiBUaGUgbGlrZWxpaG9vZCBmaXhlcyB3aGF0IHdlIHNhdy5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBjdl9waGF0ID0gSW5wdXRzLnJhbmdlKFswLjEsIDAuOV0sIHt2YWx1ZTogMC43LCBzdGVwOiAwLjA1LCBsYWJlbDogXCJQcm9wb3J0aW9uIG9mIGhlYWRzXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiY3ZfbnMgPSBbMjAsIDIwMCwgMjAwMF1cbmN2X2RhdGEgPSBjdl9ucy5mbGF0TWFwKG4gPT4gZ3JpZCgwLjAxLCAwLjk5LCA0MDApLm1hcChwID0+ICh7XG4gIHAsIG46IGBuID0gJHtufWAsXG4gIHJlbDogbiAqIChjdl9waGF0ICogTWF0aC5sb2cocCAvIGN2X3BoYXQpICsgKDEgLSBjdl9waGF0KSAqIE1hdGgubG9nKCgxIC0gcCkgLyAoMSAtIGN2X3BoYXQpKSlcbn0pKSkuZmlsdGVyKGQgPT4gZC5yZWwgPiAtNilcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMzAwLFxuICB4OiB7bGFiZWw6IFwiQ2FuZGlkYXRlIHBcIiwgZG9tYWluOiBbMCwgMV19LCB5OiB7bGFiZWw6IFwiTG9nIGxpa2VsaWhvb2QgKHBlYWsgYXQgMClcIiwgZG9tYWluOiBbLTYsIDAuMl19LFxuICBjb2xvcjoge2xlZ2VuZDogdHJ1ZSwgZG9tYWluOiBjdl9ucy5tYXAobiA9PiBgbiA9ICR7bn1gKSwgcmFuZ2U6IFtwYWxldHRlLmxpZ2h0LCBwYWxldHRlLm1haW4sIHBhbGV0dGUuY29udHJhc3RdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LnJ1bGVZKFstMl0sIHtzdHJva2U6IHBhbGV0dGUucnVsZX0pLFxuICAgIFBsb3QubGluZShjdl9kYXRhLCB7eDogXCJwXCIsIHk6IFwicmVsXCIsIHN0cm9rZTogXCJuXCIsIHN0cm9rZVdpZHRoOiAyLjV9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC04IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiSW5wdXRzLnRhYmxlKGN2X25zLm1hcChuID0+ICh7biwgXCJzdGFuZGFyZCBlcnJvciBvZiBwzIJcIjogTWF0aC5zcXJ0KGN2X3BoYXQgKiAoMSAtIGN2X3BoYXQpIC8gbikudG9GaXhlZCgzKX0pKSwge2xheW91dDogXCJhdXRvXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiWW91IGZsaXAgdGhlIGNvaW4gZm91ciB0aW1lcyBhcyBvZnRlbiBhbmQgc2VlIHRoZSBzYW1lIHByb3BvcnRpb24gb2YgaGVhZHMuIFdoYXQgaGFwcGVucyB0byB0aGUgc3RhbmRhcmQgZXJyb3Igb2YgJFxcXFxoYXQgcCQ/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCJJdCBoYWx2ZXNcIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIlRoZSBjdXJ2YXR1cmUgb2YgdGhlIGxvZyBsaWtlbGlob29kIGdyb3dzIGluIHByb3BvcnRpb24gdG8gJG4kLCBzbyB0aGUgc3RhbmRhcmQgZXJyb3IsIG9uZSBvdmVyIGl0cyBzcXVhcmUgcm9vdCwgc2hyaW5rcyBieSAkXFxcXHNxcnR7NH0gPSAyJC5cIn0sXG4gICAge3RleHQ6IFwiSXQgZmFsbHMgdG8gYSBxdWFydGVyXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhlIGN1cnZhdHVyZSBxdWFkcnVwbGVzLCBidXQgdGhlIHN0YW5kYXJkIGVycm9yIGdvZXMgd2l0aCBpdHMgc3F1YXJlIHJvb3QuXCJ9LFxuICAgIHt0ZXh0OiBcIkl0IHN0YXlzIHRoZSBzYW1lLCBiZWNhdXNlIHRoZSBwcm9wb3J0aW9uIGlzIHRoZSBzYW1lXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhlIGVzdGltYXRlIHN0YXlzIHRoZSBzYW1lOyBpdHMgcHJlY2lzaW9uIGRvZXNuJ3QuIE1vcmUgZmxpcHMgZ2l2ZSBhIHNoYXJwZXIgcGVhay5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsZ19zYW1wbGUgPSB7XG4gIGNvbnN0IHIgPSBybmcoNyk7XG4gIHJldHVybiBBcnJheS5mcm9tKHtsZW5ndGg6IDYwfSwgKCkgPT4ge1xuICAgIGNvbnN0IHggPSByLm5vcm0oKTtcbiAgICByZXR1cm4ge3gsIHk6IHIudW5pZigpIDwgbG9naXN0aWMoLTAuMyArIDEuMiAqIHgpID8gMSA6IDB9O1xuICB9KTtcbn1cbmxnX2xsID0gKGIwLCBiMSkgPT4gbGdfc2FtcGxlLnJlZHVjZSgocywgZCkgPT4ge1xuICBjb25zdCBwID0gbG9naXN0aWMoYjAgKyBiMSAqIGQueCk7XG4gIHJldHVybiBzICsgKGQueSA/IE1hdGgubG9nKHApIDogTWF0aC5sb2coMSAtIHApKTtcbn0sIDApXG5sZ19tbGUgPSB7XG4gIGxldCBiMCA9IDAsIGIxID0gMDsgLy8gTmV3dG9uLVJhcGhzb25cbiAgZm9yIChsZXQgaXQgPSAwOyBpdCA8IDMwOyBpdCsrKSB7XG4gICAgbGV0IGcwID0gMCwgZzEgPSAwLCBoMDAgPSAwLCBoMDEgPSAwLCBoMTEgPSAwO1xuICAgIGZvciAoY29uc3QgZCBvZiBsZ19zYW1wbGUpIHtcbiAgICAgIGNvbnN0IHAgPSBsb2dpc3RpYyhiMCArIGIxICogZC54KSwgdyA9IHAgKiAoMSAtIHApO1xuICAgICAgZzAgKz0gZC55IC0gcDsgZzEgKz0gKGQueSAtIHApICogZC54O1xuICAgICAgaDAwICs9IHc7IGgwMSArPSB3ICogZC54OyBoMTEgKz0gdyAqIGQueCAqIGQueDtcbiAgICB9XG4gICAgY29uc3QgZGV0ID0gaDAwICogaDExIC0gaDAxICogaDAxO1xuICAgIGIwICs9IChoMTEgKiBnMCAtIGgwMSAqIGcxKSAvIGRldDtcbiAgICBiMSArPSAoaDAwICogZzEgLSBoMDEgKiBnMCkgLyBkZXQ7XG4gIH1cbiAgcmV0dXJuIHtiMCwgYjF9O1xufVxudmlld29mIGxnX2IwID0gSW5wdXRzLnJhbmdlKFstMiwgMl0sIHt2YWx1ZTogMCwgc3RlcDogMC4wNSwgbGFiZWw6IFwiSW50ZXJjZXB0IM6yMFwifSlcbnZpZXdvZiBsZ19iMSA9IElucHV0cy5yYW5nZShbLTEsIDNdLCB7dmFsdWU6IDAsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcIlNsb3BlIM6yMVwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTEiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDI4MCwgeDoge2xhYmVsOiBcInhcIn0sIHk6IHtsYWJlbDogXCJ5LCBhbmQgUCh5ID0gMSlcIiwgZG9tYWluOiBbLTAuMDgsIDEuMDhdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmRvdChsZ19zYW1wbGUsIHt4OiBcInhcIiwgeTogKGQsIGkpID0+IGQueSArICgoaSAqIDM3KSAlIDExIC0gNSkgKiAwLjAxMiwgcjogMywgZmlsbDogcGFsZXR0ZS5ndWlkZX0pLFxuICAgIFBsb3QubGluZShncmlkKC0zLCAzKS5tYXAoeCA9PiAoe3gsIHA6IGxvZ2lzdGljKGxnX2IwICsgbGdfYjEgKiB4KX0pKSwge3g6IFwieFwiLCB5OiBcInBcIiwgc3Ryb2tlOiBwYWxldHRlLm1haW4sIHN0cm9rZVdpZHRoOiAyLjV9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImxnX2N1cnZlID0gZ3JpZCgtMSwgMywgMjAxKS5tYXAoYjEgPT4gKHtiMSwgbGw6IGxnX2xsKGxnX2IwLCBiMSl9KSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMjIwLCB4OiB7bGFiZWw6IFwiU2xvcGUgzrIxIChpbnRlcmNlcHQgaGVsZCBhdCB0aGUgc2xpZGVyIHZhbHVlKVwifSwgeToge2xhYmVsOiBcIkxvZyBsaWtlbGlob29kXCJ9LFxuICBtYXJrczogW1xuICAgIFBsb3QubGluZShsZ19jdXJ2ZSwge3g6IFwiYjFcIiwgeTogXCJsbFwiLCBzdHJva2U6IHBhbGV0dGUubWFpbiwgc3Ryb2tlV2lkdGg6IDJ9KSxcbiAgICBQbG90LmRvdChbe2IxOiBsZ19iMSwgbGw6IGxnX2xsKGxnX2IwLCBsZ19iMSl9XSwge3g6IFwiYjFcIiwgeTogXCJsbFwiLCByOiA2LCBmaWxsOiBwYWxldHRlLmNvbnRyYXN0fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsZ19zY29yZSA9IGxnX3NhbXBsZS5yZWR1Y2UoKHMsIGQpID0+IHtcbiAgY29uc3QgciA9IGQueSAtIGxvZ2lzdGljKGxnX2IwICsgbGdfYjEgKiBkLngpO1xuICByZXR1cm4ge3MwOiBzLnMwICsgciwgczE6IHMuczEgKyByICogZC54fTtcbn0sIHtzMDogMCwgczE6IDB9KVxubWRgTG9nIGxpa2VsaWhvb2Q6ICoqJHtsZ19sbChsZ19iMCwgbGdfYjEpLnRvRml4ZWQoMil9KiouIERlcml2YXRpdmVzOiDOoyh5IOKIkiBwKSA9ICR7bGdfc2NvcmUuczAudG9GaXhlZCgyKX0sIM6jKHkg4oiSIHApeCA9ICR7bGdfc2NvcmUuczEudG9GaXhlZCgyKX0uIFRoZSBtYXhpbXVtIGlzIGF0IM6yMCA9ICR7bGdfbWxlLmIwLnRvRml4ZWQoMil9LCDOsjEgPSAke2xnX21sZS5iMS50b0ZpeGVkKDIpfSwgd2hlcmUgdGhlIGxvZyBsaWtlbGlob29kIGlzICR7bGdfbGwobGdfbWxlLmIwLCBsZ19tbGUuYjEpLnRvRml4ZWQoMil9IGFuZCBib3RoIGRlcml2YXRpdmVzIGFyZSB6ZXJvLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJBIGxvZ2lzdGljIHJlZ3Jlc3Npb24gd2l0aCBhbiBpbnRlcmNlcHQgaGFzIGJlZW4gZml0IGJ5IG1heGltdW0gbGlrZWxpaG9vZCB0byAxLDAwMCBvYnNlcnZhdGlvbnMsIDM4MCBvZiB0aGVtIHN1Y2Nlc3Nlcy4gV2hhdCBpcyB0aGUgc3VtIG9mIHRoZSBmaXR0ZWQgcHJvYmFiaWxpdGllcyAkXFxcXHN1bV9pIFxcXFxoYXQgcF9pJD9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIkV4YWN0bHkgMzgwXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJUaGUgZGVyaXZhdGl2ZSB3aXRoIHJlc3BlY3QgdG8gdGhlIGludGVyY2VwdCwgJFxcXFxzdW1faSAoeV9pIC0gcF9pKSQsIGlzIHplcm8gYXQgdGhlIG1heGltdW0sIHNvIHRoZSBmaXR0ZWQgcHJvYmFiaWxpdGllcyBhZGQgdXAgdG8gdGhlIG9ic2VydmVkIG51bWJlciBvZiBzdWNjZXNzZXMuXCJ9LFxuICAgIHt0ZXh0OiBcIkFib3V0IDM4MCwgZ2l2ZSBvciB0YWtlIHNhbXBsaW5nIGVycm9yXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiSXQncyBleGFjdCwgbm90IGFwcHJveGltYXRlOiBpdCdzIHRoZSBlcXVhdGlvbiB0aGF0IGRlZmluZXMgdGhlIG1heGltdW0uXCJ9LFxuICAgIHt0ZXh0OiBcIjUwMCwgc2luY2UgdGhlIG1vZGVsIGlzIHN5bW1ldHJpY1wiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIk5vdGhpbmcgZm9yY2VzIHRoZSBmaXR0ZWQgcHJvYmFiaWxpdGllcyB0b3dhcmQgMC41OyB0aGUgaW50ZXJjZXB0IG1vdmVzIHRoZW0gdG8gbWF0Y2ggdGhlIGRhdGEuXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicHJlZGljdCh7XG4gIHE6IFwiRXZlcnkgcGxheWVyIGF0dGVtcHRlZCBhbGwgNDAgcHJvYmxlbXMsIHNvIEVsbyBpcyB1bnJlbGF0ZWQgdG8gd2hpY2ggcHJvYmxlbSB3YXMgYXNrZWQuIFdoZW4gd2UgZ2l2ZSBlYWNoIHByb2JsZW0gaXRzIG93biBpbnRlcmNlcHQsIHdoYXQgaGFwcGVucyB0byB0aGUgRWxvIHNsb3BlICgwLjUwIHBvb2xlZCk/XCIsXG4gIGNob2ljZXM6IFtcIkl0IGdldHMgc21hbGxlclwiLCBcIkl0IHN0YXlzIGFib3V0IHRoZSBzYW1lXCIsIFwiSXQgZ2V0cyBsYXJnZXJcIl0sXG4gIGFuc3dlcjogXCJJdCBnZXRzIGxhcmdlclwiLFxuICByZXZlYWw6IFwiSXQgcmlzZXMgdG8gMC44My4gVGhpcyBpc24ndCBjb25mb3VuZGluZzogRWxvIGFuZCBwcm9ibGVtIGFyZSB1bnJlbGF0ZWQgaGVyZS4gQSBsb2dpc3RpYyBzbG9wZSBpcyBhICpjb25kaXRpb25hbCogZWZmZWN0LCB0aGUgZWZmZWN0IGZvciBhIGdpdmVuIHByb2JsZW0sIGFuZCBhdmVyYWdpbmcgZWFzeSBhbmQgaGFyZCBwcm9ibGVtcyB0b2dldGhlciBmbGF0dGVucyBpdC4gVGhlIGF2ZXJhZ2Ugb2YgbWFueSBzdGVlcCBTLWN1cnZlcyBhdCBkaWZmZXJlbnQgbG9jYXRpb25zIGlzIGEgc2hhbGxvd2VyIFMtY3VydmUuIFRoaXMgaXMgY2FsbGVkIG5vbi1jb2xsYXBzaWJpbGl0eSAoR2FpbCwgV2llYW5kICYgUGlhbnRhZG9zaSwgMTk4NDsgTW9vZCwgMjAxMCkuXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2NmX24nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY2ZfazAnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY2ZfbG9nJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2N2X3BoYXQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbGdfYjAnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbGdfYjEnKSJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgbG9naXN0aWMsIHJuZywgcGFsZXR0ZX0gZnJvbSBcIi4vd2lkZ2V0cy9pcnQuanNcIlxuaW1wb3J0IHtxdWl6LCBwcmVkaWN0fSBmcm9tIFwiLi93aWRnZXRzL3F1aXouanNcIlxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGNmX24gPSBJbnB1dHMucmFuZ2UoWzEsIDIwMF0sIHt2YWx1ZTogMTAsIHN0ZXA6IDEsIGxhYmVsOiBcIkZsaXBzIChuKVwifSlcbnZpZXdvZiBjZl9rMCA9IElucHV0cy5yYW5nZShbMCwgMjAwXSwge3ZhbHVlOiA3LCBzdGVwOiAxLCBsYWJlbDogXCJIZWFkcyAoaylcIn0pXG52aWV3b2YgY2ZfbG9nID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiU2hvdyB0aGUgbG9nIGxpa2VsaWhvb2RcIiwgdmFsdWU6IGZhbHNlfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImNmX2sgPSBNYXRoLm1pbihjZl9rMCwgY2ZfbilcbmNmX2RhdGEgPSBncmlkKDAuMDAxLCAwLjk5OSwgNDAwKS5tYXAocCA9PiB7XG4gIGNvbnN0IGxsID0gY2ZfayAqIE1hdGgubG9nKHApICsgKGNmX24gLSBjZl9rKSAqIE1hdGgubG9nKDEgLSBwKTtcbiAgcmV0dXJuIHtwLCBsbCwgTDogTWF0aC5leHAobGwpfTtcbn0pXG5jZl9tYXggPSBjZl9kYXRhLnJlZHVjZSgoYSwgYikgPT4gKGIubGwgPiBhLmxsID8gYiA6IGEpKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsXG4gIHg6IHtsYWJlbDogXCJDYW5kaWRhdGUgcFwiLCBkb21haW46IFswLCAxXX0sXG4gIHk6IHtsYWJlbDogY2ZfbG9nID8gXCJMb2cgbGlrZWxpaG9vZFwiIDogXCJMaWtlbGlob29kXCIsIC4uLihjZl9sb2cgPyB7ZG9tYWluOiBbY2ZfbWF4LmxsIC0gMjUsIGNmX21heC5sbCArIDFdfSA6IHt9KX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5ydWxlWChbY2ZfayAvIGNmX25dLCB7c3Ryb2tlOiBwYWxldHRlLmd1aWRlLCBzdHJva2VEYXNoYXJyYXk6IFwiNCwzXCJ9KSxcbiAgICBQbG90LmxpbmUoY2ZfZGF0YS5maWx0ZXIoZCA9PiAhY2ZfbG9nIHx8IGQubGwgPiBjZl9tYXgubGwgLSAyNSksIHt4OiBcInBcIiwgeTogY2ZfbG9nID8gXCJsbFwiIDogXCJMXCIsIHN0cm9rZTogcGFsZXR0ZS5tYWluLCBzdHJva2VXaWR0aDogMi41fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYFdpdGggJHtjZl9rfSBoZWFkcyBpbiAke2NmX259IGZsaXBzLCB0aGUgbGlrZWxpaG9vZCBwZWFrcyBhdCBwID0gJHsoY2ZfayAvIGNmX24pLnRvRml4ZWQoMil9LCB0aGUgcHJvcG9ydGlvbiBvZiBoZWFkcy4gSXRzIGhlaWdodCB0aGVyZSBpcyAke2NmX21heC5MLnRvRXhwb25lbnRpYWwoMil9LmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkluIHRoZSBsaWtlbGlob29kICRMKHAgXFxcXG1pZCB5KSQsIHdoYXQgaXMgaGVsZCBmaXhlZCBhbmQgd2hhdCB2YXJpZXM/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCJUaGUgZGF0YSBhcmUgZml4ZWQ7IHRoZSBwYXJhbWV0ZXIgJHAkIHZhcmllc1wiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiV2Ugb2JzZXJ2ZWQgb25lIHNldCBvZiBmbGlwcy4gVGhlIGxpa2VsaWhvb2QgYXNrcyBob3cgcHJvYmFibGUgdGhhdCBzZXQgaXMgdW5kZXIgZWFjaCBjYW5kaWRhdGUgJHAkLlwifSxcbiAgICB7dGV4dDogXCJUaGUgcGFyYW1ldGVyIGlzIGZpeGVkOyB0aGUgZGF0YSB2YXJ5XCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhhdCBpcyB0aGUgcHJvYmFiaWxpdHkgbW9kZWwgcmVhZCBmb3J3YXJkczogZm9yIGEga25vd24gJHAkLCBob3cgcHJvYmFibGUgaXMgZWFjaCBwb3NzaWJsZSBkYXRhc2V0PyBUaGUgbGlrZWxpaG9vZCByZWFkcyBpdCBiYWNrd2FyZHMuXCJ9LFxuICAgIHt0ZXh0OiBcIkJvdGggdmFyeVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIklmIGJvdGggdmFyaWVkIHdlJ2QgYmUgYmFjayB0byBhIGpvaW50IHByb2JhYmlsaXR5LiBUaGUgbGlrZWxpaG9vZCBmaXhlcyB3aGF0IHdlIHNhdy5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBjdl9waGF0ID0gSW5wdXRzLnJhbmdlKFswLjEsIDAuOV0sIHt2YWx1ZTogMC43LCBzdGVwOiAwLjA1LCBsYWJlbDogXCJQcm9wb3J0aW9uIG9mIGhlYWRzXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiY3ZfbnMgPSBbMjAsIDIwMCwgMjAwMF1cbmN2X2RhdGEgPSBjdl9ucy5mbGF0TWFwKG4gPT4gZ3JpZCgwLjAxLCAwLjk5LCA0MDApLm1hcChwID0+ICh7XG4gIHAsIG46IGBuID0gJHtufWAsXG4gIHJlbDogbiAqIChjdl9waGF0ICogTWF0aC5sb2cocCAvIGN2X3BoYXQpICsgKDEgLSBjdl9waGF0KSAqIE1hdGgubG9nKCgxIC0gcCkgLyAoMSAtIGN2X3BoYXQpKSlcbn0pKSkuZmlsdGVyKGQgPT4gZC5yZWwgPiAtNilcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMzAwLFxuICB4OiB7bGFiZWw6IFwiQ2FuZGlkYXRlIHBcIiwgZG9tYWluOiBbMCwgMV19LCB5OiB7bGFiZWw6IFwiTG9nIGxpa2VsaWhvb2QgKHBlYWsgYXQgMClcIiwgZG9tYWluOiBbLTYsIDAuMl19LFxuICBjb2xvcjoge2xlZ2VuZDogdHJ1ZSwgZG9tYWluOiBjdl9ucy5tYXAobiA9PiBgbiA9ICR7bn1gKSwgcmFuZ2U6IFtwYWxldHRlLmxpZ2h0LCBwYWxldHRlLm1haW4sIHBhbGV0dGUuY29udHJhc3RdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LnJ1bGVZKFstMl0sIHtzdHJva2U6IHBhbGV0dGUucnVsZX0pLFxuICAgIFBsb3QubGluZShjdl9kYXRhLCB7eDogXCJwXCIsIHk6IFwicmVsXCIsIHN0cm9rZTogXCJuXCIsIHN0cm9rZVdpZHRoOiAyLjV9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC04IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiSW5wdXRzLnRhYmxlKGN2X25zLm1hcChuID0+ICh7biwgXCJzdGFuZGFyZCBlcnJvciBvZiBwzIJcIjogTWF0aC5zcXJ0KGN2X3BoYXQgKiAoMSAtIGN2X3BoYXQpIC8gbikudG9GaXhlZCgzKX0pKSwge2xheW91dDogXCJhdXRvXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiWW91IGZsaXAgdGhlIGNvaW4gZm91ciB0aW1lcyBhcyBvZnRlbiBhbmQgc2VlIHRoZSBzYW1lIHByb3BvcnRpb24gb2YgaGVhZHMuIFdoYXQgaGFwcGVucyB0byB0aGUgc3RhbmRhcmQgZXJyb3Igb2YgJFxcXFxoYXQgcCQ/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCJJdCBoYWx2ZXNcIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIlRoZSBjdXJ2YXR1cmUgb2YgdGhlIGxvZyBsaWtlbGlob29kIGdyb3dzIGluIHByb3BvcnRpb24gdG8gJG4kLCBzbyB0aGUgc3RhbmRhcmQgZXJyb3IsIG9uZSBvdmVyIGl0cyBzcXVhcmUgcm9vdCwgc2hyaW5rcyBieSAkXFxcXHNxcnR7NH0gPSAyJC5cIn0sXG4gICAge3RleHQ6IFwiSXQgZmFsbHMgdG8gYSBxdWFydGVyXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhlIGN1cnZhdHVyZSBxdWFkcnVwbGVzLCBidXQgdGhlIHN0YW5kYXJkIGVycm9yIGdvZXMgd2l0aCBpdHMgc3F1YXJlIHJvb3QuXCJ9LFxuICAgIHt0ZXh0OiBcIkl0IHN0YXlzIHRoZSBzYW1lLCBiZWNhdXNlIHRoZSBwcm9wb3J0aW9uIGlzIHRoZSBzYW1lXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhlIGVzdGltYXRlIHN0YXlzIHRoZSBzYW1lOyBpdHMgcHJlY2lzaW9uIGRvZXNuJ3QuIE1vcmUgZmxpcHMgZ2l2ZSBhIHNoYXJwZXIgcGVhay5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsZ19zYW1wbGUgPSB7XG4gIGNvbnN0IHIgPSBybmcoNyk7XG4gIHJldHVybiBBcnJheS5mcm9tKHtsZW5ndGg6IDYwfSwgKCkgPT4ge1xuICAgIGNvbnN0IHggPSByLm5vcm0oKTtcbiAgICByZXR1cm4ge3gsIHk6IHIudW5pZigpIDwgbG9naXN0aWMoLTAuMyArIDEuMiAqIHgpID8gMSA6IDB9O1xuICB9KTtcbn1cbmxnX2xsID0gKGIwLCBiMSkgPT4gbGdfc2FtcGxlLnJlZHVjZSgocywgZCkgPT4ge1xuICBjb25zdCBwID0gbG9naXN0aWMoYjAgKyBiMSAqIGQueCk7XG4gIHJldHVybiBzICsgKGQueSA/IE1hdGgubG9nKHApIDogTWF0aC5sb2coMSAtIHApKTtcbn0sIDApXG5sZ19tbGUgPSB7XG4gIGxldCBiMCA9IDAsIGIxID0gMDsgLy8gTmV3dG9uLVJhcGhzb25cbiAgZm9yIChsZXQgaXQgPSAwOyBpdCA8IDMwOyBpdCsrKSB7XG4gICAgbGV0IGcwID0gMCwgZzEgPSAwLCBoMDAgPSAwLCBoMDEgPSAwLCBoMTEgPSAwO1xuICAgIGZvciAoY29uc3QgZCBvZiBsZ19zYW1wbGUpIHtcbiAgICAgIGNvbnN0IHAgPSBsb2dpc3RpYyhiMCArIGIxICogZC54KSwgdyA9IHAgKiAoMSAtIHApO1xuICAgICAgZzAgKz0gZC55IC0gcDsgZzEgKz0gKGQueSAtIHApICogZC54O1xuICAgICAgaDAwICs9IHc7IGgwMSArPSB3ICogZC54OyBoMTEgKz0gdyAqIGQueCAqIGQueDtcbiAgICB9XG4gICAgY29uc3QgZGV0ID0gaDAwICogaDExIC0gaDAxICogaDAxO1xuICAgIGIwICs9IChoMTEgKiBnMCAtIGgwMSAqIGcxKSAvIGRldDtcbiAgICBiMSArPSAoaDAwICogZzEgLSBoMDEgKiBnMCkgLyBkZXQ7XG4gIH1cbiAgcmV0dXJuIHtiMCwgYjF9O1xufVxudmlld29mIGxnX2IwID0gSW5wdXRzLnJhbmdlKFstMiwgMl0sIHt2YWx1ZTogMCwgc3RlcDogMC4wNSwgbGFiZWw6IFwiSW50ZXJjZXB0IM6yMFwifSlcbnZpZXdvZiBsZ19iMSA9IElucHV0cy5yYW5nZShbLTEsIDNdLCB7dmFsdWU6IDAsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcIlNsb3BlIM6yMVwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTEiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDI4MCwgeDoge2xhYmVsOiBcInhcIn0sIHk6IHtsYWJlbDogXCJ5LCBhbmQgUCh5ID0gMSlcIiwgZG9tYWluOiBbLTAuMDgsIDEuMDhdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmRvdChsZ19zYW1wbGUsIHt4OiBcInhcIiwgeTogKGQsIGkpID0+IGQueSArICgoaSAqIDM3KSAlIDExIC0gNSkgKiAwLjAxMiwgcjogMywgZmlsbDogcGFsZXR0ZS5ndWlkZX0pLFxuICAgIFBsb3QubGluZShncmlkKC0zLCAzKS5tYXAoeCA9PiAoe3gsIHA6IGxvZ2lzdGljKGxnX2IwICsgbGdfYjEgKiB4KX0pKSwge3g6IFwieFwiLCB5OiBcInBcIiwgc3Ryb2tlOiBwYWxldHRlLm1haW4sIHN0cm9rZVdpZHRoOiAyLjV9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImxnX2N1cnZlID0gZ3JpZCgtMSwgMywgMjAxKS5tYXAoYjEgPT4gKHtiMSwgbGw6IGxnX2xsKGxnX2IwLCBiMSl9KSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMjIwLCB4OiB7bGFiZWw6IFwiU2xvcGUgzrIxIChpbnRlcmNlcHQgaGVsZCBhdCB0aGUgc2xpZGVyIHZhbHVlKVwifSwgeToge2xhYmVsOiBcIkxvZyBsaWtlbGlob29kXCJ9LFxuICBtYXJrczogW1xuICAgIFBsb3QubGluZShsZ19jdXJ2ZSwge3g6IFwiYjFcIiwgeTogXCJsbFwiLCBzdHJva2U6IHBhbGV0dGUubWFpbiwgc3Ryb2tlV2lkdGg6IDJ9KSxcbiAgICBQbG90LmRvdChbe2IxOiBsZ19iMSwgbGw6IGxnX2xsKGxnX2IwLCBsZ19iMSl9XSwge3g6IFwiYjFcIiwgeTogXCJsbFwiLCByOiA2LCBmaWxsOiBwYWxldHRlLmNvbnRyYXN0fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsZ19zY29yZSA9IGxnX3NhbXBsZS5yZWR1Y2UoKHMsIGQpID0+IHtcbiAgY29uc3QgciA9IGQueSAtIGxvZ2lzdGljKGxnX2IwICsgbGdfYjEgKiBkLngpO1xuICByZXR1cm4ge3MwOiBzLnMwICsgciwgczE6IHMuczEgKyByICogZC54fTtcbn0sIHtzMDogMCwgczE6IDB9KVxubWRgTG9nIGxpa2VsaWhvb2Q6ICoqJHtsZ19sbChsZ19iMCwgbGdfYjEpLnRvRml4ZWQoMil9KiouIERlcml2YXRpdmVzOiDOoyh5IOKIkiBwKSA9ICR7bGdfc2NvcmUuczAudG9GaXhlZCgyKX0sIM6jKHkg4oiSIHApeCA9ICR7bGdfc2NvcmUuczEudG9GaXhlZCgyKX0uIFRoZSBtYXhpbXVtIGlzIGF0IM6yMCA9ICR7bGdfbWxlLmIwLnRvRml4ZWQoMil9LCDOsjEgPSAke2xnX21sZS5iMS50b0ZpeGVkKDIpfSwgd2hlcmUgdGhlIGxvZyBsaWtlbGlob29kIGlzICR7bGdfbGwobGdfbWxlLmIwLCBsZ19tbGUuYjEpLnRvRml4ZWQoMil9IGFuZCBib3RoIGRlcml2YXRpdmVzIGFyZSB6ZXJvLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJBIGxvZ2lzdGljIHJlZ3Jlc3Npb24gd2l0aCBhbiBpbnRlcmNlcHQgaGFzIGJlZW4gZml0IGJ5IG1heGltdW0gbGlrZWxpaG9vZCB0byAxLDAwMCBvYnNlcnZhdGlvbnMsIDM4MCBvZiB0aGVtIHN1Y2Nlc3Nlcy4gV2hhdCBpcyB0aGUgc3VtIG9mIHRoZSBmaXR0ZWQgcHJvYmFiaWxpdGllcyAkXFxcXHN1bV9pIFxcXFxoYXQgcF9pJD9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIkV4YWN0bHkgMzgwXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJUaGUgZGVyaXZhdGl2ZSB3aXRoIHJlc3BlY3QgdG8gdGhlIGludGVyY2VwdCwgJFxcXFxzdW1faSAoeV9pIC0gcF9pKSQsIGlzIHplcm8gYXQgdGhlIG1heGltdW0sIHNvIHRoZSBmaXR0ZWQgcHJvYmFiaWxpdGllcyBhZGQgdXAgdG8gdGhlIG9ic2VydmVkIG51bWJlciBvZiBzdWNjZXNzZXMuXCJ9LFxuICAgIHt0ZXh0OiBcIkFib3V0IDM4MCwgZ2l2ZSBvciB0YWtlIHNhbXBsaW5nIGVycm9yXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiSXQncyBleGFjdCwgbm90IGFwcHJveGltYXRlOiBpdCdzIHRoZSBlcXVhdGlvbiB0aGF0IGRlZmluZXMgdGhlIG1heGltdW0uXCJ9LFxuICAgIHt0ZXh0OiBcIjUwMCwgc2luY2UgdGhlIG1vZGVsIGlzIHN5bW1ldHJpY1wiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIk5vdGhpbmcgZm9yY2VzIHRoZSBmaXR0ZWQgcHJvYmFiaWxpdGllcyB0b3dhcmQgMC41OyB0aGUgaW50ZXJjZXB0IG1vdmVzIHRoZW0gdG8gbWF0Y2ggdGhlIGRhdGEuXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicHJlZGljdCh7XG4gIHE6IFwiRXZlcnkgcGxheWVyIGF0dGVtcHRlZCBhbGwgNDAgcHJvYmxlbXMsIHNvIEVsbyBpcyB1bnJlbGF0ZWQgdG8gd2hpY2ggcHJvYmxlbSB3YXMgYXNrZWQuIFdoZW4gd2UgZ2l2ZSBlYWNoIHByb2JsZW0gaXRzIG93biBpbnRlcmNlcHQsIHdoYXQgaGFwcGVucyB0byB0aGUgRWxvIHNsb3BlICgwLjUwIHBvb2xlZCk/XCIsXG4gIGNob2ljZXM6IFtcIkl0IGdldHMgc21hbGxlclwiLCBcIkl0IHN0YXlzIGFib3V0IHRoZSBzYW1lXCIsIFwiSXQgZ2V0cyBsYXJnZXJcIl0sXG4gIGFuc3dlcjogXCJJdCBnZXRzIGxhcmdlclwiLFxuICByZXZlYWw6IFwiSXQgcmlzZXMgdG8gMC44My4gVGhpcyBpc24ndCBjb25mb3VuZGluZzogRWxvIGFuZCBwcm9ibGVtIGFyZSB1bnJlbGF0ZWQgaGVyZS4gQSBsb2dpc3RpYyBzbG9wZSBpcyBhICpjb25kaXRpb25hbCogZWZmZWN0LCB0aGUgZWZmZWN0IGZvciBhIGdpdmVuIHByb2JsZW0sIGFuZCBhdmVyYWdpbmcgZWFzeSBhbmQgaGFyZCBwcm9ibGVtcyB0b2dldGhlciBmbGF0dGVucyBpdC4gVGhlIGF2ZXJhZ2Ugb2YgbWFueSBzdGVlcCBTLWN1cnZlcyBhdCBkaWZmZXJlbnQgbG9jYXRpb25zIGlzIGEgc2hhbGxvd2VyIFMtY3VydmUuIFRoaXMgaXMgY2FsbGVkIG5vbi1jb2xsYXBzaWJpbGl0eSAoR2FpbCwgV2llYW5kICYgUGlhbnRhZG9zaSwgMTk4NDsgTW9vZCwgMjAxMCkuXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE2IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGF2X2QgPSBJbnB1dHMucmFuZ2UoWzAsIDZdLCB7dmFsdWU6IDQsIHN0ZXA6IDAuMjUsIGxhYmVsOiBcIkdhcCBpbiBkaWZmaWN1bHR5IChsb2dpdHMpXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImF2X25hbWVzID0gW1wiRWFzeSBwcm9ibGVtXCIsIFwiSGFyZCBwcm9ibGVtXCIsIFwiQXZlcmFnZSBvZiB0aGUgdHdvXCIsIFwiU2luZ2xlIGN1cnZlLCBzbG9wZSAxXCJdXG5hdl9kYXRhID0gZ3JpZCgtNCwgNCwgMTYxKS5mbGF0TWFwKHggPT4ge1xuICBjb25zdCBlID0gbG9naXN0aWMoeCArIGF2X2QgLyAyKSwgaCA9IGxvZ2lzdGljKHggLSBhdl9kIC8gMik7XG4gIHJldHVybiBbZSwgaCwgKGUgKyBoKSAvIDIsIGxvZ2lzdGljKHgpXS5tYXAoKHAsIGkpID0+ICh7eCwgcCwgY3VydmU6IGF2X25hbWVzW2ldfSkpO1xufSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMzIwLFxuICB4OiB7bGFiZWw6IFwiU2tpbGwgKHN0YW5kYXJkaXplZClcIn0sIHk6IHtsYWJlbDogXCJQKHNvbHZlKVwiLCBkb21haW46IFswLCAxXX0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IGF2X25hbWVzLCByYW5nZTogW3BhbGV0dGUubGlnaHQsIHBhbGV0dGUubWFpbiwgcGFsZXR0ZS5jb250cmFzdCwgcGFsZXR0ZS5ndWlkZV19LFxuICBtYXJrczogW1xuICAgIFBsb3QubGluZShhdl9kYXRhLmZpbHRlcihkID0+IGQuY3VydmUgPT09IGF2X25hbWVzWzNdKSwge3g6IFwieFwiLCB5OiBcInBcIiwgc3Ryb2tlOiBcImN1cnZlXCIsIHN0cm9rZVdpZHRoOiAyLCBzdHJva2VEYXNoYXJyYXk6IFwiNSw0XCJ9KSxcbiAgICBQbG90LmxpbmUoYXZfZGF0YS5maWx0ZXIoZCA9PiBkLmN1cnZlICE9PSBhdl9uYW1lc1szXSksIHt4OiBcInhcIiwgeTogXCJwXCIsIHN0cm9rZTogXCJjdXJ2ZVwiLCBzdHJva2VXaWR0aDogMi41fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJhdl9hdCA9IHggPT4gW2xvZ2lzdGljKHggKyBhdl9kIC8gMiksIGxvZ2lzdGljKHggLSBhdl9kIC8gMildXG5JbnB1dHMudGFibGUoWy0xLCAwLCAxXS5tYXAoeCA9PiB7XG4gIGNvbnN0IFtlLCBoXSA9IGF2X2F0KHgpO1xuICByZXR1cm4ge1NraWxsOiB4LCBcIkVhc3lcIjogZS50b0ZpeGVkKDMpLCBcIkhhcmRcIjogaC50b0ZpeGVkKDMpLCBcIkF2ZXJhZ2VcIjogKChlICsgaCkgLyAyKS50b0ZpeGVkKDMpLCBcIlNpbmdsZSBjdXJ2ZVwiOiBsb2dpc3RpYyh4KS50b0ZpeGVkKDMpfTtcbn0pLCB7bGF5b3V0OiBcImF1dG9cIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2NmX24nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY2ZfazAnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY2ZfbG9nJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2N2X3BoYXQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbGdfYjAnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbGdfYjEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnYXZfZCcpIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -2955,7 +3056,8 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2964,8 +3066,69 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2979,6 +3142,7 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3141,44 +3305,54 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3277,7 +3451,23 @@ window._ojs.runtime.interpretFromScriptTags();
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
+<script>
+document.querySelectorAll('#quarto-announcement a[href="https://github.com/ben-domingue/irw-course/issues/new"]').forEach(a => {
+  const h1 = document.querySelector("h1.title, h1");
+  const page = h1 ? h1.textContent.trim() : document.title;
+  const url = location.origin + location.pathname;
+  a.href += "?" + new URLSearchParams({
+    title: page + ": ",
+    body: "Page: " + url + "\n\n<!-- Your comment here. Quote the passage or name the widget if it helps. -->\n"
+  });
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+</script>
 <script type="module">
 // Handle cell initialization initialization
 qwebrCellDetails.map(
