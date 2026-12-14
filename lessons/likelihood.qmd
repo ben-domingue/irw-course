@@ -71,7 +71,7 @@ Plot.plot({
 md`With ${cf_k} heads in ${cf_n} flips, the likelihood peaks at p = ${(cf_k / cf_n).toFixed(2)}, the proportion of heads. Its height there is ${cf_max.L.toExponential(2)}.`
 ```
 
-Move the sliders and note two things. The peak always sits at $k/n$: the proportion of heads is the **maximum likelihood estimate** (MLE). And the height of the peak collapses as $n$ grows. With 200 flips even the most probable sequence is wildly improbable, because any particular sequence of 200 flips is. The height means nothing on its own; the shape is what we use.
+Move the sliders and note two things. The peak always sits at $k/n$: the proportion of heads is the **maximum likelihood estimate** (MLE). And the height of the peak collapses as $n$ grows. With 200 flips even the most probable sequence is wildly improbable, because any particular sequence of 200 flips is. So a small likelihood is not a sign that a candidate $p$ is a bad one. What tells us about $p$ is how the likelihood at one candidate compares with the likelihood at another, for the same flips. With 7 heads in 10, the likelihood is 0.0022 at $p = 0.7$ and 0.0010 at $p = 0.5$. Both are small, but the data are about 2.3 times as probable if $p = 0.7$ as if $p = 0.5$.
 
 ```{ojs}
 //| echo: false
