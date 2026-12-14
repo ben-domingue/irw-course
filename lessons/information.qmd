@@ -369,6 +369,24 @@ The test information peaks at 7.45 near $\theta = -0.77$, where the CSEM is 0.37
 
 Summarised as one number, this test's reliability is 0.81, which on a $\theta$ scale with SD 1 implies one SEM of 0.44 for everyone. The curve says otherwise: 0.50 at the 2.5th percentile of respondents, 0.81 at the 97.5th, and 0.37 at its best. The single number averages over a curve that varies by more than a factor of two across these respondents.
 
+**Which score is the reliability about?** That 0.81 belongs to $\hat\theta$. The same responses could be reported as a sum score or a factor score, and each has a reliability that rests on its own model.
+
+| Score | Coefficient | What it assumes |
+|---|---|---|
+| Sum score | alpha ([Classical test theory and reliability](ctt-reliability.qmd)) | item errors uncorrelated; equals the reliability when the items are also essentially tau-equivalent, and is a lower bound otherwise |
+| Sum score | omega ([McDonald, 1999](https://doi.org/10.4324/9781410601087)) | a factor model for the items, which may load unequally; here, one factor and a straight line from factor to response |
+| Factor score | its squared correlation with the factor ([Grice, 2001](https://doi.org/10.1037/1082-989X.6.4.430)) | the same factor model, with items weighted by it rather than equally |
+| $\hat\theta$ | marginal reliability ([Green, Bock, Humphreys, Linn & Reckase, 1984](https://doi.org/10.1111/j.1745-3984.1984.tb01039.x)), or its empirical version | the IRT model, and a distribution of $\theta$ to average the curve over |
+
+If you've done [Factor analysis II](fa-confirmatory.qmd), omega is the coefficient built there. Marginal reliability averages $I(\theta)/(I(\theta) + 1)$ over a standard normal $\theta$; the empirical version uses the respondents' estimates and standard errors instead, and is the 0.81 above.
+
+```{r reliabilities-fl}
+#| echo: true
+#| code-fold: show
+```
+
+All five lie between 0.80 and 0.83, and the three scores order the respondents almost identically (rank correlations of 0.98 or more). So here the choice of coefficient changes little. Should we expect that elsewhere? Not when loadings differ a lot or a test has few items, and not when the straight line fits 0/1 responses badly; [Béland and Falk (2022)](https://doi.org/10.1177/01466216221084210) compare ways of computing a sum score's reliability from dichotomous items. The factor score's 0.83 is a little higher because it gives the two flat items little weight, where the sum score counts them like any other. That compares two scores, not two estimates of one quantity: a reliability describes a score, under a model, in a population. And none of the five says where on the scale the test is precise, which takes the curve.
+
 ```{r plot-fl}
 #| echo: true
 #| code-fold: show
@@ -454,6 +472,10 @@ ask_claude("information", "It covers item and test information in item response 
 - Lord, F. M., & Novick, M. R. (1968). *Statistical theories of mental test scores* (with contributions by A. Birnbaum). Addison-Wesley. <https://openlibrary.org/works/OL6568286W>. Birnbaum's chapters introduce the information of an item and of a test.
 - Lord, F. M. (1980). *Applications of item response theory to practical testing problems*. Erlbaum. <https://doi.org/10.4324/9780203056615>. Information functions put to work in test design.
 - Lord, F. M. (1977). Practical applications of item characteristic curve theory. *Journal of Educational Measurement*, 14(2), 117–138. <https://doi.org/10.1111/j.1745-3984.1977.tb00032.x>. Building a test to a target information curve.
+- Green, B. F., Bock, R. D., Humphreys, L. G., Linn, R. L., & Reckase, M. D. (1984). Technical guidelines for assessing computerized adaptive tests. *Journal of Educational Measurement*, 21(4), 347–360. <https://doi.org/10.1111/j.1745-3984.1984.tb01039.x>. Marginal reliability, for tests whose precision varies by respondent.
+- Kim, S. (2012). A note on the reliability coefficients for item response model-based ability estimates. *Psychometrika*, 77(1), 153–162. <https://doi.org/10.1007/s11336-011-9238-0>. Reliability coefficients for estimates of $\theta$.
+- Béland, S., & Falk, C. F. (2022). A comparison of modern and popular approaches to calculating reliability for dichotomously scored items. *Applied Psychological Measurement*, 46(4), 321–337. <https://doi.org/10.1177/01466216221084210>. Reliability when the items are right or wrong.
+- Grice, J. W. (2001). Computing and evaluating factor scores. *Psychological Methods*, 6(4), 430–450. <https://doi.org/10.1037/1082-989X.6.4.430>. How well factor scores stand in for the factor.
 - Samejima, F. (1977). A use of the information function in tailored testing. *Applied Psychological Measurement*, 1(2), 233–247. <https://doi.org/10.1177/014662167700100209>. The standard error, rather than reliability, as the index of a score's dependability.
 - Kolen, M. J., Zeng, L., & Hanson, B. A. (1996). Conditional standard errors of measurement for scale scores using IRT. *Journal of Educational Measurement*, 33(2), 129–140. <https://doi.org/10.1111/j.1745-3984.1996.tb00485.x>. The CSEM on the score scale a testing program reports.
 - Fisher, R. A. (1925). Theory of statistical estimation. *Mathematical Proceedings of the Cambridge Philosophical Society*, 22(5), 700–725. <https://doi.org/10.1017/S0305004100009580>. Where information as a property of an estimation problem comes from.
