@@ -201,6 +201,24 @@ Test scores raise the thermometers' question. A sum score gives every correct an
 
 For a difference in group means, the answer can be no. Bond and Lang rescaled the Black–White reading gap from kindergarten entry to third grade with plausible order-preserving transformations. In one of their two national surveys the growth of the gap reversed, and in the other it shrank a great deal.
 
+Three respondents per group are enough to see it. Suppose the scores are these, and we rescale by squaring, which keeps the order of scores that are zero or more.
+
+| Group | Scores | Mean | Squared scores | Mean of squares |
+|---|---|---:|---|---:|
+| A | 4, 4, 4 | **4** | 16, 16, 16 | 16 |
+| B | 0, 0, 9 | 3 | 0, 0, 81 | **27** |
+
+A is ahead on the original scores and B on the squared ones, though nobody has changed places. Where did B already have an advantage? Count the share of each group scoring at or above each value:
+
+| Score at or above | Group A | Group B | Ahead |
+|---|---:|---:|---|
+| 1, 2, 3 or 4 | 3 of 3 | 1 of 3 | A |
+| 5, 6, 7, 8 or 9 | 0 of 3 | 1 of 3 | B |
+
+A mean adds up these comparisons. A respondent who scores 4 has passed four values (1, 2, 3 and 4), so for whole-number scores starting at 0, the mean is the sum of the shares at or above 1, 2, 3 and so on:
+$$E[X] = \sum_{k \ge 1} \Pr(X \ge k).$$
+The original scores give every step the same weight, 1. Squaring gives the step from $k-1$ to $k$ the weight $k^2 - (k-1)^2$: 1, 3, 5 and 7 for the first four steps, where A leads, and 9 up to 17 for the last five, where B does. A rescaling is a choice of weights. If one group led at every step, no choice of weights could put the other ahead.
+
 #### Try it: rescale the scores
 
 Two groups take a test. Control scores are normal with mean 0 and SD 1; the first two sliders set the treated group's mean and SD. The third slider rescales everyone's score with $f_k(z) = (e^{kz} - 1)/k$, which is just $z$ at $k = 0$. Negative $k$ squeezes the top of the scale together and spreads the bottom apart; positive $k$ does the reverse. No one changes places: every $f_k$ keeps every respondent's rank, so if the scores are only ordinal, each rescaled version has as good a claim as the original. The **gap** is the treated mean minus the control mean on the rescaled scale, in pooled SD units.
@@ -396,7 +414,13 @@ Is the sign as fragile as the size? The dominance check answers without trying r
 #| code-fold: show
 ```
 
-At every score from 2 to 24, a larger share of the treated group than of the control group scores at or above it, by as much as 0.30. The very bottom has a wrinkle. One respondent in each group scored 0, and the treated group is smaller, so the treated share scoring 1 or more falls short of the control share by about 0.0001. By the Go deeper callout, some rescaling therefore reverses the sign: one that makes the step from 0 to 1 correct worth about 38,000 other steps. That turns on one child in each group, and I read it as sampling noise, not a crossing. On any spacing a reasonable person would entertain, the program raised vocabulary scores.
+At every score from 2 to 24, a larger share of the treated group than of the control group scores at or above it, by as much as 0.30. The very bottom has a wrinkle. One respondent in each group scored 0, and the treated group is smaller, so the treated share scoring 1 or more falls short of the control share by about 0.0001. By the Go deeper callout, some rescaling therefore reverses the sign: one that makes the step from 0 to 1 correct worth about 38,000 other steps. Three questions are worth keeping apart here:
+
+- *Is a reversal possible?* Yes. Neither group sits above the other at every score in this sample, so some increasing rescaling puts the control group ahead.
+- *Is the spacing it needs defensible?* That is a substantive question. It would take an argument that going from 0 to 1 correct represents vastly more vocabulary than any other step.
+- *Do the curves cross in the population?* This sample says little either way. The discrepancy turns on one child in each group, so it is weak evidence of a crossing, and it doesn't show that there isn't one.
+
+So the treated group is ahead among these children on every smooth rescaling we tried, and the reversal we can construct puts nearly all the weight on one step.
 
 For contrast, a table whose job is to show a small effect whose distributions cross: [gilbert_meta_15](https://itemresponsewarehouse.org/tables/gilbert_meta_15/), 10 Raven's matrices items from the evaluation of Partnership Schools for Liberia, in which randomly selected public schools were handed to private operators to manage ([Romero, Sandefur & Sandholtz, 2020](https://doi.org/10.1257/aer.20181478); data at [doi:10.7910/DVN/5OPIYU](https://doi.org/10.7910/DVN/5OPIYU)). It is from the same collection: one outcome occasion, items scored 1 for correct. We drop 129 respondents with no recorded treatment status.
 
@@ -419,7 +443,7 @@ The effect is 0.05 SD, and the curves cross near the top: at 9 correct, the trea
 
 About 4.2% of treated children scored 9 or 10, against 4.7% of control children. Making the step from 8 to 9 correct worth 21 ordinary steps ($M = 20$) puts the control group ahead; the vocabulary test needed about 38,000. The smooth rescalings never reverse this effect (it stays between 0.012 and 0.052), because none puts its weight on that one step. The crossing, a difference of 0.005 with a standard error of 0.007, is well within sampling noise, and so is the effect itself.
 
-Both effects are positive on the sum score, but they are not equally robust. What does each license? When one group sits above the other everywhere (up to noise), as on the vocabulary test, the sign of the difference doesn't depend on the scale's spacing, and the size is one member of a family. When the curves cross, as on the Raven's items, the sign itself depends on the spacing, and the shares at or above the scores that matter say what the data can. Only an argument for the unit earns more.
+Both effects are positive on the sum score, but they are not equally robust. What does each license? Neither sample shows one group above the other at every score, so in both some spacing reverses the sign. On the vocabulary test that takes an extreme weight on the lowest step, and the sign holds over a wide range of spacings, while the size is one member of a family. On the Raven's items a much milder spacing is enough, and the shares at or above the scores that matter say what the data can. Only an argument for the unit earns more.
 
 ## Problems
 

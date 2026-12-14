@@ -16,8 +16,12 @@ irw_csv_url <- function(table) {
 irw_csv <- function(table) read.csv(irw_csv_url(table))
 
 # Long (one row per response) to wide (one row per respondent, one column per
-# item). A respondent-item pair with no row becomes an empty (NA) cell.
+# item). A respondent-item pair with no row becomes an empty (NA) cell. A pair with
+# several rows needs a decision first, so the function stops instead of picking one.
 long2wide <- function(df) {
+  if (anyDuplicated(df[c("id", "item")])) {
+    stop("Repeated id-item pairs. Decide how to handle them before reshaping.")
+  }
   wide <- tapply(df$resp, list(df$id, df$item), function(x) x[1])
   as.data.frame(wide[, order(colnames(wide))])
 }
@@ -42,7 +46,7 @@ sum(is.na(va_w))              # empty cells: respondent-item pairs with no row
 ## ---- verbagg-look
 # 1. Missingness and categories, item by item
 table(missing = colSums(is.na(va_w)), categories = sapply(va_w, function(x) length(unique(na.omit(x)))))
-# 2. Item means (for 0/1 items, the proportion who said yes)
+# 2. Item means (for 0/1 items, the proportion who said "perhaps" or "yes")
 p <- sort(colMeans(va_w, na.rm = TRUE))
 round(c(head(p, 3), tail(p, 3)), 2)
 # 3. The sum-score distribution
@@ -54,9 +58,9 @@ ir <- item_rest(va_w)
 round(c(min = min(ir), median = median(ir), max = max(ir)), 2)
 op <- par(mfrow = c(1, 3), mar = c(4, 4, 2, 1))
 hist(p, breaks = seq(0, 1, 0.1), col = "#2780e3", border = "white",
-     main = "Item means", xlab = "Proportion saying yes")
+     main = "Item means", xlab = "Proportion saying perhaps or yes")
 hist(r, breaks = seq(-0.5, 24.5, 1), col = "#2780e3", border = "white",
-     main = "Sum scores", xlab = "Number of yes responses (of 24)")
+     main = "Sum scores", xlab = "Number of perhaps/yes responses (of 24)")
 hist(ir, breaks = seq(0, 1, 0.05), col = "#2780e3", border = "white",
      main = "Item-rest correlations", xlab = "Correlation")
 par(op)

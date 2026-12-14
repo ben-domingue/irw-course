@@ -141,7 +141,7 @@ Many tools want the wide layout. The reshape is mechanical (base R's `tapply()` 
 
 1. **Missing rows become empty cells**, which need a decision: leave out, score as wrong, or model. Skipping an item differs from never being shown it; when the design decides what is missing, the gaps can often be set aside ([Rubin, 1976](https://doi.org/10.1093/biomet/63.3.581), gives the conditions), as [Linking and equating](equating.qmd) and [Item banks and adaptive testing](item-banks-cat.qmd) do.
 2. **Respondents with no responses carry no information.** A respondent whose every `resp` is empty becomes a row of NAs; every lesson drops them.
-3. **Repeated responses need a rule.** If a respondent met an item a dozen times, the reshape must keep one attempt, average them, or redefine the respondent or item. None is neutral; [Trials as items](trials.qmd) takes this up.
+3. **Repeated responses need a rule.** If a respondent met an item a dozen times, the reshape must keep one attempt, average them, or redefine the respondent or item. None is neutral; [Trials as items](trials.qmd) takes this up. The `long2wide()` function in this lesson's code stops with an error when it finds repeats, so that the choice is made on purpose.
 
 #### Try it: patterns of missingness
 
@@ -306,6 +306,8 @@ The verbal aggression data, from [De Boeck and Wilson (2004)](https://doi.org/10
 ```
 
 One row per response: 316 × 24 = 7,584. Two gentle notes. Respondents answered no, perhaps or yes, and the IRW stores lme4's two-category version, with "perhaps" and "yes" both 1 ([processing script](https://github.com/ben-domingue/irw/blob/main/data/verbagg.R)); lme4's covariates (trait anger, gender) aren't carried over. And one item is spelled `S4wantCurse`, so match item names ignoring case.
+
+The first note affects how we read everything below. A 1 means "perhaps or yes", so an item mean is the proportion who didn't say no, and a sum score counts such answers. Had "perhaps" been grouped with "no", every item mean would be the same or lower, and the items might be ordered differently. Nothing in the table itself says which grouping was used; that takes the processing script.
 
 ```{r verbagg-wide}
 #| echo: true
