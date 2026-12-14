@@ -46,7 +46,20 @@ That lesson took probes as given. Where do they come from? [Wilson (2005)](https
 5. **Pilot.** A larger sample answers the draft instrument, and we run an item analysis.
 6. **Revise**, and go round again.
 
-Only steps 5 and 6 produce data, and every later lesson works on their output. Why bother with the rest? [Tourangeau, Rips and Rasinski (2000)](https://doi.org/10.1017/CBO9780511819322) break answering a question into understanding the item, recalling what is relevant, forming a judgment, and fitting it to the response options. A pilot sees only the result. If everyone misreads an item in the same way, it can correlate well with the rest and still ask something we didn't mean; a cognitive interview is where that shows up. And the blueprint fixes something no pilot can change: how many items each part of the domain gets.
+The pilot gives us a response matrix, and every later lesson works on one. The earlier steps produce evidence too: reviews say whether an item belongs, and interviews say how respondents arrived at their answers. Why bother with those, if the pilot has the numbers? [Tourangeau, Rips and Rasinski (2000)](https://doi.org/10.1017/CBO9780511819322) break answering a question into understanding the item, recalling what is relevant, forming a judgment, and fitting it to the response options. A pilot sees only the result. If everyone misreads an item in the same way, it can correlate well with the rest and still ask something we didn't mean; a cognitive interview is where that shows up. And the blueprint fixes something no pilot can change: how many items each part of the domain gets.
+
+Here is one item going once round the cycle. The example is made up.
+
+| Stage | Example |
+|---|---|
+| What we want to claim | A student checks the source of an unfamiliar statistic. |
+| Draft item | "I check sources and compare numbers carefully." |
+| Interview question | "Think of the last time you did that. What did you do?" |
+| What a respondent says | "I made sure I had typed the number into my calculator correctly." |
+| Revision | "The last time you saw an unfamiliar statistic online, did you look for the original source?" |
+| What is still wrong | Some respondents won't have seen one lately. |
+
+The student would have agreed with the draft, and the pilot would have recorded evidence of checking sources. The interview shows that "check" meant something else, and that the draft asks two things at once. The revision asks about one recent event, but it needs a way to answer "I haven't seen one". Another route is to show everyone the same statistic and watch what they do. That changes the claim again, from what students say they did to what they do when asked. What evidence would you want before accepting each version?
 
 #### Try it: a blueprint and its cells
 
@@ -211,6 +224,16 @@ md`All forward: alpha **${aq.forward.alpha.toFixed(2)}**, trait's share of the s
 With no acquiescence the designs are alike (alpha 0.80 and 0.82). As the slider moves right, the all-forward scale's alpha *rises*, because acquiescence is shared by every item and alpha counts anything shared as signal, while the trait's share of the sum score falls, to 0.44 at the starting value. The balanced scale keeps the trait's share near 0.8 and its alpha falls instead. The simulation assumes respondents read a reversed item as exactly the opposite of a forward one.
 
 Do they? Not always. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810), analysing the Rosenberg Self-Esteem Scale in a large US longitudinal study of school students, found that the negatively worded items shared a method effect beyond the general factor, and later studies modelled such effects for the same scale and others ([Tomás & Oliver, 1999](https://doi.org/10.1080/10705519909540120); [DiStefano & Motl, 2006](https://doi.org/10.1207/s15328007sem1303_6)). [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms that can produce one: acquiescence, careless responding, and confirmation bias (reading a reversed item in the light of the items before it). [Swain, Weathers and Niedrich (2008)](https://doi.org/10.1509/jmkr.45.1.116) found about a fifth of responses to reversed items landing on the same side of the scale as the forward items, and trace it to the extra work of checking a reversed statement against one's belief. Whatever the mechanism, reversed items correlate more with each other than their content predicts, and wording direction becomes a second dimension.
+
+```{ojs}
+//| echo: false
+predict({
+  q: "Three simulated ten-item scales aim at the same trait. Scale 1 has alpha 0.83, scale 2 has 0.87, scale 3 has 0.90. Going by alpha alone, which would you use? Then check how much of each sum score's variance comes from the trait.",
+  choices: ["Scale 1 (0.83)", "Scale 2 (0.87)", "Scale 3 (0.90)", "Alpha alone can't say"],
+  answer: "Alpha alone can't say",
+  reveal: "The trait's share of the sum score's variance is 0.83 for scale 1, 0.69 for scale 2 and 0.59 for scale 3: the order is reversed. All ten items load equally on the trait in all three. Scale 2 adds a wording factor to its reversed items, and scale 3 adds one to each set. Alpha counts whatever the items share, and here that includes how they are worded. The widget below builds all three."
+})
+```
 
 #### Try it: a wording factor
 

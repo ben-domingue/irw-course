@@ -76,7 +76,16 @@ Correlation between the two forms in this sample of 400: **${cor(pf.X, pf.X2).to
 Standard error of measurement (the SD of the errors): **${pf_se.toFixed(2)}**, so a respondent's observed score typically lands within about ±${(2 * pf_se).toFixed(1)} of their true score.`
 ```
 
-The two numbers at the top track each other as the slider moves, up to sampling error in 400 simulated respondents. The **standard error of measurement** in the last line is what reliability means for an individual. Reliability is a property of scores in a population; the standard error of measurement, $\sigma_E = \sigma_X\sqrt{1 - \rho_{XX'}}$, is the typical distance between one respondent's observed and true scores. A reliability of 0.8, between the two real scales below (0.70 and 0.90), still leaves each score with an error SD of $\sqrt{1 - 0.8} \approx 0.45$ times the SD of the scores, nearly half their spread. Note, too, that CTT gives one standard error of measurement for everyone, whatever their score. We will see in [Information, precision, and short forms](information.qmd) that item response models let it vary.
+The two numbers at the top track each other as the slider moves, up to sampling error in 400 simulated respondents. The **standard error of measurement** in the last line is what reliability means for an individual. Reliability is a property of scores in a population; the standard error of measurement, $\sigma_E = \sigma_X\sqrt{1 - \rho_{XX'}}$, is the typical distance between one respondent's observed and true scores. A reliability of 0.8, between the two real scales below (0.70 and 0.90), still leaves each score with an error SD of $\sqrt{1 - 0.8} \approx 0.45$ times the SD of the scores, nearly half their spread. Note, too, that this is one number for everyone, an average over respondents; precision may vary from one score to another, and a single reliability can't show how. We will see in [Information, precision, and short forms](information.qmd) that item response models let it vary.
+
+Why keep the two apart? Give the same test, with the same error, to two populations:
+
+| Population | True-score SD | Error SD | Reliability | Standard error of measurement |
+|---|---:|---:|---:|---:|
+| Broad range | 10 | 5 | $100/125 = 0.80$ | 5 |
+| Restricted range | 5 | 5 | $25/50 = 0.50$ | 5 |
+
+Reliability falls from 0.80 to 0.50, yet no one's score became less precise: the errors are the same size. What changed is how far apart the respondents are. A reliability estimate needs its population reported beside it.
 
 ```{ojs}
 //| echo: false
@@ -96,7 +105,7 @@ Parallel forms are expensive, and test-retest designs have their own problems (r
 $$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right).$$
 When items are scored 0/1, this is the same thing as the Kuder–Richardson formula 20, KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)); Guttman's $\lambda_3$ is alpha under another name ([Guttman, 1945](https://doi.org/10.1007/BF02288892)). The intuition: if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don't, the two are similar and alpha is small.
 
-Alpha rests on an assumption, though. Which one? Alpha equals reliability when every item measures the true score *equally well* (the items are "tau-equivalent"). When some items are better measures than others, which is to say nearly always, alpha is *smaller* than reliability ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)).
+Alpha rests on an assumption, though. Which one? Split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item's true score. Then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is *smaller*. Two cautions. If item errors are correlated, the bound can fail. And it is a statement about the population: alpha computed in a sample can land above the reliability by chance.
 
 #### Try it: when does alpha equal reliability?
 
@@ -266,7 +275,7 @@ The 7,797 students come from 110 schools, and each school is entirely in one arm
 #| fig-height: 5
 ```
 
-What does a typical item look like here? The median item-rest correlation is 0.49, and 24 of the 30 items are at 0.40 or above. One is not: `s_read_7_4` has an item-rest correlation of −0.01, essentially zero, although its proportion correct, 0.38, sits among the others in the plot. Whatever that item measures, the total score doesn't share it. Since this test is the outcome in a randomized trial, that merits comment: an item that doesn't covary with the rest adds noise to the total and so to the treatment-effect estimate. Problem 3 asks what alpha does without it.
+What does a typical item look like here? The median item-rest correlation is 0.49, and 24 of the 30 items are at 0.40 or above. One is not: `s_read_7_4` has an item-rest correlation of −0.01, essentially zero, although its proportion correct, 0.38, sits among the others in the plot. Whatever that item measures, the total score doesn't share it. Since this test is the outcome in a randomized trial, that merits a look, at the item's text and its key. The correlation alone doesn't say that the item is a poor measure of the *treatment*. Internal consistency asks whether an item goes with the others; sensitivity to instruction asks whether teaching moves it. If the intervention taught a skill that only this item touched, the item could correlate weakly with the rest and still respond to the program. In the case that an item is dropped after seeing the data, the result may be best reported as a sensitivity analysis beside the planned outcome. Problem 3 asks what alpha does without it.
 
 ### Alpha, and all the split halves
 
@@ -329,7 +338,7 @@ It recovers all ten published reversals, and adds m19. That is the one item the 
 
 Many of these were known to Cronbach himself. Alpha is a lower bound only under uncorrelated errors, and there are tighter lower bounds, such as the greatest lower bound or "glb" ([Jackson & Agunwamba, 1977](https://doi.org/10.1007/BF02295979); [Ten Berge & Sočan, 2004](https://doi.org/10.1007/BF02289858)), and model-based alternatives such as McDonald's **omega** ([McDonald, 1999](https://doi.org/10.4324/9781410601087)), which we meet in [Factor analysis II](fa-confirmatory.qmd). Alpha is not a measure of unidimensionality ([Green, Lissitz & Mulaik, 1977](https://doi.org/10.1177/001316447703700403)). And reliability is a property of scores *in a population*: estimate it in a sample that is a poor proxy for the people you care about and the number may not mean much. For a clear example of that last point, see the IRW vignette on [the reliability paradox in cognitive-control tasks](https://itemresponsewarehouse.org/vignettes/hf_reliability_paradox.html), where tasks that produce robust experimental effects yield unreliable individual differences ([Hedge, Powell & Sumner, 2018](https://doi.org/10.3758/s13428-017-0935-1)).
 
-Finally, the limitation that motivates the rest of the course: CTT says nothing about individual item responses. It treats a test as a single score with a single error variance, the same for everyone. That is the assumption item response theory drops; [Where CTT breaks](ctt-limits.qmd) shows what it costs.
+Finally, the limitation that motivates the rest of the course: CTT says nothing about individual item responses. It treats a test as a single score, and its one reliability doesn't say how precision varies across the score range. (Classical approaches to conditional error exist, but they need assumptions beyond $X = T + E$.) Item response theory starts from the items instead; [Where CTT breaks](ctt-limits.qmd) shows what it costs.
 
 ## Problems
 
