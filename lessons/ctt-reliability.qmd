@@ -78,6 +78,15 @@ Standard error of measurement (the SD of the errors): **${pf_se.toFixed(2)}**, s
 
 The two numbers at the top track each other as the slider moves, up to sampling error in 400 simulated respondents. The **standard error of measurement** in the last line is what reliability means for an individual. Reliability is a property of scores in a population; the standard error of measurement, $\sigma_E = \sigma_X\sqrt{1 - \rho_{XX'}}$, is the typical distance between one respondent's observed and true scores. A reliability of 0.8, between the two real scales below (0.70 and 0.90), still leaves each score with an error SD of $\sqrt{1 - 0.8} \approx 0.45$ times the SD of the scores, nearly half their spread. Note, too, that this is one number for everyone, an average over respondents; precision may vary from one score to another, and a single reliability can't show how. We will see in [Information, precision, and short forms](information.qmd) that item response models let it vary.
 
+Why keep the two apart? Give the same test, with the same error, to two populations:
+
+| Population | True-score SD | Error SD | Reliability | Standard error of measurement |
+|---|---:|---:|---:|---:|
+| Broad range | 10 | 5 | $100/125 = 0.80$ | 5 |
+| Restricted range | 5 | 5 | $25/50 = 0.50$ | 5 |
+
+Reliability falls from 0.80 to 0.50, yet no one's score became less precise: the errors are the same size. What changed is how far apart the respondents are. A reliability estimate needs its population reported beside it.
+
 ```{ojs}
 //| echo: false
 quiz({

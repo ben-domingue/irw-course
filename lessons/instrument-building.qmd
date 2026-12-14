@@ -225,6 +225,16 @@ With no acquiescence the designs are alike (alpha 0.80 and 0.82). As the slider 
 
 Do they? Not always. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810), analysing the Rosenberg Self-Esteem Scale in a large US longitudinal study of school students, found that the negatively worded items shared a method effect beyond the general factor, and later studies modelled such effects for the same scale and others ([Tomás & Oliver, 1999](https://doi.org/10.1080/10705519909540120); [DiStefano & Motl, 2006](https://doi.org/10.1207/s15328007sem1303_6)). [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms that can produce one: acquiescence, careless responding, and confirmation bias (reading a reversed item in the light of the items before it). [Swain, Weathers and Niedrich (2008)](https://doi.org/10.1509/jmkr.45.1.116) found about a fifth of responses to reversed items landing on the same side of the scale as the forward items, and trace it to the extra work of checking a reversed statement against one's belief. Whatever the mechanism, reversed items correlate more with each other than their content predicts, and wording direction becomes a second dimension.
 
+```{ojs}
+//| echo: false
+predict({
+  q: "Three simulated ten-item scales aim at the same trait. Scale 1 has alpha 0.83, scale 2 has 0.87, scale 3 has 0.90. Going by alpha alone, which would you use? Then check how much of each sum score's variance comes from the trait.",
+  choices: ["Scale 1 (0.83)", "Scale 2 (0.87)", "Scale 3 (0.90)", "Alpha alone can't say"],
+  answer: "Alpha alone can't say",
+  reveal: "The trait's share of the sum score's variance is 0.83 for scale 1, 0.69 for scale 2 and 0.59 for scale 3: the order is reversed. All ten items load equally on the trait in all three. Scale 2 adds a wording factor to its reversed items, and scale 3 adds one to each set. Alpha counts whatever the items share, and here that includes how they are worded. The widget below builds all three."
+})
+```
+
 #### Try it: a wording factor
 
 The same ten items, keyed. Each loads 0.6 on the trait; the reversed items (R1–R5) also load on a wording factor unrelated to the trait, and a second slider gives the forward items (F1–F5) a wording factor of their own. The heat map is the correlation matrix for 600 simulated respondents.
