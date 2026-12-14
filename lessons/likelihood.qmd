@@ -242,7 +242,7 @@ Setting it to zero gives the **score equation**. It has no closed-form solution,
 
 **The curvature.** Differentiating again,
 $$\frac{\partial^2 \ell}{\partial \beta_1^2} = -\sum_i p_i(1-p_i)\,x_i^2.$$
-This is always negative, so the log likelihood has a single peak. Its negative is the **Fisher information** for $\beta_1$, and the standard error of $\hat\beta_1$ is approximately
+This is always negative (as long as some $x_i \neq 0$), so the log likelihood has at most one peak. Its negative is the **Fisher information** for $\beta_1$, and the standard error of $\hat\beta_1$ is approximately
 $$SE(\hat\beta_1) \approx \frac{1}{\sqrt{\sum_i p_i(1-p_i)\,x_i^2}}.$$
 Two features of this formula recur throughout the course. Observations with $p_i$ near 0 or 1 contribute almost nothing, because $p_i(1-p_i)$ is tiny there. And the standard error shrinks as observations accumulate. With both parameters unknown, the same calculation gives a $2\times 2$ information matrix, and the standard errors come from its inverse; that's what `glm()` reports.
 
@@ -301,7 +301,16 @@ Start with the simplest model: one logistic regression for all 10,240 responses.
 #| code-fold: show
 ```
 
-It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by $e^{0.50} \approx 1.6$. The standard error, 0.021, is small because we have over ten thousand responses. The same slope falls out of the likelihood directly:
+It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by $e^{0.50} \approx 1.6$. The standard error, 0.021, is small, but it rests on an assumption: that the 10,240 responses are independent once we know Elo. They come from only 256 players, 40 responses each, and two responses from the same player may stay related after accounting for Elo (some players are better at these problems than their rating suggests). One check is to resample whole *players*, keeping all 40 responses of each, refit, and see how much the slope moves:
+
+```{r playerboot}
+#| echo: true
+#| code-fold: show
+```
+
+The slope has an SD of about 0.028 across resamples, roughly a third more than 0.021. The conclusion that Elo predicts success doesn't change, but the number of players matters here as well as the number of responses. (This asks about new players on the same 40 problems; new problems would be another question.)
+
+The same slope falls out of the likelihood directly:
 
 ```{r surface}
 #| echo: true
@@ -346,12 +355,12 @@ Go one step further and fit a separate regression for each problem.
 
 The slopes run from essentially zero to about 2. Two of the flat ones are flat for different reasons. Y31 is the easiest problem in the test (98% of players solve it), and when nearly everyone succeeds there is little room for Elo to matter. Y15 is another matter. It is about as hard as Y29 (8% and 7% of players solve them), yet success on Y29 rises steeply with Elo and success on Y15 barely moves. Hold on to Y15: when we fit the Rasch model to these data in [The Rasch model](rasch.qmd), it is among the items that fit worst. Slopes that differ from item to item are the subject of [From the 1PL to the 4PL](1pl-to-4pl.qmd).
 
-Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each *player* an unknown parameter of their own, estimated from their responses alongside the problems' intercepts? That is a logistic regression with nothing observed on the right-hand side, and it is [the Rasch model](rasch.qmd).
+Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each *player* an unknown parameter of their own, estimated from their responses alongside the problems' intercepts? We would still know which player and which problem each response came from, but every effect on the right-hand side would be unknown. That is [the Rasch model](rasch.qmd).
 
 ## Problems
 
 1. **The derivative.** Starting from $\ell = \sum_i [y_i \log p_i + (1-y_i)\log(1-p_i)]$ with $p_i = e^{\beta x_i}/(1+e^{\beta x_i})$ (no intercept), show that $\partial \ell/\partial \beta = \sum_i (y_i - p_i) x_i$. Then use the simulation with true slopes of 0.5 and 2 and plot this derivative against candidate values of $\beta$ for each. How does the shape of the derivative change as the true $\beta$ grows, and what does that mean for how precisely $\beta$ is estimated? (PS1#5)
-2. **A normal likelihood.** Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the likelihood for the mean over a grid of candidate values; then repeat with 10 and with 1,000 draws. Describe how the surface changes, measure its curvature at the peak, and compare $1/\sqrt{\text{curvature}}$ with the usual standard error of a mean. (PS1#1)
+2. **A normal likelihood.** Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the *log* likelihood for the mean over a grid of candidate values, subtracting its maximum so that the peak sits at zero; then repeat with 10 and with 1,000 draws. Describe how the curve changes, compute the negative second derivative of the log likelihood at the peak (the curvature), and compare $1/\sqrt{\text{curvature}}$ with the usual standard error of a mean. Why use the log likelihood, and not the likelihood, for the curvature? (PS1#1)
 3. **Chess, your way.** Using `chess_lnirt`, fit logistic regressions of `resp` on `cov_elo` with (a) no item terms, (b) item intercepts, and (c) item intercepts and item-specific slopes (`resp ~ factor(item) * cov_elo`). Compare the log likelihoods (`logLik()`). Which step improves the fit more, and is either worth its extra parameters? (PS1#2)
 4. **Two readings.** A colleague looks at the pooled Elo slope and its standard error and says "there is a 95% chance the slope is between 0.46 and 0.54." What would a frequentist say about that sentence? What would a Bayesian need to add before saying it?
 5. **No maximum.** Construct a dataset of six observations for which the logistic regression MLE doesn't exist, run `glm()` on it, and describe what R reports. Then change one observation so that the MLE exists. What is the item-response analogue of your first dataset?
