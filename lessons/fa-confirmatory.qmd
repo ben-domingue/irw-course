@@ -33,6 +33,8 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 The Grit-O scale was written around two facets of grit, perseverance of effort and consistency of interest. Does it measure one thing or two? [Factor analysis I](fa-exploratory.qmd) let the data propose a structure. This lesson states a structure first and asks whether the data agree: **confirmatory factor analysis** (CFA). A written-down structure also answers three more questions. How well does it fit? How reliable is a score built on it (**omega**)? And what is it, seen from item response theory? Each fit also needs an **estimator**, and we choose one out loud for both of our scales. Along the way we settle whether the DASS-21 yields one score or three.
 
+The lesson has two routes through it. The first asks *what should we score?*: specify and fit the grit models, then decide what the DASS-21 should report, using omega. The second asks *what probability model produced the categories?*: it reads an ordinal factor model as an item response model, and assumes you have met the 2PL in [From the 1PL to the 4PL](1pl-to-4pl.qmd). The first route stands on its own; the sections on item response theory belong to the second.
+
 ## Goals
 
 By the end of this lesson you should be able to:
@@ -190,6 +192,8 @@ quiz({
 
 ### Item response theory as factor analysis
 
+*The second route starts here. It assumes the 2PL.*
+
 ::: {.callout-tip appearance="simple"}
 **Recall** from [From the 1PL to the 4PL](1pl-to-4pl.qmd): the 2PL gives each item a slope $a$ and a difficulty $b$; `mirt` writes $a\theta + d$, so $b = -d/a$.
 :::
@@ -310,7 +314,14 @@ Our main example is [grit](https://itemresponsewarehouse.org/tables/grit/): the 
 #| code-fold: show
 ```
 
-On keying: the source coded 1 = "Very much like me" to 5 = "Not like me at all" (its [codebook](https://openpsychometrics.org/_rawdata/duckworth-grit-scale-data.zip), in the data download), and the IRW's processing script reversed the six consistency items, which are worded against grit. So every item in the table runs toward *less* grit, and reversing all twelve gives higher = more grit. No inter-item correlation is left below −0.03. Because the consistency items are exactly the ones worded against grit, facet and wording direction coincide here (problem 3).
+On keying: the source coded 1 = "Very much like me" to 5 = "Not like me at all" (its [codebook](https://openpsychometrics.org/_rawdata/duckworth-grit-scale-data.zip), in the data download), and the IRW's processing script reversed the six consistency items, which are worded against grit. So every item in the table runs toward *less* grit, and reversing all twelve gives higher = more grit. No inter-item correlation is left below −0.03. Because the consistency items are exactly the ones worded against grit, facet and wording direction coincide here:
+
+| Facet | Worded toward grit | Worded against grit |
+|---|---:|---:|
+| Perseverance of effort | 6 | 0 |
+| Consistency of interest | 0 | 6 |
+
+Reversing the response codes lines up the numbers; it doesn't change the words people read. So before looking at any fit, name two explanations that would predict the same split of items into two groups. One is two facets of grit. Another is two directions of wording, the pattern the Rosenberg items showed in [From construct map to items](instrument-building.qmd). The data below can't tell these apart; the two empty cells of the table are what would.
 
 Which estimator?
 
@@ -330,7 +341,7 @@ Five categories, each holding 11.8% to 26.4% of the responses, and no item far f
 #| code-fold: show
 ```
 
-The data reject it: one factor gives a robust CFI of 0.758 and an RMSEA of 0.127. The designed facets improve both (0.898 and 0.084, SRMR 0.066), and the scaled difference test is decisive, though by the conventional cutoffs two factors still fall short. The facets correlate 0.61.
+The data reject it: one factor gives a robust CFI of 0.758 and an RMSEA of 0.127. The designed facets improve both (0.898 and 0.084, SRMR 0.066), and the scaled difference test is decisive, though by the conventional cutoffs two factors still fall short. The facets correlate 0.61. The two-factor model describes these responses better, but its two groups of items differ in both content and wording, so this comparison can't say how much of the separation belongs to each. What items could fill the two empty cells?
 
 ```{r grit-estimators}
 #| echo: true
@@ -405,7 +416,15 @@ The factors correlate 0.84 to 0.87. One factor fits a little worse (CFI 0.948 ag
 #| code-fold: show
 ```
 
-Omega total is 0.944 and omega hierarchical 0.879: one general factor accounts for almost all of the total score's reliable variance. Within each scale, the specific factor's share of the scale score is 0.24 for depression, 0.23 for anxiety and 0.002 for stress; the stress items carry almost nothing beyond general distress.
+Omega comes from a different fit from the comparison above: a bifactor model with the items treated as numbers (MLR), because omega is about the sum of the recorded scores. Its fit is acceptable (robust CFI 0.960, RMSEA 0.050). Omega total is 0.944 and omega hierarchical 0.879. As a budget, out of 100 units of the total score's modelled variance:
+
+| Source | Units of 100 | From |
+|---|---:|---|
+| General distress | 87.9 | omega hierarchical |
+| All three specific factors together | 6.5 | 94.4 − 87.9 |
+| Unique to single items | 5.6 | 100 − 94.4 |
+
+Within each scale the specific factor's share of *that scale's* score is 0.24 for depression, 0.23 for anxiety and 0.002 for stress. How can depression's specific share be 0.24 when all three specific factors together are 6.5 units of 100? The denominator changed, from the depression score to the total. The stress figure deserves a closer look than its size suggests: the stress items' specific loadings are small and point both ways (from −0.24 to 0.15), so there is hardly a stress factor left to measure once general distress is in the model. And a small specific share in this sample doesn't settle whether a subscale would predict something else, such as a later diagnosis, better than the total.
 
 Should a clinic report three DASS scores or one? The subscales add information only through their specific factors, which are small here, and the DASS authors describe the total as a sensible composite ([DASS FAQ, no. 26](https://www2.psy.unsw.edu.au/dass/DASSFAQ.htm)). In the case of a community sample like this one, the total may be sufficient for some purposes, with the depression and anxiety scores reported only alongside it. A clinical sample could give a different answer. Would women and men with the same level of distress answer the DASS alike? [Measurement invariance](measurement-invariance.qmd) takes this table up there.
 

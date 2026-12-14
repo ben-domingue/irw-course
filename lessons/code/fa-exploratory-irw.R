@@ -86,6 +86,29 @@ round(f5$Phi, 2)   # correlations among the rotated factors
 # Loadings for the Extraversion items on the five factors.
 round(L[domain == "Extraversion", ], 2)
 
+## ---- residuals
+# What do five factors leave unexplained? Residual correlations: observed minus
+# implied (L Phi L', which allows for the factor correlations).
+f9 <- fa(R, nfactors = 9, n.obs = nrow(resp), rotate = "oblimin", fm = "minres")
+resid <- function(fit) { l <- unclass(fit$loadings); R - l %*% fit$Phi %*% t(l) }
+e5 <- resid(f5); e9 <- resid(f9)
+# The BFI-2's 15 facets cycle every 15 items: items 1, 16, 31 and 46 are Sociability,
+# 2, 17, 32 and 47 Compassion, and so on (Soto & John, 2017).
+facets <- c("Sociability", "Compassion", "Organization", "Anxiety", "Intellectual Curiosity",
+            "Assertiveness", "Respectfulness", "Productiveness", "Depression",
+            "Aesthetic Sensitivity", "Energy Level", "Trust", "Responsibility",
+            "Emotional Volatility", "Creative Imagination")
+facet <- facets[(seq_len(60) - 1) %% 15 + 1]
+ij <- which(lower.tri(R), arr.ind = TRUE)
+worst <- ij[order(abs(e5[ij]), decreasing = TRUE)[1:10], ]
+data.frame(item1 = worst[, 2], item2 = worst[, 1], facet1 = facet[worst[, 2]], facet2 = facet[worst[, 1]],
+           residual_5 = round(e5[worst], 2), residual_9 = round(e9[worst], 2))
+# Average size of the residuals, by how the two items are related
+kind <- ifelse(outer(facet, facet, "=="), "same facet",
+               ifelse(outer(domain, domain, "=="), "same domain, other facet", "other domain"))[ij]
+round(rbind(five_factors = tapply(abs(e5[ij]), kind, mean),
+            nine_factors = tapply(abs(e9[ij]), kind, mean)), 3)
+
 ## ---- varimax
 # The same five factors with an orthogonal rotation: identical fit, different loadings.
 f5v <- fa(R, nfactors = 5, n.obs = nrow(resp), rotate = "varimax", fm = "minres")

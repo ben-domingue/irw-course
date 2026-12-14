@@ -90,7 +90,7 @@ quiz({
 })
 ```
 
-A useful quantity falls out of this: an item's **communality**, $h_i^2 = \sum_k \lambda_{ik}^2$, is the share of its variance explained by the common factors. The remainder, $1 - h_i^2$, is its **uniqueness**. An item with loading 0.3 on a single factor has a communality of $0.3^2 = 0.09$; more than 90% of what it does is its own business.
+A useful quantity falls out of this: an item's **communality**, $h_i^2$, is the share of its variance explained by the common factors. The remainder, $1 - h_i^2$, is its **uniqueness**. With one factor, or several uncorrelated ones, $h_i^2 = \sum_k \lambda_{ik}^2$. When the factors correlate, as they will after an oblique rotation (below), the correlation adds a cross term: in matrix form $h_i^2 = \lambda_i^\top \Phi \lambda_i$, where $\Phi$ holds the factor correlations. An item with loadings 0.6 and 0.3 on two factors that correlate 0.5 has $0.36 + 0.09 = 0.45$ from the squares and $2 \times 0.6 \times 0.3 \times 0.5 = 0.18$ from the cross term, a communality of 0.63. An item with loading 0.3 on a single factor has a communality of $0.3^2 = 0.09$; more than 90% of what it does is its own business.
 
 A one-factor model is what "the items are **unidimensional**" means in factor-analytic terms, and it is a claim the data can reject.
 
@@ -340,6 +340,27 @@ Every one of the 60 items loads most strongly on the factor for its own domain. 
 
 Within a domain, items differ a good deal. Three Extraversion items (1, 16 and 46) load above 0.75; item 26 loads 0.27 and shares its variance with Conscientiousness about equally. Item 6 loads −0.33 on the Agreeableness factor as well as 0.48 on its own. Items like these are the ones to read closely (problem 5): an item can belong to a domain and still pull in part of a neighbouring one.
 
+### What five factors leave out
+
+Parallel analysis said 9, and we fitted 5. Is that a contradiction? Every item lands on its own domain, so five broad scores have support. But the five factors don't reproduce every correlation, and the pairs they miss most say what the extra factors would pick up. The BFI-2 was written with three facets per domain, four items each, so we can check whether the misses fall within facets.
+
+```{ojs}
+//| echo: false
+predict({
+  q: "Take the item pairs whose correlations the five-factor model reproduces worst. What will most of them have in common?",
+  choices: ["They are from different domains", "They are from the same facet of one domain", "They are worded in opposite directions"],
+  answer: "They are from the same facet of one domain",
+  reveal: "Eight of the ten worst-reproduced pairs come from the same facet, though only 90 of the 1,770 pairs do. Nine factors reproduce most of them better. See the output below."
+})
+```
+
+```{r residuals}
+#| echo: true
+#| code-fold: show
+```
+
+Pairs from the same facet are left with residuals about twice the size of other pairs from the same domain (0.088 against 0.040 on average), and the nine-factor solution shrinks them most. The extra structure looks like the facets. Two cautions. We picked these pairs because their residuals were large in this sample, so the check is exploratory; it would be stronger to pick pairs in one half of the respondents and look again in the other. And a count of nine doesn't by itself say what the factors are. Whether to report five scores or fifteen is a decision about what the scores are for, which the data inform but don't make.
+
 Finally, the rotation point from above, on real data:
 
 ```{r varimax}
@@ -354,8 +375,8 @@ Identical root-mean-square residuals: the orthogonal and oblique solutions fit e
 1. **One factor.** Show that under a one-factor model with standardized items and factor, $\text{cor}(x_i, x_j) = \lambda_i\lambda_j$ for $i \ne j$. Then show that, for any four items, $\text{cor}(x_1,x_3)\,\text{cor}(x_2,x_4) = \text{cor}(x_1,x_4)\,\text{cor}(x_2,x_3)$. (These "tetrad" constraints were Spearman's test for a single factor; Spearman & Holzinger, 1924.)
 2. **Reliability, revisited.** In a one-factor model, what is the correlation between the sum of the items and the factor? Use your answer to explain why items with low loadings contribute little to reliability, and connect it to the proof that alpha is a lower bound in [the reliability lesson](ctt-reliability.qmd). What does tau-equivalence mean in terms of loadings?
 3. **Planning a pilot.** You are piloting a new 15-item scale written for three factors, and you expect loadings of about 0.5 and factor correlations of about 0.3. Using the simulation, find the smallest sample (to the nearest 50) at which parallel analysis finds three factors in at least 9 of 10 seeds. How does your answer change if the loadings are 0.4? What does this suggest about relying on one rule in a small pilot?
-4. **Formats.** The BFI-2 data come from four randomly assigned response formats (`itemcov_format`: Likert `L`, Expanded `E`, and two item-specific versions, `ISF` and `ISL`). Fit the five-factor model separately in each format. Do the same items load on the same factors? Are the loadings noticeably stronger in any format? What would a difference tell you about the formats, and why does random assignment matter for that inference? (Zhang et al., 2025, is the place to compare notes; [Measurement invariance](measurement-invariance.qmd) gives the formal test of whether a structure holds across groups.)
-5. **A weak item.** Find the three BFI-2 items with the lowest communalities in the five-factor solution. Look them up in Soto and John (2017), where the item wording is published. Would you drop them? What might they be measuring instead?
+4. **Formats.** The BFI-2 data come from four randomly assigned response formats (`itemcov_format`: Likert `L`, Expanded `E`, and two item-specific versions, `ISF` and `ISL`). Fit the five-factor model separately in each format. Factor order and sign are arbitrary in each fit, so match the factors up first (by which items load on them). Do the same items load on the same factors? Are the loadings noticeably stronger in any format? What would a difference tell you about the formats, and why does random assignment matter for that inference? (Zhang et al., 2025, is the place to compare notes; [Measurement invariance](measurement-invariance.qmd) gives the formal test of whether a structure holds across groups.)
+5. **A weak item.** Find the three BFI-2 items with the lowest communalities in the five-factor solution (`f5$communality`, which allows for the factor correlations). Look them up in Soto and John (2017), where the item wording is published. Would you drop them? What might they be measuring instead?
 6. **Challenge: PCA versus FA.** Run `principal()` (PCA) and `fa()` with five components or factors on the BFI-2. Compare the loadings. Which are systematically larger, and why? Is there a number of items per domain at which the difference stops mattering?
 
 ```{r}
