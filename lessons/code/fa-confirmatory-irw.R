@@ -161,3 +161,6 @@ round(c(omega_total = sum(colSums(L)^2) / total_var,
         omega_hierarchical = sum(L[, "distress"])^2 / total_var,
         alpha = alpha(dass)), 3)
 round(omega_h_sub, 3)   # share of each scale's sum-score variance that is specific to it
+# Check this fit before reading omega from it: its fit, and the specific loadings.
+round(fitMeasures(bi, c("chisq.scaled", "df", "cfi.robust", "rmsea.robust", "srmr")), 3)
+round(apply(L[, c("dep", "anx", "str")], 2, function(l) range(l[l != 0])), 2)   # specific loadings, lowest and highest

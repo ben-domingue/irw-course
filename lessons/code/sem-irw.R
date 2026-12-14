@@ -82,6 +82,18 @@ paths <- paths[paths$op == "~", c("lhs", "rhs", "est.std", "se", "pvalue")]
 paths$est.std <- round(paths$est.std, 2); paths$se <- round(paths$se, 3); paths$pvalue <- round(paths$pvalue, 3)
 paths
 
+## ---- restricted
+# Give the structural model a testable claim: fix one path at zero, then compare
+# with the saturated model s1 (scaled chi-square difference).
+restricted <- function(paths) sem(paste(mm, paths), data = d, estimator = "MLR", cluster = "family")
+s_nocon <- restricted("\n  pa ~ per + 0*con\n  na ~ per + con")
+s_noper <- restricted("\n  pa ~ 0*per + con\n  na ~ per + con")
+lavTestLRT(s_nocon, s1)
+lavTestLRT(s_noper, s1)
+std_paths <- function(fit) { p <- standardizedSolution(fit); p <- p[p$op == "~", ]
+  setNames(round(p$est.std, 2), paste(p$lhs, "~", p$rhs)) }
+rbind(saturated = std_paths(s1), no_con_to_pa = std_paths(s_nocon), no_per_to_pa = std_paths(s_noper))
+
 ## ---- sumscores
 # The same regressions on mean scores, all standardized so the coefficients are on
 # the same footing as the standardized latent paths.
