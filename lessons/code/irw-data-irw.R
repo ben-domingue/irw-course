@@ -16,8 +16,12 @@ irw_csv_url <- function(table) {
 irw_csv <- function(table) read.csv(irw_csv_url(table))
 
 # Long (one row per response) to wide (one row per respondent, one column per
-# item). A respondent-item pair with no row becomes an empty (NA) cell.
+# item). A respondent-item pair with no row becomes an empty (NA) cell. A pair with
+# several rows needs a decision first, so the function stops instead of picking one.
 long2wide <- function(df) {
+  if (anyDuplicated(df[c("id", "item")])) {
+    stop("Repeated id-item pairs. Decide how to handle them before reshaping.")
+  }
   wide <- tapply(df$resp, list(df$id, df$item), function(x) x[1])
   as.data.frame(wide[, order(colnames(wide))])
 }
