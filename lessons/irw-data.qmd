@@ -45,9 +45,18 @@ By the end of this lesson you should be able to:
 
 Respondents (usually people) meet items, and each meeting produces a response: a right or wrong answer, a rating from 1 to 5, a key pressed on seeing a patch of pixels. Judging whether items are well written or constructs well defined is a separate job, but a measure's quality rests on it; [Constructs and construct maps](constructs.qmd) and the Validity module take them up.
 
-The **Item Response Warehouse** ([Domingue et al., 2025](https://doi.org/10.3758/s13428-025-02796-y)) collects such data. (I lead the team that builds it.) The data are open: each table's licence permits reuse, and the code that converted the original files is public ([ben-domingue/irw](https://github.com/ben-domingue/irw)). They are harmonized: every table follows one standard, so code written for one runs on the others. It holds more than 4,000 tables ([index](https://itemresponsewarehouse.org/tables/)), most with metadata and many with item text; [Nadela et al. (2026)](https://doi.org/10.59863/CIJG4549) describe how to use it. This course cites each table's original study in the text and in each lesson's Data sources block.
+The **Item Response Warehouse** ([Domingue et al., 2025](https://doi.org/10.3758/s13428-025-02796-y)) collects such data. (I lead the team that builds it.) The data are open: each table's licence permits reuse, and the code that converted the original files is public ([ben-domingue/irw](https://github.com/ben-domingue/irw)). They are harmonized: tables of the same kind follow one standard, so code written for one runs on the others. The main collection, the **core** tables, has more than 10,000 tables as of December 2026 ([index](https://itemresponsewarehouse.org/tables/)), most with metadata and many with item text; [Nadela et al. (2026)](https://doi.org/10.59863/CIJG4549) describe how to use it. This course cites each table's original study in the text and in each lesson's Data sources block.
 
-What is in it? A tour, with the lesson that uses each table:
+The core tables are one of six *families*, each with its own standard because its data have a different shape:
+
+- [Core](https://itemresponsewarehouse.org/standard.html): a respondent answers an item, and the response is ordered (wrong or right, disagree to agree).
+- [Nominal](https://itemresponsewarehouse.org/nominal_standard.html): the response is a category with no order, such as which option was chosen on a multiple-choice item.
+- [Competitions](https://itemresponsewarehouse.org/comps_standard.html): two entities meet, and one wins or they draw.
+- [Rankings](https://itemresponsewarehouse.org/rankings_standard.html): a person puts a set of options in order.
+- [Conjoint](https://itemresponsewarehouse.org/conjoint_standard.html): a person chooses between profiles built from attributes.
+- [Covariance](https://itemresponsewarehouse.org/cov_standard.html): published correlation and covariance matrices, which summarize responses rather than record them.
+
+This lesson, and most of the course, uses core tables. What is in them? A tour, with the lesson that uses each table:
 
 - Achievement tests: [`cdm_timss11`](https://itemresponsewarehouse.org/tables/cdm_timss11/), TIMSS mathematics from Austria, 174 items in 14 booklets ([Linking and equating](equating.qmd)).
 - Personality: [`bfi2_zhang_2025`](https://itemresponsewarehouse.org/tables/bfi2_zhang_2025/), the BFI-2 in four response formats ([Factor analysis I](fa-exploratory.qmd)).
@@ -61,7 +70,7 @@ What is in it? A tour, with the lesson that uses each table:
 
 ### The data standard
 
-What does an IRW table look like? It has three essential columns ([the IRW data standard](https://itemresponsewarehouse.org/standard.html)): `id`, the thing being measured (usually a respondent, sometimes, say, a word); `item`; and `resp`, the response, always a number.
+What does a core IRW table look like? It has three essential columns ([the IRW data standard](https://itemresponsewarehouse.org/standard.html)): `id`, the thing being measured (usually a respondent, sometimes, say, a word); `item`; and `resp`, the response, always a number.
 
 Within an item, responses are ordinal: higher means more of something (more correct, more agreement). **Dichotomous** responses are 0 or 1; **polytomous** ones have more categories, such as a 1–5 Likert scale. The standard does *not* promise that higher means the same thing on every item: a reverse-worded item, where agreeing means *less* of the trait, may be stored as answered (see *A first look*).
 
@@ -136,7 +145,7 @@ Many tools want the wide layout. The reshape is mechanical (base R's `tapply()` 
 
 #### Try it: patterns of missingness
 
-Thirty respondents and twelve items; dark cells are responses, pale cells missing ones.
+Thirty respondents and twelve items in the wide layout: each row is a respondent and each column an item. Dark cells are responses, pale cells missing ones.
 
 ```{ojs}
 //| echo: false
@@ -169,9 +178,9 @@ ms_neverTogether = {
   return n;
 }
 Plot.plot({
-  width: 700, height: 260, padding: 0.05,
-  x: {label: "Respondent", tickFormat: d => (d % 5 === 0 ? d : "")}, y: {label: "Item"},
-  marks: [Plot.cell(ms_cells, {x: "respondent", y: "item", fill: d => (d.seen ? palette.main : palette.light), inset: 0.5})]
+  width: 460, height: 480, padding: 0.05,
+  x: {label: "Item", axis: "top"}, y: {label: "Respondent", tickFormat: d => (d % 5 === 0 ? d : "")},
+  marks: [Plot.cell(ms_cells, {x: "item", y: "respondent", fill: d => (d.seen ? palette.main : palette.light), inset: 0.5})]
 })
 ```
 
@@ -180,7 +189,7 @@ Plot.plot({
 md`Missing: **${(100 * ms_cells.filter(d => !d.seen).length / ms_cells.length).toFixed(0)}%** of cells. The long table would have **${ms_cells.filter(d => d.seen).length}** rows instead of 360. Pairs of items that no respondent answered together: **${ms_neverTogether}** of 66.`
 ```
 
-Random skips scatter the gaps, and every pair of items is still answered together by someone. Two booklets leave a third of the cells empty, and 16 pairs of items are never seen together, so the data say nothing directly about how they relate; linking designs are built this way. Stopping early piles the gaps at the end, for a reason that has to do with the respondent. Real tables show these patterns (checked below). In [`cdm_timss11`](https://itemresponsewarehouse.org/tables/cdm_timss11/), each student took one of 14 booklets and each item sits in two, so 11,886 of the 15,051 pairs of items are never answered by the same student. In [`pirlsmissing_sirt`](https://itemresponsewarehouse.org/tables/pirlsmissing_sirt/), one PIRLS booklet, skips are far from random: items are left blank by anywhere from 1% to 25% of students. And for 134 of its students the blanks in the second passage run to its last item, which looks like stopping early. I found no IRW table I could verify as an adaptive test.
+Random skips scatter the gaps, and every pair of items is still answered together by someone. Two booklets leave a third of the cells empty, and 16 pairs of items are never seen together, so the data say nothing directly about how they relate; linking designs are built this way. Stopping early piles the gaps at the right, on the last items, for a reason that has to do with the respondent. Real tables show these patterns (checked below). In [`cdm_timss11`](https://itemresponsewarehouse.org/tables/cdm_timss11/), each student took one of 14 booklets and each item sits in two, so 11,886 of the 15,051 pairs of items are never answered by the same student. In [`pirlsmissing_sirt`](https://itemresponsewarehouse.org/tables/pirlsmissing_sirt/), one PIRLS booklet, skips are far from random: items are left blank by anywhere from 1% to 25% of students. And for 134 of its students the blanks in the second passage run to its last item, which looks like stopping early. I found no IRW table I could verify as an adaptive test.
 
 ::: {.callout-note collapse="true"}
 ## Check these patterns
