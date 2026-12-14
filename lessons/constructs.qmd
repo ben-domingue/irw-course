@@ -342,7 +342,7 @@ predict({
   q: "The scoring key for NS_6 (200, 198, 192, 174, __) accepts 165. Continuing the tripled steps (2, 6, 18, then 54) gives 120. Among respondents who answered NS_6, which answer was more common?",
   choices: ["165, the keyed answer", "About as many of each", "120, the tripling answer"],
   answer: "120, the tripling answer",
-  reveal: "101 respondents typed 120 and 13 typed 165. NS_6 looks hardest largely because of its key."
+  reveal: "101 respondents typed 120 and 13 typed 165. But neither was the most common answer: see the output below."
 })
 ```
 
@@ -351,9 +351,11 @@ predict({
 #| code-fold: show
 ```
 
-Most who answered didn't type the keyed 165: 101 typed 120, the answer the tripled steps give (174 − 54), against 13 for 165. I can't find the rule that leads to 165; the key may encode a pattern I haven't seen, or record a slip. Scored with 120, NS_6 would be solved by 11.5% of those who answered: still the hardest item, but at about half the rate of NS_7 and NS_9 (0.24) rather than a sixteenth. Either way, its place in the data is mostly a fact about its key, not the construct. The map is what made the item look wrong.
+Few typed the keyed 165: 13 respondents, against 101 for 120, the answer the tripled steps give (174 − 54). I can't find the rule that leads to 165; the key may encode a pattern I haven't seen, or record a slip. The most common answer was neither, but 150, from 106 respondents. Can you find a rule that gives 150? (One candidate: subtract 24, perhaps from adding 6 to the last step of 18.) Being common doesn't make an answer right, but it does say that many respondents saw a different pattern from the one the map assumed.
 
-Here an item far from where the map put it turned out to be a fact about its key, and reading the item and its key before revising the map is what showed it. [AI and psychometrics](ai-psychometrics.qmd) returns to these nine items as a check on its own pipeline.
+Two findings need keeping apart. *The key matters:* scored with 120, NS_6 would be solved by 11.5% of those who answered, not 1.5%. *The item is still hard:* at 11.5% it remains the hardest of the nine, at about half the rate of NS_7 and NS_9 (0.24), and far from NS_8 at the same level. So a new key makes the item less extreme but doesn't put it where the map predicted. That leaves two questions. Which rule did the authors intend? And why did so few respondents give the answer our rule predicts? The first needs the original instructions; the second needs respondents explaining their answers.
+
+The map is what made us look. An item far from its predicted place led us to its key, and then to a question about its level that the key doesn't settle. [AI and psychometrics](ai-psychometrics.qmd) returns to these nine items as a check on its own pipeline.
 
 ## Problems
 

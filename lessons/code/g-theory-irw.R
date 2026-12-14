@@ -103,6 +103,14 @@ sapply(c(1, 2, 3, 5), function(r) round(g_coef(v_es, 4, r), 2))   # 4 criteria, 
 round(g_coef(v_es, 1e6, 1), 2)    # one rater, as many criteria as you like
 round(sqrt(v_es[c(1, 3)]), 2)     # SD of essays' universe scores; SD of teachers' severity
 
+## ---- dstudy-essays-different
+# Ranking essays when each has its own teachers but all share the same 4 criteria:
+# severity (rater) and criterion x rater now count, the criterion effect cancels.
+# v_es is in the order essay, criterion, rater, e x c, e x r, c x r, residual.
+g_different <- function(v, n_c, n_r)
+  v[1] / (v[1] + v[4] / n_c + (v[3] + v[5]) / n_r + (v[6] + v[7]) / (n_c * n_r))
+round(sapply(c("1" = 1, "2" = 2, "3" = 3, "5" = 5), function(r) g_different(v_es, 4, r)), 2)   # by teachers per essay
+
 ## ---- balanced-essays
 # A balanced part of the essay data: the essays rated by exactly three teachers,
 # each on all four criteria. Treating each essay's teachers as its own (raters

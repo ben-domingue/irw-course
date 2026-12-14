@@ -165,7 +165,54 @@ Nothing in the first expression can see how the total splits into true score and
 
 How does that square with the lower bound? The proof assumed that item errors are uncorrelated, and the recipe breaks that in two directions. A respondent's error $E$ adds or removes correct answers all over the test, so the items share it: positively correlated errors, which push alpha up. And once the total is fixed, a correct answer on one item is one fewer for the others: negatively correlated errors, which push alpha down. With little error variance the second effect wins, and the bound holds but is loose by 0.7 or so. With a lot of error variance the first wins, and alpha is no longer a lower bound at all. $X = T + E$ allows both, since it makes no claim about items. [Sijtsma (2009)](https://doi.org/10.1007/s11336-008-9101-0) argues along related lines that alpha tells us little about how a test's items hang together.
 
-No student answers a test this way: in the recipe, a student with 40 right is no more likely than one with 20 right to have solved a particular hard item. But CTT doesn't rule it out. What rules it out is an assumption CTT never writes down: respondents who score higher should be more likely to get *each item* right.
+No student answers a test this way, but CTT doesn't rule it out. What would? One thing we might ask is that respondents who score higher be more likely to get *each item* right. Does the recipe fail that test?
+
+#### Try it: the recipe's items
+
+Three of the fifty items, at the variances you set above: the one that is picked least often, one in the middle, and the one picked most often. Each dot is the proportion correct among simulated respondents in a band of scores.
+
+```{ojs}
+//| echo: false
+viewof ri_x = Inputs.radio(["Total score", "Rest score (the other 49 items)"], {value: "Total score", label: "Plot against"})
+```
+
+```{ojs}
+//| echo: false
+ri_sim = {
+  const r = rng(11), k = 50, n = 6000;
+  const pr = Array.from({length: k}, (_, i) => 0.25 + 0.6 * i / (k - 1)), rows = [];
+  for (let j = 0; j < n; j++) {
+    const t = Math.round(k / 2 + Math.sqrt(dv_t) * r.norm());
+    const x = Math.min(Math.max(t + Math.round(Math.sqrt(dv_e) * r.norm()), 0), k);
+    const picked = new Set(sampleWeighted(r, pr, x));
+    rows.push({x, y: [0, 24, 49].map(i => picked.has(i) ? 1 : 0)});
+  }
+  return rows;
+}
+ri_names = ["Hard item", "Middle item", "Easy item"]
+ri_pts = ri_names.flatMap((item, i) => {
+  const bands = new Map();
+  for (const d of ri_sim) {
+    const s = ri_x === "Total score" ? d.x : d.x - d.y[i], b = 2 * Math.floor(s / 2);
+    const c = bands.get(b) || {n: 0, y: 0}; c.n++; c.y += d.y[i]; bands.set(b, c);
+  }
+  return [...bands].filter(([, c]) => c.n >= 60).map(([b, c]) => ({item, score: b + 0.5, prop: c.y / c.n, n: c.n})).sort((a, b) => a.score - b.score);
+})
+Plot.plot({
+  width: 700, height: 300, x: {label: ri_x, domain: [0, 50]}, y: {label: "Proportion correct", domain: [0, 1]},
+  color: {legend: true, domain: ri_names, range: [palette.contrast, palette.main, palette.light]},
+  marks: [
+    Plot.line(ri_pts, {x: "score", y: "prop", stroke: "item", strokeWidth: 2}),
+    Plot.dot(ri_pts, {x: "score", y: "prop", fill: "item", r: 4})
+  ]
+})
+```
+
+It doesn't. Against the total, every curve rises, apart from some sampling wobble. A respondent with 40 right has had more items picked than one with 20 right, so each item, hard ones included, is more likely to be among them. Part of that is built in, because the total contains the item. Coin flips do the same: among people with $s$ heads in $k$ fair flips, any given flip came up heads with probability $s/k$, a straight rising line from a test that measures nothing.
+
+Now switch to the **rest score**, the sum of the other items. At the default variances (10 and 3, where KR-20 is near zero) the curves go nearly flat. Then set both variances to 25: the curves rise against the rest score too, and KR-20 is far above the built-in reliability of about 0.5. So rising curves are something we should want, but they don't show that alpha can be trusted.
+
+What the recipe breaks is a second assumption CTT never writes down: that once we know where a respondent stands, their answers to different items are unrelated. [The Rasch model](rasch.qmd) calls this local independence and states both assumptions.
 
 ```{ojs}
 //| echo: false
@@ -181,7 +228,7 @@ quiz({
 
 ### Item curves against the sum score
 
-How would we check that assumption in real data? We never see anyone's true score, but we do see their sum score, $r$. For each sum score, take the respondents with that score and compute the proportion who got a given item right. Plotted against $r$, those proportions trace an **item curve**. If higher scorers are more likely to get the item right, it rises. Estimating these curves directly, without a model for their shape, is the business of nonparametric item response theory ([Mokken, 1971](https://doi.org/10.1515/9783110813203); [Ramsay, 1991](https://doi.org/10.1007/BF02294494); [Sijtsma & Molenaar, 2002](https://doi.org/10.4135/9781412984676)).
+How would we check the first assumption, that each item's curve rises, in real data? We never see anyone's true score, but we do see their sum score, $r$. For each sum score, take the respondents with that score and compute the proportion who got a given item right. Plotted against $r$, those proportions trace an **item curve**. If higher scorers are more likely to get the item right, it rises. Estimating these curves directly, without a model for their shape, is the business of nonparametric item response theory ([Mokken, 1971](https://doi.org/10.1515/9783110813203); [Ramsay, 1991](https://doi.org/10.1007/BF02294494); [Sijtsma & Molenaar, 2002](https://doi.org/10.4135/9781412984676)).
 
 Here are the curves for a mathematics test taken by 664 German fourth graders (data [below](#items-differ-and-their-curves-bend)). Pick an item from the menu. The number beside each item, $p$, is its proportion correct: the share of all 664 students who got it right, the item's *p*-value from [Classical test theory and reliability](ctt-reliability.qmd). Items are listed from hardest (smallest $p$) to easiest.
 
@@ -228,7 +275,7 @@ md`**${mc_pick}**: ${(100 * mc_sel[0].p).toFixed(0)}% of students got it right. 
 
 Start with MI3, the hardest item: few students below a sum score of 10 get it right, and the curve takes off only in the top third. MA1, the easiest, is high from the start and flattens toward 1. Every curve rises, but where it rises depends on the item: that is difficulty in this picture. Some rise more sharply than others (compare MB4 with MI1). Turn on the straight line: for MA1 it predicts more than 100% correct at the top, for MB4 less than 0% at the bottom. The curves bend, which is why the fitted curve is logistic. Show every item and you see a family of S-shapes, shifted left and right.
 
-Two more features matter later. First, a student with all 30 right got every item right, so every curve ends at exactly 1 (and would start at exactly 0, had anyone scored 0). The sum score contains the item, and near the ends that fixes the answer. Problem 3 swaps in the rest score, the sum of the *other* items, and [The Rasch model](rasch.qmd) meets the same fact when it compares observed and predicted proportions at each sum score. Second, the sum score depends on which items were taken. A student scores more on an easy half of this test than on a hard half, so a sum score doesn't locate a student until we know the items.
+Two more features matter later. First, a student with all 30 right got every item right, so every curve ends at exactly 1 (and would start at exactly 0, had anyone scored 0). The sum score contains the item, and near the ends that fixes the answer. Problem 3 swaps in the rest score, as we did for the recipe, and [The Rasch model](rasch.qmd) meets the same fact when it compares observed and predicted proportions at each sum score. Second, the sum score depends on which items were taken. A student scores more on an easy half of this test than on a hard half, so a sum score doesn't locate a student until we know the items.
 
 ### Logistic regression of an item on the sum score
 
@@ -260,7 +307,7 @@ So far, more of the construct has meant a higher chance of a positive response. 
 
 ### When is CTT enough?
 
-The sum score and alpha each rest on assumptions; the question is whether they hold for the job at hand. The sum score treats items as interchangeable, which assumes that everyone takes the same items, that every item's curve rises with the construct, and that what we need is one number per respondent. Alpha estimates reliability well when the items' errors are unrelated and the items measure the true score about equally well. When respondents take different items, when we want to say something about an item rather than the total, or when precision has to vary from one score to another ([Information, precision, and short forms](information.qmd)), those assumptions carry more weight than CTT can check.
+The sum score and alpha each rest on assumptions; the question is whether they hold for the job at hand. The sum score treats items as interchangeable, which assumes that everyone takes the same items, that every item's curve rises with the construct, and that what we need is one number per respondent. Alpha estimates reliability well when the items' errors are unrelated and the items' true scores differ by little more than a constant. When respondents take different items, when we want to say something about an item rather than the total, or when precision has to vary from one score to another ([Information, precision, and short forms](information.qmd)), those assumptions carry more weight than CTT can check.
 
 Where does that leave us? Some of these assumptions can be checked directly. The item curves take a few lines of code, and they are where an item that doesn't rise, or rises only at the very top, shows itself. Whether an item response model adds anything beyond the sum score can be checked too, by comparing how well each predicts held-out responses ([Model fit and out-of-sample prediction](fit-prediction.qmd)). And the design matters: once respondents take different items, a sum score no longer places them on one scale.
 
