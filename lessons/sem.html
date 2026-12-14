@@ -2893,16 +2893,153 @@ structural      1297.385 458      0.842        0.059 0.064</code></pre>
 </div>
 </div>
 <p>The fit is identical to the measurement model’s, to the last digit: the structural part is saturated, as the builder widget said. Perseverance predicts positive affect strongly (0.66) and lower negative affect a little (−0.16); consistency predicts lower negative affect (−0.27) and nothing about positive affect (−0.01). In words: respondents who say they finish what they begin report feeling more interested, enthusiastic and alert, and those whose interests stay put report somewhat less distress.</p>
+<p>Count the parameters. Among four factors there are six pairwise associations. The correlated-factor model estimates six correlations; the path model estimates one correlation between the predictors, four paths and one residual covariance between the outcomes: six again. So the arrows add no claim the data could contradict. To give the structural model a way to be wrong, leave a path out. Consistency’s path to positive affect is near zero, so set it to zero:</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Give the structural model a testable claim: fix one path at zero, then compare</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co"># with the saturated model s1 (scaled chi-square difference).</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>restricted <span class="ot">&lt;-</span> <span class="cf">function</span>(paths) <span class="fu">sem</span>(<span class="fu">paste</span>(mm, paths), <span class="at">data =</span> d, <span class="at">estimator =</span> <span class="st">"MLR"</span>, <span class="at">cluster =</span> <span class="st">"family"</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>s_nocon <span class="ot">&lt;-</span> <span class="fu">restricted</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">  pa ~ per + 0*con</span><span class="sc">\n</span><span class="st">  na ~ per + con"</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>s_noper <span class="ot">&lt;-</span> <span class="fu">restricted</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">  pa ~ 0*per + con</span><span class="sc">\n</span><span class="st">  na ~ per + con"</span>)</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lavTestLRT</span>(s_nocon, s1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 14%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">Chisq</th>
+<th style="text-align: right;">Chisq diff</th>
+<th style="text-align: right;">RMSEA</th>
+<th style="text-align: right;">Df diff</th>
+<th style="text-align: right;">Pr(&gt;Chisq)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">s1</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">53213.82</td>
+<td style="text-align: right;">53665.33</td>
+<td style="text-align: right;">1531.027</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">s_nocon</td>
+<td style="text-align: right;">459</td>
+<td style="text-align: right;">53211.90</td>
+<td style="text-align: right;">53658.97</td>
+<td style="text-align: right;">1531.099</td>
+<td style="text-align: right;">0.0393601</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.8427369</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lavTestLRT</span>(s_noper, s1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">Chisq</th>
+<th style="text-align: right;">Chisq diff</th>
+<th style="text-align: right;">RMSEA</th>
+<th style="text-align: right;">Df diff</th>
+<th style="text-align: right;">Pr(&gt;Chisq)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">s1</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">53213.82</td>
+<td style="text-align: right;">53665.33</td>
+<td style="text-align: right;">1531.027</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">s_noper</td>
+<td style="text-align: right;">459</td>
+<td style="text-align: right;">53384.99</td>
+<td style="text-align: right;">53832.07</td>
+<td style="text-align: right;">1704.198</td>
+<td style="text-align: right;">139.3812</td>
+<td style="text-align: right;">0.5274487</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>std_paths <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) { p <span class="ot">&lt;-</span> <span class="fu">standardizedSolution</span>(fit); p <span class="ot">&lt;-</span> p[p<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>, ]</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setNames</span>(<span class="fu">round</span>(p<span class="sc">$</span>est.std, <span class="dv">2</span>), <span class="fu">paste</span>(p<span class="sc">$</span>lhs, <span class="st">"~"</span>, p<span class="sc">$</span>rhs)) }</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">saturated =</span> <span class="fu">std_paths</span>(s1), <span class="at">no_con_to_pa =</span> <span class="fu">std_paths</span>(s_nocon), <span class="at">no_per_to_pa =</span> <span class="fu">std_paths</span>(s_noper))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>             pa ~ per pa ~ con na ~ per na ~ con
+saturated        0.66    -0.01    -0.16    -0.27
+no_con_to_pa     0.65     0.00    -0.16    -0.27
+no_per_to_pa     0.00     0.31    -0.13    -0.28</code></pre>
+</div>
+</div>
+<p>Dropping the path frees one degree of freedom and costs almost nothing (a scaled Δχ² of 0.04 on 1 df), and the other paths don’t move. Dropping perseverance’s path instead costs a great deal (139 on 1 df), and consistency’s path to positive affect jumps to 0.31 to make up for it. One caution: we chose the first restriction after seeing the estimate, so its passing is no surprise. A restriction is a test when it is stated before the data are seen.</p>
 </section>
 <section id="what-the-sum-scores-would-have-said" class="level3">
 <h3 class="anchored" data-anchor-id="what-the-sum-scores-would-have-said">What the sum scores would have said</h3>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same regressions on mean scores, all standardized so the coefficients are on</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the same footing as the standardized latent paths.</span></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="cf">function</span>(x) { k <span class="ot">&lt;-</span> <span class="fu">ncol</span>(x); k <span class="sc">/</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">apply</span>(x, <span class="dv">2</span>, var)) <span class="sc">/</span> <span class="fu">var</span>(<span class="fu">rowSums</span>(x))) }</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">per =</span> <span class="fu">alpha</span>(d[per]), <span class="at">con =</span> <span class="fu">alpha</span>(d[con]), <span class="at">pa =</span> <span class="fu">alpha</span>(d[pa]), <span class="at">na =</span> <span class="fu">alpha</span>(d[na])), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same regressions on mean scores, all standardized so the coefficients are on</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the same footing as the standardized latent paths.</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="cf">function</span>(x) { k <span class="ot">&lt;-</span> <span class="fu">ncol</span>(x); k <span class="sc">/</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">apply</span>(x, <span class="dv">2</span>, var)) <span class="sc">/</span> <span class="fu">var</span>(<span class="fu">rowSums</span>(x))) }</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">per =</span> <span class="fu">alpha</span>(d[per]), <span class="at">con =</span> <span class="fu">alpha</span>(d[con]), <span class="at">pa =</span> <span class="fu">alpha</span>(d[pa]), <span class="at">na =</span> <span class="fu">alpha</span>(d[na])), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code> per  con   pa   na 
@@ -2910,11 +3047,11 @@ structural      1297.385 458      0.842        0.059 0.064</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>sc <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">scale</span>(<span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">per =</span> per, <span class="at">con =</span> con, <span class="at">pa =</span> pa, <span class="at">na =</span> na),</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>                                 <span class="cf">function</span>(v) <span class="fu">rowMeans</span>(d[v]))))</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>ols <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(pa <span class="sc">~</span> per <span class="sc">+</span> con, sc))[<span class="sc">-</span><span class="dv">1</span>], <span class="fu">coef</span>(<span class="fu">lm</span>(na <span class="sc">~</span> per <span class="sc">+</span> con, sc))[<span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(paths[, <span class="fu">c</span>(<span class="st">"lhs"</span>, <span class="st">"rhs"</span>)], <span class="at">sum_scores =</span> <span class="fu">round</span>(<span class="fu">as.vector</span>(<span class="fu">t</span>(ols)), <span class="dv">2</span>),</span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">latent =</span> paths<span class="sc">$</span>est.std)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>sc <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">scale</span>(<span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">per =</span> per, <span class="at">con =</span> con, <span class="at">pa =</span> pa, <span class="at">na =</span> na),</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>                                 <span class="cf">function</span>(v) <span class="fu">rowMeans</span>(d[v]))))</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>ols <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(pa <span class="sc">~</span> per <span class="sc">+</span> con, sc))[<span class="sc">-</span><span class="dv">1</span>], <span class="fu">coef</span>(<span class="fu">lm</span>(na <span class="sc">~</span> per <span class="sc">+</span> con, sc))[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(paths[, <span class="fu">c</span>(<span class="st">"lhs"</span>, <span class="st">"rhs"</span>)], <span class="at">sum_scores =</span> <span class="fu">round</span>(<span class="fu">as.vector</span>(<span class="fu">t</span>(ols)), <span class="dv">2</span>),</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">latent =</span> paths<span class="sc">$</span>est.std)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -2969,12 +3106,12 @@ structural      1297.385 458      0.842        0.059 0.064</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># What the family clustering does to the standard errors of the paths (unstandardized).</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>s0 <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> d, <span class="at">estimator =</span> <span class="st">"MLR"</span>)</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>pe1 <span class="ot">&lt;-</span> <span class="fu">parameterEstimates</span>(s1); pe0 <span class="ot">&lt;-</span> <span class="fu">parameterEstimates</span>(s0)</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(pe1[pe1<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>, <span class="fu">c</span>(<span class="st">"lhs"</span>, <span class="st">"rhs"</span>)], <span class="at">est =</span> <span class="fu">round</span>(pe1<span class="sc">$</span>est[pe1<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="dv">2</span>),</span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">se_ignoring_families =</span> <span class="fu">round</span>(pe0<span class="sc">$</span>se[pe0<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="dv">3</span>),</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">se_clustered =</span> <span class="fu">round</span>(pe1<span class="sc">$</span>se[pe1<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># What the family clustering does to the standard errors of the paths (unstandardized).</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>s0 <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> d, <span class="at">estimator =</span> <span class="st">"MLR"</span>)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>pe1 <span class="ot">&lt;-</span> <span class="fu">parameterEstimates</span>(s1); pe0 <span class="ot">&lt;-</span> <span class="fu">parameterEstimates</span>(s0)</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(pe1[pe1<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>, <span class="fu">c</span>(<span class="st">"lhs"</span>, <span class="st">"rhs"</span>)], <span class="at">est =</span> <span class="fu">round</span>(pe1<span class="sc">$</span>est[pe1<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="dv">2</span>),</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">se_ignoring_families =</span> <span class="fu">round</span>(pe0<span class="sc">$</span>se[pe0<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="dv">3</span>),</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">se_clustered =</span> <span class="fu">round</span>(pe1<span class="sc">$</span>se[pe1<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3031,9 +3168,9 @@ structural      1297.385 458      0.842        0.059 0.064</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A check: the items as ordered categories (WLSMV, polychoric correlations).</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Negative-affect items pile up at 1, which is where the two routes could part.</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">negative_affect =</span> <span class="fu">unlist</span>(d[na]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A check: the items as ordered categories (WLSMV, polychoric correlations).</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Negative-affect items pile up at 1, which is where the two routes could part.</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">negative_affect =</span> <span class="fu">unlist</span>(d[na]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>negative_affect
@@ -3042,9 +3179,9 @@ structural      1297.385 458      0.842        0.059 0.064</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>s_ord <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> d, <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>po <span class="ot">&lt;-</span> <span class="fu">standardizedSolution</span>(s_ord)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">setNames</span>(po<span class="sc">$</span>est.std[po<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="fu">paste</span>(po<span class="sc">$</span>lhs, <span class="st">"~"</span>, po<span class="sc">$</span>rhs)[po<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>]), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>s_ord <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> d, <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>po <span class="ot">&lt;-</span> <span class="fu">standardizedSolution</span>(s_ord)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">setNames</span>(po<span class="sc">$</span>est.std[po<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>], <span class="fu">paste</span>(po<span class="sc">$</span>lhs, <span class="st">"~"</span>, po<span class="sc">$</span>rhs)[po<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>]), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>pa ~ per pa ~ con na ~ per na ~ con 
@@ -3069,10 +3206,10 @@ structural      1297.385 458      0.842        0.059 0.064</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Does the structural model hold for children and for adolescents? Multigroup SEM:</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co"># configural (same model in both), metric (loadings equal), then the four paths equal.</span></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>ages <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(d<span class="sc">$</span>age <span class="sc">&lt;</span> <span class="dv">14</span>, <span class="st">"9-13"</span>, <span class="st">"14-18"</span>)</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(d<span class="sc">$</span>ages, <span class="at">useNA =</span> <span class="st">"ifany"</span>)   <span class="co"># one respondent has no age and sits this out</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Does the structural model hold for children and for adolescents? Multigroup SEM:</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="co"># configural (same model in both), metric (loadings equal), then the four paths equal.</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>ages <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(d<span class="sc">$</span>age <span class="sc">&lt;</span> <span class="dv">14</span>, <span class="st">"9-13"</span>, <span class="st">"14-18"</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(d<span class="sc">$</span>ages, <span class="at">useNA =</span> <span class="st">"ifany"</span>)   <span class="co"># one respondent has no age and sits this out</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -3081,14 +3218,14 @@ structural      1297.385 458      0.842        0.059 0.064</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>dg <span class="ot">&lt;-</span> d[<span class="sc">!</span><span class="fu">is.na</span>(d<span class="sc">$</span>ages), ]</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>g_cfg <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> dg, <span class="at">group =</span> <span class="st">"ages"</span>, <span class="at">estimator =</span> <span class="st">"MLR"</span>, <span class="at">cluster =</span> <span class="st">"family"</span>)</span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>g_met <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> dg, <span class="at">group =</span> <span class="st">"ages"</span>, <span class="at">estimator =</span> <span class="st">"MLR"</span>, <span class="at">cluster =</span> <span class="st">"family"</span>,</span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">group.equal =</span> <span class="st">"loadings"</span>)</span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>g_pth <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> dg, <span class="at">group =</span> <span class="st">"ages"</span>, <span class="at">estimator =</span> <span class="st">"MLR"</span>, <span class="at">cluster =</span> <span class="st">"family"</span>,</span>
-<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">group.equal =</span> <span class="fu">c</span>(<span class="st">"loadings"</span>, <span class="st">"regressions"</span>))</span>
-<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">configural =</span> <span class="fu">fitMeasures</span>(g_cfg, idx), <span class="at">metric =</span> <span class="fu">fitMeasures</span>(g_met, idx),</span>
-<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">equal_paths =</span> <span class="fu">fitMeasures</span>(g_pth, idx)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>dg <span class="ot">&lt;-</span> d[<span class="sc">!</span><span class="fu">is.na</span>(d<span class="sc">$</span>ages), ]</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>g_cfg <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> dg, <span class="at">group =</span> <span class="st">"ages"</span>, <span class="at">estimator =</span> <span class="st">"MLR"</span>, <span class="at">cluster =</span> <span class="st">"family"</span>)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>g_met <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> dg, <span class="at">group =</span> <span class="st">"ages"</span>, <span class="at">estimator =</span> <span class="st">"MLR"</span>, <span class="at">cluster =</span> <span class="st">"family"</span>,</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">group.equal =</span> <span class="st">"loadings"</span>)</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>g_pth <span class="ot">&lt;-</span> <span class="fu">sem</span>(sm, <span class="at">data =</span> dg, <span class="at">group =</span> <span class="st">"ages"</span>, <span class="at">estimator =</span> <span class="st">"MLR"</span>, <span class="at">cluster =</span> <span class="st">"family"</span>,</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">group.equal =</span> <span class="fu">c</span>(<span class="st">"loadings"</span>, <span class="st">"regressions"</span>))</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">configural =</span> <span class="fu">fitMeasures</span>(g_cfg, idx), <span class="at">metric =</span> <span class="fu">fitMeasures</span>(g_met, idx),</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">equal_paths =</span> <span class="fu">fitMeasures</span>(g_pth, idx)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>            chisq.scaled  df cfi.robust rmsea.robust  srmr
@@ -3098,7 +3235,7 @@ equal_paths     1920.164 948      0.826        0.062 0.079</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lavTestLRT</span>(g_cfg, g_met, g_pth)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lavTestLRT</span>(g_cfg, g_met, g_pth)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3169,12 +3306,12 @@ equal_paths     1920.164 948      0.826        0.062 0.079</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Which equal loading strains most? One score test per equality constraint.</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>st <span class="ot">&lt;-</span> <span class="fu">lavTestScore</span>(g_met)<span class="sc">$</span>uni</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>pt <span class="ot">&lt;-</span> <span class="fu">parTable</span>(g_met)</span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>st<span class="sc">$</span>constraint <span class="ot">&lt;-</span> <span class="fu">sapply</span>(st<span class="sc">$</span>lhs, <span class="cf">function</span>(l) <span class="fu">with</span>(pt[pt<span class="sc">$</span>plabel <span class="sc">==</span> l, ], <span class="fu">paste</span>(lhs, op, rhs)))</span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>st <span class="ot">&lt;-</span> st[<span class="fu">order</span>(<span class="sc">-</span>st<span class="sc">$</span>X2), <span class="fu">c</span>(<span class="st">"constraint"</span>, <span class="st">"X2"</span>, <span class="st">"df"</span>, <span class="st">"p.value"</span>)]</span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(st, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Which equal loading strains most? One score test per equality constraint.</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>st <span class="ot">&lt;-</span> <span class="fu">lavTestScore</span>(g_met)<span class="sc">$</span>uni</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>pt <span class="ot">&lt;-</span> <span class="fu">parTable</span>(g_met)</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>st<span class="sc">$</span>constraint <span class="ot">&lt;-</span> <span class="fu">sapply</span>(st<span class="sc">$</span>lhs, <span class="cf">function</span>(l) <span class="fu">with</span>(pt[pt<span class="sc">$</span>plabel <span class="sc">==</span> l, ], <span class="fu">paste</span>(lhs, op, rhs)))</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>st <span class="ot">&lt;-</span> st[<span class="fu">order</span>(<span class="sc">-</span>st<span class="sc">$</span>X2), <span class="fu">c</span>(<span class="st">"constraint"</span>, <span class="st">"X2"</span>, <span class="st">"df"</span>, <span class="st">"p.value"</span>)]</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(st, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3216,11 +3353,11 @@ equal_paths     1920.164 948      0.826        0.062 0.079</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The paths, by age group (unstandardized, under equal loadings).</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> <span class="fu">parameterEstimates</span>(g_met)</span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> pg[pg<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>, ]</span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">path =</span> <span class="fu">paste</span>(pg<span class="sc">$</span>lhs, <span class="st">"~"</span>, pg<span class="sc">$</span>rhs), <span class="at">ages =</span> <span class="fu">lavInspect</span>(g_met, <span class="st">"group.label"</span>)[pg<span class="sc">$</span>group],</span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">est =</span> <span class="fu">round</span>(pg<span class="sc">$</span>est, <span class="dv">2</span>), <span class="at">se =</span> <span class="fu">round</span>(pg<span class="sc">$</span>se, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The paths, by age group (unstandardized, under equal loadings).</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> <span class="fu">parameterEstimates</span>(g_met)</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> pg[pg<span class="sc">$</span>op <span class="sc">==</span> <span class="st">"~"</span>, ]</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">path =</span> <span class="fu">paste</span>(pg<span class="sc">$</span>lhs, <span class="st">"~"</span>, pg<span class="sc">$</span>rhs), <span class="at">ages =</span> <span class="fu">lavInspect</span>(g_met, <span class="st">"group.label"</span>)[pg<span class="sc">$</span>group],</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">est =</span> <span class="fu">round</span>(pg<span class="sc">$</span>est, <span class="dv">2</span>), <span class="at">se =</span> <span class="fu">round</span>(pg<span class="sc">$</span>se, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
