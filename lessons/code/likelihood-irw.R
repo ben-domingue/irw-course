@@ -21,6 +21,17 @@ round(c(mean = mean(elo), sd = sd(elo)), 2)
 m0 <- glm(resp ~ cov_elo, family = binomial, data = df)
 round(summary(m0)$coefficients, 3)
 
+## ---- playerboot
+# glm() treats the 10,240 responses as independent given Elo. Resample whole
+# players instead (each keeps all 40 responses) and refit the pooled model.
+set.seed(252)
+by_player <- split(df[, c("resp", "cov_elo")], df$id)
+boot_slope <- replicate(500, {
+  d <- do.call(rbind, by_player[sample(length(by_player), replace = TRUE)])
+  coef(glm(resp ~ cov_elo, family = binomial, data = d))[["cov_elo"]]
+})
+round(c(glm_se = summary(m0)$coefficients["cov_elo", 2], player_bootstrap_se = sd(boot_slope)), 3)
+
 ## ---- surface
 # The same slope by brute force: the log likelihood as a function of b1, with the
 # intercept held at its estimate, and the maximum found by optim().
