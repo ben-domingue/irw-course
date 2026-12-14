@@ -340,7 +340,45 @@ predict({
 #| code-fold: show
 ```
 
-The slope rises from 0.50 to 0.83. In a linear regression, adding a predictor that is unrelated to $x$ leaves the slope on $x$ alone; in a logistic regression it doesn't. The pooled slope answers a different question, the effect of Elo averaged over problems, and it understates how steeply success rises with skill on any particular problem. A pooled regression treats the items as interchangeable; item intercepts drop that assumption. Which slope we want, the effect averaged over problems or the effect on a given problem, depends on the question being asked.
+The slope rises from 0.50 to 0.83. In a linear regression, adding a predictor that is unrelated to $x$ leaves the slope on $x$ alone; in a logistic regression it doesn't. The pooled slope answers a different question, the effect of Elo averaged over problems, and it is flatter than the slope of 0.83 that the problems share in the second model. A pooled regression treats the items as interchangeable; item intercepts drop that assumption. Which slope we want, the effect averaged over problems or the effect on a given problem, depends on the question being asked.
+
+#### Try it: why averaging flattens the curve
+
+Two made-up problems, one easy and one hard, each with a logit slope of exactly 1. The orange curve is their average: the chance of solving a problem picked at random from the two. The dashed curve is a single logistic curve with slope 1, for comparison.
+
+```{ojs}
+//| echo: false
+viewof av_d = Inputs.range([0, 6], {value: 4, step: 0.25, label: "Gap in difficulty (logits)"})
+```
+
+```{ojs}
+//| echo: false
+av_names = ["Easy problem", "Hard problem", "Average of the two", "Single curve, slope 1"]
+av_data = grid(-4, 4, 161).flatMap(x => {
+  const e = logistic(x + av_d / 2), h = logistic(x - av_d / 2);
+  return [e, h, (e + h) / 2, logistic(x)].map((p, i) => ({x, p, curve: av_names[i]}));
+})
+Plot.plot({
+  width: 700, height: 320,
+  x: {label: "Skill (standardized)"}, y: {label: "P(solve)", domain: [0, 1]},
+  color: {legend: true, domain: av_names, range: [palette.light, palette.main, palette.contrast, palette.guide]},
+  marks: [
+    Plot.line(av_data.filter(d => d.curve === av_names[3]), {x: "x", y: "p", stroke: "curve", strokeWidth: 2, strokeDasharray: "5,4"}),
+    Plot.line(av_data.filter(d => d.curve !== av_names[3]), {x: "x", y: "p", stroke: "curve", strokeWidth: 2.5})
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+av_at = x => [logistic(x + av_d / 2), logistic(x - av_d / 2)]
+Inputs.table([-1, 0, 1].map(x => {
+  const [e, h] = av_at(x);
+  return {Skill: x, "Easy": e.toFixed(3), "Hard": h.toFixed(3), "Average": ((e + h) / 2).toFixed(3), "Single curve": logistic(x).toFixed(3)};
+}), {layout: "auto"})
+```
+
+With the gap at 4, a player of average skill will probably solve the easy problem and probably miss the hard one, and a little more skill changes neither chance much. So the average climbs slowly through the middle, from 0.39 to 0.61 between skill −1 and 1, where the single curve goes from 0.27 to 0.73. Slide the gap to 0 and all four curves coincide. The slopes never changed; only the difficulties did. The forty chess problems differ in the same way, though their slopes also vary, as we see next.
 
 ### Items differ in more than difficulty
 
