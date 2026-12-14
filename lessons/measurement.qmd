@@ -201,6 +201,24 @@ Test scores raise the thermometers' question. A sum score gives every correct an
 
 For a difference in group means, the answer can be no. Bond and Lang rescaled the Black–White reading gap from kindergarten entry to third grade with plausible order-preserving transformations. In one of their two national surveys the growth of the gap reversed, and in the other it shrank a great deal.
 
+Three respondents per group are enough to see it. Suppose the scores are these, and we rescale by squaring, which keeps the order of scores that are zero or more.
+
+| Group | Scores | Mean | Squared scores | Mean of squares |
+|---|---|---:|---|---:|
+| A | 4, 4, 4 | **4** | 16, 16, 16 | 16 |
+| B | 0, 0, 9 | 3 | 0, 0, 81 | **27** |
+
+A is ahead on the original scores and B on the squared ones, though nobody has changed places. Where did B already have an advantage? Count the share of each group scoring at or above each value:
+
+| Score at or above | Group A | Group B | Ahead |
+|---|---:|---:|---|
+| 1, 2, 3 or 4 | 3 of 3 | 1 of 3 | A |
+| 5, 6, 7, 8 or 9 | 0 of 3 | 1 of 3 | B |
+
+A mean adds up these comparisons. A respondent who scores 4 has passed four values (1, 2, 3 and 4), so for whole-number scores starting at 0, the mean is the sum of the shares at or above 1, 2, 3 and so on:
+$$E[X] = \sum_{k \ge 1} \Pr(X \ge k).$$
+The original scores give every step the same weight, 1. Squaring gives the step from $k-1$ to $k$ the weight $k^2 - (k-1)^2$: 1, 3, 5 and 7 for the first four steps, where A leads, and 9 up to 17 for the last five, where B does. A rescaling is a choice of weights. If one group led at every step, no choice of weights could put the other ahead.
+
 #### Try it: rescale the scores
 
 Two groups take a test. Control scores are normal with mean 0 and SD 1; the first two sliders set the treated group's mean and SD. The third slider rescales everyone's score with $f_k(z) = (e^{kz} - 1)/k$, which is just $z$ at $k = 0$. Negative $k$ squeezes the top of the scale together and spreads the bottom apart; positive $k$ does the reverse. No one changes places: every $f_k$ keeps every respondent's rank, so if the scores are only ordinal, each rescaled version has as good a claim as the original. The **gap** is the treated mean minus the control mean on the rescaled scale, in pooled SD units.

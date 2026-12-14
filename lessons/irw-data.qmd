@@ -307,6 +307,8 @@ The verbal aggression data, from [De Boeck and Wilson (2004)](https://doi.org/10
 
 One row per response: 316 × 24 = 7,584. Two gentle notes. Respondents answered no, perhaps or yes, and the IRW stores lme4's two-category version, with "perhaps" and "yes" both 1 ([processing script](https://github.com/ben-domingue/irw/blob/main/data/verbagg.R)); lme4's covariates (trait anger, gender) aren't carried over. And one item is spelled `S4wantCurse`, so match item names ignoring case.
 
+The first note affects how we read everything below. A 1 means "perhaps or yes", so an item mean is the proportion who didn't say no, and a sum score counts such answers. Had "perhaps" been grouped with "no", every item mean would be the same or lower, and the items might be ordered differently. Nothing in the table itself says which grouping was used; that takes the processing script.
+
 ```{r verbagg-wide}
 #| echo: true
 #| code-fold: show
