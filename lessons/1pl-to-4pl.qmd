@@ -78,7 +78,7 @@ Plot.plot({
 
 ```{ojs}
 //| echo: false
-md`At θ = b = ${f_b.toFixed(1)} this item's probability is **${f_mid.toFixed(2)}**, halfway between the two asymptotes (dashed). ${f_c === 0 && f_u === 1 ? "With c = 0 and u = 1 that is 0.5, as in the Rasch model." : "It is no longer 0.5."}`
+md`At θ = b = ${f_b.toFixed(1)} this item's probability is **${f_mid.toFixed(2)}**, halfway between the two asymptotes (dashed). ${f_u - f_c < 1e-9 ? "With c = u the curve is flat: every θ gives the same probability, and b can't be located." : Math.abs((f_c + f_u) / 2 - 0.5) < 1e-9 ? (f_c === 0 ? "With c = 0 and u = 1 that is 0.5, as in the Rasch model." : "That is still 0.5, since c and u are symmetric about it, but only by coincidence.") : "It is no longer 0.5."}`
 ```
 
 Move $a$ and the curve pivots around $b$; near zero it is almost flat. Raising $c$ lifts the floor, and lowering $u$ (the last slider) drops the ceiling. The point at $\theta = b$ always sits halfway between the asymptotes, so once $c > 0$ or $u < 1$, difficulty no longer means "the ability at which the probability is 0.5".
