@@ -14,8 +14,11 @@
 #   m1: resp ~ treat + (1 | id) + (treat | item)   (item-specific effects)
 # and report the average effect and sigma_zeta in SDs of theta (s_theta from m0), rho
 # on the lesson's difficulty scale (lme4's item intercept is an easiness, so its
-# correlation is negated), and a likelihood-ratio test of m1 against m0 with the
-# p-value halved for the boundary (Self & Liang, 1987).
+# correlation is negated), and a likelihood-ratio test of m1 against m0. m1 adds a
+# variance (zero under the null, on the boundary) and a covariance, so the p-value
+# comes from a 50:50 mixture of chi-square(1) and chi-square(2) (Stram & Lee, 1994).
+# (results.rds from the 09-25 pilot stored a p-value from 0.5 * chi-square(2) alone;
+# the lesson recomputes p from the stored lr.)
 #
 # Follows the IRW's IL-HTE vignette
 # (https://itemresponsewarehouse.org/vignettes/il_hte.html) in its model, its
@@ -100,6 +103,7 @@ prepare <- function(df, tab, max_n = 5000) {
 }
 
 ## ---- ilhte
+mix_p <- function(lr) 0.5 * pchisq(lr, 1, lower.tail = FALSE) + 0.5 * pchisq(lr, 2, lower.tail = FALSE)
 ilhte <- function(d) {
   d$item <- factor(d$item); d$id <- factor(d$id)
   if (length(unique(d$treat)) < 2) stop("only one arm in this wave")
@@ -113,7 +117,7 @@ ilhte <- function(d) {
                             ate_sd = unname(fixef(m1)["treat"]) / s_theta,
                             sigma_zeta_sd = sqrt(vc[2, 2]) / s_theta,
                             rho = -attr(vc, "correlation")[1, 2],
-                            lr = lr, p = 0.5 * pchisq(lr, 2, lower.tail = FALSE)),
+                            lr = lr, p = mix_p(lr)),
        items = data.frame(item = rownames(re),
                           effect_sd = (fixef(m1)["treat"] + re[, "treat"]) / s_theta))
 }
