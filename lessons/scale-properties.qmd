@@ -457,6 +457,15 @@ Form B's mean is 0.86, 0.82 and 0.53 logits below form A's in the fall, winter a
 
 Among children who read form A in both fall and spring, the bottom quarter gained 3.2 logits and the top quarter 1.44, and the gains cross at $k = 0.37$. On form B they gained 4.1 and 1.09, with the crossing at $k = 0.68$. Within each form, the bottom quarter leads on $\theta$ and a strong enough stretch of the top erases the lead, as in the pooled analysis. The size of the lead and the crossing move with the sample: form A's children include all of projects 1 to 3, and form B's include none of them.
 
+Now grade. The quarters are cut on the pooled fall scores, and they are largely grades: 681 of the bottom quarter's 786 children are kindergartners, and 574 of the top quarter's 751 are in grades 2 and 3. Growth decelerates with grade, so the pooled comparison is partly a comparison of younger children with older ones. Here are the quarters, the crossing $k$ and the threshold check, each taken within a grade.
+
+```{r bygrade}
+#| echo: true
+#| code-fold: show
+```
+
+In kindergarten the quarters gain about the same (3.4, 3.0, 2.8 and 3.0 logits, bottom to top), and the top quarter overtakes the bottom at $k = 0.04$, almost no rescaling at all. In grades 1 to 3 the bottom quarter leads by 1.8, 1.2 and 1.2 logits, against 2.0 pooled, and the gains cross at $k$ = 0.31, 0.39 and 0.56. The threshold contrast changes sign in every grade (three times, close together near the top of the scale, in grade 3), so within each grade too, some increasing rescaling favours the bottom quarter and some the top. Some of the pooled catching up is kindergartners growing faster than third graders. Within grades 1 to 3 a lead remains, and it depends on the unit just as the pooled lead does.
+
 Part of the bottom quarter's lead is regression to the mean: fall scores low partly by chance tend to rise.
 
 ::: {.callout-tip appearance="simple"}
@@ -508,7 +517,7 @@ Finally, a comparison that needs almost no unit. Four of the studies randomized 
 
 ISI's estimated advantage in gain is 0.06 fall SDs on $\theta$, between 0.04 and 0.07 for $k$ from −1 to 0.5, and 0.02 at $k = 1$: positive across most of the rescalings examined. At $k = 1.5$ (a unit at +2 SDs worth about 400 at −2 SDs) it is slightly negative, −0.004. The sign holds over a far wider range than the comparison of quarters did, but six values of $k$ can't show that it holds under every increasing rescaling; the threshold check above, applied to the two arms, could. (These standard errors ignore clustering; the sign is the point.)
 
-What might these data support? That the ISI arms gained more, by an amount that depends on the scale and that turns slightly negative under the strongest rescaling tried; and that children who started lower gained more, as a hypothesis whose sign turns on the spacing of a scale the Rasch model describes only partly. The same line runs through any such analysis: what survives every rescaling needs no assumption about the unit, while a comparison of gains across distant parts of a scale rests on that assumption, and so on the evidence for it from fit and the cancellation checks. A scale earns its unit one fit at a time.
+What might these data support? That the ISI arms gained more, by an amount that depends on the scale and that turns slightly negative under the strongest rescaling tried; and that children who started lower gained more than others in their grade (in grades 1 to 3, though not in kindergarten), as a hypothesis whose sign turns on the spacing of a scale the Rasch model describes only partly. The same line runs through any such analysis: what survives every rescaling needs no assumption about the unit, while a comparison of gains across distant parts of a scale rests on that assumption, and so on the evidence for it from fit and the cancellation checks. A scale earns its unit one fit at a time.
 
 ## Problems
 
