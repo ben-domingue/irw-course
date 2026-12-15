@@ -180,6 +180,26 @@ within_form <- function(d) {
 rbind(form_A = within_form(kids[kids$f1 == "A" & kids$f3 == "A", ]),
       form_B = within_form(kids[kids$f1 == "B" & kids$f3 == "B", ]))
 
+## ---- bygrade
+# The pooled fall quarters are largely grades: kindergartners in the bottom
+# quarter, grades 2 and 3 in the top.
+table(grade = kids$grade, fall_quarter = kids$q)
+# The same comparison within each grade: quarters, fall SDs and thresholds taken
+# within the grade. k_cross is where the top quarter's gain on f_k overtakes the
+# bottom quarter's; sign_changes counts sign changes in the threshold contrast.
+within_grade <- function(d) {
+  q <- cut(d$t1, quantile(d$t1, 0:4 / 4), include.lowest = TRUE, labels = paste0("Q", 1:4))
+  z1 <- (d$t1 - mean(d$t1)) / sd(d$t1); z3 <- (d$t3 - mean(d$t1)) / sd(d$t1)
+  qg <- function(k) tapply(f_k(z3, k) - f_k(z1, k), q, mean)
+  lo <- d[q == "Q1", ]; hi <- d[q == "Q4", ]
+  s <- sort(unique(c(d$t1, d$t3)))
+  ck <- sapply(s, function(x) net(lo, x) - net(hi, x))
+  c(n = nrow(d), round(tapply(d$gain, q, mean), 2),
+    k_cross = round(uniroot(function(k) diff(qg(k)[c(1, 4)]), c(-1.5, 1.5))$root, 2),
+    sign_changes = sum(diff(sign(ck[ck != 0])) != 0))
+}
+t(sapply(split(kids, kids$grade), within_grade))
+
 ## ---- rtm
 # Grouping on the fall score builds in regression to the mean: a fall score that
 # is low partly by bad luck tends to be followed by a higher one. Group instead on
