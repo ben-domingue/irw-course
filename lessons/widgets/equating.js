@@ -115,3 +115,42 @@ export function equatingCurve(distX, distY, step = 0.25) {
 
 // One item's curve over a theta grid, for small-multiple plots: [{theta, p}].
 export const itemCurve = (item, thetas) => thetas.map((t) => ({theta: t, p: p2pl(t, item.b, item.a)}));
+
+// Counts of sum scores for n respondents drawn from a score distribution, as
+// proportions (seeded).
+export function sampleDist(dist, n, seed = 1) {
+  const r = rng(seed), out = new Array(dist.length).fill(0);
+  const cum = []; dist.reduce((u, p, s) => (cum[s] = u + p), 0);
+  for (let j = 0; j < n; j++) {
+    const u = r.unif() * cum[cum.length - 1];
+    let s = cum.findIndex((c) => c >= u); if (s < 0) s = dist.length - 1;
+    out[s] += 1 / n;
+  }
+  return out;
+}
+
+// Log-linear presmoothing (Holland & Thayer, 2000): log p(s) is a cubic in s, fit by
+// maximum likelihood (Newton steps), which keeps the first three moments.
+export function smoothDist(dist, degree = 3) {
+  const K = dist.length - 1, m = moments(dist);
+  const X = dist.map((_, s) => { const z = (s - m.mean) / m.sd; return Array.from({length: degree}, (_, d) => z ** (d + 1)); });
+  const fitP = (be) => { const e = X.map((x) => x.reduce((u, v, d) => u + v * be[d], 0)); const mx = Math.max(...e);
+    const w = e.map((v) => Math.exp(v - mx)), t = w.reduce((u, v) => u + v, 0); return w.map((v) => v / t); };
+  const mean = (p, f) => p.reduce((u, v, s) => u + v * f(X[s]), 0);
+  const ll = (p) => dist.reduce((u, v, s) => u + (v > 0 ? v * Math.log(Math.max(p[s], 1e-300)) : 0), 0);
+  let be = new Array(degree).fill(0); if (degree > 1) be[1] = -0.5;
+  let p = fitP(be);
+  for (let it = 0; it < 100; it++) {
+    const mu = Array.from({length: degree}, (_, d) => mean(p, (x) => x[d]));
+    const g = mu.map((v, d) => mean(dist, (x) => x[d]) - v);
+    if (Math.max(...g.map(Math.abs)) < 1e-9) break;
+    const M = mu.map((a, i) => [...mu.map((b, j) => mean(p, (x) => x[i] * x[j]) - a * b), g[i]]);
+    for (let i = 0; i < degree; i++) for (let k = 0; k < degree; k++) if (k !== i) {
+      const f = M[k][i] / M[i][i]; for (let j = i; j <= degree; j++) M[k][j] -= f * M[i][j]; }
+    const step = M.map((row, i) => row[degree] / row[i]);
+    let h = 1, cand = be, q = p;
+    do { cand = be.map((v, d) => v + h * step[d]); q = fitP(cand); h /= 2; } while (ll(q) < ll(p) - 1e-12 && h > 1e-6);
+    be = cand; p = q;
+  }
+  return p;
+}
