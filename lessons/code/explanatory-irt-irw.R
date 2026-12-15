@@ -148,4 +148,5 @@ h0 <- glmer(resp ~ 0 + item + (1 | id), data = hs, family = binomial)
 h1 <- glmer(resp ~ 0 + item + switch + grade + (1 | id), data = hs, family = binomial)
 round(fixef(h1), 2)
 VarCorr(h1)
-AIC(h0, h1)
+h_grade <- update(h1, . ~ . - switch)   # grade alone, to isolate what the switch adds
+AIC(h0, h_grade, h1)
