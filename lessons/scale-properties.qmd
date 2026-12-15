@@ -236,7 +236,7 @@ Many questions need no equal unit: who is ahead when one group dominates the oth
 **Recall** from [What is measurement?](measurement.qmd): a mean difference keeps its sign under every order-preserving rescaling exactly when one group's distribution **stochastically dominates** the other's; if the curves of shares at or above each score cross, some rescaling reverses the sign.
 :::
 
-A comparison of gains is a difference of differences. If two groups start from the same distribution, as randomized arms do, it reduces to the spring comparison, safe when one spring distribution dominates. If they start in different places, each gain is an interval on its own stretch of the scale, and a rescaling can stretch one and shrink the other.
+A comparison of gains is a difference of differences. If two groups start from the same distribution, as randomized arms do in expectation, it reduces to the spring comparison, safe when one spring distribution dominates. If they start in different places, each gain is an interval on its own stretch of the scale, and a rescaling can stretch one and shrink the other.
 
 #### Try it: overlap or not
 
@@ -388,7 +388,14 @@ The second is administration. Each record starts at the first position (the seco
 #| code-fold: show
 ```
 
-We fit one Rasch model to all three waves, so an item has one difficulty in fall and spring, and estimate each record's $\theta$ by weighted likelihood ([Warm, 1989](https://doi.org/10.1007/BF02294627)), which doesn't pull estimates toward the mean as EAP does. The SD of $\theta$ is 3.7 logits.
+Which form did each child read? Every record holds a single form. Projects 1 to 3 gave form A in the fall and spring and form B in the winter (one record each excepted; project 3's spring has no recorded form). Projects 5 to 9 gave each form to about half their children in the fall and then alternated: A, B, A or B, A, B. So for almost every child, fall and spring are on the same form and winter is on the other.
+
+```{r formdesign}
+#| echo: true
+#| code-fold: show
+```
+
+We fit one Rasch model to all three waves, so an item has one difficulty in fall and spring, and estimate each record's $\theta$ by weighted likelihood ([Warm, 1989](https://doi.org/10.1007/BF02294627)), which doesn't pull estimates toward the mean as EAP does. The SD of $\theta$ is 3.7 logits. A child's fall and spring scores on the same form sit on one scale because they share items. Forms A and B share no items, and no record holds both, so nothing in the responses ties one form to the other. A child's ID at another wave doesn't help either: each record gets its own $\theta$. What places the forms against each other is the model's assumption that every record, whichever form it holds, comes from one ability distribution. We come back to that after the gains.
 
 ```{r fit}
 #| echo: true
@@ -402,7 +409,7 @@ Now the gains, for the 3,009 children with a fall and a spring score, by quarter
 #| code-fold: show
 ```
 
-The bottom quarter gained 3.2 logits and the top quarter 1.2. By grade, growth decelerates: about 3 logits in kindergarten and grade 1, then 1.5 and 1.0 in grades 2 and 3. The quarters' fall ranges don't overlap, so some rescaling reverses the comparison of bottom and top. How strong a rescaling?
+The bottom quarter gained 3.2 logits and the top quarter 1.2. By grade, growth decelerates: about 3 logits in kindergarten and grade 1, then 1.5 and 1.0 in grades 2 and 3. The quarters' fall ranges don't overlap. That alone doesn't show that a rescaling can reverse the comparison of bottom and top, since the spring scores do overlap, but it suggests one might. How strong a rescaling?
 
 ```{ojs}
 //| echo: false
@@ -421,7 +428,34 @@ predict({
 #| fig-height: 3.8
 ```
 
-At $k = 0.44$ the top quarter's gain (0.57 fall SDs) catches the bottom quarter's; at $k = 1$ it is more than three times as large. The scatterplot shows why: the bottom quarter lives on a stretch of the scale the top quarter never visits.
+At $k = 0.44$ the top quarter's gain (0.57 fall SDs) catches the bottom quarter's; at $k = 1$ it is more than three times as large. The scatterplot shows why: the bottom quarter starts on a stretch of the scale the top quarter never visits.
+
+The $f_k$ are one family. Could some other increasing rescaling keep the bottom quarter ahead, or the top? The Go deeper callout gives the exact test. At each threshold $s$, take the bottom quarter's net share crossing $s$ between fall and spring, minus the top quarter's. If that contrast has one sign at every threshold, every increasing rescaling agrees on who gained more; if it changes sign, some rescaling favours each group. Here every distinct fall or spring $\theta$ is a threshold, and the children and quarters are the same as above.
+
+```{r thresholds}
+#| echo: true
+#| code-fold: show
+#| fig-width: 6
+#| fig-height: 3.4
+```
+
+The contrast changes sign once, at about 1.6: positive at every threshold below it and negative at every one above, apart from three where it is zero. That is just above 1.57, the lowest fall score in the top quarter. Below it, the bottom quarter does the crossing; above it, the top quarter does. So some increasing rescaling favours each group: one that puts its steps low on the scale makes the bottom quarter's gain larger, and one that puts them high makes the top quarter's larger. $f_k$ shifts weight up the scale as $k$ grows, and the weighted sum of the contrast reaches zero at $k = 0.44$, the crossing found above. A grid of $k$ values can only show what happens on the grid; this check covers every increasing rescaling at once.
+
+Now the forms. Fall and spring are on the same form for 2,950 of the 3,009 children, so a child's gain compares two scores on the same words, and a shift of one form against the other cancels from it. The placement of the forms does touch who lands in which quarter, since the quarters pool children on both forms, and the winter grouping below, since winter is on the other form. How good is the placement? Projects 5 to 9 split their children between the forms. If the form a child got had nothing to do with reading level, the two forms' mean $\theta$ within a project and wave would differ only by chance.
+
+```{r link}
+#| echo: true
+#| code-fold: show
+```
+
+Form B's mean is 0.86, 0.82 and 0.53 logits below form A's in the fall, winter and spring. Either the children given form B were weaker readers, or the forms are placed up to almost a logit from where they belong, or both. These data can't say which; records of how forms were assigned, or a study that gave both forms to the same children, could. Any comparison of a form A score with a form B score rests on that outside evidence. The gains need less of it if we stay within one form.
+
+```{r sameform}
+#| echo: true
+#| code-fold: show
+```
+
+Among children who read form A in both fall and spring, the bottom quarter gained 3.2 logits and the top quarter 1.44, and the gains cross at $k = 0.37$. On form B they gained 4.1 and 1.09, with the crossing at $k = 0.68$. Within each form, the bottom quarter leads on $\theta$ and a strong enough stretch of the top erases the lead, as in the pooled analysis. The size of the lead and the crossing move with the sample: form A's children include all of projects 1 to 3, and form B's include none of them.
 
 Part of the bottom quarter's lead is regression to the mean: fall scores low partly by chance tend to rise.
 
@@ -434,7 +468,7 @@ If you've done [What does a score mean?](score-meaning.qmd): a difference betwee
 #| code-fold: show
 ```
 
-Grouped on the winter score, the bottom quarter's gain falls from 3.2 to 2.8 and the top's rises from 1.3 to 1.6: same order, narrower gap.
+Grouped on the winter score, the bottom quarter's gain falls from 3.2 to 2.8 and the top's rises from 1.3 to 1.6: same order, narrower gap. These are the 2,940 children who also have a winter score, which is why the top quarter's fall-grouped gain reads 1.3 here and 1.2 for all 3,009. Winter scores are on the other form, so the winter grouping leans on how the forms are placed; it is a sensitivity check, not a correction.
 
 Does the Rasch model give $\theta$ a unit we can trust here?
 
@@ -454,7 +488,7 @@ The 2PL's AIC is lower by about 15,500, the slopes run from 2.4 to 7.1 (10th to 
 #| code-fold: show
 ```
 
-The design matters: in the copy, where the Rasch model is true, 78 items overfit and the 2PL still improves the likelihood (a likelihood-ratio statistic of 2,728). The real table goes much further (15,793, and 113 overfitting items).
+The design matters: in the copy, where the Rasch model is true, 78 items overfit and the 2PL still improves the likelihood (a likelihood-ratio statistic of 2,728). The real table goes much further (15,793, and 113 overfitting items). This is one simulated copy. It shows that the design can make Rasch data look overfit, but it changes the ceiling rule, the starting points and the forms all at once, so it can't say which of them is responsible.
 
 Fit statistics ask whether the Rasch curves match the data; the cancellation conditions ask whether any additive structure could. The ConjointChecks package tests them ([Domingue, 2014](https://doi.org/10.1007/s11336-013-9342-4)); how much the resulting statistic can tell you at a given sample size, and how to calibrate it by bootstrap, is studied by [Student and Read (2025)](https://doi.org/10.3758/s13428-025-02844-7). The package needs complete data, so we take a block that every record in it read: form A's positions 2 to 40, for records that reached position 40. It runs when the page is built, not in the browser.
 
@@ -463,18 +497,18 @@ Fit statistics ask whether the Rasch curves match the data; the cancellation con
 #| code-fold: show
 ```
 
-In the real block 0.17 of the cells fall outside their 95% credible intervals, against 0.11 in a Rasch-generated copy of the block (the check has false alarms, so the copy is the baseline); adding single cancellation changes little (0.17 and 0.10). Fit and cancellation agree: these items discriminate unequally, as naming a letter and reading a rare word might, and depart from additivity by more than chance. (Good cancellation with poor fit would instead point to an additive scale with a link other than the logistic.) The Rasch model's licence for the unit is weaker here than for a Rasch-generated copy.
+In the real block 0.17 of the cells fall outside their 95% credible intervals, against 0.11 in a Rasch-generated copy of the block (the check has false alarms, so the copy is the baseline); adding single cancellation changes little (0.17 and 0.10). Treat the contrast as descriptive. The real block is selected: it holds only records whose run reached position 40, which the ceiling rule ties to how they answered. The copy uses the same records but simulates every cell, with no such selection. With that caveat, fit and cancellation point the same way: these items may discriminate unequally, as naming a letter and reading a rare word might, and depart from additivity by more than the copy's false alarms. (Good cancellation with poor fit would instead point to an additive scale with a link other than the logistic.) The Rasch model's licence for the unit is weaker here than for a Rasch-generated copy.
 
-Finally, a comparison that needs almost no unit. Four of the studies randomized classrooms or schools to business-as-usual instruction or to Individualized Student Instruction (ISI), in which software recommends how much of each kind of reading instruction each child gets ([Connor, Morrison, Fishman, Schatschneider & Underwood, 2007](https://doi.org/10.1126/science.1134513)). (The two studies that compared ISI with a vocabulary intervention are left out; see *For instructors*.) Randomization gives the two arms the same fall distribution in expectation, case 1 of the Go deeper callout.
+Finally, a comparison that needs almost no unit. Four of the studies randomized classrooms or schools to business-as-usual instruction or to Individualized Student Instruction (ISI), in which software recommends how much of each kind of reading instruction each child gets ([Connor, Morrison, Fishman, Schatschneider & Underwood, 2007](https://doi.org/10.1126/science.1134513)). (The two studies that compared ISI with a vocabulary intervention are left out; see *For instructors*.) Randomization gives the two arms the same fall distribution in expectation only. Any one randomization leaves some imbalance, so case 1 of the Go deeper callout holds only approximately.
 
 ```{r treatment}
 #| echo: true
 #| code-fold: show
 ```
 
-ISI's effect on the gain is 0.06 fall SDs on $\theta$, between 0.04 and 0.07 for $k$ from −1 to 0.5, 0.02 at $k = 1$ and −0.004 at $k = 1.5$ (a unit at +2 SDs worth about 400 at −2 SDs). The sign holds over a far wider range than the comparison of quarters did. (These standard errors ignore clustering; the sign is the point.)
+ISI's estimated advantage in gain is 0.06 fall SDs on $\theta$, between 0.04 and 0.07 for $k$ from −1 to 0.5, and 0.02 at $k = 1$: positive across most of the rescalings examined. At $k = 1.5$ (a unit at +2 SDs worth about 400 at −2 SDs) it is slightly negative, −0.004. The sign holds over a far wider range than the comparison of quarters did, but six values of $k$ can't show that it holds under every increasing rescaling; the threshold check above, applied to the two arms, could. (These standard errors ignore clustering; the sign is the point.)
 
-What do these data support? That the ISI arms gained more, by an amount that depends somewhat on the scale; and that children who started lower gained more, as a hypothesis whose sign turns on the spacing of a scale the Rasch model describes only partly. The same line runs through any such analysis: what survives every rescaling needs no assumption about the unit, while a comparison of gains across distant parts of a scale rests on that assumption, and so on the evidence for it from fit and the cancellation checks. A scale earns its unit one fit at a time.
+What might these data support? That the ISI arms gained more, by an amount that depends on the scale and that turns slightly negative under the strongest rescaling tried; and that children who started lower gained more, as a hypothesis whose sign turns on the spacing of a scale the Rasch model describes only partly. The same line runs through any such analysis: what survives every rescaling needs no assumption about the unit, while a comparison of gains across distant parts of a scale rests on that assumption, and so on the evidence for it from fit and the cancellation checks. A scale earns its unit one fit at a time.
 
 ## Problems
 
@@ -520,6 +554,6 @@ data_sources("scale-properties")
 
 - **Source:** new for this course (#66); no EDUC 252 slides. Built from the measurement-theory literature (Luce & Tukey; Michell; Borsboom & Mellenbergh; Perline, Wright & Wainer) and the literature on gains, growth and gaps (Yen; Briggs & Weeks; Briggs; Briggs & Domingue; Bond & Lang; Ho). The Project KIDS analysis is new.
 - **Timing:** about 60 minutes for the core ideas and widgets; the real-data section works as a 30-minute lab, and its code takes about ten minutes to run.
-- **Data notes:** the WJ-III form (A or B) is in the item names from IRW version 435 (item_response_warehouse v61.0); earlier versions pooled the forms by position. All ten WJ wave tables are split by form (IRW 436, v62.0); the six `_grade` tables and `wj_sa` still pool forms A and B by position (form B is at most 7 children per subtest), so don't treat those as single-form item banks. The treatment contrast uses only the four studies that compared ISI with business-as-usual instruction (projects 1, 2, 5 and 6). In the two that compared ISI with a vocabulary intervention (projects 7 and 8), the group coded `treat = 1` has the size that the data paper ([van Dijk et al., 2022](https://doi.org/10.5334/jopd.58)) gives for the vocabulary arm, so which arm is which is unclear from the table.
+- **Data notes:** the WJ-III form (A or B) is in the item names from IRW version 435 (item_response_warehouse v61.0); earlier versions pooled the forms by position. Every record in the Letter-Word table is a single form: projects 1 to 3 give form A in fall and spring and form B in winter, and projects 5 to 9 alternate (A, B, A or B, A, B). The forms share no items, so a pooled calibration places them against each other only through its common ability distribution. All ten WJ wave tables are split by form (IRW 436, v62.0); the six `_grade` tables and `wj_sa` still pool forms A and B by position (form B is at most 7 children per subtest), so don't treat those as single-form item banks. The treatment contrast uses only the four studies that compared ISI with business-as-usual instruction (projects 1, 2, 5 and 6). In the two that compared ISI with a vocabulary intervention (projects 7 and 8), the group coded `treat = 1` has the size that the data paper ([van Dijk et al., 2022](https://doi.org/10.5334/jopd.58)) gives for the vocabulary arm, so which arm is which is unclear from the table.
 - **Held back:** DIF as a source of group gaps (items, not the scale, differ across groups) is in [Differential item functioning](dif.qmd); treatment effects on latent scales, and constructs that change, are in [Measurement invariance under treatment and life events](invariance-experience.qmd); reporting scales (nonlinear transformations of $\theta$) are in [What does a score mean?](score-meaning.qmd). A formal Bayesian test of the cancellation conditions across the IRW, following Domingue (2014), is not attempted.
 - **Solutions:** held back in `solutions/scale-properties.qmd` (not published).
