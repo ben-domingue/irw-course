@@ -90,7 +90,11 @@ viewof mm_s2 = Inputs.range([0, 0.8], {value: 0.3, step: 0.05, label: "Method sh
 
 ```{ojs}
 //| echo: false
-mm = mtmm({rel: mm_rel, phi: mm_phi, phi12: mm_phi12, s1: mm_s1, s2: mm_s2})
+// Three traits correlating phi12, phi and phi form a valid correlation matrix only if
+// 2 phi^2 <= 1 + phi12; past that, no population could have them. Cap phi there.
+mm_phiMax = Math.floor((Math.sqrt((1 + mm_phi12) / 2) + 1e-12) * 20) / 20
+mm_phiUsed = Math.min(mm_phi, mm_phiMax)
+mm = mtmm({rel: mm_rel, phi: mm_phiUsed, phi12: mm_phi12, s1: mm_s1, s2: mm_s2})
 mm_lab = ["T1 self", "T2 self", "T3 self", "T1 coll", "T2 coll", "T3 coll"]
 mm_cells = mm.R.flatMap((row, i) => row.map((v, j) => ({i: mm_lab[i], j: mm_lab[j], v, validity: Math.abs(i - j) === 3}))).filter(d => d.i !== d.j)
 Plot.plot({
@@ -107,7 +111,7 @@ Plot.plot({
 
 ```{ojs}
 //| echo: false
-md`${mm.checks.map(c => `**Trait ${c.trait}:** validity ${c.validity.toFixed(2)}; largest different-trait, different-method value ${c.maxHTHM.toFixed(2)}; largest different-trait, same-method value ${c.maxHTMM.toFixed(2)}. ${c.beatsHTMM ? "It passes" : "It **fails**"} the same-method comparison.`).join("\n\n")}`
+md`${mm_phiUsed < mm_phi ? `*No three traits can correlate ${mm_phi12.toFixed(2)}, ${mm_phi.toFixed(2)} and ${mm_phi.toFixed(2)}: with traits 1 and 2 at ${mm_phi12.toFixed(2)}, the other pairs can go no higher than ${mm_phiMax.toFixed(2)}, which is used here.*\n\n` : ""}${mm.checks.map(c => `**Trait ${c.trait}:** validity ${c.validity.toFixed(2)}; largest different-trait, different-method value ${c.maxHTHM.toFixed(2)}; largest different-trait, same-method value ${c.maxHTMM.toFixed(2)}. ${c.beatsHTMM ? "It passes" : "It **fails**"} the same-method comparison.`).join("\n\n")}`
 ```
 
 At the starting values every validity value (0.56) beats both comparisons. Raise the correlation of traits 1 and 2 to 0.6: their same-method correlation reaches 0.58 and the comparison fails for both, although nothing is wrong with either measure. Set that correlation to 0.3 and the colleague's method share to 0.5: the validity values fall to 0.47 and the colleague's ratings of traits 1 and 2 correlate 0.52, another failure. Close traits and a strong method both produce it, and the matrix alone doesn't say which.
@@ -256,7 +260,14 @@ htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${rc_p1}${rc_p2
 md`Sensitivity **${rc.sens.toFixed(2)}**, specificity **${rc.spec.toFixed(2)}**, AUC **${rc.auc.toFixed(2)}**. The screener flags ${(100 * rc.flagged).toFixed(1)}% of the population, and of those flagged, **${(100 * rc.ppv).toFixed(0)}%** are cases (the PPV). Of those cleared, ${(100 * rc.npv).toFixed(1)}% are non-cases.`
 ```
 
-At the starting values (AUC 0.92), 43% of flagged respondents are cases; move the base rate to 0.03 and it falls to 17%, with sensitivity and specificity unchanged. Moving the cut slides the point along the curve, trading one error for the other. Youden's $J$, sensitivity + specificity − 1 ([Youden, 1950](https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3)), weighs the two errors equally; problem 1 asks what happens when they aren't.
+At the starting values (AUC 0.92), 43% of flagged respondents are cases; move the base rate to 0.03 and it falls to 17%, with sensitivity and specificity unchanged. In counts per 1,000 people screened:
+
+| Base rate | Cases flagged | Non-cases flagged | Share of flagged who are cases |
+|---|---:|---:|---:|
+| 10% | 79 | 104 | 43% |
+| 3% | 24 | 112 | 17% |
+
+A follow-up program has to see everyone flagged: 183 people at 10%, 136 at 3%, most of them non-cases. Moving the cut slides the point along the curve, trading one error for the other. Youden's $J$, sensitivity + specificity − 1 ([Youden, 1950](https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3)), weighs the two error *rates* equally, which isn't the same as weighing each misclassified person equally unless the base rate is one half; problem 1 asks what happens when they aren't.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [What does a score mean?](score-meaning.qmd): there the PHQ-9's cut of 10 was a decision, chosen from a range of cuts that did about equally well against diagnostic interviews. Accuracy against a criterion narrows the range; where to cut within it depends on what each kind of error costs.
@@ -293,6 +304,8 @@ Everything above comes from item responses and a few covariates, which is what a
 :::
 
 Shepard's point about this list is that several studies backing the first three assumptions can't make up for missing evidence on the fifth and sixth (p. 432). For placement in particular she puts the effects of the placement at the centre: students on each side of the cut should end up better off than they would have been without the test (p. 441). Her own cases (the SAT, the General Aptitude Test Battery, and placement in special education and two-year kindergartens; pp. 432–443) follow the same pattern. Response data are strongest on assumptions 3 and 4, the ones that can't compensate for the rest. The others need course records, studies of instruction and outcomes across the cut, gathered for that use in that setting.
+
+Suppose the department can fund one study: a review of what calculus actually demands (assumption 1), an estimate of how reproducible scores are near the cut (3), or a comparison of how similar students fare when placed on either side of it (7). The test already has an alpha of 0.95. Which would you fund? Is there a case in which another reliability study is still the right call? (There can be: alpha says nothing about precision *at the cut*, where the decisions are made.)
 
 ## Simulate
 
@@ -412,7 +425,7 @@ predict({
 #| code-fold: show
 ```
 
-Confidence correlates 0.07 with course grade and 0.08 with GPA; SAT, 0.49 and 0.45. Adding confidence to SAT leaves $R^2$ at 0.24 ($p$ = 0.77): no incremental validity for grades. Is that evidence against the scale? Against using it to predict grades, yes. But it was built to measure motivation to write ([MacArthur et al., 2016](https://doi.org/10.1177/0731948715583115)), and better grades for confident writers was never part of its argument.
+Confidence correlates 0.07 with course grade and 0.08 with GPA; SAT, 0.49 and 0.45. Adding confidence to SAT leaves $R^2$ at 0.24 ($p$ = 0.77): no detectable incremental validity for grades in this sample, which isn't the same as showing the increment is zero. Is that evidence against the scale? Against using it to predict grades, yes. But it was built to measure motivation to write ([MacArthur et al., 2016](https://doi.org/10.1177/0731948715583115)), and better grades for confident writers was never part of its argument.
 
 ### Restricting the range
 
