@@ -248,7 +248,13 @@ with_time <- fit_rt_mixture(M, mean_logt, use_time = TRUE)
 d0 <- resp_only$p_disengaged > 0.5; d1 <- with_time$p_disengaged > 0.5
 round(rbind(responses_only = c(pi = resp_only$pi, g = resp_only$g, n_disengaged = sum(d0)),
             with_times = c(pi = with_time$pi, g = with_time$g, n_disengaged = sum(d1))), 3)
-table(score_zero = score == 0, disengaged_with_times = d1)
+# How the two rules (d0: responses only; d1: with times) relate to a zero score,
+# and to each other. Missing items are skipped in the score, so check how many
+# items each zero scorer answered.
+table(zero = score == 0, response_only = d0, useNA = "ifany")
+table(response_only = d0, with_time = d1, useNA = "ifany")
+table(zero = score == 0, with_time = d1, useNA = "ifany")
+table(observed_items = rowSums(!is.na(M)), zero = score == 0, useNA = "ifany")
 # Median seconds per item in each class (with times):
 round(tapply(exp(mean_logt), ifelse(d1, "disengaged", "engaged"), median))
 # Outside evidence: self-reported lack of understanding, and attention checks passed.
