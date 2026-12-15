@@ -70,7 +70,14 @@ wrong <- orev$chosencategory[orev$resp == 0]
 wrong <- factor(wrong, levels = c("dist1", "dist2", "dist3"),
                 labels = c("semantic", "phonological", "unrelated"))
 round(prop.table(table(wrong)), 2)
-chisq.test(table(wrong))$p.value < 0.001
+# Is the pattern spread over words, or driven by a few? Count each word once.
+err <- orev[orev$resp == 0, ]
+by_word <- data.frame(errors = tapply(err$chosencategory, err$targetword, length),
+                      semantic = tapply(err$chosencategory == "dist1", err$targetword, sum))
+by_word$share <- by_word$semantic / by_word$errors
+round(c(per_error = sum(by_word$semantic) / sum(by_word$errors), per_word = mean(by_word$share)), 2)
+head(by_word[order(-by_word$errors), ], 8)          # the words with the most errors
+with(by_word[by_word$errors >= 5, ], c(words = length(share), semantic_above_a_third = sum(share > 1/3)))
 
 ## ---- stroop-fetch
 stroop <- read.csv(paste0("https://redivis.com/api/v1/tables/datapages.item_response_warehouse_5:v5_0.",

@@ -142,7 +142,18 @@ viewof va_pick = Inputs.form(Object.fromEntries(va_links.map(l => [l, Inputs.sel
 md`Your choices back **${va_links.filter(l => va_ok[l].includes(va_pick[l])).length} of 4** links. For this use, the link most in doubt is ${va_uses[va_use].weakest}`
 ```
 
-The scoring and generalization claims read much the same across uses; the extrapolation and decision claims are where the two SAT uses part company. The mapping is a guide, not a rule: content evidence also backs extrapolation when the claim is that the items represent a domain, as with the blueprints in [Constructs and construct maps](constructs.qmd).
+The two SAT uses part company even at generalization. For an admission decision, the question is whether one student's score would be much the same on another form. For ranking schools, it is whether a school's place would hold with next year's students, a different participation rate or a smaller class. And what counts as "the same again" depends on the use. Four children take a screener twice:
+
+| Child | First score | Second score | Flagged (6 or more)? |
+|---|---:|---:|---|
+| A | 3 | 5 | Neither time |
+| B | 4 | 6 | Second time only |
+| C | 5 | 7 | Second time only |
+| D | 6 | 8 | Both times |
+
+The retest correlation is 1: the order is perfectly kept. Yet half the children change classification. Does the use need a stable ranking, the same scores, or the same decision?
+
+The extrapolation and decision claims are where the two SAT uses part company most. The mapping is a guide, not a rule: content evidence also backs extrapolation when the claim is that the items represent a domain, as with the blueprints in [Constructs and construct maps](constructs.qmd).
 
 Three questions are worth asking of any validity claim. What is the proposed interpretation and use? What evidence supports it? Is that evidence enough for this use?
 
@@ -151,7 +162,7 @@ Three questions are worth asking of any validity claim. What is the proposed int
 quiz({
   q: "A reading screener's technical report gives a test–retest correlation of 0.90 and nothing else. The proposed use is to flag K–2 children at risk of later reading difficulty. Which link does the evidence back?",
   options: [
-    {text: "Generalization", correct: true, why: "A retest correlation says a child would get about the same score again. It says nothing about what the score predicts or what happens to flagged children."},
+    {text: "Generalization", correct: true, why: "A retest correlation says children keep their order from one testing to the next. That isn't quite the same as getting the same score, or the same decision (see below). It says nothing about what the score predicts or what happens to flagged children."},
     {text: "Extrapolation", correct: false, why: "Extrapolation needs a relation to something outside the test, here later reading. A test can be very stable and still track something other than risk."},
     {text: "Decision", correct: false, why: "The decision link is about what flagging does: whether flagged children get help that works, and how many are missed. A correlation between two administrations can't speak to that."}
   ]
@@ -232,7 +243,7 @@ Take a score and a group label (case or non-case). Pick a cut: everyone at or ab
 
 The **AUC** is the area under that curve. It has a direct reading: for a randomly chosen case with score $S_1$ and a randomly chosen non-case with score $S_0$,
 $$\text{AUC} = \Pr(S_1 > S_0) + \tfrac{1}{2}\Pr(S_1 = S_0)$$
-([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747)). An AUC of 0.5 is chance (a diagonal ROC curve), and 1 is perfect separation: every case scores above every non-case.
+([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747)). An AUC of 0.5 means a case outscores a non-case only half the time, no better than a coin (a diagonal ROC curve gives 0.5, but so can a curve that crosses the diagonal). An AUC of 1 is perfect separation: every case scores above every non-case.
 
 What it doesn't tell you: which cut to use, since it averages over all of them, or how many flagged respondents are cases, which depends on the base rate (problem 1).
 :::
@@ -347,7 +358,15 @@ The inattentive count gives an AUC of 0.99 (the hyperactive count, 0.93). No chi
 
 Six or more symptoms in either domain matches the ADHD indicator for all 355 children: 209 of 209 without, 146 of 146 with. The children with ADHD split into 61 who meet the rule on inattention only, 15 on hyperactivity only (the 15 above) and 70 on both, the presentations Silk et al. report. This is the DSM-IV symptom rule, applied to the same parent reports. The diagnosis also requires impairment, and Silk et al. left out three children who met the symptom count without it; within these tables, count and diagnosis coincide by design.
 
-What is the AUC of 0.99 evidence for? Not extrapolation. This is the widget at *w* = 1: the criterion is a rule applied to the items, so the separation had to be near perfect whatever the symptoms mean. It backs the scoring and decision links in a narrow sense: the interview's rule was applied as written, and the item codes reproduce it. The sample design adds a second reason for clean separation: children were chosen because parents and teachers both rated them high, or both low, so few from the middle are in the study. An extrapolation claim, that the count tracks inattention that impairs a child's life, needs a criterion the parent's symptom reports don't define: a clinician's judgement made without the interview, or how the children are doing years later. [Silk et al. (2019)](https://doi.org/10.1371/journal.pone.0211053) related their symptom networks to clinical and cognitive outcomes, which aren't in the IRW tables.
+What is the AUC of 0.99 evidence for? Three claims are worth keeping apart:
+
+| Claim | What these data supply |
+|---|---|
+| The item codes reproduce the recorded diagnosis in this sample. | Direct evidence: the two-domain rule matches all 355 records. This backs scoring. |
+| The inattention count identifies impairing inattention, judged independently, in a new population. | Little: the count and the diagnosis share the same parent reports. |
+| Acting on the count improves outcomes at acceptable cost. | Nothing: the table compares no actions and records no consequences. |
+
+The result is close to the widget at *w* = 1, though not the same. There the label was a cut on the very count being scored. Here one domain's count is compared with a diagnosis that either domain can trigger, so the overlap explains much of the 0.99 without guaranteeing it. Imagine many more children qualifying through hyperactivity alone: would we still expect 0.99? The sample design adds a second reason for clean separation: children were chosen because parents and teachers both rated them high, or both low, so few from the middle are in the study. An extrapolation claim, that the count tracks inattention that impairs a child's life, needs a criterion the parent's symptom reports don't define, one *independently ascertained*, though it should still correlate with the count if the claim is true: a clinician's judgement made without the interview, or how the children are doing years later. [Silk et al. (2019)](https://doi.org/10.1371/journal.pone.0211053) related their symptom networks to clinical and cognitive outcomes, which aren't in the IRW tables.
 
 ## Problems
 

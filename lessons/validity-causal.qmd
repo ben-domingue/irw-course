@@ -224,7 +224,7 @@ Plot.plot({
 md`Group effect at session 1: **${ws.mean.toFixed(3)} s**, t = **${ws.t.toFixed(1)}**, positive for ${(100 * ws.pos).toFixed(0)}% of respondents. Retest correlation of the effect: **${ws.r.toFixed(2)}** (the model's reliability: ${ws.rel.toFixed(2)}).`
 ```
 
-Set the person SD to 0. The group effect stays clear (t near 7 with 25 trials) while the retest correlation hovers around zero: the manipulation slows everyone, and there is nothing to rank. At 0.1 s the retest correlation is low with 25 trials and passes 0.6 with 240, the number Hedge et al. gave per condition. A clear group effect shows that the cause operates within people, not that there is a between-person attribute.
+Set the person SD to 0. The group effect stays clear (t near 7 with 25 trials) while the retest correlation hovers around zero: the manipulation slows everyone, and there is nothing to rank. At 0.1 s the retest correlation is low with 25 trials and passes 0.6 with 240, the number Hedge et al. gave per condition. A clear group effect shows that the cause operates on average within people, not that there is a between-person attribute.
 
 ```{ojs}
 //| echo: false
@@ -278,7 +278,15 @@ oREV is a receptive vocabulary task for German-speaking children aged 3 to 8 ([B
 #| code-fold: show
 ```
 
-The theory is simple: a child picks the target once they know the word, and children learn words at about the ages adults rate. Before any response is seen, it predicts that later-acquired words will be harder.
+The theory is simple. Before any response is seen, here is what it commits to:
+
+| The theory says | So it predicts |
+|---|---|
+| Children learn words at about the ages adults rate | Later-acquired words are harder |
+| Vocabulary grows over these ages | Older children get more words right |
+| A child who knows the word picks it; one who doesn't picks among the other three pictures at random | Among wrong answers, each distractor gets about a third |
+
+Each row is a way for the theory to be wrong. We check them in order.
 
 ```{r orev-words}
 #| echo: true
@@ -292,7 +300,7 @@ The theory is simple: a child picks the target once they know the word, and chil
 #| fig-height: 4.5
 ```
 
-Age of acquisition correlates 0.88 with difficulty over the 47 words that some child missed (the rank correlation with proportion correct, over all 52, is −0.86). Against the baseline of [Constructs and construct maps](constructs.qmd), where a map written from item text ordered nine number-series items at −0.76, this theory orders the words rather well. Both orders also put later-acquired words later in the task, so fatigue could mimic the pattern; the check below rules that out.
+Age of acquisition correlates 0.88 with difficulty over the 47 words that some child missed (the rank correlation with proportion correct, over all 52, is −0.86). Against the baseline of [Constructs and construct maps](constructs.qmd), where a map written from item text ordered nine number-series items at −0.76, this theory orders the words rather well. Both orders also put later-acquired words later in the task, so fatigue could mimic the pattern; the check below weakens that explanation.
 
 ::: {.callout-note collapse="true"}
 ## Could position be doing the ordering?
@@ -303,7 +311,7 @@ Position and age of acquisition correlate 0.83, by design. But each word sits at
 #| echo: true
 ```
 
-It isn't: the difference in position between the orders and the difference in proportion correct correlate −0.05, and the correlation between age of acquisition and difficulty is 0.87 and 0.88 within each order.
+Not detectably: the difference in position between the orders and the difference in proportion correct correlate −0.05, and the correlation between age of acquisition and difficulty is 0.87 and 0.88 within each order. That weakens a simple position story without ruling it out. Both orders still put later-acquired words later, and the check can only use the position changes the two orders happen to contain.
 :::
 
 The theory's other prediction, that older children know more words, holds too:
@@ -320,7 +328,7 @@ Age correlates 0.63 with the number of words a child got right. And the wrong an
 #| code-fold: show
 ```
 
-They don't: 47% go to the semantic distractor, 31% to the phonological one and 22% to the unrelated one. Children who miss a word often know something about it. This part of the theory is broken by the data, which is what a theory of response behaviour is for; the repair is partial knowledge, and a model for which option a respondent picks ([Nominal response and multiple-choice models](nominal.qmd)) can write it down.
+They don't: 47% go to the semantic distractor, 31% to the phonological one and 22% to the unrelated one. Is that a few words with one very tempting picture, or most words? The last lines count each word once instead of each wrong answer. The semantic share falls only a little, to 0.42, still above a third, and 20 of the 28 words with at least five errors have it above a third. But words differ widely: 90% of the wrong answers to *jaguar* go to its semantic distractor, 11% for *kayak*. (We report shares, not a test: a child answers many words and a word is answered by many children, so the wrong answers aren't independent draws.) One reading is that children who miss a word often know something about it. Another is that some pictures simply draw the eye; varying which picture plays which role would separate the two. This part of the theory is broken by the data, which is what a theory of response behaviour is for; the repair is partial knowledge, and a model for which option a respondent picks ([Nominal response and multiple-choice models](nominal.qmd)) can write it down.
 
 ### A Stroop task given twice
 
@@ -353,7 +361,7 @@ predict({
   q: "For the 234 respondents with both sessions, what is the correlation between their Stroop effect at session 1 and at session 2, about two weeks later?",
   choices: ["About 0.15", "About 0.45", "About 0.75"],
   answer: "About 0.15",
-  reveal: "It is 0.17. Congruent response time alone retests at 0.73 over the same two weeks, and the task score at 0.81. Respondents differ stably in speed, and barely in how much conflict slows them."
+  reveal: "It is 0.17. Congruent response time alone retests at 0.73 over the same two weeks, and the task score at 0.81. Respondents differ stably in speed; their measured slowing barely keeps its order across sessions."
 })
 ```
 
@@ -362,7 +370,7 @@ predict({
 #| code-fold: show
 ```
 
-The effect's retest correlation is 0.17, against 0.73 for congruent and 0.64 for conflicting response time. Each effect rests on a median of 25 correct trials per condition and session, and the widget shows what more trials would buy. Still, the pattern is the one Borsboom et al.'s distinction points to: conflict slows people, clearly enough to detect in 244 of them; people differ stably in speed; they differ little, over two weeks, in how much conflict slows them. [Trials as items](trials.qmd) takes the reliability paradox further.
+The effect's retest correlation is 0.17, against 0.73 for congruent and 0.64 for conflicting response time. Each effect rests on a median of 25 correct trials per condition and session, and the widget shows what more trials would buy. What does 0.17 say? A retest correlation is a ratio: stable differences between people over everything that varies. It can be low because people differ little in their slowing, because each person's slowing is estimated noisily from about 25 trials, or because it changes from one session to the next. These data can't separate the three. What they do show: on average, conflict slows people clearly enough to detect in 244 of them (an average doesn't say every individual is slowed); people differ stably in speed; and at this many trials, the observed effect scores do a poor job of reproducing people's relative positions two weeks later. The widget gives a conditional answer to how much more trials would help: with a true person SD of 0.10 s and trial SD of 0.8 s, about 0.16 with 25 trials per condition and 0.65 with 240, *if* each person's true effect stays put. For the causal view, that last condition matters. A momentary state could cause today's responses even if people change rank next week; poor retest correlation threatens a stable-trait reading, not the claim that conflict causes slowing. [Trials as items](trials.qmd) takes the reliability paradox further.
 
 Where does that leave a practitioner? On this view, reading a score as a measure of an attribute rests on two assumptions that data can check. First, that a theory of how people answer the items holds, tested by a prediction the data could have broken: which items should be harder, or an item that lower scorers should get right more often. Second, that people differ stably on the attribute, not only that a manipulation moves the group mean. In this lesson's data, oREV's theory survived its main prediction (and showed where it needs repair); the Stroop effect is clear at the group level but barely ranks people, which puts the second assumption in doubt for it.
 
