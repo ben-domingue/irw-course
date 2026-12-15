@@ -3008,7 +3008,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Respondents at or below chance (9 of 36) in the full sample: which words did they</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># choose? If they picked at random, each of the four would draw a quarter.</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># choose? Shares of the low group, medians over the 36 items.</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>low <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(x01) <span class="sc">&lt;=</span> <span class="dv">9</span></span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>share <span class="ot">&lt;-</span> <span class="cf">function</span>(rows) {</span>
 <span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">seq_along</span>(words), <span class="cf">function</span>(j) {</span>
@@ -3024,36 +3024,69 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">apply</span>(<span class="fu">share</span>(low), <span class="dv">2</span>, median), <span class="dv">2</span>)            <span class="co"># medians over the 36 items</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">apply</span>(<span class="fu">share</span>(low), <span class="dv">2</span>, median), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>              key    top_distractor bottom_distractor 
-             0.20              0.33              0.18 </code></pre>
+            0.196             0.333             0.179 </code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same for everyone's wrong answers: the most popular distractor's share of them.</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>wrong_top <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_along</span>(words), <span class="cf">function</span>(j) {</span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  w <span class="ot">&lt;-</span> opt[x01[, j] <span class="sc">==</span> <span class="dv">0</span>, j]</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(<span class="fu">tabulate</span>(w, <span class="dv">4</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]) <span class="sc">/</span> <span class="fu">length</span>(w)</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">quantile</span>(wrong_top, <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25% each is the wrong yardstick. Selecting on a low score lowers the key's share:</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># a pure guesser's number correct is Binomial(36, 0.25), and given 9 or fewer its</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="co"># expected share correct is</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">9</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sum</span>(k <span class="sc">*</span> <span class="fu">dbinom</span>(k, <span class="dv">36</span>, <span class="fl">0.25</span>)) <span class="sc">/</span> <span class="fu">pbinom</span>(<span class="dv">9</span>, <span class="dv">36</span>, <span class="fl">0.25</span>) <span class="sc">/</span> <span class="dv">36</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.202</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># And ranking three equally attractive distractors within an item spreads them apart.</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># A null for the distractors: keep who got which item wrong, and let each wrong</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="co"># answer pick one of the three distractors at random.</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>wrong_item <span class="ot">&lt;-</span> <span class="fu">which</span>(x01[low, ] <span class="sc">==</span> <span class="dv">0</span>, <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)[, <span class="st">"col"</span>]</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">252</span>)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>null <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, {</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  pick <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="dv">3</span>, <span class="fu">length</span>(wrong_item), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  tab <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="fu">factor</span>(wrong_item, <span class="fu">seq_along</span>(words)), <span class="fu">factor</span>(pick, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>)) <span class="sc">/</span> <span class="fu">sum</span>(low)</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">top_distractor =</span> <span class="fu">median</span>(<span class="fu">apply</span>(tab, <span class="dv">1</span>, max)),</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">bottom_distractor =</span> <span class="fu">median</span>(<span class="fu">apply</span>(tab, <span class="dv">1</span>, min)))</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">apply</span>(null, <span class="dv">1</span>, quantile, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span>)), <span class="dv">3</span>)  <span class="co"># median and central 95%</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      top_distractor bottom_distractor
+2.5%           0.298             0.202
+50%            0.310             0.214
+97.5%          0.321             0.232</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same for everyone's wrong answers: the most popular distractor's share of them.</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>wrong_top <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_along</span>(words), <span class="cf">function</span>(j) {</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  w <span class="ot">&lt;-</span> opt[x01[, j] <span class="sc">==</span> <span class="dv">0</span>, j]</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(<span class="fu">tabulate</span>(w, <span class="dv">4</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]) <span class="sc">/</span> <span class="fu">length</span>(w)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">quantile</span>(wrong_top, <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  0%  50% 100% 
 0.37 0.54 0.71 </code></pre>
 </div>
 </div>
-<p>Not quite. For the 84 respondents at or below chance, the median item’s key draws 20% of them, its most popular distractor 33% and its least popular 18%, where random choice would give 25% each. Among all wrong answers, the most popular distractor takes a median of 54% (37% to 71% across items), against a third if wrong answers were random. The low lower asymptotes of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a> don’t mean that nobody guesses. They mean that almost nobody sits near chance, and that those who miss an item seldom miss it at random.</p>
+<p>Partly. For the 84 respondents at or below chance, the median item’s key draws 19.6% of them, its most popular distractor 33.3% and its least popular 17.9%. The yardstick isn’t 25% each. Choosing respondents for a low score lowers the key’s share: pure guessers with 9 or fewer right would get 20.2% right on average, so the key’s share is about what guessing predicts. Ranking distractors within each item also spreads them apart, even when all three are equally attractive. Keeping each respondent’s right and wrong answers and letting every wrong answer pick a distractor at random gives a median of 31.0% for the most popular (29.8% to 32.1% in 95% of runs) and 21.4% for the least popular (20.2% to 23.2%). The least popular distractor draws clearly fewer of these respondents than equal attraction would give, and the most popular a little more. These are descriptive ranges under a simple null, not an estimate of how many respondents guessed.</p>
+<p>Among all wrong answers, in the full sample, the most popular distractor takes a median of 54% (37% to 71% across items), against a third if wrong answers were random. The low lower asymptotes of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a> don’t mean that nobody guesses. They mean that almost nobody sits near chance, and that those who miss an item seldom spread their wrong answers evenly.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The nested logit model (Suh &amp; Bolt, 2010): a 2PL for the key and, among wrong</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># answers, a nominal model for which distractor. mirt needs the key (here, 4).</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>fit_nrm <span class="ot">&lt;-</span> <span class="fu">mirt</span>(rmet_opt, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PLNRM"</span>, <span class="at">key =</span> <span class="fu">rep</span>(<span class="dv">4</span>, <span class="fu">ncol</span>(rmet_opt)), <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">nominal =</span> fit_nom, <span class="at">nested_logit =</span> fit_nrm),</span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>       <span class="cf">function</span>(f) <span class="fu">round</span>(<span class="fu">c</span>(<span class="at">parameters =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"nest"</span>), <span class="at">AIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"AIC"</span>),</span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>                           <span class="at">BIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"BIC"</span>))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The nested logit model (Suh &amp; Bolt, 2010): a 2PL for the key and, among wrong</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="co"># answers, a nominal model for which distractor. mirt needs the key (here, 4).</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>fit_nrm <span class="ot">&lt;-</span> <span class="fu">mirt</span>(rmet_opt, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PLNRM"</span>, <span class="at">key =</span> <span class="fu">rep</span>(<span class="dv">4</span>, <span class="fu">ncol</span>(rmet_opt)), <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">nominal =</span> fit_nom, <span class="at">nested_logit =</span> fit_nrm),</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>       <span class="cf">function</span>(f) <span class="fu">round</span>(<span class="fu">c</span>(<span class="at">parameters =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"nest"</span>), <span class="at">AIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"AIC"</span>),</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>                           <span class="at">BIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"BIC"</span>))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>           nominal nested_logit
@@ -3063,17 +3096,17 @@ BIC         244207       244244</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Its keyed curve is a 2PL: how far is it from the 2PL fitted to the 0/1 scores?</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>key_gap <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_along</span>(words), <span class="cf">function</span>(j)</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fit_nrm, j), g)[, <span class="dv">4</span>] <span class="sc">-</span> <span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fit_2pl, j), g)[, <span class="dv">2</span>])))</span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">max</span>(key_gap), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Its keyed curve is a 2PL: how far is it from the 2PL fitted to the 0/1 scores?</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>key_gap <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_along</span>(words), <span class="cf">function</span>(j)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fit_nrm, j), g)[, <span class="dv">4</span>] <span class="sc">-</span> <span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fit_2pl, j), g)[, <span class="dv">2</span>])))</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">max</span>(key_gap), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.014</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">theta =</span> at[, <span class="dv">1</span>], <span class="at">nested_logit =</span> <span class="fu">testinfo</span>(fit_nrm, at)), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">theta =</span> at[, <span class="dv">1</span>], <span class="at">nested_logit =</span> <span class="fu">testinfo</span>(fit_nrm, at)), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3122,12 +3155,12 @@ BIC         244207       244244</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># resp is 1 for the keyed option; text is the option marked (A-D). A few responses</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># are "_" or "X" (no single option recorded), scored 0 in resp.</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>borges_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v60_0.borges_brazil_residency_2024_pbt/rows?format=csv"</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>bz <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(borges_url)</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>blank <span class="ot">&lt;-</span> <span class="sc">!</span>bz<span class="sc">$</span>text <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>)</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">blank_responses =</span> <span class="fu">sum</span>(blank), <span class="at">candidates_with_a_blank =</span> <span class="fu">length</span>(<span class="fu">unique</span>(bz<span class="sc">$</span>id[blank])))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># resp is 1 for the keyed option; text is the option marked (A-D). A few responses</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co"># are "_" or "X" (no single option recorded), scored 0 in resp.</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>borges_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v60_0.borges_brazil_residency_2024_pbt/rows?format=csv"</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>bz <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(borges_url)</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>blank <span class="ot">&lt;-</span> <span class="sc">!</span>bz<span class="sc">$</span>text <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>)</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">blank_responses =</span> <span class="fu">sum</span>(blank), <span class="at">candidates_with_a_blank =</span> <span class="fu">length</span>(<span class="fu">unique</span>(bz<span class="sc">$</span>id[blank])))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>        blank_responses candidates_with_a_blank 
@@ -3135,20 +3168,20 @@ BIC         244207       244244</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>bz <span class="ot">&lt;-</span> bz[<span class="sc">!</span>bz<span class="sc">$</span>id <span class="sc">%in%</span> <span class="fu">unique</span>(bz<span class="sc">$</span>id[blank]), ]        <span class="co"># keep complete candidates</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>bkey <span class="ot">&lt;-</span> <span class="fu">tapply</span>(bz<span class="sc">$</span>text[bz<span class="sc">$</span>resp <span class="sc">==</span> <span class="dv">1</span>], bz<span class="sc">$</span>item[bz<span class="sc">$</span>resp <span class="sc">==</span> <span class="dv">1</span>], unique)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>bitems <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(bz<span class="sc">$</span>item))</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>bids <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(bz<span class="sc">$</span>id))</span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>blev <span class="ot">&lt;-</span> <span class="fu">lapply</span>(bitems, <span class="cf">function</span>(i) <span class="fu">c</span>(<span class="fu">setdiff</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], bkey[[<span class="fu">as.character</span>(i)]]), bkey[[<span class="fu">as.character</span>(i)]]))</span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>bopt <span class="ot">&lt;-</span> b01 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="fu">length</span>(bids), <span class="fu">length</span>(bitems), <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>, <span class="fu">paste0</span>(<span class="st">"Q"</span>, bitems)))</span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_along</span>(bitems)) {</span>
-<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> bz[bz<span class="sc">$</span>item <span class="sc">==</span> bitems[j], ]</span>
-<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">match</span>(d<span class="sc">$</span>id, bids)</span>
-<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>  bopt[r, j] <span class="ot">&lt;-</span> <span class="fu">match</span>(d<span class="sc">$</span>text, blev[[j]])</span>
-<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>  b01[r, j] <span class="ot">&lt;-</span> d<span class="sc">$</span>resp</span>
-<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>bopt <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(bopt); b01 <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(b01)</span>
-<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">candidates =</span> <span class="fu">nrow</span>(b01), <span class="at">items =</span> <span class="fu">ncol</span>(b01))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>bz <span class="ot">&lt;-</span> bz[<span class="sc">!</span>bz<span class="sc">$</span>id <span class="sc">%in%</span> <span class="fu">unique</span>(bz<span class="sc">$</span>id[blank]), ]        <span class="co"># keep complete candidates</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>bkey <span class="ot">&lt;-</span> <span class="fu">tapply</span>(bz<span class="sc">$</span>text[bz<span class="sc">$</span>resp <span class="sc">==</span> <span class="dv">1</span>], bz<span class="sc">$</span>item[bz<span class="sc">$</span>resp <span class="sc">==</span> <span class="dv">1</span>], unique)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>bitems <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(bz<span class="sc">$</span>item))</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>bids <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(bz<span class="sc">$</span>id))</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>blev <span class="ot">&lt;-</span> <span class="fu">lapply</span>(bitems, <span class="cf">function</span>(i) <span class="fu">c</span>(<span class="fu">setdiff</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], bkey[[<span class="fu">as.character</span>(i)]]), bkey[[<span class="fu">as.character</span>(i)]]))</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>bopt <span class="ot">&lt;-</span> b01 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="fu">length</span>(bids), <span class="fu">length</span>(bitems), <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>, <span class="fu">paste0</span>(<span class="st">"Q"</span>, bitems)))</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_along</span>(bitems)) {</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> bz[bz<span class="sc">$</span>item <span class="sc">==</span> bitems[j], ]</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">match</span>(d<span class="sc">$</span>id, bids)</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>  bopt[r, j] <span class="ot">&lt;-</span> <span class="fu">match</span>(d<span class="sc">$</span>text, blev[[j]])</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>  b01[r, j] <span class="ot">&lt;-</span> d<span class="sc">$</span>resp</span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>bopt <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(bopt); b01 <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(b01)</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">candidates =</span> <span class="fu">nrow</span>(b01), <span class="at">items =</span> <span class="fu">ncol</span>(b01))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>candidates      items 
@@ -3156,10 +3189,10 @@ BIC         244207       244244</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Item-rest correlations: each item against the sum of the other 99.</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>tot <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(b01)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>ir <span class="ot">&lt;-</span> <span class="fu">sapply</span>(b01, <span class="cf">function</span>(x) <span class="fu">cor</span>(x, tot <span class="sc">-</span> x))</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">below_0.1 =</span> <span class="fu">sum</span>(ir <span class="sc">&lt;</span> <span class="fl">0.1</span>), <span class="at">below_0 =</span> <span class="fu">sum</span>(ir <span class="sc">&lt;</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Item-rest correlations: each item against the sum of the other 99.</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>tot <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(b01)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>ir <span class="ot">&lt;-</span> <span class="fu">sapply</span>(b01, <span class="cf">function</span>(x) <span class="fu">cor</span>(x, tot <span class="sc">-</span> x))</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">below_0.1 =</span> <span class="fu">sum</span>(ir <span class="sc">&lt;</span> <span class="fl">0.1</span>), <span class="at">below_0 =</span> <span class="fu">sum</span>(ir <span class="sc">&lt;</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>below_0.1   below_0 
@@ -3167,7 +3200,7 @@ BIC         244207       244244</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sort</span>(ir)[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sort</span>(ir)[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Q21    Q32    Q78    Q95 
@@ -3178,17 +3211,17 @@ BIC         244207       244244</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>fitb_2pl <span class="ot">&lt;-</span> <span class="fu">mirt</span>(b01, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>fitb_nom <span class="ot">&lt;-</span> <span class="fu">mirt</span>(bopt, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"nominal"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>, <span class="at">technical =</span> <span class="fu">list</span>(<span class="at">NCYCLES =</span> <span class="dv">2000</span>))</span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(<span class="fu">fscores</span>(fitb_nom)[, <span class="dv">1</span>], tot), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>fitb_2pl <span class="ot">&lt;-</span> <span class="fu">mirt</span>(b01, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>fitb_nom <span class="ot">&lt;-</span> <span class="fu">mirt</span>(bopt, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"nominal"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>, <span class="at">technical =</span> <span class="fu">list</span>(<span class="at">NCYCLES =</span> <span class="dv">2000</span>))</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(<span class="fu">fscores</span>(fitb_nom)[, <span class="dv">1</span>], tot), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.96</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">theta =</span> at[, <span class="dv">1</span>], <span class="at">nominal =</span> <span class="fu">testinfo</span>(fitb_nom, at),</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">two_pl =</span> <span class="fu">testinfo</span>(fitb_2pl, at)), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">theta =</span> at[, <span class="dv">1</span>], <span class="at">nominal =</span> <span class="fu">testinfo</span>(fitb_nom, at),</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">two_pl =</span> <span class="fu">testinfo</span>(fitb_2pl, at)), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3240,16 +3273,16 @@ BIC         244207       244244</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distractors that rise with theta: at least 0.2 more likely at theta = 3 than at -3.</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>bcurves <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq_along</span>(bitems), <span class="cf">function</span>(j) {</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  P <span class="ot">&lt;-</span> <span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fitb_nom, j), g)</span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">item =</span> bitems[j], <span class="at">option =</span> blev[[j]], <span class="at">key =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>),</span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">p_lo =</span> P[<span class="dv">1</span>, ], <span class="at">p_hi =</span> P[<span class="fu">nrow</span>(P), ])</span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>rising <span class="ot">&lt;-</span> bcurves[<span class="sc">!</span>bcurves<span class="sc">$</span>key <span class="sc">&amp;</span> bcurves<span class="sc">$</span>p_hi <span class="sc">&gt;</span> bcurves<span class="sc">$</span>p_lo <span class="sc">+</span> <span class="fl">0.2</span>, ]</span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>rising<span class="sc">$</span>item_rest <span class="ot">&lt;-</span> ir[<span class="fu">paste0</span>(<span class="st">"Q"</span>, rising<span class="sc">$</span>item)]</span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="fu">transform</span>(rising[, <span class="fu">c</span>(<span class="st">"item"</span>, <span class="st">"option"</span>, <span class="st">"p_lo"</span>, <span class="st">"p_hi"</span>, <span class="st">"item_rest"</span>)],</span>
-<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>          <span class="at">p_lo =</span> <span class="fu">round</span>(p_lo, <span class="dv">2</span>), <span class="at">p_hi =</span> <span class="fu">round</span>(p_hi, <span class="dv">2</span>), <span class="at">item_rest =</span> <span class="fu">round</span>(item_rest, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distractors that rise with theta: at least 0.2 more likely at theta = 3 than at -3.</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>bcurves <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq_along</span>(bitems), <span class="cf">function</span>(j) {</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  P <span class="ot">&lt;-</span> <span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fitb_nom, j), g)</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">item =</span> bitems[j], <span class="at">option =</span> blev[[j]], <span class="at">key =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">p_lo =</span> P[<span class="dv">1</span>, ], <span class="at">p_hi =</span> P[<span class="fu">nrow</span>(P), ])</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>rising <span class="ot">&lt;-</span> bcurves[<span class="sc">!</span>bcurves<span class="sc">$</span>key <span class="sc">&amp;</span> bcurves<span class="sc">$</span>p_hi <span class="sc">&gt;</span> bcurves<span class="sc">$</span>p_lo <span class="sc">+</span> <span class="fl">0.2</span>, ]</span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>rising<span class="sc">$</span>item_rest <span class="ot">&lt;-</span> ir[<span class="fu">paste0</span>(<span class="st">"Q"</span>, rising<span class="sc">$</span>item)]</span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a><span class="fu">transform</span>(rising[, <span class="fu">c</span>(<span class="st">"item"</span>, <span class="st">"option"</span>, <span class="st">"p_lo"</span>, <span class="st">"p_hi"</span>, <span class="st">"item_rest"</span>)],</span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>          <span class="at">p_lo =</span> <span class="fu">round</span>(p_lo, <span class="dv">2</span>), <span class="at">p_hi =</span> <span class="fu">round</span>(p_hi, <span class="dv">2</span>), <span class="at">item_rest =</span> <span class="fu">round</span>(item_rest, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3351,8 +3384,8 @@ BIC         244207       244244</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Item 21: who chose what, and the option curves (key A).</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(bz<span class="sc">$</span>text[bz<span class="sc">$</span>item <span class="sc">==</span> <span class="dv">21</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Item 21: who chose what, and the option curves (key A).</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(bz<span class="sc">$</span>text[bz<span class="sc">$</span>item <span class="sc">==</span> <span class="dv">21</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -3361,12 +3394,12 @@ BIC         244207       244244</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>j21 <span class="ot">&lt;-</span> <span class="fu">which</span>(bitems <span class="sc">==</span> <span class="dv">21</span>)</span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>P21 <span class="ot">&lt;-</span> <span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fitb_nom, j21), g)</span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(g, P21, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> cols, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"θ"</span>, <span class="at">ylab =</span> <span class="st">"P(option chosen)"</span>, <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"top"</span>, <span class="fu">paste</span>(blev[[j21]], <span class="fu">c</span>(<span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">"(key)"</span>)), <span class="at">col =</span> cols, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">horiz =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>j21 <span class="ot">&lt;-</span> <span class="fu">which</span>(bitems <span class="sc">==</span> <span class="dv">21</span>)</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>P21 <span class="ot">&lt;-</span> <span class="fu">probtrace</span>(<span class="fu">extract.item</span>(fitb_nom, j21), g)</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(g, P21, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> cols, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"θ"</span>, <span class="at">ylab =</span> <span class="st">"P(option chosen)"</span>, <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"top"</span>, <span class="fu">paste</span>(blev[[j21]], <span class="fu">c</span>(<span class="st">""</span>, <span class="st">""</span>, <span class="st">""</span>, <span class="st">"(key)"</span>)), <span class="at">col =</span> cols, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">horiz =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -3377,12 +3410,12 @@ BIC         244207       244244</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The nominal parameters behind the curves. mirt writes each option's slope as a1</span></span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="co"># times a scoring value ak, and its intercept as d; B is the reference (0, 0).</span></span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>cf <span class="ot">&lt;-</span> <span class="fu">coef</span>(fitb_nom, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[j21, ]</span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">slope =</span> cf[<span class="st">"a1"</span>] <span class="sc">*</span> cf[<span class="fu">paste0</span>(<span class="st">"ak"</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)], <span class="at">intercept =</span> cf[<span class="fu">paste0</span>(<span class="st">"d"</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)]), <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
-<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">colnames&lt;-</span><span class="st">`</span>(blev[[j21]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The nominal parameters behind the curves. mirt writes each option's slope as a1</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="co"># times a scoring value ak, and its intercept as d; B is the reference (0, 0).</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>cf <span class="ot">&lt;-</span> <span class="fu">coef</span>(fitb_nom, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[j21, ]</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">slope =</span> cf[<span class="st">"a1"</span>] <span class="sc">*</span> cf[<span class="fu">paste0</span>(<span class="st">"ak"</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)], <span class="at">intercept =</span> cf[<span class="fu">paste0</span>(<span class="st">"d"</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)]), <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">colnames&lt;-</span><span class="st">`</span>(blev[[j21]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>          B    C     D    A
@@ -3391,7 +3424,7 @@ intercept 0 1.33 -3.09 1.42</code></pre>
 </div>
 </div>
 <p>Ten distractors rise by at least 0.2 from <span class="math inline">\(\theta = -3\)</span> to 3, and the four items with negative item-rest correlations (21, 32, 78 and 95) are all among them. Item 21 is the widget’s item. Its key, A, was marked by 841 applicants and C by 798; C’s curve climbs from 0.03 to 0.73 while A’s peaks and falls. The 0/1 analysis shows a slightly negative item-rest correlation; the option curves say which answer the strongest applicants chose instead. Whether C is a defensible second answer, or the key needs checking, is a question for the exam’s authors, who know the item; the data can raise it but not settle it. These are four items out of 100.</p>
-<p>What do the option curves add, then? On the RMET they show that wrong answers are rarely random and add information where the 0/1 scores have least; on the residency exam they turn four items with low slopes into four questions about specific options. Which model to score with is a separate question. The gain from the distractors sits with the weakest respondents, and on the RMET the nested logit fits slightly worse by AIC than the nominal model. How much the nominal model, the nested logit or a 2PL on the 0/1 scores predicts held-out responses better than the others is a comparison the IMV of <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a> can make on each test.</p>
+<p>What do the option curves add, then? On the RMET they show that wrong answers are seldom spread evenly over the distractors and add information where the 0/1 scores have least; on the residency exam they turn four items with low slopes into four questions about specific options. Which model to score with is a separate question. The gain from the distractors sits with the weakest respondents, and on the RMET the nested logit fits slightly worse by AIC than the nominal model. Whether the nominal model or the nested logit predicts held-out correctness better than a 2PL on the 0/1 scores is a comparison the IMV of <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a> can make on each test. The outcome has to be the same for all three: the probability of choosing the key from the option models, against the 2PL’s probability of a correct answer. A log score over four options can’t be set against one over two.</p>
 </section>
 </section>
 <section id="problems" class="level2">

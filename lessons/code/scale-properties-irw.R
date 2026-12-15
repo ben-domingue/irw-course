@@ -59,9 +59,26 @@ df$grade <- factor(grade_of[as.character(df$cov_project)], levels = c("K", "1", 
 early <- df[df$pos <= 20 & df$wave == 1, ]
 round(tapply(early$resp, early$grade, mean), 3)
 
+## ---- formdesign
+# Which form did each record get? No record mixes the two forms.
+recform <- tapply(df$form, df$rec, function(x) paste(sort(unique(x)), collapse = ""))
+table(recform)
+recs$form <- recform[recs$rec]
+recs$project <- tapply(df$cov_project, df$id, function(x) x[1])[as.character(recs$id)]
+# Records by project (rows) and by wave and form (columns, e.g. 1A = fall, form A).
+table(project = recs$project, wave_form = paste0(recs$wave, recs$form))
+# Each child's forms in fall, winter and spring, for children with all three.
+fw <- reshape(recs[, c("id", "wave", "form")], idvar = "id", timevar = "wave",
+              direction = "wide")
+table(fall_winter_spring = with(fw, paste(form.1, form.2, form.3))[
+  complete.cases(fw)])
+
 ## ---- fit
 # One Rasch calibration for all three waves: the same item has the same
-# difficulty in fall and spring, which is what puts the waves on one scale.
+# difficulty in fall and spring, which puts a child's fall and spring scores on
+# one scale when both are on the same form. Forms A and B share no items, so the
+# only thing placing one form against the other is the model's assumption that
+# all records come from one ability distribution.
 m1 <- mirt(X, 1, itemtype = "Rasch", verbose = FALSE)
 b <- -coef(m1, simplify = TRUE)$items[, "d"]   # mirt's d is an easiness: b = -d
 # Weighted likelihood (Warm) estimates of theta: finite for every record, and not
@@ -116,10 +133,60 @@ abline(0, 1, lty = 2, col = "#999")
 abline(v = tapply(kids$t1, kids$q, max)[1:3], col = "#c2410c", lty = 3)
 par(op)
 
+## ---- thresholds
+# The exact test from the Go deeper callout. At each threshold s (every distinct
+# fall or spring theta), the bottom quarter's net share crossing s between fall
+# and spring, minus the top quarter's. If these all had one sign, every
+# increasing rescaling would agree on who gained more.
+lo <- kids[kids$q == "Q1", ]; hi <- kids[kids$q == "Q4", ]
+s_k <- sort(unique(c(kids$t1, kids$t3)))
+net <- function(d, s) mean(d$t3 >= s) - mean(d$t1 >= s)
+c_k <- sapply(s_k, function(s) net(lo, s) - net(hi, s))
+c(thresholds = length(s_k), positive = sum(c_k > 0), negative = sum(c_k < 0))
+round(c(last_positive = max(s_k[c_k > 0]), first_negative = min(s_k[c_k < 0]),
+        top_quarter_fall_min = min(hi$t1)), 2)
+# The gain difference on f_k is the sum of each step of f_k times c_k; it is zero
+# at the crossing found above.
+D <- function(k) { g <- f_k((s_k - mean(kids$t1)) / sd1, k); sum(diff(g) * c_k[-1]) }
+round(sapply(c(0, k_cross, 1), D), 2)
+plot(s_k, c_k, type = "s", lwd = 2, col = "#2780e3", xlab = "Threshold s (theta)",
+     ylab = "Bottom minus top: net share crossing s")
+abline(h = 0, lty = 2, col = "#999")
+
+## ---- link
+# Projects 5 to 9 gave each form to about half their children. If the form a
+# child got had nothing to do with reading level, the two forms' mean theta in a
+# project and wave would differ only by chance. Form B minus form A, adjusting
+# for project, in logits:
+p59 <- recs[recs$project %in% 5:9, ]
+round(sapply(1:3, function(w) coef(lm(theta ~ form + factor(project),
+  data = p59[p59$wave == w, ]))["formB"]), 2)
+
+## ---- sameform
+# Fall and spring forms, for the children with both.
+kids$f1 <- fw$form.1[match(kids$id, fw$id)]
+kids$f3 <- fw$form.3[match(kids$id, fw$id)]
+table(fall = kids$f1, spring = kids$f3)
+# The gain comparison within children who read the same form in fall and spring,
+# one form at a time, with quarters and fall SDs taken within that form. Nothing
+# here compares a form A score with a form B score.
+within_form <- function(d) {
+  q <- cut(d$t1, quantile(d$t1, 0:4 / 4), include.lowest = TRUE, labels = paste0("Q", 1:4))
+  z1 <- (d$t1 - mean(d$t1)) / sd(d$t1); z3 <- (d$t3 - mean(d$t1)) / sd(d$t1)
+  qg <- function(k) tapply(f_k(z3, k) - f_k(z1, k), q, mean)
+  c(n = nrow(d), round(tapply(d$gain, q, mean), 2),
+    k_cross = round(uniroot(function(k) diff(qg(k)[c(1, 4)]), c(0.01, 1.5))$root, 2))
+}
+rbind(form_A = within_form(kids[kids$f1 == "A" & kids$f3 == "A", ]),
+      form_B = within_form(kids[kids$f1 == "B" & kids$f3 == "B", ]))
+
 ## ---- rtm
 # Grouping on the fall score builds in regression to the mean: a fall score that
 # is low partly by bad luck tends to be followed by a higher one. Group instead on
-# the winter score, which shares no measurement error with fall or spring.
+# the winter score, which shares no measurement error with fall or spring. Almost
+# every child read the other form in winter, so this grouping leans on how the
+# forms are placed against each other: a sensitivity check, on the children who
+# also have a winter score.
 w2 <- kids[!is.na(kids$t2), ]
 w2$q2 <- cut(w2$t2, quantile(w2$t2, 0:4 / 4), include.lowest = TRUE, labels = paste0("Q", 1:4))
 round(rbind(fall_quartiles = tapply(w2$gain, w2$q, mean),

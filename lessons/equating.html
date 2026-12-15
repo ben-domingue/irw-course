@@ -3108,8 +3108,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>A score of 12 on booklet 11 converts to 15.4 by mean equating, 15.3 by linear and 15.5 by smoothed equipercentile equating. At the top they part: 24 converts to 27.4 and 26.2 by the first two, more than booklet 13’s 26 items allow, and to 25.0 by the third.</p>
-<p><strong>Through the common items.</strong> Now fit all 14 booklets at once (a concurrent 2PL) and convert booklet 11 to 13 by IRT true-score equating. Here the common items, not the equivalence of the groups, tie the booklets together.</p>
+<p>A score of 12 on booklet 11 converts to 15.4 by mean equating, 15.3 by linear and 15.5 by smoothed equipercentile equating. At the top they part: 24 converts to 27.4 and 26.2 by the first two, more than booklet 13’s 26 items allow, and to 25.0 by the third. A published conversion would need a rule for the top. Capping at 26 is one, but then several booklet-11 scores share a conversion, and converting back can’t recover them.</p>
+<p><strong>Through the common items, and one population.</strong> Now fit all 14 booklets at once (a concurrent 2PL) and convert booklet 11 to 13 by IRT true-score equating. The fit shares item parameters wherever a block recurs, and it also assumes one ability distribution for every booklet group: a single-group <code>mirt</code> fit has no way to let the groups differ. Random assignment makes that second assumption reasonable here. If stronger students had systematically received some booklets, it wouldn’t be; a multiple-group fit could let the groups’ means and variances differ, with one group fixing the scale and the common items carrying the rest.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3262,7 +3262,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <pre><code>[1] 9</code></pre>
 </div>
 </div>
-<p>The ring misses by 1.08 logits. Why? Each link’s common block is the second mathematics block of one booklet and the first of the next, so if an item is harder when it comes second, every link picks up the same bias. A Rasch model with a term for the second block, fit as a mixed logistic regression (<a href="https://doi.org/10.18637/jss.v067.i01">Bates, Mächler, Bolker &amp; Walker, 2015</a>), estimates it directly:</p>
+<p>The ring misses by 1.08 logits, an average of 1.08 / 14 ≈ 0.077 per link. Why? Each link’s common block is the second mathematics block of one booklet and the first of the next, so if an item is harder when it comes second, every link picks up the same bias. A Rasch model with a term for the second block, fit as a mixed logistic regression (<a href="https://doi.org/10.18637/jss.v067.i01">Bates, Mächler, Bolker &amp; Walker, 2015</a>), estimates it directly:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3306,8 +3306,8 @@ factor(position)4   -0.120      0.034
 factor(position)2   -0.035      0.034</code></pre>
 </div>
 </div>
-<p>An item is 0.077 logits harder in the second block (SE 0.014), and 14 × 0.077 = 1.08: the position effect accounts for the gap. Most of it is at the end. An item costs 0.12 logits more in position 4, the last block of the test, than in position 1 (SE 0.034); between positions 2 and 3, either side of the break, the difference is 0.035, within its error. Per item the effect is small; fourteen links make it large.</p>
-<p>What does each route show for booklets like these? Both assume a common item has one set of parameters wherever it appears. The concurrent fit builds that in, giving each item one difficulty averaged over its two positions, and uses all the data at once; separate calibrations show whether the common items agree, and only they could have turned up this position effect. Once it is found, the assumption becomes a term in a model, as in the mixed model above, and the data can speak to it directly.</p>
+<p>An item is 0.077 logits harder in the second block (SE 0.014), and 14 × 0.077 = 1.08: the position effect accounts for the gap. The agreement is informative but not independent, since the ring and the model use the same responses and design. And a position contrast alone can’t say whether the cause is fatigue, practice or the material that came before. Most of it is at the end. An item costs 0.12 logits more in position 4, the last block of the test, than in position 1 (SE 0.034); between positions 2 and 3, either side of the break, the difference is 0.035, within its error. Per item the effect is small; fourteen links make it large.</p>
+<p>What does each route show for booklets like these? Both assume a common item has one set of parameters wherever it appears. The concurrent fit builds that in, giving each item one difficulty averaged over its two positions, and uses all the data at once; separate calibrations show whether the common items agree, which is how the ring turned up this position effect. A joint model with position terms, like the mixed model above, can estimate such an effect directly once someone thinks to include it; then the assumption becomes a term in a model, and the data can speak to it.</p>
 </section>
 <section id="pirls-2011-nonequivalent-groups-three-languages" class="level3">
 <h3 class="anchored" data-anchor-id="pirls-2011-nonequivalent-groups-three-languages">PIRLS 2011: nonequivalent groups, three languages</h3>

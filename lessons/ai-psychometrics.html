@@ -2884,20 +2884,23 @@ share_of_item_variance_explained 0.000      0.014               0.310</code></pr
 <span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plogis</span>(loc <span class="sc">+</span> t) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">plogis</span>(loc <span class="sc">+</span> t)) <span class="sc">*</span> <span class="fu">dnorm</span>(t, <span class="dv">0</span>, sd_theta), <span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)<span class="sc">$</span>value</span>
 <span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>worth <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
 <span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(m)); sigma <span class="ot">&lt;-</span> v<span class="sc">$</span>sdcor[v<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">"item"</span>]; sd_theta <span class="ot">&lt;-</span> v<span class="sc">$</span>sdcor[v<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">"id"</span>]</span>
-<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>  loc <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">model.matrix</span>(m) <span class="sc">%*%</span> <span class="fu">fixef</span>(m))</span>
-<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  info <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(loc, epq, <span class="at">sd_theta =</span> sd_theta))</span>
-<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">sigma =</span> sigma, <span class="at">info_per_respondent =</span> info, <span class="at">respondents_worth =</span> <span class="dv">1</span> <span class="sc">/</span> (sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> info))</span>
-<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">none =</span> m0, <span class="at">word_count =</span> m1, <span class="at">word_count_and_flag =</span> m2), worth), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># One fitted location per item (the predictors are constant within an item), so</span></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># items that share a prediction each count once.</span></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  eta <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">model.matrix</span>(m) <span class="sc">%*%</span> <span class="fu">fixef</span>(m))</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>  loc <span class="ot">&lt;-</span> eta[<span class="sc">!</span><span class="fu">duplicated</span>(<span class="fu">model.frame</span>(m)[[<span class="st">"item"</span>]])]</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>  info <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(loc, epq, <span class="at">sd_theta =</span> sd_theta))</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">sigma =</span> sigma, <span class="at">info_per_respondent =</span> info, <span class="at">respondents_worth =</span> <span class="dv">1</span> <span class="sc">/</span> (sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> info))</span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">none =</span> m0, <span class="at">word_count =</span> m1, <span class="at">word_count_and_flag =</span> m2), worth), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>                    none word_count word_count_and_flag
 sigma               1.71       1.70                1.42
-info_per_respondent 0.20       0.21                0.18
-respondents_worth   1.73       1.69                2.69</code></pre>
+info_per_respondent 0.20       0.20                0.17
+respondents_worth   1.73       1.76                2.89</code></pre>
 </div>
 </div>
-<p>Knowing only that an item belongs to this test is worth about 1.7 respondents: that is the prior. Word count adds nothing; with the impossible flag, the prediction is worth 2.7. On the respondents yardstick, what the text says about these items is worth about one respondent. Questions of the same kind still differ by 1.42 logits for reasons these features don’t see.</p>
+<p>Knowing only that an item belongs to this test is worth about 1.7 respondents: that is the prior. Word count adds nothing; with the impossible flag, the prediction is worth 2.9 (each item counted once in the average). On the respondents yardstick, what the text says about these items is worth about one respondent. Questions of the same kind still differ by 1.42 logits for reasons these features don’t see.</p>
 <p>The table holds one more check. Twelve of the impossible questions, on the two generated forms, were written by ChatGPT for this study; the six on the anchor form come from the original bank (<a href="https://doi.org/10.31234/osf.io/a7kdx_v8">Himmelstein et al., 2025</a>).</p>
 <div class="cell">
 <details open="" class="code-fold">

@@ -3500,18 +3500,58 @@ with_times     0.870 0.005          164</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">score_zero =</span> score <span class="sc">==</span> <span class="dv">0</span>, <span class="at">disengaged_with_times =</span> d1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How the two rules (d0: responses only; d1: with times) relate to a zero score,</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="co"># and to each other. Missing items are skipped in the score, so check how many</span></span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="co"># items each zero scorer answered.</span></span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">zero =</span> score <span class="sc">==</span> <span class="dv">0</span>, <span class="at">response_only =</span> d0, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>          disengaged_with_times
-score_zero FALSE TRUE
-     FALSE   998   14
-     TRUE     81  150</code></pre>
+<pre><code>       response_only
+zero    FALSE TRUE
+  FALSE  1012    0
+  TRUE      5  226</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Median seconds per item in each class (with times):</span></span>
-<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(<span class="fu">exp</span>(mean_logt), <span class="fu">ifelse</span>(d1, <span class="st">"disengaged"</span>, <span class="st">"engaged"</span>), median))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">response_only =</span> d0, <span class="at">with_time =</span> d1, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>             with_time
+response_only FALSE TRUE
+        FALSE  1001   16
+        TRUE     78  148</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">zero =</span> score <span class="sc">==</span> <span class="dv">0</span>, <span class="at">with_time =</span> d1, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>       with_time
+zero    FALSE TRUE
+  FALSE   998   14
+  TRUE     81  150</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">observed_items =</span> <span class="fu">rowSums</span>(<span class="sc">!</span><span class="fu">is.na</span>(M)), <span class="at">zero =</span> score <span class="sc">==</span> <span class="dv">0</span>, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>              zero
+observed_items FALSE TRUE
+            4      1    0
+            8      0    1
+            11     0    1
+            13     0    1
+            14     1    0
+            16     3    0
+            18     3    1
+            19    51    2
+            20   953  225</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Median seconds per item in each class (with times):</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(<span class="fu">exp</span>(mean_logt), <span class="fu">ifelse</span>(d1, <span class="st">"disengaged"</span>, <span class="st">"engaged"</span>), median))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>disengaged    engaged 
@@ -3519,9 +3559,9 @@ score_zero FALSE TRUE
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Outside evidence: self-reported lack of understanding, and attention checks passed.</span></span>
-<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>no_understanding <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">"lack of understanding"</span>, info<span class="sc">$</span>cov_disruptions)</span>
-<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(no_understanding, <span class="fu">ifelse</span>(d1, <span class="st">"disengaged"</span>, <span class="st">"engaged"</span>), mean), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Outside evidence: self-reported lack of understanding, and attention checks passed.</span></span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>no_understanding <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">"lack of understanding"</span>, info<span class="sc">$</span>cov_disruptions)</span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(no_understanding, <span class="fu">ifelse</span>(d1, <span class="st">"disengaged"</span>, <span class="st">"engaged"</span>), mean), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>disengaged    engaged 
@@ -3529,15 +3569,16 @@ score_zero FALSE TRUE
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(d1, info<span class="sc">$</span>cov_ac, mean), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(d1, info<span class="sc">$</span>cov_ac, mean), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   1    2    3 
 0.33 0.15 0.13 </code></pre>
 </div>
 </div>
-<p>Of 1,243 respondents, 231 got every item wrong. From responses alone, the second class is simply the zero scorers (226, with a success rate of 0.000). Adding times moves 81 slow zero scorers to the engaged class and 14 fast non-zero scorers out: 164 respondents are disengaged (<span class="math inline">\(\hat\pi\)</span> = 0.87), at a median of 17 seconds per item against 37. A quarter of that class reported not understanding the task, partly or at all, against 7% of the rest; the attention checks barely separate them (13% of those passing all three are in the class, 15% of those passing two).</p>
-<p>So what does a class license? The assumptions are on the table: the classes are kinds of respondent, not a continuum the model gets wrong; the cuts and <span class="math inline">\(K\)</span> were fixed before the substantive analysis; outside evidence agrees. The two kinds of evidence answer different questions. Held-out responses say whether a class predicts: on the Kay data two classes gained 0.17 over the Rasch model, but the 2PL gained 0.16 on its own and the mixture only 0.0088 more, so comparing the mixture with its rivals, not only with one class, is what tells you how much the class adds. The platform, the nonsense items and the times say what the class is. Where a score feeds a decision about a person, as in a campus screening, a high posterior is a probability about how someone answered, and a class is a hypothesis about that, not a verdict on who they are.</p>
+<p>Of 1,243 respondents, 231 got every item they answered wrong; six of them skipped items, which the score ignores. From responses alone, the second class holds 226 respondents, all zero scorers, with a success rate of 0.000. The other five zero scorers all skipped items, and their posteriors fall below 0.5. Adding times changes the classification of 94 respondents: 78 move out of the second class and 16 move in (14 with a nonzero score and 2 zero scorers who skipped items). That leaves 164 respondents with a posterior above 0.5. Set against raw scores, 81 zero scorers are now assigned to the engaged class and 14 nonzero scorers to the other one. The estimated engaged share, <span class="math inline">\(\hat\pi\)</span>, is 0.87 (0.905 from responses alone). It averages the posteriors rather than counting those above a threshold, though here the two roughly agree: 164 is 13% of the sample.</p>
+<p>The second class answers faster, a median of 17 seconds per item against 37. That is not a check on the class. Mean log time went into the model, so the contrast is part of how the class was built. The checks have to come from outside the model. A quarter of the class reported not understanding the task, partly or at all, against 7% of the rest; the attention checks barely separate them (13% of those passing all three are in the class, 15% of those passing two). So the class may hold people who misunderstood the task as well as people who stopped trying. The two need different responses. Someone who misunderstood might be helped by clearer instructions, a worked example, and a second attempt. Someone who disengaged might be helped by a shorter test or a reason to try, and in the meantime their score says little about their ability.</p>
+<p>So what does a class license? The assumptions are on the table: the classes are kinds of respondent, not a continuum the model gets wrong; the cuts and <span class="math inline">\(K\)</span> were fixed before the substantive analysis; outside evidence agrees. The two kinds of evidence answer different questions. Held-out responses say whether a class predicts: on the Kay data two classes gained 0.17 over the Rasch model, but the 2PL gained 0.16 on its own and the mixture only 0.0088 more, so comparing the mixture with its rivals, not only with one class, is what tells you how much the class adds. Evidence the model never saw says what the class is: the platform and the nonsense items on the Kay data, the self-reports on the matrix test. Evidence that helped form the class, like the times, can’t also confirm it. Where a score feeds a decision about a person, as in a campus screening, a high posterior is a probability about how someone answered, and a class is a hypothesis about that, not a verdict on who they are.</p>
 </section>
 </section>
 <section id="problems" class="level2">

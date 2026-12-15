@@ -2903,8 +2903,43 @@ se    0.0078 0.0051</code></pre>
 <pre><code> IMM_5 IMM_10  IMM_7  IMM_9  IMM_1  IMM_3  IMM_8  IMM_6  IMM_4  IMM_2 
 -0.065 -0.060 -0.033 -0.029 -0.020 -0.015 -0.007  0.030  0.035  0.060 </code></pre>
 </div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two checks. (1) Responses from one respondent aren't independent, so a standard</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># error clustered by respondent. (2) The predictions above plug in each respondent's</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="co"># EAP. For an ideal-point curve, a posterior with mass on both sides of the peak can</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># have its mean near the peak even with little probability there, so here the</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="co"># predicted probability is averaged over each respondent's training posterior instead.</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>cluster_se <span class="ot">&lt;-</span> <span class="cf">function</span>(x, g) {</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">tapply</span>(x <span class="sc">-</span> <span class="fu">mean</span>(x), g, sum); n_g <span class="ot">&lt;-</span> <span class="fu">length</span>(s)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sqrt</span>(n_g <span class="sc">/</span> (n_g <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">sum</span>(s<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">/</span> <span class="fu">length</span>(x)</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>grid_t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="at">length.out =</span> <span class="dv">81</span>)</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>post_ll <span class="ot">&lt;-</span> <span class="fu">sapply</span>(fits_train, <span class="cf">function</span>(f) {</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>  P <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">ncol</span>(M)), <span class="cf">function</span>(j) <span class="fu">probtrace</span>(<span class="fu">extract.item</span>(f, j), <span class="fu">matrix</span>(grid_t)))</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  cf <span class="ot">&lt;-</span> <span class="fu">coef</span>(f, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>cov; mu <span class="ot">&lt;-</span> <span class="fu">coef</span>(f, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>means</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>  logpost <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">dnorm</span>(grid_t, mu, <span class="fu">sqrt</span>(cf[<span class="dv">1</span>, <span class="dv">1</span>]), <span class="at">log =</span> <span class="cn">TRUE</span>), <span class="fu">nrow</span>(M), <span class="fu">length</span>(grid_t), <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>  tr <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(train)</span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(M))) {</span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>    ok <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(tr[, j])</span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>    logpost[ok, ] <span class="ot">&lt;-</span> logpost[ok, ] <span class="sc">+</span> <span class="fu">t</span>(<span class="fu">log</span>(P[[j]][, tr[ok, j] <span class="sc">+</span> <span class="dv">1</span>, <span class="at">drop =</span> <span class="cn">FALSE</span>]))</span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>  post <span class="ot">&lt;-</span> <span class="fu">exp</span>(logpost <span class="sc">-</span> <span class="fu">apply</span>(logpost, <span class="dv">1</span>, max)); post <span class="ot">&lt;-</span> post <span class="sc">/</span> <span class="fu">rowSums</span>(post)</span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">log</span>(<span class="fu">mapply</span>(<span class="cf">function</span>(i, j) <span class="fu">sum</span>(post[i, ] <span class="sc">*</span> P[[j]][, M[i, j] <span class="sc">+</span> <span class="dv">1</span>]), i_row, i_col))</span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a>d_post <span class="ot">&lt;-</span> post_ll[, <span class="fu">c</span>(<span class="st">"GGUM"</span>, <span class="st">"mixed"</span>)] <span class="sc">-</span> post_ll[, <span class="st">"GRM"</span>]</span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">plug_in =</span> <span class="fu">colMeans</span>(d), <span class="at">plug_in_se_by_respondent =</span> <span class="fu">apply</span>(d, <span class="dv">2</span>, cluster_se, <span class="at">g =</span> i_row),</span>
+<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a>            <span class="at">posterior =</span> <span class="fu">colMeans</span>(d_post), <span class="at">posterior_se_by_respondent =</span> <span class="fu">apply</span>(d_post, <span class="dv">2</span>, cluster_se, <span class="at">g =</span> i_row)), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                              GGUM  mixed
+plug_in                    -0.0112 0.0118
+plug_in_se_by_respondent    0.0076 0.0050
+posterior                   0.0017 0.0110
+posterior_se_by_respondent  0.0052 0.0043</code></pre>
 </div>
-<p>All three models are well ahead of a baseline that ignores the respondent (−1.5300). The GGUM everywhere does slightly <em>worse</em> than the GRM on held-out responses (a difference of −0.0112, standard error 0.0078): its in-sample advantage doesn’t carry over. Statement by statement, it predicts IMM_2, IMM_4 and IMM_6 better than the GRM (by 0.060, 0.035 and 0.030) and the end statements, such as IMM_5 and IMM_10, worse (by 0.065 and 0.060). The mixed model keeps the gains and avoids the losses, beating the GRM by 0.0118 (standard error 0.0051). One caution: the four compromise statements were chosen by reading them, but after the correlations had been seen, so a set fixed before looking at any data would be a fairer test (problem 2).</p>
+</div>
+<p>All three models are well ahead of a baseline that ignores the respondent (−1.5300). The GGUM everywhere does slightly <em>worse</em> than the GRM on held-out responses (a difference of −0.0112, standard error 0.0078): its in-sample advantage doesn’t carry over. Statement by statement, it predicts IMM_2, IMM_4 and IMM_6 better than the GRM (by 0.060, 0.035 and 0.030) and the end statements, such as IMM_5 and IMM_10, worse (by 0.065 and 0.060). The mixed model keeps the gains and avoids the losses, beating the GRM by 0.0118 (standard error 0.0051). Two checks in the last lines change part of this. Responses from one respondent aren’t independent, so the standard errors are clustered by respondent (0.0076 and 0.0050, close to the originals). And the predictions above plug in each respondent’s EAP. For an ideal-point curve, a posterior with mass on both sides of the peak can have its mean near the peak with little probability there. Averaging each prediction over the respondent’s training posterior instead, the GGUM everywhere draws level with the GRM (+0.0017, standard error 0.0052), while the mixed model keeps its gain (+0.0110, 0.0043). The case against the GGUM everywhere rested partly on the plug-in; the case for the mixed model doesn’t. One caution: the four compromise statements were chosen by reading them, but after the correlations had been seen, so a set fixed before looking at any data would be a fairer test (problem 2).</p>
 </section>
 <section id="capital-punishment-again" class="level3">
 <h3 class="anchored" data-anchor-id="capital-punishment-again">Capital punishment, again</h3>
@@ -2912,14 +2947,14 @@ se    0.0078 0.0051</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>mud_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v60_0.andrich_mudfold/rows?format=csv"</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>mud <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(<span class="fu">read.csv</span>(mud_url))</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 = agree, 0 = disagree. The statements come in Andrich's order, from most against</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># capital punishment to most in favour.</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>statements <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"HIDEOUS"</span>, <span class="st">"LIFESACRED"</span>, <span class="st">"INEFFECTIV"</span>, <span class="st">"DONTBELIEV"</span>,</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>                <span class="st">"WISHNOTNEC"</span>, <span class="st">"MUSTHAVEIT"</span>, <span class="st">"DETERRENT"</span>, <span class="st">"CRIMDESERV"</span>)</span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>mud <span class="ot">&lt;-</span> mud[, statements]</span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">respondents =</span> <span class="fu">nrow</span>(mud), <span class="at">statements =</span> <span class="fu">ncol</span>(mud), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(mud)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>mud_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v60_0.andrich_mudfold/rows?format=csv"</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>mud <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(<span class="fu">read.csv</span>(mud_url))</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 = agree, 0 = disagree. The statements come in Andrich's order, from most against</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="co"># capital punishment to most in favour.</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>statements <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"HIDEOUS"</span>, <span class="st">"LIFESACRED"</span>, <span class="st">"INEFFECTIV"</span>, <span class="st">"DONTBELIEV"</span>,</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>                <span class="st">"WISHNOTNEC"</span>, <span class="st">"MUSTHAVEIT"</span>, <span class="st">"DETERRENT"</span>, <span class="st">"CRIMDESERV"</span>)</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>mud <span class="ot">&lt;-</span> mud[, statements]</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">respondents =</span> <span class="fu">nrow</span>(mud), <span class="at">statements =</span> <span class="fu">ncol</span>(mud), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(mud)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>respondents  statements     missing 
@@ -2927,15 +2962,15 @@ se    0.0078 0.0051</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>r_mud <span class="ot">&lt;-</span> <span class="fu">cor</span>(mud)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(r_mud[<span class="st">"LIFESACRED"</span>, <span class="st">"CRIMDESERV"</span>], <span class="dv">2</span>)             <span class="co"># two ends</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>r_mud <span class="ot">&lt;-</span> <span class="fu">cor</span>(mud)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(r_mud[<span class="st">"LIFESACRED"</span>, <span class="st">"CRIMDESERV"</span>], <span class="dv">2</span>)             <span class="co"># two ends</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -0.84</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">max</span>(<span class="fu">abs</span>(r_mud[<span class="st">"DONTBELIEV"</span>, <span class="sc">-</span><span class="dv">4</span>])), <span class="dv">2</span>)              <span class="co"># DONTBELIEV's largest |r|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">max</span>(<span class="fu">abs</span>(r_mud[<span class="st">"DONTBELIEV"</span>, <span class="sc">-</span><span class="dv">4</span>])), <span class="dv">2</span>)              <span class="co"># DONTBELIEV's largest |r|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.18</code></pre>
@@ -2944,27 +2979,27 @@ se    0.0078 0.0051</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A pattern "unfolds" in an order if its agreements form one unbroken run</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (e.g. 0 1 1 1 0 0 0 0), which is what one ideal point per respondent predicts.</span></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A run starts wherever a 1 follows a 0 (or opens the pattern); one run = one start.</span></span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(mud)</span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>n_runs <span class="ot">&lt;-</span> <span class="cf">function</span>(order) {</span>
-<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> X[, order]</span>
-<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  starts <span class="ot">&lt;-</span> x[, <span class="dv">1</span>] <span class="sc">+</span> <span class="fu">rowSums</span>(x[, <span class="sc">-</span><span class="dv">1</span>] <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> x[, <span class="sc">-</span><span class="fu">ncol</span>(x)] <span class="sc">==</span> <span class="dv">0</span>)</span>
-<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(starts <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a><span class="fu">n_runs</span>(statements)                    <span class="co"># in Andrich's order</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A pattern "unfolds" in an order if its agreements form one unbroken run</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (e.g. 0 1 1 1 0 0 0 0), which is what one ideal point per respondent predicts.</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A run starts wherever a 1 follows a 0 (or opens the pattern); one run = one start.</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(mud)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>n_runs <span class="ot">&lt;-</span> <span class="cf">function</span>(order) {</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> X[, order]</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>  starts <span class="ot">&lt;-</span> x[, <span class="dv">1</span>] <span class="sc">+</span> <span class="fu">rowSums</span>(x[, <span class="sc">-</span><span class="dv">1</span>] <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> x[, <span class="sc">-</span><span class="fu">ncol</span>(x)] <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(starts <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a><span class="fu">n_runs</span>(statements)                    <span class="co"># in Andrich's order</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 39</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Every one of the 8! = 40,320 orders of the statements.</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>perms <span class="ot">&lt;-</span> <span class="cf">function</span>(v) <span class="cf">if</span> (<span class="fu">length</span>(v) <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">list</span>(v) <span class="cf">else</span></span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(c, <span class="fu">lapply</span>(<span class="fu">seq_along</span>(v), <span class="cf">function</span>(i) <span class="fu">lapply</span>(<span class="fu">perms</span>(v[<span class="sc">-</span>i]), <span class="cf">function</span>(p) <span class="fu">c</span>(v[i], p))))</span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>runs_all <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">perms</span>(statements), n_runs, <span class="dv">0</span>)</span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean_over_all_orders =</span> <span class="fu">round</span>(<span class="fu">mean</span>(runs_all), <span class="dv">1</span>), <span class="at">best =</span> <span class="fu">max</span>(runs_all))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Every one of the 8! = 40,320 orders of the statements.</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>perms <span class="ot">&lt;-</span> <span class="cf">function</span>(v) <span class="cf">if</span> (<span class="fu">length</span>(v) <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">list</span>(v) <span class="cf">else</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(c, <span class="fu">lapply</span>(<span class="fu">seq_along</span>(v), <span class="cf">function</span>(i) <span class="fu">lapply</span>(<span class="fu">perms</span>(v[<span class="sc">-</span>i]), <span class="cf">function</span>(p) <span class="fu">c</span>(v[i], p))))</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>runs_all <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">perms</span>(statements), n_runs, <span class="dv">0</span>)</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean_over_all_orders =</span> <span class="fu">round</span>(<span class="fu">mean</span>(runs_all), <span class="dv">1</span>), <span class="at">best =</span> <span class="fu">max</span>(runs_all))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>mean_over_all_orders                 best 
@@ -2975,18 +3010,18 @@ se    0.0078 0.0051</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Three models in mirt ("ideal" is mirt's ideal-point item,</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="co"># P(agree) = exp(-0.5 * (a * theta + d)^2)), and the GGUM with the GGUM package</span></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (C = 1: two response categories; capture.output() hides its progress bars).</span></span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>fits_mud <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Rasch =</span> <span class="fu">mirt</span>(mud, <span class="dv">1</span>, <span class="st">"Rasch"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>                 <span class="st">`</span><span class="at">2PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mirt</span>(mud, <span class="dv">1</span>, <span class="st">"2PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">ideal =</span> <span class="fu">mirt</span>(mud, <span class="dv">1</span>, <span class="st">"ideal"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">capture.output</span>(gg <span class="ot">&lt;-</span> <span class="fu">GGUM</span>(<span class="fu">as.matrix</span>(mud), <span class="at">C =</span> <span class="dv">1</span>)))</span>
-<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="fu">t</span>(<span class="fu">sapply</span>(fits_mud, <span class="cf">function</span>(f) <span class="fu">c</span>(<span class="at">parameters =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"nest"</span>),</span>
-<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>                                             <span class="at">logLik =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"logLik"</span>),</span>
-<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>                                             <span class="at">AIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"AIC"</span>),</span>
-<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a>                                             <span class="at">BIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"BIC"</span>)))),</span>
-<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">GGUM =</span> <span class="fu">unlist</span>(gg<span class="sc">$</span>InformationCrit[<span class="fu">c</span>(<span class="st">"N.param"</span>, <span class="st">"log.L"</span>, <span class="st">"AIC"</span>, <span class="st">"BIC"</span>)])), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Three models in mirt ("ideal" is mirt's ideal-point item,</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="co"># P(agree) = exp(-0.5 * (a * theta + d)^2)), and the GGUM with the GGUM package</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (C = 1: two response categories; capture.output() hides its progress bars).</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>fits_mud <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Rasch =</span> <span class="fu">mirt</span>(mud, <span class="dv">1</span>, <span class="st">"Rasch"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>                 <span class="st">`</span><span class="at">2PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mirt</span>(mud, <span class="dv">1</span>, <span class="st">"2PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">ideal =</span> <span class="fu">mirt</span>(mud, <span class="dv">1</span>, <span class="st">"ideal"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">capture.output</span>(gg <span class="ot">&lt;-</span> <span class="fu">GGUM</span>(<span class="fu">as.matrix</span>(mud), <span class="at">C =</span> <span class="dv">1</span>)))</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="fu">t</span>(<span class="fu">sapply</span>(fits_mud, <span class="cf">function</span>(f) <span class="fu">c</span>(<span class="at">parameters =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"nest"</span>),</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>                                             <span class="at">logLik =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"logLik"</span>),</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>                                             <span class="at">AIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"AIC"</span>),</span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>                                             <span class="at">BIC =</span> <span class="fu">extract.mirt</span>(f, <span class="st">"BIC"</span>)))),</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">GGUM =</span> <span class="fu">unlist</span>(gg<span class="sc">$</span>InformationCrit[<span class="fu">c</span>(<span class="st">"N.param"</span>, <span class="st">"log.L"</span>, <span class="st">"AIC"</span>, <span class="st">"BIC"</span>)])), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>      parameters logLik   AIC   BIC
@@ -2997,9 +3032,9 @@ GGUM          24 -187.0 422.1 469.8</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2PL slopes: negative for the statements against, positive for those in favour.</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (The 2PL's EM stops at its iteration limit: CRIMDESERV's slope keeps growing.)</span></span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(fits_mud<span class="sc">$</span><span class="st">`</span><span class="at">2PL</span><span class="st">`</span>, <span class="at">IRTpars =</span> <span class="cn">TRUE</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"a"</span>], <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2PL slopes: negative for the statements against, positive for those in favour.</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (The 2PL's EM stops at its iteration limit: CRIMDESERV's slope keeps growing.)</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(fits_mud<span class="sc">$</span><span class="st">`</span><span class="at">2PL</span><span class="st">`</span>, <span class="at">IRTpars =</span> <span class="cn">TRUE</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"a"</span>], <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   HIDEOUS LIFESACRED INEFFECTIV DONTBELIEV WISHNOTNEC MUSTHAVEIT  DETERRENT 
@@ -3016,11 +3051,11 @@ CRIMDESERV
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>eur_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v60_0.eurpar2_mudfold/rows?format=csv"</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>eur <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(<span class="fu">read.csv</span>(eur_url))</span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>parties <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"communists"</span>, <span class="st">"socdemocr"</span>, <span class="st">"demprogres"</span>, <span class="st">"liberals"</span>, <span class="st">"christians"</span>, <span class="st">"conservat"</span>)</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>eur <span class="ot">&lt;-</span> eur[, parties]</span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">respondents =</span> <span class="fu">nrow</span>(eur), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(eur)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>eur_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v60_0.eurpar2_mudfold/rows?format=csv"</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>eur <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(<span class="fu">read.csv</span>(eur_url))</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>parties <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"communists"</span>, <span class="st">"socdemocr"</span>, <span class="st">"demprogres"</span>, <span class="st">"liberals"</span>, <span class="st">"christians"</span>, <span class="st">"conservat"</span>)</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>eur <span class="ot">&lt;-</span> eur[, parties]</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">respondents =</span> <span class="fu">nrow</span>(eur), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(eur)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>respondents     missing 
@@ -3028,7 +3063,7 @@ CRIMDESERV
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">parties_picked =</span> <span class="fu">rowSums</span>(eur))   <span class="co"># every activist picked exactly two</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">parties_picked =</span> <span class="fu">rowSums</span>(eur))   <span class="co"># every activist picked exactly two</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>parties_picked
@@ -3037,9 +3072,9 @@ CRIMDESERV
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How often each pair of parties was picked together.</span></span>
-<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">apply</span>(eur, <span class="dv">1</span>, <span class="cf">function</span>(x) <span class="fu">paste</span>(parties[x <span class="sc">==</span> <span class="dv">1</span>], <span class="at">collapse =</span> <span class="st">" + "</span>))</span>
-<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(pairs), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How often each pair of parties was picked together.</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">apply</span>(eur, <span class="dv">1</span>, <span class="cf">function</span>(x) <span class="fu">paste</span>(parties[x <span class="sc">==</span> <span class="dv">1</span>], <span class="at">collapse =</span> <span class="st">" + "</span>))</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(pairs), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>pairs
@@ -3058,18 +3093,18 @@ demprogres + christians   socdemocr + conservat communists + demprogres
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># MUDFOLD (van Schuur, 1992; Balafas et al., 2020) looks for the longest order in</span></span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="co"># which triples of parties behave as unfolding predicts. H = 1 - observed / expected</span></span>
-<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a><span class="co"># errors in those triples.</span></span>
-<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>mf_eur <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">mudfold</span>(eur))</span>
-<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>mf_eur<span class="sc">$</span>SCALE_STATS[<span class="st">"H(scale)"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># MUDFOLD (van Schuur, 1992; Balafas et al., 2020) looks for the longest order in</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a><span class="co"># which triples of parties behave as unfolding predicts. H = 1 - observed / expected</span></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a><span class="co"># errors in those triples.</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>mf_eur <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">mudfold</span>(eur))</span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>mf_eur<span class="sc">$</span>SCALE_STATS[<span class="st">"H(scale)"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.79</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>mf_eur<span class="sc">$</span>ITEM_STATS[, <span class="fu">c</span>(<span class="st">"items"</span>, <span class="st">"H(items)"</span>)]   <span class="co"># the parties in MUDFOLD's order</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>mf_eur<span class="sc">$</span>ITEM_STATS[, <span class="fu">c</span>(<span class="st">"items"</span>, <span class="st">"H(items)"</span>)]   <span class="co"># the parties in MUDFOLD's order</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3120,14 +3155,14 @@ demprogres + christians   socdemocr + conservat communists + demprogres
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Every roll call in the 118th Senate (2023-24): 1 = yea, 0 = nay; present and not</span></span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="co"># voting are missing. Item ids are &lt;congress&gt;_&lt;session&gt;_&lt;roll call&gt;.</span></span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>sen_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse_6:v3_7.rollcall_senate/rows?format=csv"</span></span>
-<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>sen_long <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(sen_url)</span>
-<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>sen_long <span class="ot">&lt;-</span> sen_long[<span class="fu">startsWith</span>(sen_long<span class="sc">$</span>item, <span class="st">"118_"</span>), ]</span>
-<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>sen <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(sen_long)</span>
-<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> <span class="fu">tapply</span>(sen_long<span class="sc">$</span>cov_party, sen_long<span class="sc">$</span>id, <span class="cf">function</span>(x) <span class="fu">paste</span>(<span class="fu">unique</span>(x), <span class="at">collapse =</span> <span class="st">"/"</span>))[<span class="fu">rownames</span>(sen)]</span>
-<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">senators =</span> <span class="fu">nrow</span>(sen), <span class="at">roll_calls =</span> <span class="fu">ncol</span>(sen))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Every roll call in the 118th Senate (2023-24): 1 = yea, 0 = nay; present and not</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="co"># voting are missing. Item ids are &lt;congress&gt;_&lt;session&gt;_&lt;roll call&gt;.</span></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>sen_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse_6:v3_7.rollcall_senate/rows?format=csv"</span></span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>sen_long <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(sen_url)</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>sen_long <span class="ot">&lt;-</span> sen_long[<span class="fu">startsWith</span>(sen_long<span class="sc">$</span>item, <span class="st">"118_"</span>), ]</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>sen <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(sen_long)</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> <span class="fu">tapply</span>(sen_long<span class="sc">$</span>cov_party, sen_long<span class="sc">$</span>id, <span class="cf">function</span>(x) <span class="fu">paste</span>(<span class="fu">unique</span>(x), <span class="at">collapse =</span> <span class="st">"/"</span>))[<span class="fu">rownames</span>(sen)]</span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">senators =</span> <span class="fu">nrow</span>(sen), <span class="at">roll_calls =</span> <span class="fu">ncol</span>(sen))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  senators roll_calls 
@@ -3135,13 +3170,13 @@ demprogres + christians   socdemocr + conservat communists + demprogres
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop senators who cast fewer than 50 votes (two appointed in the last weeks) and</span></span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="co"># near-unanimous votes (under 2.5% on the losing side), which say little about</span></span>
-<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a><span class="co"># where anyone stands.</span></span>
-<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>minority <span class="ot">&lt;-</span> <span class="fu">sapply</span>(sen, <span class="cf">function</span>(x) <span class="fu">min</span>(<span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span> <span class="sc">-</span> <span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>sen <span class="ot">&lt;-</span> sen[<span class="fu">rowSums</span>(<span class="sc">!</span><span class="fu">is.na</span>(sen)) <span class="sc">&gt;=</span> <span class="dv">50</span>, minority <span class="sc">&gt;=</span> <span class="fl">0.025</span>]</span>
-<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> party[<span class="fu">rownames</span>(sen)]</span>
-<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">senators =</span> <span class="fu">nrow</span>(sen), <span class="at">roll_calls =</span> <span class="fu">ncol</span>(sen), <span class="at">missing =</span> <span class="fu">round</span>(<span class="fu">mean</span>(<span class="fu">is.na</span>(sen)), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop senators who cast fewer than 50 votes (two appointed in the last weeks) and</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a><span class="co"># near-unanimous votes (under 2.5% on the losing side), which say little about</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a><span class="co"># where anyone stands.</span></span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>minority <span class="ot">&lt;-</span> <span class="fu">sapply</span>(sen, <span class="cf">function</span>(x) <span class="fu">min</span>(<span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span> <span class="sc">-</span> <span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>sen <span class="ot">&lt;-</span> sen[<span class="fu">rowSums</span>(<span class="sc">!</span><span class="fu">is.na</span>(sen)) <span class="sc">&gt;=</span> <span class="dv">50</span>, minority <span class="sc">&gt;=</span> <span class="fl">0.025</span>]</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> party[<span class="fu">rownames</span>(sen)]</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">senators =</span> <span class="fu">nrow</span>(sen), <span class="at">roll_calls =</span> <span class="fu">ncol</span>(sen), <span class="at">missing =</span> <span class="fu">round</span>(<span class="fu">mean</span>(<span class="fu">is.na</span>(sen)), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  senators roll_calls    missing 
@@ -3149,7 +3184,7 @@ demprogres + christians   socdemocr + conservat communists + demprogres
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(party)   <span class="co"># D/I: changed from Democrat to independent during the Congress</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(party)   <span class="co"># D/I: changed from Democrat to independent during the Congress</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>party
@@ -3158,28 +3193,28 @@ demprogres + christians   socdemocr + conservat communists + demprogres
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The question for each vote, as the Senate recorded it (IRW item text).</span></span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>txt_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.irw_text_3:v1_2.rollcall_senate__items/rows?format=csv"</span></span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>txt <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(txt_url)</span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>txt <span class="ot">&lt;-</span> txt[txt<span class="sc">$</span>resp <span class="sc">==</span> <span class="dv">1</span>, ]</span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>question <span class="ot">&lt;-</span> <span class="fu">setNames</span>(txt<span class="sc">$</span>item_text, txt<span class="sc">$</span>item)[<span class="fu">names</span>(sen)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The question for each vote, as the Senate recorded it (IRW item text).</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>txt_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.irw_text_3:v1_2.rollcall_senate__items/rows?format=csv"</span></span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>txt <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(txt_url)</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>txt <span class="ot">&lt;-</span> txt[txt<span class="sc">$</span>resp <span class="sc">==</span> <span class="dv">1</span>, ]</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>question <span class="ot">&lt;-</span> <span class="fu">setNames</span>(txt<span class="sc">$</span>item_text, txt<span class="sc">$</span>item)[<span class="fu">names</span>(sen)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A 2PL whose slopes may be negative. On a party-line vote the parties separate</span></span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="co"># perfectly and the slope can grow without bound, so normal priors keep the slopes</span></span>
-<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="co"># and intercepts finite (a Bayesian fit of the same model is Clinton, Jackman and</span></span>
-<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Rivers's). Takes about 40 seconds.</span></span>
-<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>J <span class="ot">&lt;-</span> <span class="fu">ncol</span>(sen)</span>
-<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a>spec <span class="ot">&lt;-</span> <span class="fu">mirt.model</span>(<span class="fu">sprintf</span>(<span class="st">"F = 1-%d</span><span class="sc">\n</span><span class="st">PRIOR = (1-%d, a1, norm, 0, 2), (1-%d, d, norm, 0, 4)"</span>, J, J, J))</span>
-<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a>fit_sen <span class="ot">&lt;-</span> <span class="fu">mirt</span>(sen, spec, <span class="st">"2PL"</span>, <span class="at">quadpts =</span> <span class="dv">31</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb71-8"><a href="#cb71-8" aria-hidden="true" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">fscores</span>(fit_sen)[, <span class="dv">1</span>]</span>
-<span id="cb71-9"><a href="#cb71-9" aria-hidden="true" tabindex="-1"></a>slope <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_sen, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"a1"</span>]</span>
-<span id="cb71-10"><a href="#cb71-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The direction of theta is arbitrary; point it so that Republicans are positive.</span></span>
-<span id="cb71-11"><a href="#cb71-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">mean</span>(theta[party <span class="sc">==</span> <span class="st">"R"</span>]) <span class="sc">&lt;</span> <span class="dv">0</span>) { theta <span class="ot">&lt;-</span> <span class="sc">-</span>theta; slope <span class="ot">&lt;-</span> <span class="sc">-</span>slope }</span>
-<span id="cb71-12"><a href="#cb71-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">split</span>(theta, party), range)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A 2PL whose slopes may be negative. On a party-line vote the parties separate</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="co"># perfectly and the slope can grow without bound, so normal priors keep the slopes</span></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="co"># and intercepts finite (a Bayesian fit of the same model is Clinton, Jackman and</span></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Rivers's). Takes about 40 seconds.</span></span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>J <span class="ot">&lt;-</span> <span class="fu">ncol</span>(sen)</span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>spec <span class="ot">&lt;-</span> <span class="fu">mirt.model</span>(<span class="fu">sprintf</span>(<span class="st">"F = 1-%d</span><span class="sc">\n</span><span class="st">PRIOR = (1-%d, a1, norm, 0, 2), (1-%d, d, norm, 0, 4)"</span>, J, J, J))</span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a>fit_sen <span class="ot">&lt;-</span> <span class="fu">mirt</span>(sen, spec, <span class="st">"2PL"</span>, <span class="at">quadpts =</span> <span class="dv">31</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">fscores</span>(fit_sen)[, <span class="dv">1</span>]</span>
+<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a>slope <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_sen, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"a1"</span>]</span>
+<span id="cb73-10"><a href="#cb73-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The direction of theta is arbitrary; point it so that Republicans are positive.</span></span>
+<span id="cb73-11"><a href="#cb73-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">mean</span>(theta[party <span class="sc">==</span> <span class="st">"R"</span>]) <span class="sc">&lt;</span> <span class="dv">0</span>) { theta <span class="ot">&lt;-</span> <span class="sc">-</span>theta; slope <span class="ot">&lt;-</span> <span class="sc">-</span>slope }</span>
+<span id="cb73-12"><a href="#cb73-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">split</span>(theta, party), range)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1]  [,2]
@@ -3190,9 +3225,9 @@ R   -0.10  4.99</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nominations against everything else: which side is the yea on?</span></span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>kind <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">"PN[0-9]"</span>, question), <span class="st">"nomination"</span>, <span class="st">"other"</span>)</span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">slope =</span> <span class="fu">ifelse</span>(slope <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"yea to the right"</span>, <span class="st">"yea to the left"</span>), kind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nominations against everything else: which side is the yea on?</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>kind <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">"PN[0-9]"</span>, question), <span class="st">"nomination"</span>, <span class="st">"other"</span>)</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">slope =</span> <span class="fu">ifelse</span>(slope <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"yea to the right"</span>, <span class="st">"yea to the left"</span>), kind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  kind
@@ -3206,12 +3241,12 @@ slope              nomination other
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb75" data-startfrom="436" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 435;"><span id="cb75-436"><a href="#cb75-436" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
-<span id="cb75-437"><a href="#cb75-437" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"On 19 April 2024 the Senate passed a reauthorization of the Foreign Intelligence Surveillance Act (FISA), 60–34. Using the 2PL scores, where were the nays?"</span><span class="op">,</span></span>
-<span id="cb75-438"><a href="#cb75-438" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"Mostly at the left end"</span><span class="op">,</span> <span class="st">"Mostly at the right end"</span><span class="op">,</span> <span class="st">"At both ends"</span>]<span class="op">,</span></span>
-<span id="cb75-439"><a href="#cb75-439" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"At both ends"</span><span class="op">,</span></span>
-<span id="cb75-440"><a href="#cb75-440" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"At both ends: among the senators kept here, 17 Democrats and 16 Republicans voted nay. The Republican nays came from the party's right end; the Democratic nays leaned, less sharply, to its left end. Check the output below."</span></span>
-<span id="cb75-441"><a href="#cb75-441" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb77" data-startfrom="436" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 435;"><span id="cb77-436"><a href="#cb77-436" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
+<span id="cb77-437"><a href="#cb77-437" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"On 19 April 2024 the Senate passed a reauthorization of the Foreign Intelligence Surveillance Act (FISA), 60–34. Using the 2PL scores, where were the nays?"</span><span class="op">,</span></span>
+<span id="cb77-438"><a href="#cb77-438" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"Mostly at the left end"</span><span class="op">,</span> <span class="st">"Mostly at the right end"</span><span class="op">,</span> <span class="st">"At both ends"</span>]<span class="op">,</span></span>
+<span id="cb77-439"><a href="#cb77-439" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"At both ends"</span><span class="op">,</span></span>
+<span id="cb77-440"><a href="#cb77-440" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"At both ends: among the senators kept here, 17 Democrats and 16 Republicans voted nay. The Republican nays came from the party's right end; the Democratic nays leaned, less sharply, to its left end. Check the output below."</span></span>
+<span id="cb77-441"><a href="#cb77-441" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-18" data-nodetype="expression">
@@ -3223,26 +3258,26 @@ slope              nomination other
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For each vote, a logistic regression on theta with and without a squared term,</span></span>
-<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="co"># as in "Where CTT breaks". A vote whose curve rises and falls gets a negative</span></span>
-<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a><span class="co"># squared term, a peak inside the range of theta, and a better AIC.</span></span>
-<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>screen <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(sen, <span class="cf">function</span>(y) {</span>
-<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>  m1 <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(y <span class="sc">~</span> theta, binomial))</span>
-<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a>  m2 <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(y <span class="sc">~</span> theta <span class="sc">+</span> <span class="fu">I</span>(theta<span class="sc">^</span><span class="dv">2</span>), binomial))</span>
-<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">coef</span>(m2)</span>
-<span id="cb76-8"><a href="#cb76-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">AIC_gain =</span> <span class="fu">AIC</span>(m1) <span class="sc">-</span> <span class="fu">AIC</span>(m2), <span class="at">squared =</span> <span class="fu">unname</span>(b[<span class="dv">3</span>]), <span class="at">peak =</span> <span class="fu">unname</span>(<span class="sc">-</span>b[<span class="dv">2</span>] <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> b[<span class="dv">3</span>])))</span>
-<span id="cb76-9"><a href="#cb76-9" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb76-10"><a href="#cb76-10" aria-hidden="true" tabindex="-1"></a>peaked <span class="ot">&lt;-</span> screen[, <span class="st">"AIC_gain"</span>] <span class="sc">&gt;</span> <span class="dv">10</span> <span class="sc">&amp;</span> screen[, <span class="st">"squared"</span>] <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span></span>
-<span id="cb76-11"><a href="#cb76-11" aria-hidden="true" tabindex="-1"></a>  screen[, <span class="st">"peak"</span>] <span class="sc">&gt;</span> <span class="fu">min</span>(theta) <span class="sc">&amp;</span> screen[, <span class="st">"peak"</span>] <span class="sc">&lt;</span> <span class="fu">max</span>(theta)</span>
-<span id="cb76-12"><a href="#cb76-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(peaked)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For each vote, a logistic regression on theta with and without a squared term,</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="co"># as in "Where CTT breaks". A vote whose curve rises and falls gets a negative</span></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a><span class="co"># squared term, a peak inside the range of theta, and a better AIC.</span></span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>screen <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(sen, <span class="cf">function</span>(y) {</span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>  m1 <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(y <span class="sc">~</span> theta, binomial))</span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>  m2 <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(y <span class="sc">~</span> theta <span class="sc">+</span> <span class="fu">I</span>(theta<span class="sc">^</span><span class="dv">2</span>), binomial))</span>
+<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">coef</span>(m2)</span>
+<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">AIC_gain =</span> <span class="fu">AIC</span>(m1) <span class="sc">-</span> <span class="fu">AIC</span>(m2), <span class="at">squared =</span> <span class="fu">unname</span>(b[<span class="dv">3</span>]), <span class="at">peak =</span> <span class="fu">unname</span>(<span class="sc">-</span>b[<span class="dv">2</span>] <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> b[<span class="dv">3</span>])))</span>
+<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a>peaked <span class="ot">&lt;-</span> screen[, <span class="st">"AIC_gain"</span>] <span class="sc">&gt;</span> <span class="dv">10</span> <span class="sc">&amp;</span> screen[, <span class="st">"squared"</span>] <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span></span>
+<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a>  screen[, <span class="st">"peak"</span>] <span class="sc">&gt;</span> <span class="fu">min</span>(theta) <span class="sc">&amp;</span> screen[, <span class="st">"peak"</span>] <span class="sc">&lt;</span> <span class="fu">max</span>(theta)</span>
+<span id="cb78-12"><a href="#cb78-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(peaked)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 21</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>top <span class="ot">&lt;-</span> screen[peaked, ][<span class="fu">order</span>(<span class="sc">-</span>screen[peaked, <span class="st">"AIC_gain"</span>]), ]</span>
-<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="fu">round</span>(top, <span class="dv">2</span>), <span class="at">question =</span> <span class="fu">substr</span>(question[<span class="fu">rownames</span>(top)], <span class="dv">1</span>, <span class="dv">70</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>top <span class="ot">&lt;-</span> screen[peaked, ][<span class="fu">order</span>(<span class="sc">-</span>screen[peaked, <span class="st">"AIC_gain"</span>]), ]</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="fu">round</span>(top, <span class="dv">2</span>), <span class="at">question =</span> <span class="fu">substr</span>(question[<span class="fu">rownames</span>(top)], <span class="dv">1</span>, <span class="dv">70</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3419,11 +3454,11 @@ slope              nomination other
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Final passage of the FISA reauthorization, 19 April 2024: each senator's vote</span></span>
-<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="co"># against theta, with the linear and squared logistic curves.</span></span>
-<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>fisa <span class="ot">&lt;-</span> <span class="st">"118_2_00150"</span></span>
-<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> sen[[fisa]]</span>
-<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(party, <span class="at">vote =</span> <span class="fu">c</span>(<span class="st">"nay"</span>, <span class="st">"yea"</span>)[y <span class="sc">+</span> <span class="dv">1</span>], <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Final passage of the FISA reauthorization, 19 April 2024: each senator's vote</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a><span class="co"># against theta, with the linear and squared logistic curves.</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>fisa <span class="ot">&lt;-</span> <span class="st">"118_2_00150"</span></span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> sen[[fisa]]</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(party, <span class="at">vote =</span> <span class="fu">c</span>(<span class="st">"nay"</span>, <span class="st">"yea"</span>)[y <span class="sc">+</span> <span class="dv">1</span>], <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     vote
@@ -3435,8 +3470,8 @@ party nay yea &lt;NA&gt;
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Median theta of each party's yeas and nays.</span></span>
-<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(theta, <span class="fu">list</span>(party, <span class="at">vote =</span> <span class="fu">c</span>(<span class="st">"nay"</span>, <span class="st">"yea"</span>)[y <span class="sc">+</span> <span class="dv">1</span>]), median), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Median theta of each party's yeas and nays.</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(theta, <span class="fu">list</span>(party, <span class="at">vote =</span> <span class="fu">c</span>(<span class="st">"nay"</span>, <span class="st">"yea"</span>)[y <span class="sc">+</span> <span class="dv">1</span>]), median), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     vote
@@ -3448,18 +3483,18 @@ party nay yea &lt;NA&gt;
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>grid_th <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(theta), <span class="fu">max</span>(theta), <span class="at">length.out =</span> <span class="dv">200</span>)</span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(y <span class="sc">~</span> theta, binomial)</span>
-<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(y <span class="sc">~</span> theta <span class="sc">+</span> <span class="fu">I</span>(theta<span class="sc">^</span><span class="dv">2</span>), binomial)</span>
-<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(theta, <span class="fu">jitter</span>(y, <span class="fl">0.15</span>), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.1</span>),</span>
-<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="fu">ifelse</span>(party <span class="sc">==</span> <span class="st">"R"</span>, <span class="st">"#c2410c"</span>, <span class="fu">ifelse</span>(party <span class="sc">==</span> <span class="st">"D"</span>, <span class="st">"#2780e3"</span>, <span class="st">"black"</span>)),</span>
-<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="fu">expression</span>(theta <span class="sc">~</span> <span class="st">"(2PL, Republicans positive)"</span>), <span class="at">ylab =</span> <span class="st">"Voted yea"</span>)</span>
-<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(grid_th, <span class="fu">predict</span>(m1, <span class="fu">data.frame</span>(<span class="at">theta =</span> grid_th), <span class="at">type =</span> <span class="st">"response"</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
-<span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(grid_th, <span class="fu">predict</span>(m2, <span class="fu">data.frame</span>(<span class="at">theta =</span> grid_th), <span class="at">type =</span> <span class="st">"response"</span>), <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="sc">-</span><span class="fl">1.3</span>, <span class="fl">0.5</span>, <span class="fu">c</span>(<span class="st">"Democrat"</span>, <span class="st">"Republican"</span>, <span class="st">"independent"</span>, <span class="st">"linear"</span>, <span class="st">"with squared term"</span>),</span>
-<span id="cb83-11"><a href="#cb83-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2780e3"</span>, <span class="st">"#c2410c"</span>, <span class="st">"black"</span>, <span class="st">"black"</span>, <span class="st">"black"</span>), <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">19</span>, <span class="dv">19</span>, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
-<span id="cb83-12"><a href="#cb83-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.85</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>grid_th <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(theta), <span class="fu">max</span>(theta), <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(y <span class="sc">~</span> theta, binomial)</span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(y <span class="sc">~</span> theta <span class="sc">+</span> <span class="fu">I</span>(theta<span class="sc">^</span><span class="dv">2</span>), binomial)</span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(theta, <span class="fu">jitter</span>(y, <span class="fl">0.15</span>), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.1</span>),</span>
+<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="fu">ifelse</span>(party <span class="sc">==</span> <span class="st">"R"</span>, <span class="st">"#c2410c"</span>, <span class="fu">ifelse</span>(party <span class="sc">==</span> <span class="st">"D"</span>, <span class="st">"#2780e3"</span>, <span class="st">"black"</span>)),</span>
+<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="fu">expression</span>(theta <span class="sc">~</span> <span class="st">"(2PL, Republicans positive)"</span>), <span class="at">ylab =</span> <span class="st">"Voted yea"</span>)</span>
+<span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(grid_th, <span class="fu">predict</span>(m1, <span class="fu">data.frame</span>(<span class="at">theta =</span> grid_th), <span class="at">type =</span> <span class="st">"response"</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb85-9"><a href="#cb85-9" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(grid_th, <span class="fu">predict</span>(m2, <span class="fu">data.frame</span>(<span class="at">theta =</span> grid_th), <span class="at">type =</span> <span class="st">"response"</span>), <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb85-10"><a href="#cb85-10" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="sc">-</span><span class="fl">1.3</span>, <span class="fl">0.5</span>, <span class="fu">c</span>(<span class="st">"Democrat"</span>, <span class="st">"Republican"</span>, <span class="st">"independent"</span>, <span class="st">"linear"</span>, <span class="st">"with squared term"</span>),</span>
+<span id="cb85-11"><a href="#cb85-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2780e3"</span>, <span class="st">"#c2410c"</span>, <span class="st">"black"</span>, <span class="st">"black"</span>, <span class="st">"black"</span>), <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">19</span>, <span class="dv">19</span>, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb85-12"><a href="#cb85-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.85</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -3470,7 +3505,7 @@ party nay yea &lt;NA&gt;
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Twenty-one of the 659 roll calls are flagged. Most are votes where a coalition of the middle met opposition from both ends: final passage of the FISA reauthorization (AIC gain 31.2) and two procedural votes on it; the defense authorization of 2023; repeal of the 2002 authorization to use military force in Iraq, with amendments to it; the foreign-aid package for Ukraine and Israel in 2024; and the debt-ceiling deal of 2023. The rest are a spending package, two nominations to the energy regulator, an amendment barring funds to Chinese entities, and three votes on two resolutions to overturn agency rules. The FISA vote splits both parties (28 Democrats yea and 17 nay, 30 Republicans yea and 16 nay). The Republican nays come from the party’s right end (median score 3.72, against 2.48 for its yeas); the Democratic nays lean to its left end, less sharply (−3.17 against −2.94). A line through the plot is nearly flat; the curve with a squared term turns over.</p>

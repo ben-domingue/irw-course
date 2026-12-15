@@ -98,7 +98,40 @@ round(rbind(raw = c(1, 3, 5, 10, 15, 20, 25), theta = at,
 # Bands on the theta scale: each respondent's estimate (EAP, mirt's default) plus or
 # minus 1.96 conditional SEMs. How many positives have a band that reaches the cut?
 th <- fscores(grm, verbose = FALSE)[, 1]
-round(c(band_reaches_cut = mean(th[pos] - 1.96 * csem(th[pos]) <= theta_cut)), 3)
+lo <- th[pos] - 1.96 * csem(th[pos]); hi <- th[pos] + 1.96 * csem(th[pos])
+round(c(band_reaches_cut = mean(lo <= theta_cut),
+        band_wholly_below = sum(hi < theta_cut),        # bands that miss the cut from below
+        eap_below_cut = sum(th[pos] < theta_cut)), 3)   # positives whose estimate is under it
+
+## ---- posterior
+# The same question from each respondent's whole posterior, on a grid of theta, with
+# the fitted population, N(0, 1), as the prior. Its mean is the EAP above.
+grid_t <- seq(-6, 6, length.out = 601)
+post <- matrix(dnorm(grid_t), nrow(w1), length(grid_t), byrow = TRUE)
+for (i in 1:9) {
+  p <- probtrace(extract.item(grm, i), matrix(grid_t))   # grid points x 4 categories
+  post <- post * t(p[, w1[, i] + 1])
+}
+post <- post / rowSums(post)
+# 1. The probability that the latent score is below the cut
+p_below <- as.vector(post %*% (grid_t < theta_cut))
+# 2. The probability of a total under 10 on a repeat administration: the distribution
+#    of the sum at each theta (Lord & Wingersky, 1984), averaged over the posterior
+sum_dist <- function(t) {
+  f <- 1
+  for (i in 1:9) {
+    p <- probtrace(extract.item(grm, i), matrix(t))
+    g <- numeric(length(f) + 3)
+    for (k in 0:3) g[seq_along(f) + k] <- g[seq_along(f) + k] + f * p[k + 1]
+    f <- g
+  }
+  f                                         # f[s + 1] = P(sum = s | theta)
+}
+p_repeat_under <- as.vector(post %*% sapply(grid_t, function(t) sum(sum_dist(t)[1:10])))
+round(rbind(latent_below_cut = c(mean = mean(p_below[pos]), at_least_0.025 = mean(p_below[pos] >= 0.025),
+                                 over_half = mean(p_below[pos] > 0.5), scored_10 = mean(p_below[x == 10])),
+            repeat_under_10 = c(mean(p_repeat_under[pos]), mean(p_repeat_under[pos] >= 0.025),
+                                mean(p_repeat_under[pos] > 0.5), mean(p_repeat_under[x == 10]))), 3)
 
 ## ---- change
 w2 <- long2wide(uk[uk$wave == 2, ])
@@ -108,12 +141,21 @@ r12 <- cor(x1, x2); a1 <- alpha(w1[both, ]); a2 <- alpha(w2[both, ])
 # Reliability of the difference x2 - x1 (true-score variance of the difference over
 # its observed variance)
 rel_diff <- (a1 * var(x1) + a2 * var(x2) - 2 * cov(x1, x2)) / var(x2 - x1)
-rci <- 1.96 * sqrt(2) * sem              # reliable change: |x2 - x1| at least this
+# Reliable change: |x2 - x1| at least this. A simplification: it uses the full wave-1
+# SEM for both waves.
+rci <- 1.96 * sqrt(2) * sem
 dx <- x2 - x1
 crossed <- (x1 >= 10) != (x2 >= 10)
 round(c(n = length(both), r = r12, alpha_1 = a1, alpha_2 = a2, rel_diff = rel_diff,
         rci_threshold = rci, reliable_change = mean(abs(dx) >= rci),
         crossed_cut = mean(crossed), crossed_by_less = mean(crossed & abs(dx) < rci)), 3)
+# Sensitivity: each wave's SEM from the paired sample, 1.96 * sqrt(SEM1^2 + SEM2^2)
+sem1 <- sd(x1) * sqrt(1 - a1); sem2 <- sd(x2) * sqrt(1 - a2)
+rci_paired <- 1.96 * sqrt(sem1^2 + sem2^2)
+round(c(sem_1 = sem1, sem_2 = sem2, rci_paired = rci_paired,
+        reliable_change = mean(abs(dx) >= rci_paired),
+        crossed_by_less = mean(crossed & abs(dx) < rci_paired),
+        share_of_crossings = mean(crossed & abs(dx) < rci_paired) / mean(crossed)), 3)
 
 ## ---- pv
 # Estimates versus plausible values. EAPs are pulled toward the mean; plausible values

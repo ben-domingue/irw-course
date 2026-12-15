@@ -3242,7 +3242,8 @@ shape       0    1
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(h0, h1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>h_grade <span class="ot">&lt;-</span> <span class="fu">update</span>(h1, . <span class="sc">~</span> . <span class="sc">-</span> <span class="cf">switch</span>)   <span class="co"># grade alone, to isolate what the switch adds</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(h0, h_grade, h1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3261,6 +3262,11 @@ shape       0    1
 <td style="text-align: right;">18108.58</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">h_grade</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">18092.29</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">h1</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">17872.26</td>
@@ -3270,7 +3276,7 @@ shape       0    1
 </div>
 </div>
 </div>
-<p>A switch costs 0.59 logits, more than twice the whole spread among the four shape × side items (2.22 to 1.98), and the AIC falls from 18,109 to 17,872. Grade 4 is 0.20 logits above grade 3 and grade 5 is 0.48, estimated in the same model as the items. What came before moves the probability more than shape or side does: the item is the stimulus in its context. <a href="../lessons/trials.html">Trials as items</a> takes this further.</p>
+<p>A switch costs 0.59 logits, more than twice the whole spread among the four shape × side items (2.22 to 1.98), and the AIC falls from 18,109 to 17,872. Grade alone takes it only to 18,092, so nearly all of that fall is the switch. Grade 4 is 0.20 logits above grade 3 and grade 5 is 0.48, estimated in the same model as the items. What came before moves the probability more than shape or side does: the item is the stimulus in its context. <a href="../lessons/trials.html">Trials as items</a> takes this further.</p>
 <p>Features coded by people are one way to explain difficulty. Could an item’s text alone predict it? That is deep dive #25, which <a href="../lessons/ai-psychometrics.html">AI and psychometrics</a> takes across the IRW, with this lesson’s LLTM as the human-coded baseline.</p>
 </section>
 </section>
