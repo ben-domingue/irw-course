@@ -2946,21 +2946,36 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "-0.9998"</code></pre>
 </div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(resp)), <span class="at">items_sharing_a_total =</span> <span class="fu">sum</span>(<span class="fu">duplicated</span>(<span class="fu">colSums</span>(resp)) <span class="sc">|</span> <span class="fu">duplicated</span>(<span class="fu">colSums</span>(resp), <span class="at">fromLast =</span> <span class="cn">TRUE</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>              missing items_sharing_a_total 
+                    0                    14 </code></pre>
 </div>
-<p>The rank correlation is −0.9998. That is sufficiency from the item side: with complete data an item’s total is sufficient for its difficulty (<a href="https://doi.org/10.18637/jss.v020.i09">Mair &amp; Hatzinger, 2007</a>), and a few missing responses keep it from being exactly −1. The relationship is not linear, though: the Rasch scale stretches out the extremes, where a few percentage points correct correspond to a large difference in difficulty.</p>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sprintf</span>(<span class="st">"%.4f"</span>, <span class="fu">cor</span>(p, <span class="fu">round</span>(b, <span class="dv">4</span>), <span class="at">method =</span> <span class="st">"spearman"</span>))   <span class="co"># with b rounded to 4 decimals</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "-1.0000"</code></pre>
+</div>
+</div>
+<p>The rank correlation is −0.9998. That is sufficiency from the item side: with complete data an item’s total is sufficient for its difficulty (<a href="https://doi.org/10.18637/jss.v020.i09">Mair &amp; Hatzinger, 2007</a>). No responses are missing here. What keeps it from exactly −1 is ties: 14 items share their total with another item, and each pair’s estimates differ only in the optimizer’s last digits, which the rank correlation treats as an order. Rounded to four decimals, the difficulties give −1. The relationship is not linear, though: the Rasch scale stretches out the extremes, where a few percentage points correct correspond to a large difference in difficulty.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">fscores</span>(m1)[, <span class="dv">1</span>]</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>br <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">floor</span>(<span class="fu">min</span>(<span class="fu">c</span>(theta, b))), <span class="fu">ceiling</span>(<span class="fu">max</span>(<span class="fu">c</span>(theta, b))), <span class="at">by =</span> <span class="fl">0.25</span>)</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">hist</span>(theta, <span class="at">breaks =</span> br, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NULL</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fu">max</span>(h<span class="sc">$</span>counts), <span class="dv">12</span>), <span class="at">ylim =</span> <span class="fu">range</span>(br), <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"Logits"</span>, <span class="at">main =</span> <span class="st">"Wright map: chess_lnirt"</span>)</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rect</span>(<span class="sc">-</span>h<span class="sc">$</span>counts, h<span class="sc">$</span>breaks[<span class="sc">-</span><span class="fu">length</span>(h<span class="sc">$</span>breaks)], <span class="dv">0</span>, h<span class="sc">$</span>breaks[<span class="sc">-</span><span class="dv">1</span>], <span class="at">col =</span> <span class="st">"#dbeafe"</span>, <span class="at">border =</span> <span class="st">"white"</span>)</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="fu">rep</span>(<span class="fl">1.5</span>, <span class="fu">length</span>(b)) <span class="sc">+</span> (<span class="fu">seq_along</span>(b) <span class="sc">%%</span> <span class="dv">8</span>), b, <span class="at">pch =</span> <span class="dv">18</span>, <span class="at">col =</span> <span class="st">"#c2410c"</span>)</span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>)</span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fu">max</span>(h<span class="sc">$</span>counts) <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">5</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"People"</span>, <span class="st">"Items"</span>), <span class="at">tick =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">fscores</span>(m1)[, <span class="dv">1</span>]</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>br <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">floor</span>(<span class="fu">min</span>(<span class="fu">c</span>(theta, b))), <span class="fu">ceiling</span>(<span class="fu">max</span>(<span class="fu">c</span>(theta, b))), <span class="at">by =</span> <span class="fl">0.25</span>)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">hist</span>(theta, <span class="at">breaks =</span> br, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NULL</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fu">max</span>(h<span class="sc">$</span>counts), <span class="dv">12</span>), <span class="at">ylim =</span> <span class="fu">range</span>(br), <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"Logits"</span>, <span class="at">main =</span> <span class="st">"Wright map: chess_lnirt"</span>)</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rect</span>(<span class="sc">-</span>h<span class="sc">$</span>counts, h<span class="sc">$</span>breaks[<span class="sc">-</span><span class="fu">length</span>(h<span class="sc">$</span>breaks)], <span class="dv">0</span>, h<span class="sc">$</span>breaks[<span class="sc">-</span><span class="dv">1</span>], <span class="at">col =</span> <span class="st">"#dbeafe"</span>, <span class="at">border =</span> <span class="st">"white"</span>)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="fu">rep</span>(<span class="fl">1.5</span>, <span class="fu">length</span>(b)) <span class="sc">+</span> (<span class="fu">seq_along</span>(b) <span class="sc">%%</span> <span class="dv">8</span>), b, <span class="at">pch =</span> <span class="dv">18</span>, <span class="at">col =</span> <span class="st">"#c2410c"</span>)</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>)</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fu">max</span>(h<span class="sc">$</span>counts) <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">5</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"People"</span>, <span class="st">"Items"</span>), <span class="at">tick =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -2971,8 +2986,8 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean_theta =</span> <span class="fu">mean</span>(theta), <span class="at">mean_b =</span> <span class="fu">mean</span>(b)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean_theta =</span> <span class="fu">mean</span>(theta), <span class="at">mean_b =</span> <span class="fu">mean</span>(b)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>mean_theta     mean_b 
@@ -2980,9 +2995,9 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mirt fixes the mean of the ability distribution at 0. Any other origin fits</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="co"># exactly as well: add 1 to every theta and every b, and no probability moves.</span></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(<span class="fu">plogis</span>(<span class="fu">outer</span>(theta <span class="sc">+</span> <span class="dv">1</span>, b <span class="sc">+</span> <span class="dv">1</span>, <span class="st">"-"</span>)), <span class="fu">plogis</span>(<span class="fu">outer</span>(theta, b, <span class="st">"-"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mirt fixes the mean of the ability distribution at 0. Any other origin fits</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="co"># exactly as well: add 1 to every theta and every b, and no probability moves.</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(<span class="fu">plogis</span>(<span class="fu">outer</span>(theta <span class="sc">+</span> <span class="dv">1</span>, b <span class="sc">+</span> <span class="dv">1</span>, <span class="st">"-"</span>)), <span class="fu">plogis</span>(<span class="fu">outer</span>(theta, b, <span class="st">"-"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
@@ -2993,12 +3008,12 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb42" data-startfrom="410" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 409;"><span id="cb42-410"><a href="#cb42-410" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
-<span id="cb42-411"><a href="#cb42-411" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"Chess problems differ quite a bit in how sharply they separate strong players from weak ones, but the Rasch model gives every item the same slope. Among the chess items that fit worst, what do you expect to see?"</span><span class="op">,</span></span>
-<span id="cb42-412"><a href="#cb42-412" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"Mostly overfit (outfit well below 1)"</span><span class="op">,</span> <span class="st">"Mostly underfit (outfit well above 1)"</span><span class="op">,</span> <span class="st">"About as many of each"</span><span class="op">,</span> <span class="st">"No misfit: every outfit near 1"</span>]<span class="op">,</span></span>
-<span id="cb42-413"><a href="#cb42-413" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"Mostly overfit (outfit well below 1)"</span><span class="op">,</span></span>
-<span id="cb42-414"><a href="#cb42-414" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"Mostly overfit: four of the five items with the largest $|z|$ have outfit below 1. Items that discriminate more sharply than the common slope allows are *more* predictable than the model expects, which pushes outfit below 1. The fifth is Y15. Check the output below."</span></span>
-<span id="cb42-415"><a href="#cb42-415" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb46" data-startfrom="410" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 409;"><span id="cb46-410"><a href="#cb46-410" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
+<span id="cb46-411"><a href="#cb46-411" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"Chess problems differ quite a bit in how sharply they separate strong players from weak ones, but the Rasch model gives every item the same slope. Among the chess items that fit worst, what do you expect to see?"</span><span class="op">,</span></span>
+<span id="cb46-412"><a href="#cb46-412" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"Mostly overfit (outfit well below 1)"</span><span class="op">,</span> <span class="st">"Mostly underfit (outfit well above 1)"</span><span class="op">,</span> <span class="st">"About as many of each"</span><span class="op">,</span> <span class="st">"No misfit: every outfit near 1"</span>]<span class="op">,</span></span>
+<span id="cb46-413"><a href="#cb46-413" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"Mostly overfit (outfit well below 1)"</span><span class="op">,</span></span>
+<span id="cb46-414"><a href="#cb46-414" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"Mostly overfit: four of the five items with the largest $|z|$ have outfit below 1. Items that discriminate more sharply than the common slope allows are *more* predictable than the model expects, which pushes outfit below 1. The fifth is Y15. Check the output below."</span></span>
+<span id="cb46-415"><a href="#cb46-415" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-21" data-nodetype="expression">
@@ -3009,8 +3024,8 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">itemfit</span>(m1, <span class="at">fit_stats =</span> <span class="st">"infit"</span>)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fit[<span class="fu">order</span>(<span class="sc">-</span><span class="fu">abs</span>(fit<span class="sc">$</span>z.outfit)), ], <span class="dv">5</span>)   <span class="co"># the five worst-fitting items, by |z|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">itemfit</span>(m1, <span class="at">fit_stats =</span> <span class="st">"infit"</span>)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fit[<span class="fu">order</span>(<span class="sc">-</span><span class="fu">abs</span>(fit<span class="sc">$</span>z.outfit)), ], <span class="dv">5</span>)   <span class="co"># the five worst-fitting items, by |z|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3072,7 +3087,7 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>fit[<span class="fu">which.max</span>(fit<span class="sc">$</span>outfit), ]                <span class="co"># the largest outfit of all 40 items</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>fit[<span class="fu">which.max</span>(fit<span class="sc">$</span>outfit), ]                <span class="co"># the largest outfit of all 40 items</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3102,10 +3117,10 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># itemfit() computes residuals from mirt's default EAP abilities, which shrink toward</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the mean; method = "ML" uses maximum-likelihood abilities instead.</span></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>fit_ml <span class="ot">&lt;-</span> <span class="fu">itemfit</span>(m1, <span class="at">fit_stats =</span> <span class="st">"infit"</span>, <span class="at">method =</span> <span class="st">"ML"</span>)</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">median_outfit_EAP =</span> <span class="fu">median</span>(fit<span class="sc">$</span>outfit), <span class="at">median_outfit_ML =</span> <span class="fu">median</span>(fit_ml<span class="sc">$</span>outfit)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># itemfit() computes residuals from mirt's default EAP abilities, which shrink toward</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the mean; method = "ML" uses maximum-likelihood abilities instead.</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>fit_ml <span class="ot">&lt;-</span> <span class="fu">itemfit</span>(m1, <span class="at">fit_stats =</span> <span class="st">"infit"</span>, <span class="at">method =</span> <span class="st">"ML"</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">median_outfit_EAP =</span> <span class="fu">median</span>(fit<span class="sc">$</span>outfit), <span class="at">median_outfit_ML =</span> <span class="fu">median</span>(fit_ml<span class="sc">$</span>outfit)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>median_outfit_EAP  median_outfit_ML 
@@ -3113,9 +3128,9 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>ml <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">item =</span> fit_ml<span class="sc">$</span>item, <span class="at">outfit_ML =</span> <span class="fu">round</span>(fit_ml<span class="sc">$</span>outfit, <span class="dv">2</span>),</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">z_ML =</span> <span class="fu">round</span>(fit_ml<span class="sc">$</span>z.outfit, <span class="dv">1</span>))</span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>ml[ml<span class="sc">$</span>item <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Y8"</span>, <span class="st">"Y9"</span>, <span class="st">"Y10"</span>, <span class="st">"Y38"</span>), ]   <span class="co"># the four overfitting items above</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>ml <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">item =</span> fit_ml<span class="sc">$</span>item, <span class="at">outfit_ML =</span> <span class="fu">round</span>(fit_ml<span class="sc">$</span>outfit, <span class="dv">2</span>),</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">z_ML =</span> <span class="fu">round</span>(fit_ml<span class="sc">$</span>z.outfit, <span class="dv">1</span>))</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>ml[ml<span class="sc">$</span>item <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Y8"</span>, <span class="st">"Y9"</span>, <span class="st">"Y10"</span>, <span class="st">"Y38"</span>), ]   <span class="co"># the four overfitting items above</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3159,7 +3174,7 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ml[<span class="fu">order</span>(<span class="sc">-</span>ml<span class="sc">$</span>outfit_ML), ], <span class="dv">3</span>)              <span class="co"># the largest outfits</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ml[<span class="fu">order</span>(<span class="sc">-</span>ml<span class="sc">$</span>outfit_ML), ], <span class="dv">3</span>)              <span class="co"># the largest outfits</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3197,7 +3212,7 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">itemfit</span>(m1, <span class="at">empirical.plot =</span> <span class="dv">15</span>)            <span class="co"># Y15: observed vs. model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">itemfit</span>(m1, <span class="at">empirical.plot =</span> <span class="dv">15</span>)            <span class="co"># Y15: observed vs. model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -3212,38 +3227,38 @@ SD of ability in our fit 1.22; our SD of b divided by it: 1.75</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>wirs_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v57_0.wirs/rows?format=csv"</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>resp_w <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(<span class="fu">read.csv</span>(wirs_url))</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(resp_w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>wirs_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v57_0.wirs/rows?format=csv"</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>resp_w <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(<span class="fu">read.csv</span>(wirs_url))</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(resp_w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1005    6</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">mirt</span>(resp_w, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"Rasch"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>b_w <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">coef</span>(m2, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"d"</span>]</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Because the sum score r is sufficient, the Rasch model predicts the proportion</span></span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="co"># endorsing item i among respondents with sum score r without reference to theta:</span></span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   P(x_i = 1 | r) = eps_i * gamma_(r-1)(items other than i) / gamma_r(all items),</span></span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="co"># with eps = exp(-b) and gamma_r the elementary symmetric functions (see the</span></span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Go deeper callout in the lesson).</span></span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>esf <span class="ot">&lt;-</span> <span class="cf">function</span>(eps) {               <span class="co"># gamma_0, gamma_1, ..., gamma_n</span></span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (e <span class="cf">in</span> eps) g <span class="ot">&lt;-</span> <span class="fu">c</span>(g, <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, g) <span class="sc">*</span> e</span>
-<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>  g</span>
-<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a>p_given_r <span class="ot">&lt;-</span> <span class="cf">function</span>(b, i) {        <span class="co"># P(x_i = 1 | r) for r = 0, ..., n</span></span>
-<span id="cb52-14"><a href="#cb52-14" aria-hidden="true" tabindex="-1"></a>  eps <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>b); g <span class="ot">&lt;-</span> <span class="fu">esf</span>(eps); g_i <span class="ot">&lt;-</span> <span class="fu">esf</span>(eps[<span class="sc">-</span>i]); r <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(b)</span>
-<span id="cb52-15"><a href="#cb52-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">0</span>, eps[i] <span class="sc">*</span> g_i[r] <span class="sc">/</span> g[r <span class="sc">+</span> <span class="dv">1</span>])</span>
-<span id="cb52-16"><a href="#cb52-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb52-17"><a href="#cb52-17" aria-hidden="true" tabindex="-1"></a>r_w <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rowSums</span>(resp_w), <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">6</span>)</span>
-<span id="cb52-18"><a href="#cb52-18" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">r =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">n =</span> <span class="fu">as.vector</span>(<span class="fu">table</span>(r_w)),</span>
-<span id="cb52-19"><a href="#cb52-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">item1_observed =</span> <span class="fu">as.vector</span>(<span class="fu">tapply</span>(resp_w[, <span class="dv">1</span>], r_w, mean)),</span>
-<span id="cb52-20"><a href="#cb52-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">item1_rasch    =</span> <span class="fu">p_given_r</span>(b_w, <span class="dv">1</span>),</span>
-<span id="cb52-21"><a href="#cb52-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">item3_observed =</span> <span class="fu">as.vector</span>(<span class="fu">tapply</span>(resp_w[, <span class="dv">3</span>], r_w, mean)),</span>
-<span id="cb52-22"><a href="#cb52-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">item3_rasch    =</span> <span class="fu">p_given_r</span>(b_w, <span class="dv">3</span>))</span>
-<span id="cb52-23"><a href="#cb52-23" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(tab, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">mirt</span>(resp_w, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"Rasch"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>b_w <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">coef</span>(m2, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"d"</span>]</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Because the sum score r is sufficient, the Rasch model predicts the proportion</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="co"># endorsing item i among respondents with sum score r without reference to theta:</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   P(x_i = 1 | r) = eps_i * gamma_(r-1)(items other than i) / gamma_r(all items),</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="co"># with eps = exp(-b) and gamma_r the elementary symmetric functions (see the</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Go deeper callout in the lesson).</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>esf <span class="ot">&lt;-</span> <span class="cf">function</span>(eps) {               <span class="co"># gamma_0, gamma_1, ..., gamma_n</span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (e <span class="cf">in</span> eps) g <span class="ot">&lt;-</span> <span class="fu">c</span>(g, <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, g) <span class="sc">*</span> e</span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>  g</span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a>p_given_r <span class="ot">&lt;-</span> <span class="cf">function</span>(b, i) {        <span class="co"># P(x_i = 1 | r) for r = 0, ..., n</span></span>
+<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a>  eps <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>b); g <span class="ot">&lt;-</span> <span class="fu">esf</span>(eps); g_i <span class="ot">&lt;-</span> <span class="fu">esf</span>(eps[<span class="sc">-</span>i]); r <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(b)</span>
+<span id="cb56-15"><a href="#cb56-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">0</span>, eps[i] <span class="sc">*</span> g_i[r] <span class="sc">/</span> g[r <span class="sc">+</span> <span class="dv">1</span>])</span>
+<span id="cb56-16"><a href="#cb56-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb56-17"><a href="#cb56-17" aria-hidden="true" tabindex="-1"></a>r_w <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rowSums</span>(resp_w), <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">6</span>)</span>
+<span id="cb56-18"><a href="#cb56-18" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">r =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">n =</span> <span class="fu">as.vector</span>(<span class="fu">table</span>(r_w)),</span>
+<span id="cb56-19"><a href="#cb56-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">item1_observed =</span> <span class="fu">as.vector</span>(<span class="fu">tapply</span>(resp_w[, <span class="dv">1</span>], r_w, mean)),</span>
+<span id="cb56-20"><a href="#cb56-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">item1_rasch    =</span> <span class="fu">p_given_r</span>(b_w, <span class="dv">1</span>),</span>
+<span id="cb56-21"><a href="#cb56-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">item3_observed =</span> <span class="fu">as.vector</span>(<span class="fu">tapply</span>(resp_w[, <span class="dv">3</span>], r_w, mean)),</span>
+<span id="cb56-22"><a href="#cb56-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">item3_rasch    =</span> <span class="fu">p_given_r</span>(b_w, <span class="dv">3</span>))</span>
+<span id="cb56-23"><a href="#cb56-23" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(tab, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">

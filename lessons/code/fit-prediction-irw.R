@@ -61,11 +61,13 @@ round(range(a2), 2)
 round(cor(a2, fit2$outfit, method = "spearman"), 2)   # slope against outfit
 
 ## ---- global-gm2
-threepl2 <- mirt(resp2, 1, itemtype = "3PL", verbose = FALSE)
+# EM stops at 500 cycles by default, and the 3PL needs more here; NCYCLES raises the cap.
+threepl2 <- mirt(resp2, 1, itemtype = "3PL", verbose = FALSE, technical = list(NCYCLES = 5000))
 # Likelihood-ratio tests, AIC and BIC for nested models (smaller AIC/BIC is better).
 anova(rasch2, twopl2)
 anova(twopl2, threepl2)
-c(threepl_converged = extract.mirt(threepl2, "converged"))
+data.frame(threepl_converged = extract.mirt(threepl2, "converged"),
+           EM_cycles = extract.mirt(threepl2, "iterations"))
 # Limited-information fit of the whole model: M2 and its RMSEA.
 rbind(Rasch = M2(rasch2), `2PL` = M2(twopl2))[, c("M2", "df", "p", "RMSEA")]
 
@@ -130,33 +132,52 @@ predict_cells <- function(m, cells) {
 # For each fold, blank out its responses, fit every model to the rest, and predict
 # the blanked-out responses. Each respondent and item keeps most of its responses,
 # so every held-out response has an ability and an item to be predicted from.
-cv_predict <- function(resp, models, k = 5, seed = 1) {
+# Each fit gets up to 5,000 EM cycles, and the attribute "fits" records, for every
+# fold and model, whether EM converged, after how many cycles, and the log likelihood.
+cv_predict <- function(resp, models, k = 5, seed = 1, ncycles = 5000) {
   set.seed(seed)
   X <- as.matrix(resp)
   cells <- which(!is.na(X), arr.ind = TRUE)
   fold <- sample(rep(1:k, length.out = nrow(cells)))
-  do.call(rbind, lapply(1:k, function(f) {
+  pred <- fits <- list()
+  for (f in 1:k) {
     test <- cells[fold == f, , drop = FALSE]
     train <- X; train[test] <- NA
-    preds <- sapply(models, function(m)
-      predict_cells(mirt(as.data.frame(train), 1, itemtype = m, verbose = FALSE), test))
-    data.frame(fold = f, item = test[, 2], y = X[test],
-               p_value = colMeans(train, na.rm = TRUE)[test[, 2]], preds, check.names = FALSE)
-  }))
+    preds <- list()
+    for (m in models) {
+      fit <- mirt(as.data.frame(train), 1, itemtype = m, verbose = FALSE,
+                  technical = list(NCYCLES = ncycles))
+      fits[[length(fits) + 1]] <- data.frame(fold = f, model = m,
+        converged = extract.mirt(fit, "converged"), cycles = extract.mirt(fit, "iterations"),
+        logLik = round(extract.mirt(fit, "logLik"), 1))
+      preds[[m]] <- predict_cells(fit, test)
+    }
+    pred[[f]] <- data.frame(fold = f, item = test[, 2], y = X[test],
+                            p_value = colMeans(train, na.rm = TRUE)[test[, 2]], preds,
+                            check.names = FALSE)
+  }
+  structure(do.call(rbind, pred), fits = do.call(rbind, fits))
 }
 # The IMV of each model over the one before it, fold by fold, then averaged.
-imv_table <- function(pred, models) {
+# by_fold = TRUE shows each fold's IMV as well as the mean.
+imv_table <- function(pred, models, by_fold = FALSE) {
   base <- c("p_value", models)
   res <- sapply(split(pred, pred$fold), function(d)
     sapply(2:length(base), function(j) imv(d$y, d[[base[j - 1]]], d[[base[j]]])))
   res <- matrix(res, nrow = length(base) - 1)
-  data.frame(comparison = paste(base[-length(base)], "->", base[-1]), IMV = round(rowMeans(res), 4))
+  out <- data.frame(comparison = paste(base[-length(base)], "->", base[-1]), IMV = round(rowMeans(res), 4))
+  if (by_fold) out <- cbind(out, setNames(as.data.frame(round(res, 4)), paste0("fold", 1:ncol(res))))
+  out
 }
 
 ## ---- cv-gm2
 models <- c("Rasch", "2PL", "3PL")
 pred2 <- cv_predict(resp2, models)
-imv_table(pred2, models)
+# Did every fit converge? EM cycles by fold and model, and the log likelihood of each fit.
+fits2 <- attr(pred2, "fits")
+fits2
+c(all_converged = all(fits2$converged))
+imv_table(pred2, models, by_fold = TRUE)
 # The RMSE of the same predictions barely moves:
 round(sapply(pred2[, models], function(p) sqrt(mean((pred2$y - p)^2))), 3)
 
@@ -191,6 +212,7 @@ round(c(sd_log_a_gm14 = sd(log(a14)), sd_log_a_gm2 = sd(log(a2))), 2)
 ## ---- cv-gm14
 models14 <- c("Rasch", "2PL")
 pred14 <- cv_predict(resp14, models14)
+c(all_converged = all(attr(pred14, "fits")$converged))
 imv_table(pred14, models14)
 # Where is there anything left to predict? The IMV of the 2PL over the Rasch model
 # among held-out responses to items most students miss, and to the rest.

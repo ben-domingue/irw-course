@@ -2847,7 +2847,7 @@ omitted        0.06    0.14    0.08    0.09    0.13    0.08    0.05</code></pre>
 </div>
 </div>
 <p>The rule finds 4,043 not-reached cells and 3,113 omits. Not reached climbs along the passage from 0 on the first two items to 35% on the last; omits stay between 5% and 19%. A third of learners (35%) have at least one not-reached item, and 427 have five or more.</p>
-<p>The source file keeps the codes, so we can check the rule. It also carries each learner’s first plausible value, PIRLS’s reading score from the whole booklet: an ability measure from outside these fifteen items.</p>
+<p>The source file keeps the codes, so we can check the rule. It also carries each learner’s first plausible value, PIRLS’s reading score from the whole booklet. That booklet includes this passage, so the plausible value isn’t independent of these fifteen items; it is overlapping evidence, and the associations below are exploratory.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -2877,7 +2877,7 @@ source            answered not reached omitted
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pv1 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(src<span class="sc">$</span>ASRREA01)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The rule reproduces the source’s codes on every cell: 4,032 of 4,032 not reached and 3,107 of 3,107 omitted. The 17 cells blank in the source, with neither code, come out as 11 not reached and 6 omitted. With the item order, the IRW table holds everything the codes would have told us.</p>
+<p>The rule reproduces the source’s codes on every cell: 4,032 of 4,032 not reached and 3,107 of 3,107 omitted. The 17 cells blank in the source, with neither code, come out as 11 not reached and 6 omitted, and there is nothing to check those against. With the item order, the IRW table holds the codes. A code isn’t a reason, though: “not reached” says where the blanks fall, not whether the learner ran out of time, gave up or chose to stop. Order, timing and response behaviour can help with that question; the code alone can’t settle it.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2962,7 +2962,7 @@ om4 -0.49   -0.31 -0.56</code></pre>
   427   322 </code></pre>
 </div>
 </div>
-<p>With every gap wrong, the last five items sit 0.40 logits higher on average than under the split, and the first five only 0.06 higher: the late items absorb the time limit. The 427 learners with five or more not-reached items average −0.51 SD with every gap wrong, −0.10 with every gap missing and −0.20 under the split. For the 322 learners with four or more omits, the last two change places: −0.31 with gaps missing, −0.56 under the split.</p>
+<p>With every gap wrong, the last five items sit 0.40 logits higher on average than under the split, and the first five only 0.06 higher: the late items absorb the time limit. The 427 learners with five or more not-reached items average −0.51 SD with every gap wrong, −0.10 with every gap missing and −0.20 under the split. Each fit is standardized on its own, so these are changes in relative standing; shifts in a common unit would need the calibrations linked first. For the 322 learners with four or more omits, the last two change places: −0.31 with gaps missing, −0.56 under the split.</p>
 <p>A propensity model gives the omits a second latent variable; not-reached items stay missing on both the item and its indicator.</p>
 <div class="cell">
 <details open="" class="code-fold">

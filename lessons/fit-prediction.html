@@ -2367,7 +2367,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="predict-what-you-didnt-fit" class="level3">
 <h3 class="anchored" data-anchor-id="predict-what-you-didnt-fit">Predict what you didn’t fit</h3>
-<p>A model with more parameters fits its own data at least as well as the model it extends, partly by fitting noise. To tell them apart, judge a model by responses it wasn’t fitted to (<a href="https://doi.org/10.1177/1745691617693393">Yarkoni &amp; Westfall, 2017</a>). With item responses, hold out responses, not respondents: assign each response at random to one of <span class="math inline">\(k\)</span> folds, fit the model to all but one fold, and predict the held-out responses from the fitted abilities and item parameters. Every respondent and item keeps most of its responses, so every held-out response can be predicted (<a href="https://doi.org/10.1177/01466216211066603">Stenhaug &amp; Domingue, 2022</a>).</p>
+<p>A model with more parameters fits its own data at least as well as the model it extends, partly by fitting noise. To tell them apart, judge a model by responses it wasn’t fitted to (<a href="https://doi.org/10.1177/1745691617693393">Yarkoni &amp; Westfall, 2017</a>). With item responses, hold out responses, not respondents: assign each response at random to one of <span class="math inline">\(k\)</span> folds, fit the model to all but one fold, and predict the held-out responses from the fitted abilities and item parameters. Every respondent and item keeps most of its responses, so every held-out response can be predicted (<a href="https://doi.org/10.1177/01466216211066603">Stenhaug &amp; Domingue, 2022</a>). The task is filling gaps in a response matrix whose people and items all stay in training. Predicting a new examinee’s responses, or responses to a new item, is a different task.</p>
 <section id="try-it-more-parameters-better-in-sample" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-more-parameters-better-in-sample">Try it: more parameters, better in-sample</h4>
 <p>The widget simulates one item whose true curve is a 2PL with the slope you choose, answered by respondents whose <span class="math inline">\(\theta\)</span> we know (as Elo was known in <a href="../lessons/likelihood.html">The likelihood and logistic regression</a>). It fits seven models for that item, labelled by how many parameters they have: <strong>1</strong>, one probability for everyone (the item’s proportion correct); <strong>2</strong>, a logistic curve in <span class="math inline">\(\theta\)</span>, the true form; <strong>3 to 7</strong>, a logistic curve whose exponent is a polynomial in <span class="math inline">\(\theta\)</span>, so the curve can bend and wiggle. Each is fitted to the training respondents only. The upper plot scores each by mean log likelihood per response (closer to 0 is better; −0.69 is a coin flip) on the training respondents (<em>in-sample</em>) and on 5,000 new ones (<em>out-of-sample</em>). The lower plot shows the training responses and the curves from the 2- and 7-parameter models.</p>
@@ -3110,9 +3110,10 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>threepl2 <span class="ot">&lt;-</span> <span class="fu">mirt</span>(resp2, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"3PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Likelihood-ratio tests, AIC and BIC for nested models (smaller AIC/BIC is better).</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(rasch2, twopl2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># EM stops at 500 cycles by default, and the 3PL needs more here; NCYCLES raises the cap.</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>threepl2 <span class="ot">&lt;-</span> <span class="fu">mirt</span>(resp2, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"3PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>, <span class="at">technical =</span> <span class="fu">list</span>(<span class="at">NCYCLES =</span> <span class="dv">5000</span>))</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Likelihood-ratio tests, AIC and BIC for nested models (smaller AIC/BIC is better).</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(rasch2, twopl2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3213,12 +3214,12 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </tr>
 <tr class="even">
 <td style="text-align: left;">threepl2</td>
-<td style="text-align: right;">52520.29</td>
-<td style="text-align: right;">52670.72</td>
-<td style="text-align: right;">52644.99</td>
+<td style="text-align: right;">52520.28</td>
+<td style="text-align: right;">52670.71</td>
+<td style="text-align: right;">52644.98</td>
 <td style="text-align: right;">52861.34</td>
 <td style="text-align: right;">-26200.14</td>
-<td style="text-align: right;">124.4057</td>
+<td style="text-align: right;">124.4093</td>
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -3228,16 +3229,31 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">threepl_converged =</span> <span class="fu">extract.mirt</span>(threepl2, <span class="st">"converged"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">threepl_converged =</span> <span class="fu">extract.mirt</span>(threepl2, <span class="st">"converged"</span>),</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">EM_cycles =</span> <span class="fu">extract.mirt</span>(threepl2, <span class="st">"iterations"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>threepl_converged 
-            FALSE </code></pre>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">threepl_converged</th>
+<th style="text-align: right;">EM_cycles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">595</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Limited-information fit of the whole model: M2 and its RMSEA.</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">Rasch =</span> <span class="fu">M2</span>(rasch2), <span class="st">`</span><span class="at">2PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">M2</span>(twopl2))[, <span class="fu">c</span>(<span class="st">"M2"</span>, <span class="st">"df"</span>, <span class="st">"p"</span>, <span class="st">"RMSEA"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Limited-information fit of the whole model: M2 and its RMSEA.</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">Rasch =</span> <span class="fu">M2</span>(rasch2), <span class="st">`</span><span class="at">2PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">M2</span>(twopl2))[, <span class="fu">c</span>(<span class="st">"M2"</span>, <span class="st">"df"</span>, <span class="st">"p"</span>, <span class="st">"RMSEA"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3271,39 +3287,39 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Every test rejects: the 2PL improves on the Rasch model by 667 on 19 degrees of freedom, the 3PL on the 2PL by 124 on 20, and <span class="math inline">\(M_2\)</span> rejects both the Rasch model and the 2PL (RMSEAs 0.054 and 0.038). AIC prefers the 3PL (52,520 against 52,605), BIC the 2PL (52,832 against 52,861), and the 3PL hadn’t converged when EM stopped at 500 cycles.</p>
+<p>Every test rejects: the 2PL improves on the Rasch model by 667 on 19 degrees of freedom, the 3PL on the 2PL by 124 on 20, and <span class="math inline">\(M_2\)</span> rejects both the Rasch model and the 2PL (RMSEAs 0.054 and 0.038). AIC prefers the 3PL (52,520 against 52,605), BIC the 2PL (52,832 against 52,861). The 3PL needed 595 EM cycles to converge, more than <code>mirt</code>’s default cap of 500, so we raised the cap. For the 3PL against the 2PL, the <span class="math inline">\(\chi^2\)</span> reference is approximate: the 2PL is the 3PL with every lower asymptote at 0, the edge of its range, and the usual theory for the test assumes the null values sit inside it.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Andersen's (1973) likelihood-ratio test, from conditional maximum likelihood.</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="co"># esf() gives the elementary symmetric functions gamma_0, ..., gamma_I of the item</span></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="co"># easinesses exp(-b); cml() maximizes the conditional likelihood of the patterns</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="co"># given the sum scores (difficulties sum to 0), dropping sum scores of 0 and I,</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="co"># which carry no information about the items.</span></span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>esf <span class="ot">&lt;-</span> <span class="cf">function</span>(eps) {</span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (e <span class="cf">in</span> eps) g <span class="ot">&lt;-</span> <span class="fu">c</span>(g, <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, g) <span class="sc">*</span> e</span>
-<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  g</span>
-<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>cml <span class="ot">&lt;-</span> <span class="cf">function</span>(X) {</span>
-<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X); I <span class="ot">&lt;-</span> <span class="fu">ncol</span>(X); r <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(X)</span>
-<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>  X <span class="ot">&lt;-</span> X[r <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> r <span class="sc">&lt;</span> I, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]; r <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(X)</span>
-<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">colSums</span>(X); n_r <span class="ot">&lt;-</span> <span class="fu">tabulate</span>(r, I <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>  negll <span class="ot">&lt;-</span> <span class="cf">function</span>(par) {</span>
-<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> <span class="fu">c</span>(par, <span class="sc">-</span><span class="fu">sum</span>(par))</span>
-<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(s <span class="sc">*</span> b) <span class="sc">+</span> <span class="fu">sum</span>(n_r <span class="sc">*</span> <span class="fu">log</span>(<span class="fu">esf</span>(<span class="fu">exp</span>(<span class="sc">-</span>b))[<span class="dv">2</span><span class="sc">:</span>I]))</span>
-<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a>  o <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">rep</span>(<span class="dv">0</span>, I <span class="sc">-</span> <span class="dv">1</span>), negll, <span class="at">method =</span> <span class="st">"BFGS"</span>, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">maxit =</span> <span class="dv">1000</span>, <span class="at">reltol =</span> <span class="fl">1e-12</span>))</span>
-<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">b =</span> <span class="fu">c</span>(o<span class="sc">$</span>par, <span class="sc">-</span><span class="fu">sum</span>(o<span class="sc">$</span>par)), <span class="at">loglik =</span> <span class="sc">-</span>o<span class="sc">$</span>value, <span class="at">n =</span> <span class="fu">nrow</span>(X))</span>
-<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Split respondents at the median sum score, estimate the difficulties separately in</span></span>
-<span id="cb38-23"><a href="#cb38-23" aria-hidden="true" tabindex="-1"></a><span class="co"># each half, and compare with one set of difficulties for everyone.</span></span>
-<span id="cb38-24"><a href="#cb38-24" aria-hidden="true" tabindex="-1"></a>r2 <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(resp2)</span>
-<span id="cb38-25"><a href="#cb38-25" aria-hidden="true" tabindex="-1"></a>high <span class="ot">&lt;-</span> r2 <span class="sc">&gt;</span> <span class="fu">median</span>(r2)</span>
-<span id="cb38-26"><a href="#cb38-26" aria-hidden="true" tabindex="-1"></a>full <span class="ot">&lt;-</span> <span class="fu">cml</span>(resp2); lo <span class="ot">&lt;-</span> <span class="fu">cml</span>(resp2[<span class="sc">!</span>high, ]); hi <span class="ot">&lt;-</span> <span class="fu">cml</span>(resp2[high, ])</span>
-<span id="cb38-27"><a href="#cb38-27" aria-hidden="true" tabindex="-1"></a>LR <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> (lo<span class="sc">$</span>loglik <span class="sc">+</span> hi<span class="sc">$</span>loglik <span class="sc">-</span> full<span class="sc">$</span>loglik)</span>
-<span id="cb38-28"><a href="#cb38-28" aria-hidden="true" tabindex="-1"></a>df_LR <span class="ot">&lt;-</span> <span class="fu">ncol</span>(resp2) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb38-29"><a href="#cb38-29" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">LR =</span> <span class="fu">round</span>(LR, <span class="dv">1</span>), <span class="at">df =</span> df_LR, <span class="at">p =</span> <span class="fu">signif</span>(<span class="fu">pchisq</span>(LR, df_LR, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Andersen's (1973) likelihood-ratio test, from conditional maximum likelihood.</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co"># esf() gives the elementary symmetric functions gamma_0, ..., gamma_I of the item</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co"># easinesses exp(-b); cml() maximizes the conditional likelihood of the patterns</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># given the sum scores (difficulties sum to 0), dropping sum scores of 0 and I,</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="co"># which carry no information about the items.</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>esf <span class="ot">&lt;-</span> <span class="cf">function</span>(eps) {</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (e <span class="cf">in</span> eps) g <span class="ot">&lt;-</span> <span class="fu">c</span>(g, <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, g) <span class="sc">*</span> e</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  g</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>cml <span class="ot">&lt;-</span> <span class="cf">function</span>(X) {</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X); I <span class="ot">&lt;-</span> <span class="fu">ncol</span>(X); r <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(X)</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>  X <span class="ot">&lt;-</span> X[r <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> r <span class="sc">&lt;</span> I, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]; r <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(X)</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">colSums</span>(X); n_r <span class="ot">&lt;-</span> <span class="fu">tabulate</span>(r, I <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a>  negll <span class="ot">&lt;-</span> <span class="cf">function</span>(par) {</span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> <span class="fu">c</span>(par, <span class="sc">-</span><span class="fu">sum</span>(par))</span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(s <span class="sc">*</span> b) <span class="sc">+</span> <span class="fu">sum</span>(n_r <span class="sc">*</span> <span class="fu">log</span>(<span class="fu">esf</span>(<span class="fu">exp</span>(<span class="sc">-</span>b))[<span class="dv">2</span><span class="sc">:</span>I]))</span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a>  o <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">rep</span>(<span class="dv">0</span>, I <span class="sc">-</span> <span class="dv">1</span>), negll, <span class="at">method =</span> <span class="st">"BFGS"</span>, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">maxit =</span> <span class="dv">1000</span>, <span class="at">reltol =</span> <span class="fl">1e-12</span>))</span>
+<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">b =</span> <span class="fu">c</span>(o<span class="sc">$</span>par, <span class="sc">-</span><span class="fu">sum</span>(o<span class="sc">$</span>par)), <span class="at">loglik =</span> <span class="sc">-</span>o<span class="sc">$</span>value, <span class="at">n =</span> <span class="fu">nrow</span>(X))</span>
+<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Split respondents at the median sum score, estimate the difficulties separately in</span></span>
+<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a><span class="co"># each half, and compare with one set of difficulties for everyone.</span></span>
+<span id="cb37-24"><a href="#cb37-24" aria-hidden="true" tabindex="-1"></a>r2 <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(resp2)</span>
+<span id="cb37-25"><a href="#cb37-25" aria-hidden="true" tabindex="-1"></a>high <span class="ot">&lt;-</span> r2 <span class="sc">&gt;</span> <span class="fu">median</span>(r2)</span>
+<span id="cb37-26"><a href="#cb37-26" aria-hidden="true" tabindex="-1"></a>full <span class="ot">&lt;-</span> <span class="fu">cml</span>(resp2); lo <span class="ot">&lt;-</span> <span class="fu">cml</span>(resp2[<span class="sc">!</span>high, ]); hi <span class="ot">&lt;-</span> <span class="fu">cml</span>(resp2[high, ])</span>
+<span id="cb37-27"><a href="#cb37-27" aria-hidden="true" tabindex="-1"></a>LR <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> (lo<span class="sc">$</span>loglik <span class="sc">+</span> hi<span class="sc">$</span>loglik <span class="sc">-</span> full<span class="sc">$</span>loglik)</span>
+<span id="cb37-28"><a href="#cb37-28" aria-hidden="true" tabindex="-1"></a>df_LR <span class="ot">&lt;-</span> <span class="fu">ncol</span>(resp2) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb37-29"><a href="#cb37-29" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">LR =</span> <span class="fu">round</span>(LR, <span class="dv">1</span>), <span class="at">df =</span> df_LR, <span class="at">p =</span> <span class="fu">signif</span>(<span class="fu">pchisq</span>(LR, df_LR, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>       LR        df         p 
@@ -3311,8 +3327,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Difficulty among high scorers minus difficulty among low scorers, by item</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sort</span>(<span class="fu">setNames</span>(hi<span class="sc">$</span>b <span class="sc">-</span> lo<span class="sc">$</span>b, <span class="fu">names</span>(resp2))), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Difficulty among high scorers minus difficulty among low scorers, by item</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sort</span>(<span class="fu">setNames</span>(hi<span class="sc">$</span>b <span class="sc">-</span> lo<span class="sc">$</span>b, <span class="fu">names</span>(resp2))), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>item15  item8 item20 item16 item18  item1  item7 item13 item19 item14 item10 
@@ -3338,63 +3354,214 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The IMV (Domingue et al., 2024, 2025). coin() turns a mean log likelihood into the</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="co"># weight w &gt;= 0.5 of a coin with the same expected log likelihood per toss;</span></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="co"># imv() is the expected return, (w1 - w0) / w0, on a bet placed with the better coin.</span></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>coin <span class="ot">&lt;-</span> <span class="cf">function</span>(ll) {</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (ll <span class="sc">&lt;=</span> <span class="fu">log</span>(<span class="fl">0.5</span>)) <span class="fu">return</span>(<span class="fl">0.5</span>)</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">uniroot</span>(<span class="cf">function</span>(w) w <span class="sc">*</span> <span class="fu">log</span>(w) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> w) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> w) <span class="sc">-</span> ll, <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fl">1e-12</span>), <span class="at">tol =</span> <span class="fl">1e-12</span>)<span class="sc">$</span>root</span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>mean_ll <span class="ot">&lt;-</span> <span class="cf">function</span>(y, p) <span class="fu">mean</span>(y <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> y) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p))</span>
-<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>imv <span class="ot">&lt;-</span> <span class="cf">function</span>(y, p0, p1) {</span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  w0 <span class="ot">&lt;-</span> <span class="fu">coin</span>(<span class="fu">mean_ll</span>(y, p0)); w1 <span class="ot">&lt;-</span> <span class="fu">coin</span>(<span class="fu">mean_ll</span>(y, p1))</span>
-<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  (w1 <span class="sc">-</span> w0) <span class="sc">/</span> w0</span>
-<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Predicted probabilities for the cells cells[, 1:2] (row, column) from a fitted model:</span></span>
-<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="co"># mirt's form g + (u - g) * logistic(a * theta + d), with EAP abilities.</span></span>
-<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>predict_cells <span class="ot">&lt;-</span> <span class="cf">function</span>(m, cells) {</span>
-<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>  th <span class="ot">&lt;-</span> <span class="fu">fscores</span>(m)[, <span class="dv">1</span>]</span>
-<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># A respondent whose every response was held out has no ability estimate; the</span></span>
-<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># prior mean, 0, is what EAP gives with no data.</span></span>
-<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>  th[<span class="fu">is.na</span>(th)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>  cf <span class="ot">&lt;-</span> <span class="fu">coef</span>(m, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items</span>
-<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> cells[, <span class="dv">2</span>]</span>
-<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>  cf[i, <span class="st">"g"</span>] <span class="sc">+</span> (cf[i, <span class="st">"u"</span>] <span class="sc">-</span> cf[i, <span class="st">"g"</span>]) <span class="sc">*</span> <span class="fu">plogis</span>(cf[i, <span class="st">"a1"</span>] <span class="sc">*</span> th[cells[, <span class="dv">1</span>]] <span class="sc">+</span> cf[i, <span class="st">"d"</span>])</span>
-<span id="cb42-23"><a href="#cb42-23" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a><span class="co"># k-fold cross-validation over responses: each response goes into one of k folds.</span></span>
-<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a><span class="co"># For each fold, blank out its responses, fit every model to the rest, and predict</span></span>
-<span id="cb42-26"><a href="#cb42-26" aria-hidden="true" tabindex="-1"></a><span class="co"># the blanked-out responses. Each respondent and item keeps most of its responses,</span></span>
-<span id="cb42-27"><a href="#cb42-27" aria-hidden="true" tabindex="-1"></a><span class="co"># so every held-out response has an ability and an item to be predicted from.</span></span>
-<span id="cb42-28"><a href="#cb42-28" aria-hidden="true" tabindex="-1"></a>cv_predict <span class="ot">&lt;-</span> <span class="cf">function</span>(resp, models, <span class="at">k =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>) {</span>
-<span id="cb42-29"><a href="#cb42-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
-<span id="cb42-30"><a href="#cb42-30" aria-hidden="true" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(resp)</span>
-<span id="cb42-31"><a href="#cb42-31" aria-hidden="true" tabindex="-1"></a>  cells <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="sc">!</span><span class="fu">is.na</span>(X), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb42-32"><a href="#cb42-32" aria-hidden="true" tabindex="-1"></a>  fold <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(cells)))</span>
-<span id="cb42-33"><a href="#cb42-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="cf">function</span>(f) {</span>
-<span id="cb42-34"><a href="#cb42-34" aria-hidden="true" tabindex="-1"></a>    test <span class="ot">&lt;-</span> cells[fold <span class="sc">==</span> f, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb42-35"><a href="#cb42-35" aria-hidden="true" tabindex="-1"></a>    train <span class="ot">&lt;-</span> X; train[test] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb42-36"><a href="#cb42-36" aria-hidden="true" tabindex="-1"></a>    preds <span class="ot">&lt;-</span> <span class="fu">sapply</span>(models, <span class="cf">function</span>(m)</span>
-<span id="cb42-37"><a href="#cb42-37" aria-hidden="true" tabindex="-1"></a>      <span class="fu">predict_cells</span>(<span class="fu">mirt</span>(<span class="fu">as.data.frame</span>(train), <span class="dv">1</span>, <span class="at">itemtype =</span> m, <span class="at">verbose =</span> <span class="cn">FALSE</span>), test))</span>
-<span id="cb42-38"><a href="#cb42-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">fold =</span> f, <span class="at">item =</span> test[, <span class="dv">2</span>], <span class="at">y =</span> X[test],</span>
-<span id="cb42-39"><a href="#cb42-39" aria-hidden="true" tabindex="-1"></a>               <span class="at">p_value =</span> <span class="fu">colMeans</span>(train, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[test[, <span class="dv">2</span>]], preds, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb42-40"><a href="#cb42-40" aria-hidden="true" tabindex="-1"></a>  }))</span>
-<span id="cb42-41"><a href="#cb42-41" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb42-42"><a href="#cb42-42" aria-hidden="true" tabindex="-1"></a><span class="co"># The IMV of each model over the one before it, fold by fold, then averaged.</span></span>
-<span id="cb42-43"><a href="#cb42-43" aria-hidden="true" tabindex="-1"></a>imv_table <span class="ot">&lt;-</span> <span class="cf">function</span>(pred, models) {</span>
-<span id="cb42-44"><a href="#cb42-44" aria-hidden="true" tabindex="-1"></a>  base <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"p_value"</span>, models)</span>
-<span id="cb42-45"><a href="#cb42-45" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">split</span>(pred, pred<span class="sc">$</span>fold), <span class="cf">function</span>(d)</span>
-<span id="cb42-46"><a href="#cb42-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sapply</span>(<span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(base), <span class="cf">function</span>(j) <span class="fu">imv</span>(d<span class="sc">$</span>y, d[[base[j <span class="sc">-</span> <span class="dv">1</span>]]], d[[base[j]]])))</span>
-<span id="cb42-47"><a href="#cb42-47" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">matrix</span>(res, <span class="at">nrow =</span> <span class="fu">length</span>(base) <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb42-48"><a href="#cb42-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">comparison =</span> <span class="fu">paste</span>(base[<span class="sc">-</span><span class="fu">length</span>(base)], <span class="st">"-&gt;"</span>, base[<span class="sc">-</span><span class="dv">1</span>]), <span class="at">IMV =</span> <span class="fu">round</span>(<span class="fu">rowMeans</span>(res), <span class="dv">4</span>))</span>
-<span id="cb42-49"><a href="#cb42-49" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The IMV (Domingue et al., 2024, 2025). coin() turns a mean log likelihood into the</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># weight w &gt;= 0.5 of a coin with the same expected log likelihood per toss;</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="co"># imv() is the expected return, (w1 - w0) / w0, on a bet placed with the better coin.</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>coin <span class="ot">&lt;-</span> <span class="cf">function</span>(ll) {</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (ll <span class="sc">&lt;=</span> <span class="fu">log</span>(<span class="fl">0.5</span>)) <span class="fu">return</span>(<span class="fl">0.5</span>)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">uniroot</span>(<span class="cf">function</span>(w) w <span class="sc">*</span> <span class="fu">log</span>(w) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> w) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> w) <span class="sc">-</span> ll, <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fl">1e-12</span>), <span class="at">tol =</span> <span class="fl">1e-12</span>)<span class="sc">$</span>root</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>mean_ll <span class="ot">&lt;-</span> <span class="cf">function</span>(y, p) <span class="fu">mean</span>(y <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> y) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p))</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>imv <span class="ot">&lt;-</span> <span class="cf">function</span>(y, p0, p1) {</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  w0 <span class="ot">&lt;-</span> <span class="fu">coin</span>(<span class="fu">mean_ll</span>(y, p0)); w1 <span class="ot">&lt;-</span> <span class="fu">coin</span>(<span class="fu">mean_ll</span>(y, p1))</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  (w1 <span class="sc">-</span> w0) <span class="sc">/</span> w0</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Predicted probabilities for the cells cells[, 1:2] (row, column) from a fitted model:</span></span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a><span class="co"># mirt's form g + (u - g) * logistic(a * theta + d), with EAP abilities.</span></span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>predict_cells <span class="ot">&lt;-</span> <span class="cf">function</span>(m, cells) {</span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>  th <span class="ot">&lt;-</span> <span class="fu">fscores</span>(m)[, <span class="dv">1</span>]</span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># A respondent whose every response was held out has no ability estimate; the</span></span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># prior mean, 0, is what EAP gives with no data.</span></span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>  th[<span class="fu">is.na</span>(th)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>  cf <span class="ot">&lt;-</span> <span class="fu">coef</span>(m, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items</span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> cells[, <span class="dv">2</span>]</span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a>  cf[i, <span class="st">"g"</span>] <span class="sc">+</span> (cf[i, <span class="st">"u"</span>] <span class="sc">-</span> cf[i, <span class="st">"g"</span>]) <span class="sc">*</span> <span class="fu">plogis</span>(cf[i, <span class="st">"a1"</span>] <span class="sc">*</span> th[cells[, <span class="dv">1</span>]] <span class="sc">+</span> cf[i, <span class="st">"d"</span>])</span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a><span class="co"># k-fold cross-validation over responses: each response goes into one of k folds.</span></span>
+<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a><span class="co"># For each fold, blank out its responses, fit every model to the rest, and predict</span></span>
+<span id="cb41-26"><a href="#cb41-26" aria-hidden="true" tabindex="-1"></a><span class="co"># the blanked-out responses. Each respondent and item keeps most of its responses,</span></span>
+<span id="cb41-27"><a href="#cb41-27" aria-hidden="true" tabindex="-1"></a><span class="co"># so every held-out response has an ability and an item to be predicted from.</span></span>
+<span id="cb41-28"><a href="#cb41-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Each fit gets up to 5,000 EM cycles, and the attribute "fits" records, for every</span></span>
+<span id="cb41-29"><a href="#cb41-29" aria-hidden="true" tabindex="-1"></a><span class="co"># fold and model, whether EM converged, after how many cycles, and the log likelihood.</span></span>
+<span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a>cv_predict <span class="ot">&lt;-</span> <span class="cf">function</span>(resp, models, <span class="at">k =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">ncycles =</span> <span class="dv">5000</span>) {</span>
+<span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb41-32"><a href="#cb41-32" aria-hidden="true" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(resp)</span>
+<span id="cb41-33"><a href="#cb41-33" aria-hidden="true" tabindex="-1"></a>  cells <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="sc">!</span><span class="fu">is.na</span>(X), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-34"><a href="#cb41-34" aria-hidden="true" tabindex="-1"></a>  fold <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(cells)))</span>
+<span id="cb41-35"><a href="#cb41-35" aria-hidden="true" tabindex="-1"></a>  pred <span class="ot">&lt;-</span> fits <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb41-36"><a href="#cb41-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (f <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>k) {</span>
+<span id="cb41-37"><a href="#cb41-37" aria-hidden="true" tabindex="-1"></a>    test <span class="ot">&lt;-</span> cells[fold <span class="sc">==</span> f, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb41-38"><a href="#cb41-38" aria-hidden="true" tabindex="-1"></a>    train <span class="ot">&lt;-</span> X; train[test] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb41-39"><a href="#cb41-39" aria-hidden="true" tabindex="-1"></a>    preds <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb41-40"><a href="#cb41-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (m <span class="cf">in</span> models) {</span>
+<span id="cb41-41"><a href="#cb41-41" aria-hidden="true" tabindex="-1"></a>      fit <span class="ot">&lt;-</span> <span class="fu">mirt</span>(<span class="fu">as.data.frame</span>(train), <span class="dv">1</span>, <span class="at">itemtype =</span> m, <span class="at">verbose =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb41-42"><a href="#cb41-42" aria-hidden="true" tabindex="-1"></a>                  <span class="at">technical =</span> <span class="fu">list</span>(<span class="at">NCYCLES =</span> ncycles))</span>
+<span id="cb41-43"><a href="#cb41-43" aria-hidden="true" tabindex="-1"></a>      fits[[<span class="fu">length</span>(fits) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">fold =</span> f, <span class="at">model =</span> m,</span>
+<span id="cb41-44"><a href="#cb41-44" aria-hidden="true" tabindex="-1"></a>        <span class="at">converged =</span> <span class="fu">extract.mirt</span>(fit, <span class="st">"converged"</span>), <span class="at">cycles =</span> <span class="fu">extract.mirt</span>(fit, <span class="st">"iterations"</span>),</span>
+<span id="cb41-45"><a href="#cb41-45" aria-hidden="true" tabindex="-1"></a>        <span class="at">logLik =</span> <span class="fu">round</span>(<span class="fu">extract.mirt</span>(fit, <span class="st">"logLik"</span>), <span class="dv">1</span>))</span>
+<span id="cb41-46"><a href="#cb41-46" aria-hidden="true" tabindex="-1"></a>      preds[[m]] <span class="ot">&lt;-</span> <span class="fu">predict_cells</span>(fit, test)</span>
+<span id="cb41-47"><a href="#cb41-47" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb41-48"><a href="#cb41-48" aria-hidden="true" tabindex="-1"></a>    pred[[f]] <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">fold =</span> f, <span class="at">item =</span> test[, <span class="dv">2</span>], <span class="at">y =</span> X[test],</span>
+<span id="cb41-49"><a href="#cb41-49" aria-hidden="true" tabindex="-1"></a>                            <span class="at">p_value =</span> <span class="fu">colMeans</span>(train, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[test[, <span class="dv">2</span>]], preds,</span>
+<span id="cb41-50"><a href="#cb41-50" aria-hidden="true" tabindex="-1"></a>                            <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb41-51"><a href="#cb41-51" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb41-52"><a href="#cb41-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">structure</span>(<span class="fu">do.call</span>(rbind, pred), <span class="at">fits =</span> <span class="fu">do.call</span>(rbind, fits))</span>
+<span id="cb41-53"><a href="#cb41-53" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-54"><a href="#cb41-54" aria-hidden="true" tabindex="-1"></a><span class="co"># The IMV of each model over the one before it, fold by fold, then averaged.</span></span>
+<span id="cb41-55"><a href="#cb41-55" aria-hidden="true" tabindex="-1"></a><span class="co"># by_fold = TRUE shows each fold's IMV as well as the mean.</span></span>
+<span id="cb41-56"><a href="#cb41-56" aria-hidden="true" tabindex="-1"></a>imv_table <span class="ot">&lt;-</span> <span class="cf">function</span>(pred, models, <span class="at">by_fold =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb41-57"><a href="#cb41-57" aria-hidden="true" tabindex="-1"></a>  base <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"p_value"</span>, models)</span>
+<span id="cb41-58"><a href="#cb41-58" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">split</span>(pred, pred<span class="sc">$</span>fold), <span class="cf">function</span>(d)</span>
+<span id="cb41-59"><a href="#cb41-59" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sapply</span>(<span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(base), <span class="cf">function</span>(j) <span class="fu">imv</span>(d<span class="sc">$</span>y, d[[base[j <span class="sc">-</span> <span class="dv">1</span>]]], d[[base[j]]])))</span>
+<span id="cb41-60"><a href="#cb41-60" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">matrix</span>(res, <span class="at">nrow =</span> <span class="fu">length</span>(base) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb41-61"><a href="#cb41-61" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">comparison =</span> <span class="fu">paste</span>(base[<span class="sc">-</span><span class="fu">length</span>(base)], <span class="st">"-&gt;"</span>, base[<span class="sc">-</span><span class="dv">1</span>]), <span class="at">IMV =</span> <span class="fu">round</span>(<span class="fu">rowMeans</span>(res), <span class="dv">4</span>))</span>
+<span id="cb41-62"><a href="#cb41-62" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (by_fold) out <span class="ot">&lt;-</span> <span class="fu">cbind</span>(out, <span class="fu">setNames</span>(<span class="fu">as.data.frame</span>(<span class="fu">round</span>(res, <span class="dv">4</span>)), <span class="fu">paste0</span>(<span class="st">"fold"</span>, <span class="dv">1</span><span class="sc">:</span><span class="fu">ncol</span>(res))))</span>
+<span id="cb41-63"><a href="#cb41-63" aria-hidden="true" tabindex="-1"></a>  out</span>
+<span id="cb41-64"><a href="#cb41-64" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Rasch"</span>, <span class="st">"2PL"</span>, <span class="st">"3PL"</span>)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>pred2 <span class="ot">&lt;-</span> <span class="fu">cv_predict</span>(resp2, models)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">imv_table</span>(pred2, models)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Rasch"</span>, <span class="st">"2PL"</span>, <span class="st">"3PL"</span>)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>pred2 <span class="ot">&lt;-</span> <span class="fu">cv_predict</span>(resp2, models)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Did every fit converge? EM cycles by fold and model, and the log likelihood of each fit.</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>fits2 <span class="ot">&lt;-</span> <span class="fu">attr</span>(pred2, <span class="st">"fits"</span>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>fits2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">fold</th>
+<th style="text-align: left;">model</th>
+<th style="text-align: left;">converged</th>
+<th style="text-align: right;">cycles</th>
+<th style="text-align: right;">logLik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Rasch</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">-21408.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">-21174.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">3PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">-21128.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Rasch</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">-21425.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">-21162.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">3PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">-21113.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Rasch</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">-21382.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">2PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">-21125.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">3PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">2891</td>
+<td style="text-align: right;">-21091.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Rasch</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">-21452.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">2PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">-21207.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">3PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">-21155.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Rasch</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">-21407.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">2PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">-21170.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">3PL</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">836</td>
+<td style="text-align: right;">-21109.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">all_converged =</span> <span class="fu">all</span>(fits2<span class="sc">$</span>converged))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>all_converged 
+         TRUE </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">imv_table</span>(pred2, models, <span class="at">by_fold =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3403,20 +3570,40 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 <tr class="header">
 <th style="text-align: left;">comparison</th>
 <th style="text-align: right;">IMV</th>
+<th style="text-align: right;">fold1</th>
+<th style="text-align: right;">fold2</th>
+<th style="text-align: right;">fold3</th>
+<th style="text-align: right;">fold4</th>
+<th style="text-align: right;">fold5</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">p_value -&gt; Rasch</td>
 <td style="text-align: right;">0.1249</td>
+<td style="text-align: right;">0.1146</td>
+<td style="text-align: right;">0.1314</td>
+<td style="text-align: right;">0.1292</td>
+<td style="text-align: right;">0.1249</td>
+<td style="text-align: right;">0.1243</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Rasch -&gt; 2PL</td>
 <td style="text-align: right;">0.0124</td>
+<td style="text-align: right;">0.0150</td>
+<td style="text-align: right;">0.0085</td>
+<td style="text-align: right;">0.0111</td>
+<td style="text-align: right;">0.0127</td>
+<td style="text-align: right;">0.0145</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2PL -&gt; 3PL</td>
 <td style="text-align: right;">0.0001</td>
+<td style="text-align: right;">-0.0010</td>
+<td style="text-align: right;">0.0011</td>
+<td style="text-align: right;">0.0033</td>
+<td style="text-align: right;">-0.0007</td>
+<td style="text-align: right;">-0.0024</td>
 </tr>
 </tbody>
 </table>
@@ -3424,25 +3611,25 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The RMSE of the same predictions barely moves:</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(pred2[, models], <span class="cf">function</span>(p) <span class="fu">sqrt</span>(<span class="fu">mean</span>((pred2<span class="sc">$</span>y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>))), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The RMSE of the same predictions barely moves:</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(pred2[, models], <span class="cf">function</span>(p) <span class="fu">sqrt</span>(<span class="fu">mean</span>((pred2<span class="sc">$</span>y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>))), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rasch   2PL   3PL 
 0.454 0.451 0.451 </code></pre>
 </div>
 </div>
-<p>Out of sample, the Rasch model’s IMV over item proportions is 0.125, a little above the 0.1 benchmark; the 2PL’s over the Rasch model is 0.012, near the 0.01 benchmark for substantial slope variation; the 3PL’s over the 2PL is 0.0001. The RMSE moves from 0.454 to 0.451, a change with no obvious scale; the IMV says the 2PL’s gain is about a tenth of the gain from modelling abilities at all.</p>
+<p>Each fit got up to 5,000 EM cycles, and all 15 converged; two 3PL fits needed more than the default 500 (836 and 2,891 cycles). With the default cap those two stop early, but the IMVs below are the same to four decimals. Out of sample, the Rasch model’s IMV over item proportions is 0.125, a little above the 0.1 benchmark; the 2PL’s over the Rasch model is 0.012, near the 0.01 benchmark for substantial slope variation; the 3PL’s over the 2PL is 0.0001. The 2PL’s gain is positive in every fold (0.0085 to 0.0150); the 3PL’s changes sign from fold to fold (−0.0024 to 0.0033), and its average, 0.0001, lies well inside that range. The RMSE moves from 0.454 to 0.451, a change with no obvious scale; the IMV says the 2PL’s gain is about a tenth of the gain from modelling abilities at all.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same comparisons in-sample: predict the responses the models were fitted to.</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="sc">!</span><span class="fu">is.na</span>(<span class="fu">as.matrix</span>(resp2)), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>ins <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">fold =</span> <span class="dv">1</span>, <span class="at">item =</span> cells[, <span class="dv">2</span>], <span class="at">y =</span> <span class="fu">as.matrix</span>(resp2)[cells],</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">p_value =</span> <span class="fu">colMeans</span>(resp2)[cells[, <span class="dv">2</span>]],</span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Rasch =</span> <span class="fu">predict_cells</span>(rasch2, cells), <span class="st">`</span><span class="at">2PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict_cells</span>(twopl2, cells),</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>                  <span class="st">`</span><span class="at">3PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict_cells</span>(threepl2, cells), <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="fu">imv_table</span>(ins, models)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same comparisons in-sample: predict the responses the models were fitted to.</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="sc">!</span><span class="fu">is.na</span>(<span class="fu">as.matrix</span>(resp2)), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>ins <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">fold =</span> <span class="dv">1</span>, <span class="at">item =</span> cells[, <span class="dv">2</span>], <span class="at">y =</span> <span class="fu">as.matrix</span>(resp2)[cells],</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">p_value =</span> <span class="fu">colMeans</span>(resp2)[cells[, <span class="dv">2</span>]],</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Rasch =</span> <span class="fu">predict_cells</span>(rasch2, cells), <span class="st">`</span><span class="at">2PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict_cells</span>(twopl2, cells),</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>                  <span class="st">`</span><span class="at">3PL</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict_cells</span>(threepl2, cells), <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="fu">imv_table</span>(ins, models)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3479,11 +3666,11 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>gm14_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v59_0.gilbert_meta_14/rows?format=csv"</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>df14 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(gm14_url)</span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Two waves: 0 is the baseline test, 1 a later one, with partly different items</span></span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="co"># under shared codes. We keep the baseline only.</span></span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">wave =</span> df14<span class="sc">$</span>wave)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>gm14_url <span class="ot">&lt;-</span> <span class="st">"https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v59_0.gilbert_meta_14/rows?format=csv"</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>df14 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(gm14_url)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Two waves: 0 is the baseline test, 1 a later one, with partly different items</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="co"># under shared codes. We keep the baseline only.</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">wave =</span> df14<span class="sc">$</span>wave)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>wave
@@ -3492,9 +3679,9 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>df14 <span class="ot">&lt;-</span> df14[df14<span class="sc">$</span>wave <span class="sc">==</span> <span class="dv">0</span>, ]</span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>resp14 <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(df14)</span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">students =</span> <span class="fu">nrow</span>(resp14), <span class="at">items =</span> <span class="fu">ncol</span>(resp14), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(resp14)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>df14 <span class="ot">&lt;-</span> df14[df14<span class="sc">$</span>wave <span class="sc">==</span> <span class="dv">0</span>, ]</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>resp14 <span class="ot">&lt;-</span> <span class="fu">long2wide</span>(df14)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">students =</span> <span class="fu">nrow</span>(resp14), <span class="at">items =</span> <span class="fu">ncol</span>(resp14), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(resp14)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>students    items  missing 
@@ -3502,15 +3689,15 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>p14 <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(resp14)</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">range</span>(p14), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>p14 <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(resp14)</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">range</span>(p14), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.007 0.909</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">items_below_0.1 =</span> <span class="fu">sum</span>(p14 <span class="sc">&lt;</span> <span class="fl">0.1</span>), <span class="at">items_between_0.2_and_0.8 =</span> <span class="fu">sum</span>(p14 <span class="sc">&gt;</span> <span class="fl">0.2</span> <span class="sc">&amp;</span> p14 <span class="sc">&lt;</span> <span class="fl">0.8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">items_below_0.1 =</span> <span class="fu">sum</span>(p14 <span class="sc">&lt;</span> <span class="fl">0.1</span>), <span class="at">items_between_0.2_and_0.8 =</span> <span class="fu">sum</span>(p14 <span class="sc">&gt;</span> <span class="fl">0.2</span> <span class="sc">&amp;</span> p14 <span class="sc">&lt;</span> <span class="fl">0.8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>          items_below_0.1 items_between_0.2_and_0.8 
@@ -3521,16 +3708,16 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>twopl14 <span class="ot">&lt;-</span> <span class="fu">mirt</span>(resp14, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>a14 <span class="ot">&lt;-</span> <span class="fu">coef</span>(twopl14, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"a1"</span>]</span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">range</span>(a14), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>twopl14 <span class="ot">&lt;-</span> <span class="fu">mirt</span>(resp14, <span class="dv">1</span>, <span class="at">itemtype =</span> <span class="st">"2PL"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>a14 <span class="ot">&lt;-</span> <span class="fu">coef</span>(twopl14, <span class="at">simplify =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>items[, <span class="st">"a1"</span>]</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">range</span>(a14), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.39 6.43</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">sd_log_a_gm14 =</span> <span class="fu">sd</span>(<span class="fu">log</span>(a14)), <span class="at">sd_log_a_gm2 =</span> <span class="fu">sd</span>(<span class="fu">log</span>(a2))), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">sd_log_a_gm14 =</span> <span class="fu">sd</span>(<span class="fu">log</span>(a14)), <span class="at">sd_log_a_gm2 =</span> <span class="fu">sd</span>(<span class="fu">log</span>(a2))), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>sd_log_a_gm14  sd_log_a_gm2 
@@ -3540,12 +3727,12 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb59" data-startfrom="419" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 418;"><span id="cb59-419"><a href="#cb59-419" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
-<span id="cb59-420"><a href="#cb59-420" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"In `gilbert_meta_14`, 2PL slopes run from 0.39 to 6.43 (SD of log slopes 0.61), a wider spread than in `gilbert_meta_2` (0.47 to 2.40; SD 0.44), where the 2PL's IMV over the Rasch model was 0.012. Will it be larger or smaller here?"</span><span class="op">,</span></span>
-<span id="cb59-421"><a href="#cb59-421" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"Larger: the slopes vary more"</span><span class="op">,</span> <span class="st">"About the same"</span><span class="op">,</span> <span class="st">"Smaller"</span>]<span class="op">,</span></span>
-<span id="cb59-422"><a href="#cb59-422" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"Smaller"</span><span class="op">,</span></span>
-<span id="cb59-423"><a href="#cb59-423" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"Smaller: 0.0088. On items almost no one answers correctly, both models already predict nearly every response, so there is little uncertainty left for any model to remove. Among held-out responses to those 21 items the 2PL's IMV is 0.0015; on the other 44 it is 0.0154, larger than in `gilbert_meta_2`. Check the output below."</span></span>
-<span id="cb59-424"><a href="#cb59-424" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb61" data-startfrom="419" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 418;"><span id="cb61-419"><a href="#cb61-419" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>({</span>
+<span id="cb61-420"><a href="#cb61-420" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"In `gilbert_meta_14`, 2PL slopes run from 0.39 to 6.43 (SD of log slopes 0.61), a wider spread than in `gilbert_meta_2` (0.47 to 2.40; SD 0.44), where the 2PL's IMV over the Rasch model was 0.012. Will it be larger or smaller here?"</span><span class="op">,</span></span>
+<span id="cb61-421"><a href="#cb61-421" aria-hidden="true" tabindex="-1"></a>  <span class="dt">choices</span><span class="op">:</span> [<span class="st">"Larger: the slopes vary more"</span><span class="op">,</span> <span class="st">"About the same"</span><span class="op">,</span> <span class="st">"Smaller"</span>]<span class="op">,</span></span>
+<span id="cb61-422"><a href="#cb61-422" aria-hidden="true" tabindex="-1"></a>  <span class="dt">answer</span><span class="op">:</span> <span class="st">"Smaller"</span><span class="op">,</span></span>
+<span id="cb61-423"><a href="#cb61-423" aria-hidden="true" tabindex="-1"></a>  <span class="dt">reveal</span><span class="op">:</span> <span class="st">"Smaller: 0.0088. On items almost no one answers correctly, both models already predict nearly every response, so there is little uncertainty left for any model to remove. Among held-out responses to those 21 items the 2PL's IMV is 0.0015; on the other 44 it is 0.0154, larger than in `gilbert_meta_2`. Check the output below."</span></span>
+<span id="cb61-424"><a href="#cb61-424" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-18" data-nodetype="expression">
@@ -3556,9 +3743,17 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>models14 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Rasch"</span>, <span class="st">"2PL"</span>)</span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>pred14 <span class="ot">&lt;-</span> <span class="fu">cv_predict</span>(resp14, models14)</span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="fu">imv_table</span>(pred14, models14)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>models14 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Rasch"</span>, <span class="st">"2PL"</span>)</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>pred14 <span class="ot">&lt;-</span> <span class="fu">cv_predict</span>(resp14, models14)</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">all_converged =</span> <span class="fu">all</span>(<span class="fu">attr</span>(pred14, <span class="st">"fits"</span>)<span class="sc">$</span>converged))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>all_converged 
+         TRUE </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">imv_table</span>(pred14, models14)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="kable-table">
@@ -3584,11 +3779,11 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Where is there anything left to predict? The IMV of the 2PL over the Rasch model</span></span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="co"># among held-out responses to items most students miss, and to the rest.</span></span>
-<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>hard <span class="ot">&lt;-</span> p14[pred14<span class="sc">$</span>item] <span class="sc">&lt;</span> <span class="fl">0.1</span></span>
-<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">items_below_0.1 =</span> <span class="fu">imv</span>(pred14<span class="sc">$</span>y[hard], pred14<span class="sc">$</span>Rasch[hard], pred14<span class="sc">$</span><span class="st">`</span><span class="at">2PL</span><span class="st">`</span>[hard]),</span>
-<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">other_items =</span> <span class="fu">imv</span>(pred14<span class="sc">$</span>y[<span class="sc">!</span>hard], pred14<span class="sc">$</span>Rasch[<span class="sc">!</span>hard], pred14<span class="sc">$</span><span class="st">`</span><span class="at">2PL</span><span class="st">`</span>[<span class="sc">!</span>hard])), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Where is there anything left to predict? The IMV of the 2PL over the Rasch model</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="co"># among held-out responses to items most students miss, and to the rest.</span></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>hard <span class="ot">&lt;-</span> p14[pred14<span class="sc">$</span>item] <span class="sc">&lt;</span> <span class="fl">0.1</span></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">items_below_0.1 =</span> <span class="fu">imv</span>(pred14<span class="sc">$</span>y[hard], pred14<span class="sc">$</span>Rasch[hard], pred14<span class="sc">$</span><span class="st">`</span><span class="at">2PL</span><span class="st">`</span>[hard]),</span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">other_items =</span> <span class="fu">imv</span>(pred14<span class="sc">$</span>y[<span class="sc">!</span>hard], pred14<span class="sc">$</span>Rasch[<span class="sc">!</span>hard], pred14<span class="sc">$</span><span class="st">`</span><span class="at">2PL</span><span class="st">`</span>[<span class="sc">!</span>hard])), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>items_below_0.1     other_items 
@@ -3626,19 +3821,19 @@ item12  item4 item17  item9  item5 item11  item6  item3  item2
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>dd_path <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">".."</span>, <span class="st">"deepdives"</span>, <span class="st">"fit-prediction"</span>, <span class="st">"results.rds"</span>)</span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>dd <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">file.exists</span>(dd_path)) <span class="fu">readRDS</span>(dd_path) <span class="cf">else</span> <span class="cn">NULL</span></span>
-<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(dd)) {</span>
-<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> dd<span class="sc">$</span>summary[<span class="fu">order</span>(dd<span class="sc">$</span>summary<span class="sc">$</span>imv_2pl), ]</span>
-<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">data.frame</span>(<span class="at">table =</span> s<span class="sc">$</span>table, <span class="at">items =</span> s<span class="sc">$</span>n_items, <span class="at">respondents =</span> s<span class="sc">$</span>n_resp,</span>
-<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">mean_p =</span> <span class="fu">round</span>(s<span class="sc">$</span>mean_p, <span class="dv">2</span>), <span class="at">IMV_Rasch =</span> <span class="fu">round</span>(s<span class="sc">$</span>imv_rasch, <span class="dv">4</span>),</span>
-<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">IMV_2PL =</span> <span class="fu">round</span>(s<span class="sc">$</span>imv_2pl, <span class="dv">4</span>), <span class="at">IMV_3PL =</span> <span class="fu">round</span>(s<span class="sc">$</span>imv_3pl, <span class="dv">4</span>)), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>  op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stripchart</span>(<span class="fu">list</span>(<span class="st">`</span><span class="at">3PL over 2PL</span><span class="st">`</span> <span class="ot">=</span> s<span class="sc">$</span>imv_3pl, <span class="st">`</span><span class="at">2PL over Rasch</span><span class="st">`</span> <span class="ot">=</span> s<span class="sc">$</span>imv_2pl), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.2</span>,</span>
-<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">col =</span> <span class="st">"#2780e3"</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">"IMV (out of sample)"</span>)</span>
-<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#999"</span>)</span>
-<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">par</span>(op)</span>
-<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>dd_path <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">".."</span>, <span class="st">"deepdives"</span>, <span class="st">"fit-prediction"</span>, <span class="st">"results.rds"</span>)</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>dd <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">file.exists</span>(dd_path)) <span class="fu">readRDS</span>(dd_path) <span class="cf">else</span> <span class="cn">NULL</span></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(dd)) {</span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> dd<span class="sc">$</span>summary[<span class="fu">order</span>(dd<span class="sc">$</span>summary<span class="sc">$</span>imv_2pl), ]</span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">data.frame</span>(<span class="at">table =</span> s<span class="sc">$</span>table, <span class="at">items =</span> s<span class="sc">$</span>n_items, <span class="at">respondents =</span> s<span class="sc">$</span>n_resp,</span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">mean_p =</span> <span class="fu">round</span>(s<span class="sc">$</span>mean_p, <span class="dv">2</span>), <span class="at">IMV_Rasch =</span> <span class="fu">round</span>(s<span class="sc">$</span>imv_rasch, <span class="dv">4</span>),</span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">IMV_2PL =</span> <span class="fu">round</span>(s<span class="sc">$</span>imv_2pl, <span class="dv">4</span>), <span class="at">IMV_3PL =</span> <span class="fu">round</span>(s<span class="sc">$</span>imv_3pl, <span class="dv">4</span>)), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a>  op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stripchart</span>(<span class="fu">list</span>(<span class="st">`</span><span class="at">3PL over 2PL</span><span class="st">`</span> <span class="ot">=</span> s<span class="sc">$</span>imv_3pl, <span class="st">`</span><span class="at">2PL over Rasch</span><span class="st">`</span> <span class="ot">=</span> s<span class="sc">$</span>imv_2pl), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.2</span>,</span>
+<span id="cb67-10"><a href="#cb67-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">col =</span> <span class="st">"#2780e3"</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">"IMV (out of sample)"</span>)</span>
+<span id="cb67-11"><a href="#cb67-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#999"</span>)</span>
+<span id="cb67-12"><a href="#cb67-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">par</span>(op)</span>
+<span id="cb67-13"><a href="#cb67-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>                              table items respondents mean_p IMV_Rasch IMV_2PL

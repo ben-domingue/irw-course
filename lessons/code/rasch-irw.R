@@ -57,6 +57,8 @@ p <- colMeans(resp, na.rm = TRUE)
 plot(p, b, xlab = "Proportion correct (p-value)", ylab = "Rasch difficulty (b)",
      pch = 19, col = "#2780e3")
 sprintf("%.4f", cor(p, b, method = "spearman"))   # rank correlation of p and b
+c(missing = sum(is.na(resp)), items_sharing_a_total = sum(duplicated(colSums(resp)) | duplicated(colSums(resp), fromLast = TRUE)))
+sprintf("%.4f", cor(p, round(b, 4), method = "spearman"))   # with b rounded to 4 decimals
 
 ## ---- wright
 theta <- fscores(m1)[, 1]
