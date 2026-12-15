@@ -9,12 +9,14 @@ library(mirt)     # Chalmers (2012), for the parametric comparison
 # IRW tables are long (one row per respondent-item response); mokken wants one row
 # per respondent and one column per item.
 long2wide <- function(df) as.data.frame(tapply(df$resp, list(df$id, df$item), function(x) x[1]))
-# Kernel-smoothed item curves (Ramsay, 1991): rank the sum scores (ties by order),
-# turn the ranks into standard normal quantiles, and take a Gaussian-weighted
-# average of each item's responses around each evaluation point.
-kernel_icc <- function(X, h = 1.06 * nrow(X)^(-1/5), npoints = 51) {
+# Kernel-smoothed item curves (Ramsay, 1991): rank the sum scores, turn the ranks
+# into standard normal quantiles, and take a Gaussian-weighted average of each
+# item's responses around each evaluation point. Equal sums are ranked in row order
+# (ties = "first"), as KernSmoothIRT does; ties = "average" gives them midranks.
+kernel_icc <- function(X, h = 1.06 * nrow(X)^(-1/5), npoints = 51,
+                       score = rowSums(X), ties = "first") {
   n <- nrow(X)
-  th <- qnorm(rank(rowSums(X), ties.method = "first") / (n + 1))
+  th <- qnorm(rank(score, ties.method = ties) / (n + 1))
   at <- seq(qnorm(1 / (n + 1)), qnorm(n / (n + 1)), length.out = npoints)
   W <- dnorm(outer(at, th, "-") / h)
   list(at = at, theta = th, h = h,
@@ -73,6 +75,8 @@ P2 <- sapply(seq_along(mcmi), function(i) curve_at(m2, i, k$at))
 mid <- abs(k$at) < qnorm(0.975)   # the middle 95% of respondents
 gap <- function(P) apply(abs(k$P - P)[mid, ], 2, max)
 round(rbind(Rasch = summary(gap(P1)), `2PL` = summary(gap(P2))), 2)
+# Equal sums ranked in row order or given midranks: the largest change, any item
+round(max(abs(kernel_icc(mcmi, ties = "average")$P - k$P)[mid, ]), 2)
 op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
 for (it in c("item.12", "item.39")) {
   i <- which(names(mcmi) == it)
@@ -138,3 +142,24 @@ round(rbind(ability = kb$at[idx], CW1_kernel = kb$P[idx, "CW1"], CW1_2PL = P2b[i
 # How many children sit beyond -2 and 2 on the rank-based scale? (The rug marks
 # the children who answered each problem correctly.)
 c(below_minus_2 = sum(kb$theta < -2), above_2 = sum(kb$theta > 2))
+
+## ---- ties-balance
+# The 484 children share few distinct totals, so ranking equal totals in row order puts
+# children with the same total at different abilities. Does the order matter? CW1
+# and W1 under midranks, under 20 random row orders, and ranked by the rest score
+# (the total without the item) with midranks.
+length(unique(rowSums(balance)))   # distinct totals
+set.seed(1)
+perm <- replicate(20, {
+  o <- sample(nrow(balance))
+  kernel_icc(balance[o, ])$P[idx, c("CW1", "W1")]
+})
+rest <- sapply(c("CW1", "W1"), function(it)
+  kernel_icc(balance, score = rowSums(balance) - balance[[it]], ties = "average")$P[idx, it])
+mr <- kernel_icc(balance, ties = "average")$P[idx, ]
+tab <- function(it) rbind(first = kb$P[idx, it], midrank = mr[, it],
+                          order_min = apply(perm[, it, ], 1, min),
+                          order_max = apply(perm[, it, ], 1, max), rest_midrank = rest[, it])
+out <- rbind(ability = kb$at[idx], tab("CW1"), tab("W1"))
+rownames(out)[-1] <- paste(rep(c("CW1", "W1"), each = 5), rownames(out)[-1])
+round(out, 2)
