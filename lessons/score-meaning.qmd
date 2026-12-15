@@ -100,7 +100,7 @@ Plot.plot({
 })
 ```
 
-A 10 has a percentile rank of 79.0 among all UK adults, 64.7 among 18–34-year-olds, 90.1 among those 55 and over, and 96.2 in the German sample: one score, four meanings. At 20, the UK linear T is 73.5 and the normalized T 68.6; the long right tail stretches one and not the other. At 0, 28.5% of the UK sample are tied at a percentile rank of 14.2.
+A 10 has a percentile rank of 79.0 among all UK adults, 64.7 among 18–34-year-olds, 90.1 among those 55 and over, and 96.2 in the German sample: one score, four meanings. At 20, the UK linear T is 73.5 and the normalized T 68.6; the long right tail stretches one and not the other. At 0, 28.5% of the UK sample are tied. Nobody scores lower, so the midpoint convention gives them half the tied share: a percentile rank of 14.2.
 
 In the panels, the same cut of 10 flags 36.9% of UK 18–34-year-olds, 22.1% of all UK adults, 10.5% of those 55 and over and 4.1% of the German sample. Slide it to 15 and the four shares are 18.5%, 10.9%, 4.6% and 1.2%. A fixed cut flags very different shares of different groups.
 
@@ -288,7 +288,7 @@ md`Judges' cuts: ${an.panel.map(j => j.sum.toFixed(2)).join(", ")}. The panel's 
 
 At the defaults judge 4 (a cut of 3.41, against 5.48 to 6.10) pulls the panel's cut, 5.39 (standard error 0.51), down to θ = 0.24, below the intended 0.5. With no disagreement the standard error is 0.07 and the cut lands at θ = 0.50. With disagreement 1 it is 1.01, and 15 judges bring it to 0.50, roughly the square-root law.
 
-Either way, the *Standards* ask that a cut's rationale be documented and, where feasible, informed by data on the criterion (Standards [5.21](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=117) and [5.23](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=118)). And a respondent whose true score sits at the cut would screen positive on about half of hypothetical replications; the Go deeper callout turns that into a number for a test.
+Either way, the *Standards* ask that a cut's rationale be documented and, where feasible, informed by data on the criterion (Standards [5.21](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=117) and [5.23](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=118)). And a respondent whose true score sits at the cut would screen positive on about half of hypothetical replications; the Go deeper callout turns that into a number for a test. A test can classify most people consistently and still classify those near the cut poorly. In the Simulate section below, 92.7% of simulated respondents land on the same side of the cut on two administrations, but among those whose chance of screening positive is between 0.2 and 0.8, only 55.6% do.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: classification consistency at a cut
@@ -405,7 +405,7 @@ local({
 #| code-fold: show
 ```
 
-CTT's band is ±3.42 points. Of the 448 who screened positive, 42.0% have a band reaching down to 10: the data are consistent with a true score under the cut.
+CTT's band is ±3.42 points. Of the 448 who screened positive, 42.0% have a band reaching down to 10: the data are consistent with a true score under the cut. The band is centred on a total of at least 10, so its upper end is always above the cut, and every band that reaches the cut contains it.
 
 ```{r grm}
 #| echo: true
@@ -419,14 +419,27 @@ The slopes run from 2.21 (`Dep_3`) to 3.61 (`Dep_2`), all above the 1 to 2.2 whe
 #| code-fold: show
 ```
 
-On the raw-score scale the model's SEM is 2.36 at 10, 1.03 at 1 and 1.49 at 25, against CTT's 1.74 everywhere. Divided by the expected-score curve's slope (2.36 points per logit at a score of 1, 11.04 at 10), they become 0.44 and 0.21 on $\theta$, close to the conditional SEMs of 0.41 and 0.21: narrow in points at the extremes, wide in $\theta$.
+On the raw-score scale the model's SEM is 2.36 at 10, 1.03 at 1 and 1.49 at 25, against CTT's 1.74 everywhere. This is the SD of a repeated total for a respondent at a fixed $\theta$. At a total of 10 it makes the model's 95% band ±4.6 points, against CTT's ±3.4: the model's error near the cut is about a third larger before we leave score points. Divided by the expected-score curve's slope (2.36 points per logit at a score of 1, 11.04 at 10), they become 0.44 and 0.21 on $\theta$, close to the conditional SEMs of 0.41 and 0.21: narrow in points at the extremes, wide in $\theta$.
 
 ```{r irt-band}
 #| echo: true
 #| code-fold: show
 ```
 
-With conditional-SEM bands on $\theta$, 56.2% of the positives reach the cut, against 42.0% with CTT's. Which should a report use? CTT's band assumes the same error at every score; the model's assumes its item curves and one $\theta$ describe the data. At the cut the model's SEM is about a third larger (2.36 points against 1.74). Whether the graded model's assumptions hold well enough is a question the data can take up, for instance by checking its predictions of held-out responses ([Model fit and out-of-sample prediction](fit-prediction.qmd)). Where they hold, the conditional SEM describes the error where the decision is made, and the one SEM summarizes the scale as a whole.
+With conditional-SEM bands on $\theta$, 56.2% of the positives have a band that reaches the cut, against 42.0% with CTT's. None of these bands lies wholly below the cut, so each contains it. But 47 positives have an EAP below the cut: their latent estimate is under the threshold though their total is not.
+
+Several things change at once between the two counts. The error is larger near the cut (2.36 points against 1.74, above). The band is on $\theta$ rather than in points. And it is centred on the EAP, which is pulled toward the mean, rather than on the observed total. EAP ± 1.96 standard errors is also only an approximation to a 95% posterior interval: it treats the posterior as normal. The next chunk uses each respondent's whole posterior instead, and asks two questions of it.
+
+```{r posterior}
+#| echo: true
+#| code-fold: show
+```
+
+Among the positives, 57.6% have at least a 2.5% posterior probability of a latent score below the cut, the one-sided version of a 95% interval reaching it. That is close to the band count of 56.2%. The average probability is 0.17, and for 10.9% of positives it is over a half. On a repeat administration, 67.0% of positives would have at least a 2.5% chance of a total under 10, and 7.1% would more likely than not fall under it. For a respondent who scored exactly 10 the chance is 0.52, about a coin flip.
+
+These are three different quantities. **Raw-score variability** is how much a total would move across repeats for a respondent at a fixed $\theta$: 1.74 points for CTT, 2.36 near the cut for the model. **Uncertainty about the latent score** is the spread of the posterior for $\theta$, given the responses we saw; it depends on the item curves and on the prior. **The chance of crossing the cut on a repeat** combines the two: it averages the first over the second. A band speaks to the first or the second. If a report has to say how likely a different decision would be next time, the third may be the more direct answer.
+
+Which should a report use? CTT's band assumes the same error at every score; the model's assumes its item curves and one $\theta$ describe the data. Whether the graded model's assumptions hold well enough is a question the data can take up, for instance by checking its predictions of held-out responses ([Model fit and out-of-sample prediction](fit-prediction.qmd)). Where they hold, the conditional SEM describes the error where the decision is made, and the one SEM summarizes the scale as a whole.
 
 ```{r ojs-items}
 #| echo: false
@@ -445,7 +458,13 @@ local({
 #| code-fold: show
 ```
 
-For the 1,406 seen twice, the waves correlate 0.70 and the change score has reliability 0.72. 19.6% changed by 4.8 points or more, the reliable change threshold. 13.9% crossed the cut, and 3.8% crossed it by less than 4.8 points: about a quarter of the crossings are within what error alone could produce. All this assumes the PHQ-9 measures the same thing at both waves, which [Invariance and experience](invariance-experience.qmd) asks how to check.
+For the 1,406 seen twice, the waves correlate 0.70 and the change score has reliability 0.72. The reliable change threshold is a simplification: it uses the full wave-1 SEM for both waves, $1.96\sqrt 2 \times 1.74 = 4.8$ points. 19.6% changed by that much or more. 13.9% crossed the cut, and 3.8% crossed it by less than 4.8 points: about 27% of the crossings are within what error alone could produce.
+
+With the paired sample's own SEMs, 1.69 at wave 1 and 1.67 at wave 2, the threshold is $1.96\sqrt{\text{SEM}_1^2 + \text{SEM}_2^2} = 4.66$. Totals are whole numbers, so under either threshold the smallest qualifying change is 5 points, and the shares are the same.
+
+Crossing the cut and changing reliably are different events. A respondent who goes from 9 to 11 crosses the cut, but a change of 2 points is well within error. One who goes from 18 to 12 changes reliably, by 6 points, and is still above the cut.
+
+The correlation between waves is not a reliability. Over a month, real symptoms change too, so the correlation of 0.70 reflects that change as well as measurement error. Reading it as a test–retest reliability (as problem 2 asks) assumes the true scores held still. All this also assumes the PHQ-9 measures the same thing at both waves, which [Invariance and experience](invariance-experience.qmd) asks how to check.
 
 ### Estimates and plausible values
 
@@ -459,7 +478,7 @@ The EAPs have an SD of 0.921 and put 19.9% above the cut; plausible values have 
 ## Problems
 
 1. **Derivation.** Show that for two occasions with equal variances, reliabilities $\rho_1$ and $\rho_2$ and correlation $r_{12}$, the difference score has reliability $\big((\rho_1 + \rho_2)/2 - r_{12}\big)/(1 - r_{12})$ ([Lord, 1956](https://doi.org/10.1177/001316445601600401)). When is it zero? Can it be negative, and what would that say about the classical assumptions?
-2. **Which SEM for change?** Recompute the reliable change threshold with the wave-2 alpha, and with the test–retest correlation (0.70) in place of alpha. How many respondents change reliably under each? Which would you use, and why?
+2. **Which SEM for change?** Recompute the reliable change threshold with the wave-2 alpha, and with the month-apart correlation (0.70) in place of alpha. How many respondents change reliably under each? What must you assume to treat the correlation as a reliability? Which would you use, and why?
 3. **Old norms.** A clinic in 2026 reads patients' PHQ-9 scores against the UK spring-2020 percentiles. What would you tell them? Use Standard [5.9](https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114) and what the German comparison showed about reference groups.
 4. **A report for one respondent.** Design a one-page PHQ-9 report for a respondent who scored 12: score, band, percentile rank with reference group and date, and the cut. What would you leave out, and why?
 5. **Another reference group.** Add [kohlmann_2016_phq9](https://itemresponsewarehouse.org/tables/kohlmann_2016_phq9/), PHQ-9 responses from patients with coronary heart disease ([Kohlmann et al., 2016](https://doi.org/10.1371/journal.pone.0156167)). Where does a 10 fall there? Which reference group should a cardiologist use for a new patient, and for which question?
