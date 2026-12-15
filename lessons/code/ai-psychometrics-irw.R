@@ -90,7 +90,10 @@ epq <- function(loc, sd_theta) integrate(function(t)
   plogis(loc + t) * (1 - plogis(loc + t)) * dnorm(t, 0, sd_theta), -Inf, Inf)$value
 worth <- function(m) {
   v <- as.data.frame(VarCorr(m)); sigma <- v$sdcor[v$grp == "item"]; sd_theta <- v$sdcor[v$grp == "id"]
-  loc <- unique(model.matrix(m) %*% fixef(m))
+  # One fitted location per item (the predictors are constant within an item), so
+  # items that share a prediction each count once.
+  eta <- drop(model.matrix(m) %*% fixef(m))
+  loc <- eta[!duplicated(model.frame(m)[["item"]])]
   info <- mean(sapply(loc, epq, sd_theta = sd_theta))
   c(sigma = sigma, info_per_respondent = info, respondents_worth = 1 / (sigma^2 * info))
 }

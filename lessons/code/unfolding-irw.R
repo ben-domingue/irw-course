@@ -110,6 +110,31 @@ d <- heldout_ll[, c("GGUM", "mixed")] - heldout_ll[, "GRM"]
 round(rbind(mean = colMeans(d), se = apply(d, 2, sd) / sqrt(nrow(d))), 4)
 # By statement: where does the GGUM predict better (positive) or worse than the GRM?
 round(sort(tapply(d[, "GGUM"], colnames(M)[i_col], mean)), 3)
+# Two checks. (1) Responses from one respondent aren't independent, so a standard
+# error clustered by respondent. (2) The predictions above plug in each respondent's
+# EAP. For an ideal-point curve, a posterior with mass on both sides of the peak can
+# have its mean near the peak even with little probability there, so here the
+# predicted probability is averaged over each respondent's training posterior instead.
+cluster_se <- function(x, g) {
+  s <- tapply(x - mean(x), g, sum); n_g <- length(s)
+  sqrt(n_g / (n_g - 1) * sum(s^2)) / length(x)
+}
+grid_t <- seq(-5, 5, length.out = 81)
+post_ll <- sapply(fits_train, function(f) {
+  P <- lapply(seq_len(ncol(M)), function(j) probtrace(extract.item(f, j), matrix(grid_t)))
+  cf <- coef(f, simplify = TRUE)$cov; mu <- coef(f, simplify = TRUE)$means
+  logpost <- matrix(dnorm(grid_t, mu, sqrt(cf[1, 1]), log = TRUE), nrow(M), length(grid_t), byrow = TRUE)
+  tr <- as.matrix(train)
+  for (j in seq_len(ncol(M))) {
+    ok <- !is.na(tr[, j])
+    logpost[ok, ] <- logpost[ok, ] + t(log(P[[j]][, tr[ok, j] + 1, drop = FALSE]))
+  }
+  post <- exp(logpost - apply(logpost, 1, max)); post <- post / rowSums(post)
+  log(mapply(function(i, j) sum(post[i, ] * P[[j]][, M[i, j] + 1]), i_row, i_col))
+})
+d_post <- post_ll[, c("GGUM", "mixed")] - post_ll[, "GRM"]
+round(rbind(plug_in = colMeans(d), plug_in_se_by_respondent = apply(d, 2, cluster_se, g = i_row),
+            posterior = colMeans(d_post), posterior_se_by_respondent = apply(d_post, 2, cluster_se, g = i_row)), 4)
 
 ## ---- fetch-mud
 mud_url <- "https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v60_0.andrich_mudfold/rows?format=csv"
