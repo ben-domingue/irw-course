@@ -85,7 +85,7 @@ round(data.frame(theta = at[, 1], nominal = testinfo(fit_nom, at),
 
 ## ---- floor-rmet
 # Respondents at or below chance (9 of 36) in the full sample: which words did they
-# choose? If they picked at random, each of the four would draw a quarter.
+# choose? Shares of the low group, medians over the 36 items.
 low <- rowSums(x01) <= 9
 share <- function(rows) {
   t(sapply(seq_along(words), function(j) {
@@ -94,7 +94,24 @@ share <- function(rows) {
   }))
 }
 c(respondents_at_or_below_chance = sum(low))
-round(apply(share(low), 2, median), 2)            # medians over the 36 items
+round(apply(share(low), 2, median), 3)
+# 25% each is the wrong yardstick. Selecting on a low score lowers the key's share:
+# a pure guesser's number correct is Binomial(36, 0.25), and given 9 or fewer its
+# expected share correct is
+k <- 0:9
+round(sum(k * dbinom(k, 36, 0.25)) / pbinom(9, 36, 0.25) / 36, 3)
+# And ranking three equally attractive distractors within an item spreads them apart.
+# A null for the distractors: keep who got which item wrong, and let each wrong
+# answer pick one of the three distractors at random.
+wrong_item <- which(x01[low, ] == 0, arr.ind = TRUE)[, "col"]
+set.seed(252)
+null <- replicate(2000, {
+  pick <- sample.int(3, length(wrong_item), replace = TRUE)
+  tab <- table(factor(wrong_item, seq_along(words)), factor(pick, 1:3)) / sum(low)
+  c(top_distractor = median(apply(tab, 1, max)),
+    bottom_distractor = median(apply(tab, 1, min)))
+})
+round(apply(null, 1, quantile, c(0.025, 0.5, 0.975)), 3)  # median and central 95%
 # The same for everyone's wrong answers: the most popular distractor's share of them.
 wrong_top <- sapply(seq_along(words), function(j) {
   w <- opt[x01[, j] == 0, j]
