@@ -351,7 +351,7 @@ The next chunk draws 600 held-out students and computes each one's full-bank EAP
 #| code-fold: show
 ```
 
-The bank's information peaks at $\theta = -1.41$ (CSEM 0.12); the CSEM is 0.31 at $\theta = 2$ and 0.44 at 3. Only 8 items have $b$ above 2, against 74 below −2, so even the whole bank can't give a student at $\theta = 2$ a standard error of 0.3. First, a known answer: a "CAT" allowed the whole bank must reproduce `mirt`'s full-bank EAP.
+The bank's information peaks at $\theta = -1.41$ (CSEM 0.12); the CSEM is 0.31 at $\theta = 2$ and 0.44 at 3. Only 8 items have $b$ above 2, against 74 below −2, so at $\theta = 2$ even the entire bank falls just short of the information that a standard error of 0.30 needs. That is information at a fixed $\theta$, not the posterior SD a CAT stops on, which also depends on the prior and on where the estimate sits as the test goes; but it warns of trouble at the top, and replaying real responses shows how often the stopping rule succeeds there. First, a known answer: a "CAT" allowed the whole bank must reproduce `mirt`'s full-bank EAP.
 
 ```{r sanity-cm}
 #| echo: true
@@ -406,7 +406,7 @@ if (is.null(cat600)) {
 }
 ```
 
-Twenty items by information correlate 0.957 with the full bank (RMSE 0.29), against 0.869 (0.50) at random; forty reach 0.975. Under a target SE of 0.3, 93% reach it, in a mean of 33.5 items but a median of 21. The last two columns show the cost: twenty items by information use only 66 of the 271, and one goes to every student (86% under randomesque selection).
+Twenty items by information correlate 0.957 with the full bank (RMSE 0.29), against 0.869 (0.50) at random; forty reach 0.975. Under a target SE of 0.3, 93% reach it, in a mean of 33.5 items but a median of 21. The last two columns show the cost: twenty items by information use only 66 of the 271, and one goes to every student (86% under randomesque selection). The benchmark throughout is the full bank's EAP, not the true $\theta$, and it includes the CAT's own responses: these numbers say how closely a short test reproduces a longer estimate. A correlation of 0.957 also hides where the short test falls short, which the bands below show.
 
 ```{ojs}
 //| echo: false
