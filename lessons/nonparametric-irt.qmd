@@ -248,7 +248,7 @@ quiz({
 
 Can we draw a whole item curve without assuming its shape? [Ramsay (1991)](https://doi.org/10.1007/BF02294494) proposed a kernel smoother. Turn the ranks of the sum scores into standard normal quantiles, a stand-in for $\theta$ that uses only order, and estimate $P_i(t)$ by a weighted average of the item's responses, with weights falling off with distance from $t$ (the Nadaraya–Watson estimator; [Nadaraya, 1964](https://doi.org/10.1137/1109020); [Watson, 1964](https://www.jstor.org/stable/25049340)):
 $$\hat P_i(t) = \frac{\sum_j K\big((t - \hat\theta_j)/h\big)\, x_{ij}}{\sum_j K\big((t - \hat\theta_j)/h\big)},$$
-with $K$ the normal density, $\hat\theta_j$ respondent $j$'s rank-based ability and $h$ the **bandwidth**; `KernSmoothIRT` ([Mazza, Punzo & McGuire, 2014](https://doi.org/10.18637/jss.v058.i06)) defaults to Silverman's $h = 1.06\,N^{-1/5}$ ([Silverman, 1986](https://doi.org/10.1201/9781315140919)). This lesson writes the smoother out in R, and on the MCMI data it reproduces `KernSmoothIRT`.
+with $K$ the normal density, $\hat\theta_j$ respondent $j$'s rank-based ability and $h$ the **bandwidth**; `KernSmoothIRT` ([Mazza, Punzo & McGuire, 2014](https://doi.org/10.18637/jss.v058.i06)) defaults to Silverman's $h = 1.06\,N^{-1/5}$ ([Silverman, 1986](https://doi.org/10.1201/9781315140919)). This lesson writes the smoother out in R, and on the MCMI data it reproduces `KernSmoothIRT`. Respondents with equal sum scores need ranks too. `KernSmoothIRT` ranks them in the order their rows come, and so does the code here (and the widget below), which puts respondents with the same score at different abilities. Midranks, which give them all the same rank, don't depend on row order. With real data we check whether the choice matters.
 
 #### Try it: the bandwidth
 
@@ -360,7 +360,7 @@ They do, often. $H^T$ for all 44 items is 0.21, and the backward selection remov
 #| fig-height: 3.8
 ```
 
-Item 12's kernel curve climbs from 0.05 to 0.92 between rank-based abilities of −1.3 and 0.6; the 2PL follows it to within 0.06 at every point shown, while the Rasch curve, held to a common slope, rises only from 0.16 to 0.84. On the flat item 39 the Rasch curve is too steep. Over the middle 95% of respondents the 2PL strays from the kernel curve by at most 0.20 (median item 0.07), the Rasch curve by up to 0.30 (median 0.09). And the two items cross: 60% of respondents endorse item 12 and 37% item 39, yet at an ability of −1.3 item 39's kernel curve is at 0.16 and item 12's at 0.05. An analysis that stopped at $H$ and monotonicity would not see this.
+Item 12's kernel curve climbs from 0.05 to 0.92 between rank-based abilities of −1.3 and 0.6; the 2PL follows it to within 0.06 at every point shown, while the Rasch curve, held to a common slope, rises only from 0.16 to 0.84. On the flat item 39 the Rasch curve is too steep. Over the middle 95% of respondents the 2PL strays from the kernel curve by at most 0.20 (median item 0.07), the Rasch curve by up to 0.30 (median 0.09). And the two items cross: 60% of respondents endorse item 12 and 37% item 39, yet at an ability of −1.3 item 39's kernel curve is at 0.16 and item 12's at 0.05. An analysis that stopped at $H$ and monotonicity would not see this. Giving patients with equal totals midranks rather than row-order ranks moves no item's kernel curve by more than 0.02 over the middle 95% (the last line of the output).
 
 ### Balance-scale problems: when the curve falls
 
@@ -424,6 +424,15 @@ What does a parametric model make of CW1?
 
 On D1 kernel and 2PL agree. For CW1 the 2PL has a slope of −2.83 and does what a logistic curve must: it falls all the way, from 1.00 to 0.01. The kernel curve rises to 0.89 near an ability of −1.7, falls to 0.24 by 1.1 and stays near a quarter up to 1.7, not far from a guesser's one in three. (The ends of the kernel curves rest on few children, 11 below −2 and 11 above 2, so CW1's upturn at the top and D1's bump at the bottom carry little weight.) For W1, which nearly every child solves, the 2PL is flat at about 0.9 while the kernel curve rises from 0.63 to 1.00. A single continuum doesn't describe these items, and the kernel curves show where each parametric curve departs from the data.
 
+These 484 children have only 16 distinct totals, so many share a total, and the code above ranks them in row order. Another row order moves them, and the curves with them. The check below recomputes CW1 and W1 with midranks, under 20 random row orders, and with midranks of the rest score, which leaves the item out of its own ability.
+
+```{r ties-balance}
+#| echo: true
+#| code-fold: show
+```
+
+In the middle the versions agree. At an ability of −1.7, CW1 runs from 0.86 to 0.95 across them; at 1.1, from 0.20 to 0.28. At the top they part: across row orders CW1 at 1.7 runs from 0.19 to 0.33, so its upturn there depends on row order, and ranked by the rest score CW1 keeps falling, to 0.14. W1 at −2.3 runs from 0.58 to 0.79. The rise and fall of CW1 holds under every version; the values at the ends do not. When many respondents share a total, midranks keep the curves from depending on row order, and a curve that moves when the rows are shuffled may not be worth interpreting at that point.
+
 ## Problems
 
 1. **H from first principles.** For two dichotomous items with $p_i \le p_j$, show that the largest covariance the margins allow is $p_i(1 - p_j)$, and that covariance over this maximum equals one minus observed over expected Guttman errors. What is the smallest possible covariance, and $H_{ij}$ there?
@@ -463,7 +472,7 @@ data_sources("nonparametric-irt")
 
 - **Source:** new; no EDUC 252 slides cover Mokken scaling. Built from the outline in `outlines/nonparametric-irt.md` (#153).
 - **Timing:** the core ideas and widgets take about 60 minutes; the two real-data analyses work as a 30-minute lab.
-- **Sanity check:** before the lesson's analyses, the pipeline was run on [transreas_mokken](https://itemresponsewarehouse.org/tables/transreas_mokken/), whose IRW rows equal `mokken::transreas`; its two pseudo-transitivity tasks have negative $H_i$ (−0.03 and −0.14), as their design predicts. The hand-written kernel smoother reproduces `KernSmoothIRT::ksIRT()` with its defaults on `mcmi_mokken` to within $10^{-14}$.
+- **Sanity check:** before the lesson's analyses, the pipeline was run on [transreas_mokken](https://itemresponsewarehouse.org/tables/transreas_mokken/), whose IRW rows equal `mokken::transreas`; its two pseudo-transitivity tasks have negative $H_i$ (−0.03 and −0.14), as their design predicts. The hand-written kernel smoother reproduces `KernSmoothIRT::ksIRT()` with its defaults on `mcmi_mokken` to within $10^{-14}$, with the rows in the same order (both rank equal totals in row order).
 - **Held back:** polytomous Mokken scaling (item-step curves) gets a sentence; two-level scalability is problem 4; a formal test of the parametric curve against the kernel curve is the open problem 6.
 - **Item text:** none is quoted. The MCMI items are deidentified in the source data.
 - **Solutions:** held back in `solutions/nonparametric-irt.qmd` (not published). Problem 6 is open.
