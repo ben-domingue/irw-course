@@ -144,7 +144,7 @@ $$\begin{aligned}
 \theta_j &= \beta_0 + \beta_1 T_j + \varepsilon_j, \qquad \varepsilon_j \sim N(0, \sigma_\theta^2),\\
 \begin{pmatrix} b_i \\ \zeta_i \end{pmatrix} &\sim N\!\left(\begin{pmatrix} 0 \\ 0 \end{pmatrix}, \begin{pmatrix} \sigma_b^2 & \rho\sigma_b\sigma_\zeta \\ \rho\sigma_b\sigma_\zeta & \sigma_\zeta^2 \end{pmatrix}\right).
 \end{aligned}$$
-$\beta_1$ is the average effect on $\theta$; item $i$'s effect is $\beta_1 + \zeta_i$. $\sigma_\zeta$ is the spread of item effects around the average. At zero every item moves by $\beta_1$, which is what a Rasch model fitted to both arms assumes: treatment changes $\theta$ and nothing else. $\rho$ says whether harder items (positive) or easier items (negative) move more. Dividing $\beta_1$ and $\sigma_\zeta$ by $\sigma_\theta$ puts them in standard deviations of ability.
+$\beta_1$ is the average effect on $\theta$; item $i$'s effect is $\beta_1 + \zeta_i$. $\sigma_\zeta$ is the spread of item effects around the average. At zero every item moves by $\beta_1$ logits (not by the same amount in proportion correct: items far from a respondent's $\theta$ gain less), which is what a Rasch model fitted to both arms assumes: treatment changes $\theta$ and nothing else. $\rho$ says whether harder items (positive) or easier items (negative) move more. Dividing $\beta_1$ and $\sigma_\zeta$ by $\sigma_\theta$ puts them in standard deviations of ability.
 
 It is a generalized linear mixed model, so `lme4` fits it ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01); [De Boeck et al., 2011](https://doi.org/10.18637/jss.v039.i12)):
 
@@ -152,7 +152,7 @@ It is a generalized linear mixed model, so `lme4` fits it ([Bates, Mächler, Bol
 glmer(resp ~ treat + (1 | id) + (treat | item), data, family = binomial)
 ```
 
-`lme4`'s item intercept is an easiness, $-b_i$, so the correlation it prints is $-\rho$. Is $\sigma_\zeta$ zero? Compare this model with one that has `(1 | item)` by a likelihood ratio. A variance can't be negative, so the null value sits on the boundary of the parameter space, and halving the $\chi^2$ $p$-value is the usual correction ([Self & Liang, 1987](https://doi.org/10.1080/01621459.1987.10478472)).
+`lme4`'s item intercept is an easiness, $-b_i$, so the correlation it prints is $-\rho$. Is $\sigma_\zeta$ zero? Compare this model with one that has `(1 | item)` by a likelihood ratio. The second model has two more parameters, $\sigma_\zeta^2$ and its covariance with the item intercepts. A variance can't be negative, so its null value sits on the boundary of the parameter space, and the usual $\chi^2_2$ reference no longer applies. The standard large-sample reference for this case is a 50:50 mixture of $\chi^2_1$ and $\chi^2_2$, so $p = \tfrac12\Pr(\chi^2_1 > LR) + \tfrac12\Pr(\chi^2_2 > LR)$ ([Stram & Lee, 1994](https://doi.org/10.2307/2533455)). It is an approximation, and with binary responses and fits that often land on the boundary it can be checked by simulation, as we do below.
 
 #### Try it: item effects around an average
 
@@ -339,7 +339,23 @@ The IL-HTE model summarizes all of this in a few numbers:
 #| code-fold: show
 ```
 
-At the pretest $\sigma_\zeta$ is not distinguishable from zero ($p$ = 0.22). Its 0.59 SD looks large only because $\sigma_\theta$ is small there: the screener selected students from a narrow band, so a logit is a large share of an SD (in logits, $\sigma_\zeta$ is 0.18 at the pretest and 0.59 at the posttest). At the posttest the average effect is 1.13 SD, $\sigma_\zeta$ is 0.70 SD and the likelihood ratio is 140. On the 37 repeated items alone, $\sigma_\zeta$ is 0.83 SD.
+At the pretest $\sigma_\zeta$ is not distinguishable from zero ($p$ = 0.32). Its 0.59 SD looks large only because $\sigma_\theta$ is small there: the screener selected students from a narrow band, so a logit is a large share of an SD (in logits, $\sigma_\zeta$ is 0.18 at the pretest and 0.59 at the posttest). At the posttest the average effect is 1.13 SD, $\sigma_\zeta$ is 0.70 SD and the likelihood ratio is 140. On the 37 repeated items alone, $\sigma_\zeta$ is 0.83 SD.
+
+How well does the $\chi^2_1$:$\chi^2_2$ mixture describe the pretest's likelihood ratio, with binary responses, 186 students and an IL-HTE fit that often lands on the boundary? A parametric bootstrap checks it. [`bootstrap.R`](https://github.com/ben-domingue/irw-course/blob/main/deepdives/invariance-experience/bootstrap.R) simulates 200 data sets from the constant-effect model fitted to the pretest, with the same students, items, arms and missing responses, and refits both models to each. It takes about 20 minutes, so it is run by hand and the page reads its summary:
+
+```{r boot20}
+#| echo: true
+#| code-fold: true
+bt <- readRDS(file.path("..", "deepdives", "invariance-experience", "bootstrap.rds"))
+c(replicates = bt$replicates, failed = bt$failed, singular_ilhte_fits = bt$singular,
+  convergence_warnings = bt$convergence_warnings)
+round(c(LR = bt$lr_observed, p_mixture = bt$p_mixture, p_bootstrap = bt$p_boot,
+        mixture_p_below_05 = bt$mixture_rejects_05), 3)
+# Quantiles of the LR under the null: simulated, and from the mixture.
+round(bt$lr_quantiles, 2)
+```
+
+Most simulated IL-HTE fits are singular, none failed and none warned of non-convergence. The simulated likelihood ratios run smaller than the mixture's, so here the mixture is conservative: its $p$ fell below .05 in 2.5% of the null data sets, not 5%. The bootstrap $p$ is 0.21. On either reference the pretest shows no sign of item-level variation, and the placebo check passes.
 
 ```{r sum-vs-theta}
 #| echo: true
@@ -362,7 +378,7 @@ For contrast, [gilbert_meta_37](https://itemresponsewarehouse.org/tables/gilbert
 #| code-fold: show
 ```
 
-The average effect is 0.48 SD and $\sigma_\zeta$ is 0.28 SD ($p$ = 0.00019), a much smaller spread than in the fractions trial. The three items that moved most are the three about night blindness (0.68 to 0.81 logits), the subject of one of the programme's five modules: a single film about a boy who can't see at dusk (Supplementary Material A). The paper's own results by topic agree: night blindness had the largest effect of the four topics, and the lowest knowledge in the control arm ([Carpena, 2024](https://doi.org/10.1080/00220388.2024.2312832), longer-term knowledge by topic). Knowing to wash hands before cooking and knowing that condoms prevent pregnancy moved least (0.17 and 0.12 logits). $\rho$ = 0.33: harder items moved somewhat more.
+The average effect is 0.48 SD and $\sigma_\zeta$ is 0.28 SD ($p$ = 0.00023), a much smaller spread than in the fractions trial. The three items that moved most are the three about night blindness (0.68 to 0.81 logits), the subject of one of the programme's five modules: a single film about a boy who can't see at dusk (Supplementary Material A). The paper's own results by topic agree: night blindness had the largest effect of the four topics, and the lowest knowledge in the control arm ([Carpena, 2024](https://doi.org/10.1080/00220388.2024.2312832), longer-term knowledge by topic). Knowing to wash hands before cooking and knowing that condoms prevent pregnancy moved least (0.17 and 0.12 logits). $\rho$ = 0.33: harder items moved somewhat more.
 
 ```{r interaction37}
 #| echo: true
@@ -397,6 +413,10 @@ How common are item-level treatment effects across the trials in the warehouse? 
 dd_path <- file.path("..", "deepdives", "invariance-experience", "results.rds")
 dd <- if (file.exists(dd_path)) readRDS(dd_path) else NULL
 if (!is.null(dd)) {
+  # p from the stored likelihood ratios, by the chi-square(1):chi-square(2) mixture
+  # of the lesson (the pilot's results.rds holds an older p-value).
+  dd$summary$p <- mix_p(dd$summary$lr)
+  if (!is.null(dd$placebo)) dd$placebo$p <- mix_p(dd$placebo$lr)
   s <- dd$summary[order(-dd$summary$sigma_zeta_sd), ]
   print(data.frame(table = s$table, wave = s$wave, respondents = s$n_persons, items = s$n_items,
                    effect_SD = round(s$ate_sd, 2), sigma_zeta_SD = round(s$sigma_zeta_sd, 2),
@@ -453,5 +473,5 @@ data_sources("invariance-experience")
 - **Timing:** about 50 minutes for the core ideas and widgets; the real-data section works as a 30-minute lab (the model fits take about a minute locally). Problems 4 and 6 work as small-group discussions.
 - **Held back:** explaining which items move with item features (in [What is an item?](explanatory-irt.qmd)); then-tests and other designs for response shift are named only; item-level effects in polytomous outcomes are left out, as in the deep dive; life events with real data wait for an IRW table with item-level data around a bereavement.
 - **Data:** `gilbert_meta_20` has a pretest (wave 0, 37 items) and a posttest (wave 1, the same 37 items and 56 more); the table doesn't say what the `trans_math` block is beyond its label. `gilbert_meta_37` is the endline survey only, and its `treat` pools two film arms against the control arm. Its `std_baseline` closely tracks the number right on three knowledge questions asked at baseline (Carpena, 2024, baseline summary statistics), from our check against the replication data.
-- **Across the IRW:** `deepdives/invariance-experience/compute.R` is run by hand (it needs a Redivis token); the page reads its `results.rds`. The pilot took about three minutes for five tables.
+- **Across the IRW:** `deepdives/invariance-experience/compute.R` is run by hand (it needs a Redivis token); the page reads its `results.rds`. The pilot took about three minutes for five tables. The pretest bootstrap, `deepdives/invariance-experience/bootstrap.R`, is also run by hand (no token needed); the page reads its `bootstrap.rds`.
 - **Solutions:** held back in `solutions/invariance-experience.qmd` (not published). Problem 6 is open.

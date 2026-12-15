@@ -95,8 +95,10 @@ suppressPackageStartupMessages(library(lme4))
 # correlation it reports has the opposite sign to rho in the lesson; we flip it.
 # Following the IRW vignette, effects are standardized by s_theta from the model with
 # a constant effect, and sigma_zeta is tested by a likelihood-ratio test against
-# that model, halving the p-value because a variance of zero sits on the boundary
-# (Self & Liang, 1987).
+# that model. m1 adds two parameters, a variance whose null value of zero sits on the
+# boundary and a covariance, so the reference distribution is a 50:50 mixture of
+# chi-square(1) and chi-square(2) (Stram & Lee, 1994).
+mix_p <- function(lr) 0.5 * pchisq(lr, 1, lower.tail = FALSE) + 0.5 * pchisq(lr, 2, lower.tail = FALSE)
 ilhte <- function(long) {
   m0 <- glmer(resp ~ treat + (1 | id) + (1 | item), long, family = binomial)
   m1 <- glmer(resp ~ treat + (1 | id) + (treat | item), long, family = binomial)
@@ -109,7 +111,7 @@ ilhte <- function(long) {
                    effect_average_SD = unname(fixef(m1)["treat"]) / s_theta,
                    sigma_zeta_SD = sqrt(vc[2, 2]) / s_theta,
                    rho_difficulty = -attr(vc, "correlation")[1, 2],
-                   LR = lr, p = 0.5 * pchisq(lr, 2, lower.tail = FALSE)))
+                   LR = lr, p = mix_p(lr)))
 }
 
 ## ---- ilhte20
