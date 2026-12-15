@@ -31,7 +31,7 @@ By the end of this lesson you should be able to:
 - describe the four views of fairness in the *Standards*, and say why a group difference in scores is not, by itself, evidence of bias;
 - distinguish impact from bias, and name where bias can enter (the instrument, its administration, culture);
 - say what configural, metric and scalar invariance require, which comparison each supports, and what no invariance test can detect;
-- define predictive bias, and explain why an unreliable test can look biased in prediction when it isn't;
+- define predictive bias, and explain how a test that measures equivalently in two groups, but with error, can still systematically over-predict an outcome for one of them, and what evidence would separate measurement error, differences in the criterion and differences in opportunity;
 - check invariance for a whole scale with a multigroup model, and judge whether a failure changes the comparison you care about.
 
 ## Core ideas
@@ -235,7 +235,7 @@ cl = simCleary({seed: 9, n: 300, impact: cl_impact, rel: cl_rel, bias: cl_bias})
 md`The focal group's criterion sits **${cl.focalResid.toFixed(2)}** from the common line, on average (negative: the common line over-predicts the focal group). Each group's own line crosses a test score of 0 at ${cl.ref.intercept.toFixed(2)} (reference) and ${cl.foc.intercept.toFixed(2)} (focal).`
 ```
 
-Start with reliability 1 and no disadvantage: the three lines nearly coincide and the focal group's average residual is close to 0. Lower reliability to 0.7. The focal group's line drops below the reference group's and the common line over-predicts the focal group by 0.14, though nothing about the criterion has changed. Each group's scores regress toward its own mean, so a given test score means a lower true standing in the lower-scoring group. [Linn and Werts (1971)](https://doi.org/10.1111/j.1745-3984.1971.tb00898.x) discuss this effect of unreliability on studies of predictive bias (the Go deeper below derives it). Now add a real disadvantage of 0.3 at reliability 1: the common line over-predicts again, by 0.12, for a reason that has nothing to do with error.
+Start with reliability 1 and no disadvantage: the three lines nearly coincide and the focal group's average residual is close to 0. Lower reliability to 0.7. The focal group's line drops below the reference group's and the common line over-predicts the focal group by 0.14, though nothing about the criterion has changed. That error is real for the people predicted: a focal-group member with a given score is expected to do worse than the common line says. If predictions drive decisions, it matters whatever its source. (The 0.14 is an average residual from the common line; the Go deeper derives the gap between the two groups' intercepts, a different quantity.) Each group's scores regress toward its own mean, so a given test score means a lower true standing in the lower-scoring group. [Linn and Werts (1971)](https://doi.org/10.1111/j.1745-3984.1971.tb00898.x) discuss this effect of unreliability on studies of predictive bias (the Go deeper below derives it). Now add a real disadvantage of 0.3 at reliability 1: the common line over-predicts again, by 0.12, for a reason that has nothing to do with error.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: why a fallible test over-predicts the lower group
@@ -353,11 +353,11 @@ predict({
 #| code-fold: show
 ```
 
-The gap grows to −0.51, about a quarter larger, and BIC prefers the partial model to both the scalar (17,873 against 18,009) and the configural.
+The gap grows to −0.51, about a quarter larger, and BIC prefers the partial model to both the scalar (17,873 against 18,009) and the configural. The same responses chose which words to free and then judged the result, so the partial model is exploratory. The cognate explanation for *epistemology* and *pastiche* is testable with each respondent's first language, which this table doesn't record.
 
 What should a practitioner do with a failed invariance test? One position treats scalar invariance as a gate: if the test rejects, don't compare means. It assumes the test's null is the right standard, and in these data the test rejected in 4 of 10 random splits. Another treats non-invariance as a matter of degree, sized by what it does to the comparison. It assumes the items left equal are themselves invariant, since they set the scale. Both positions can be checked against the same evidence: free the items that fail and see whether the comparison that matters for the use moves. By age it barely moves (1.25 to 1.19); by native language it moves by a quarter. How much movement is too much depends on what the scores are for.
 
-Is the native-language gap, then, bias? That depends on the use. If the scores are read as knowledge of English words, the ten anchor words suggest most of the gap is impact, and the three words that depart are measuring something extra for some respondents. If the same scores were used as a measure of verbal ability in an international sample, the whole gap would be construct-irrelevant: English is part of every item, a shift shared by all of them, and no invariance test would see it.
+Is the native-language gap, then, bias? That depends on the use. If the scores are read as familiarity with English words, English belongs in the target, and if the ten anchor words are themselves invariant, most of the gap is impact; a checklist still leaves open how much respondents actually know (the three invented words are there for that). If the same scores were used as a measure of verbal ability in an international sample, English exposure could affect every word, a shift shared by all of them that no invariance test would see. How much of the gap would remain on an equally demanding task given in each respondent's strongest language, this analysis can't tell us.
 
 ## Problems
 

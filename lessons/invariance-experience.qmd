@@ -36,7 +36,7 @@ A fractions program for struggling fifth graders raises its students' test score
 By the end of this lesson you should be able to:
 
 - say how experience can change a measure (alpha, beta and gamma change; response shift) as well as respondents' standing on it;
-- use randomization to read treatment DIF as caused by the treatment, and a pretest as a placebo check on the whole analysis;
+- say which comparison randomization supports (each item's marginal treatment effect) and which it doesn't on its own (a comparison among students with equal posttest totals), and use a pretest as a placebo check on the whole analysis;
 - write down and fit the item-level heterogeneous treatment effects (IL-HTE) model with `lme4`, and interpret $\sigma_\zeta$ and $\rho$;
 - explain what item-level effects do to the precision and generalizability of an average effect, and how they can produce a treatment-by-pretest interaction that no respondent has;
 - say, for a given use of the scores, what would make the items that move most a threat or the signal.
@@ -79,7 +79,14 @@ quiz({
 
 After a bereavement we can't separate change in the person from change in the measure, since who is bereaved isn't random. A randomized trial removes the problem. At the pretest, treated and control respondents come from the same population, so there is no impact and, since the program hasn't happened yet, no reason for any item to work differently. Any treatment DIF found then is a false positive, and the pretest becomes a **placebo test** for the whole analysis, from the handling of waves to the matching score. At the posttest the arms differ only by assignment, so an item that works differently for treated respondents does so *because* of the treatment ([Gilbert, Kim & Miratrix, 2023](https://doi.org/10.3102/10769986231171710); [Ahmed et al., 2025](https://doi.org/10.1080/19345747.2024.2361337)).
 
-What the treatment causes is still relative. If the program raised every item by the same amount, the matched comparison would find nothing: that is impact, the average effect. Treatment DIF is each item's departure from the average.
+What does randomization license? It lets us estimate how assignment changed the probability of answering each item correctly, subject to follow-up and the trial's design. Matching on a posttest total asks something else, because the program can change who earns each total. A program teaches skill A; within each arm, A and B are independent, and B stays at 0.50 throughout:
+
+| Arm | P(A right) | A only | B only | Exactly one right | P(B right, given one right) |
+|---|---:|---:|---:|---:|---:|
+| Control | 0.20 | 0.10 | 0.40 | 0.50 | 0.80 |
+| Treatment | 0.80 | 0.40 | 0.10 | 0.50 | 0.20 |
+
+The program had no effect on B. Yet among students with one right, B looks 60 points worse in the treated arm, because more treated students earned their point on A. A matched comparison, then, describes how an item's effect departs from the others', relative to the score we matched on; it is not by itself an effect on that item. If the program raised every item by the same amount, the matched comparison would find nothing: that is impact, the average effect. Treatment DIF is each item's departure from the average. The IL-HTE model below makes a third comparison, how far each item's effect departs from a common effect on a stated scale.
 
 #### Try it: the pretest as a placebo
 
