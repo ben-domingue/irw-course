@@ -1,6 +1,7 @@
 # Prose rules
 
 **Adopted 2026-09-24.** Rules 1–3 are Ben's; Ben accepted 4–6, which Claude proposed.
+Rule 7 (emphasis) was approved by Ben on 2026-12-16.
 More may be added.
 
 `PROTOCOL.md` governs a lesson's structure and §6 there governs voice. This file
@@ -118,6 +119,24 @@ rule.
 
 **Screen.** Read every judgement and check that the assumptions it rests on are
 stated before it, and that it doesn't read as a rule.
+
+## 7. Emphasis marks definitions, not stress
+
+**Rule.** **Bold** a term once, in its home lesson (the lesson that defines it), and
+only if students will meet the term again. Other lessons don't bold it again; they link
+back to the home lesson. *Italics* only for a contrast the sentence depends on, and
+rarely. No bold or italics to make a point louder.
+
+**Why.** If bold only ever marks a definition, a student who wants a term's meaning
+knows where to look. Bold used for stress dilutes that signal, and so does a term
+bolded in every lesson that uses it.
+
+**Allows.** Labels the lesson template uses (**Recall**, **Assumptions**, **Solutions**),
+code and math formatting, and titles of works in italics.
+
+**Screen.** Every `**...**` and `*...*` (or `_..._`) in the prose. For bold, check that
+the sentence defines the term, that this lesson is its home, and that the term recurs
+in the course. For italics, check that removing the italics loses a contrast.
 
 ---
 
