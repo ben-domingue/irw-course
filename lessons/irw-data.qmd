@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Every analysis in this course starts from a record of which respondent gave which response to which item. Before fitting a model, we should know how it is stored, what is missing, what rides along, and what a few simple numbers say. Item response data have their surprises (an item scored the opposite way from its neighbours, a respondent who appears hundreds of times, a missing response that was never asked for), and they are far cheaper to find now than after a model has been fit. This lesson introduces the data, the Item Response Warehouse (IRW) that supplies them, and a first look at three IRW tables: yes/no answers on verbal aggression, a five-point Big Five inventory, and thousands of timed perceptual judgements.
+Every analysis in this course starts from a record of which respondent gave which response to which item. Before fitting a model, we should know how it is stored, what is missing, what rides along, and what a few simple numbers show. Item response data have their surprises (an item scored the opposite way from its neighbours, a respondent who appears hundreds of times, a missing response that was never asked for), and they are far cheaper to find now than after a model has been fit. This lesson introduces the data, the Item Response Warehouse (IRW) that supplies them, and a first look at three IRW tables: yes/no answers on verbal aggression, a five-point Big Five inventory, and thousands of timed perceptual judgements.
 
 ## Goals
 
@@ -43,7 +43,7 @@ By the end of this lesson you should be able to:
 **If you've done** [What is measurement?](measurement.qmd): psychological measurement works through standardized *probes* (items, stimuli, tasks) that draw out responses. From here on every probe is an **item**, whatever its form, and we take the items as given.
 :::
 
-Respondents (usually people) meet items, and each meeting produces a response: a right or wrong answer, a rating from 1 to 5, a key pressed on seeing a patch of pixels. Judging whether items are well written or constructs well defined is a separate job, but a measure's quality rests on it; [Constructs and construct maps](constructs.qmd) and the Validity module take them up.
+Respondents (usually people) meet items, and each meeting produces a response: a right or wrong answer, a rating from 1 to 5, a key pressed on seeing a patch of pixels. Judging whether items are well written or constructs well defined is a separate job, but a measure's quality rests on it; [Constructs and construct maps](constructs.qmd) and the Validity module take up that judgement.
 
 The **Item Response Warehouse** ([Domingue et al., 2025](https://doi.org/10.3758/s13428-025-02796-y)) collects such data. (I lead the team that builds it.) The data are open: each table's licence permits reuse, and the code that converted the original files is public ([ben-domingue/irw](https://github.com/ben-domingue/irw)). They are harmonized: tables of the same kind follow one standard, so code written for one runs on the others. The main collection, the **core** tables, has more than 10,000 tables as of December 2026 ([index](https://itemresponsewarehouse.org/tables/)), most with metadata and many with item text; [Nadela et al. (2026)](https://doi.org/10.59863/CIJG4549) describe how to use it. This course cites each table's original study in the text and in each lesson's Data sources block.
 
@@ -128,7 +128,7 @@ Each row of the long table is one cell of the wide one. Delete a row and the lon
 quiz({
   q: "An IRW table has 12,205 rows, 30 distinct values of `id` and 33 of `item`. What must be true?",
   options: [
-    {text: "Some respondents answered some items more than once", correct: true, why: "There are only $30 \\times 33 = 990$ respondent–item pairs, so some pairs have many rows. That is a design with repeated trials, and a column such as `block` or `trialnum` should say which attempt each row is."},
+    {text: "Some respondents answered some items more than once", correct: true, why: "There are only $30 \\times 33 = 990$ respondent–item pairs, so some pairs have many rows. That is a design with repeated trials, and a column such as `block` or `trialnum` should record which attempt each row is."},
     {text: "Many responses are missing", correct: false, why: "Missing responses make a long table *shorter* than the number of pairs, not longer."},
     {text: "The table is stored wide", correct: false, why: "A wide table with 30 respondents would have 30 rows. IRW tables are always long."}
   ]
@@ -141,7 +141,7 @@ Many tools want the wide layout. The reshape is mechanical (base R's `tapply()` 
 
 1. **Missing rows become empty cells**, which need a decision: leave out, score as wrong, or model. Skipping an item differs from never being shown it; when the design decides what is missing, the gaps can often be set aside ([Rubin, 1976](https://doi.org/10.1093/biomet/63.3.581), gives the conditions), as [Linking and equating](equating.qmd) and [Item banks and adaptive testing](item-banks-cat.qmd) do.
 2. **Respondents with no responses carry no information.** A respondent whose every `resp` is empty becomes a row of NAs; every lesson drops them.
-3. **Repeated responses need a rule.** If a respondent met an item a dozen times, the reshape must keep one attempt, average them, or redefine the respondent or item. None is neutral; [Trials as items](trials.qmd) takes this up. The `long2wide()` function in this lesson's code stops with an error when it finds repeats, so that the choice is made on purpose.
+3. **Repeated responses need a rule.** If a respondent met an item a dozen times, the reshape must keep one attempt, average them, or redefine the respondent or item. None is neutral; [Trials as items](trials.qmd) takes up the choice. The `long2wide()` function in this lesson's code stops with an error when it finds repeats, so that the choice is made on purpose.
 
 #### Try it: patterns of missingness
 
@@ -189,7 +189,7 @@ Plot.plot({
 md`Missing: **${(100 * ms_cells.filter(d => !d.seen).length / ms_cells.length).toFixed(0)}%** of cells. The long table would have **${ms_cells.filter(d => d.seen).length}** rows instead of 360. Pairs of items that no respondent answered together: **${ms_neverTogether}** of 66.`
 ```
 
-Random skips scatter the gaps, and every pair of items is still answered together by someone. Two booklets leave a third of the cells empty, and 16 pairs of items are never seen together, so the data say nothing directly about how they relate; linking designs are built this way. Stopping early piles the gaps at the right, on the last items, for a reason that has to do with the respondent. Real tables show these patterns (checked below). In [`cdm_timss11`](https://itemresponsewarehouse.org/tables/cdm_timss11/), each student took one of 14 booklets and each item sits in two, so 11,886 of the 15,051 pairs of items are never answered by the same student. In [`pirlsmissing_sirt`](https://itemresponsewarehouse.org/tables/pirlsmissing_sirt/), one PIRLS booklet, skips are far from random: items are left blank by anywhere from 1% to 25% of students. And for 134 of its students the blanks in the second passage run to its last item, which looks like stopping early. I found no IRW table I could verify as an adaptive test.
+Random skips scatter the gaps, and every pair of items is still answered together by someone. Two booklets leave a third of the cells empty, and 16 pairs of items are never seen together, so the data carry no direct information about how they relate; linking designs are built this way. Stopping early piles the gaps at the right, on the last items, for a reason that has to do with the respondent. Real tables show these patterns (checked below). In [`cdm_timss11`](https://itemresponsewarehouse.org/tables/cdm_timss11/), each student took one of 14 booklets and each item sits in two, so 11,886 of the 15,051 pairs of items are never answered by the same student. In [`pirlsmissing_sirt`](https://itemresponsewarehouse.org/tables/pirlsmissing_sirt/), one PIRLS booklet, skips are far from random: items are left blank by anywhere from 1% to 25% of students. And for 134 of its students the blanks in the second passage run to its last item, which looks like stopping early. I found no IRW table I could verify as an adaptive test.
 
 ::: {.callout-note collapse="true"}
 ## Check these patterns
@@ -211,7 +211,7 @@ Random skips scatter the gaps, and every pair of items is still answered togethe
 quiz({
   q: "In a long table, respondent 17 has no row for item 5. After reshaping to wide, what is in that cell, and what does it mean?",
   options: [
-    {text: "NA; the table alone doesn't say whether item 5 was skipped or never shown", correct: true, why: "The long table records only the responses that exist. Why one is absent (a skip, a booklet design, running out of time) has to come from the documentation or the pattern of gaps."},
+    {text: "NA; the table alone doesn't show whether item 5 was skipped or never shown", correct: true, why: "The long table records only the responses that exist. Why one is absent (a skip, a booklet design, running out of time) has to come from the documentation or the pattern of gaps."},
     {text: "0, because no response counts as wrong", correct: false, why: "Scoring an omission as wrong is a decision an analyst may make, but the reshape itself doesn't make it, and for an item that was never shown it would misstate what happened."},
     {text: "The reshape fails, because the matrix is incomplete", correct: false, why: "Wide layouts allow empty cells, and most real datasets have some."}
   ]
@@ -222,7 +222,7 @@ quiz({
 
 With the data wide, one row per respondent, four descriptives give a first look at any table (item means are column means; sum scores are row sums):
 
-1. **Missingness and categories, by item.** An item everyone answered alike says nothing about differences between respondents; an unused category can trouble polytomous models ([Polytomous items](polytomous.qmd)).
+1. **Missingness and categories, by item.** An item everyone answered alike carries no information about differences between respondents; an unused category can trouble polytomous models ([Polytomous items](polytomous.qmd)).
 2. **Item means.** For 0/1 items, the proportion of 1s; on a test, a first measure of how easy an item is (the *p*-value of [Classical test theory and reliability](ctt-reliability.qmd), which [The Rasch model](rasch.qmd) replaces with a difficulty). A Likert mean is on the response scale, not a proportion.
 3. **The sum-score distribution.** The simplest score: classical test theory is built on it, and the Rasch model needs nothing more. Its distribution shows any pile-up at floor or ceiling.
 4. **Item-rest correlations**: each item against the sum of the *other* items, positive if the items share something. Including the item itself would inflate the correlation, more so on short tests (problem 1).
@@ -264,14 +264,14 @@ quiz({
   options: [
     {text: "Most respondents chose 4 or 5", correct: true, why: "A mean of 4.5 on a 1–5 scale is possible only if responses pile up at the top: at least half must be 5s, and at least three in four must be 4s or 5s."},
     {text: "90% of respondents agreed", correct: false, why: "The mean of a Likert item is on the response scale, not a proportion. It is a proportion only for 0/1 items."},
-    {text: "The item measures the construct well", correct: false, why: "The mean says how the item is answered, not whether it measures the construct. An item nearly everyone agrees with may tell us little about differences between respondents."}
+    {text: "The item measures the construct well", correct: false, why: "The mean shows how the item is answered, not whether it measures the construct. An item nearly everyone agrees with may tell us little about differences between respondents."}
   ]
 })
 ```
 
 ### More than responses
 
-Many tables record more than `resp`. **Response time** is one: how long someone took is data too ([Response times](response-time.qmd)). Design columns (`treat`, `wave`, sometimes `cluster_id` for a school) say how data were collected ([Invariance and experience](invariance-experience.qmd)). Covariates (`cov_`) let us compare groups item by item ([Differential item functioning](dif.qmd)) or explain responses ([Explanatory item response models](explanatory-irt.qmd)). And many tables have [item text](https://itemresponsewarehouse.org/itemtext.html).
+Many tables record more than `resp`. **Response time** is one: how long someone took is data too ([Response times](response-time.qmd)). Design columns (`treat`, `wave`, sometimes `cluster_id` for a school) record how data were collected ([Invariance and experience](invariance-experience.qmd)). Covariates (`cov_`) let us compare groups item by item ([Differential item functioning](dif.qmd)) or explain responses ([Explanatory item response models](explanatory-irt.qmd)). And many tables have [item text](https://itemresponsewarehouse.org/itemtext.html).
 
 Nor are items always questions. In a perception experiment an item can be a stimulus of a given strength, shown to each respondent many times; each showing is a trial ([Ratcliff & Rouder, 1998](https://doi.org/10.1111/1467-9280.00067)). The brightness experiment below is of that kind.
 
@@ -307,7 +307,7 @@ The verbal aggression data, from [De Boeck and Wilson (2004)](https://doi.org/10
 
 One row per response: 316 × 24 = 7,584. Two gentle notes. Respondents answered no, perhaps or yes, and the IRW stores lme4's two-category version, with "perhaps" and "yes" both 1 ([processing script](https://github.com/ben-domingue/irw/blob/main/data/verbagg.R)); lme4's covariates (trait anger, gender) aren't carried over. And one item is spelled `S4wantCurse`, so match item names ignoring case.
 
-The first note affects how we read everything below. A 1 means "perhaps or yes", so an item mean is the proportion who didn't say no, and a sum score counts such answers. Had "perhaps" been grouped with "no", every item mean would be the same or lower, and the items might be ordered differently. Nothing in the table itself says which grouping was used; that takes the processing script.
+The first note affects how we read everything below. A 1 means "perhaps or yes", so an item mean is the proportion who didn't say no, and a sum score counts such answers. Had "perhaps" been grouped with "no", every item mean would be the same or lower, and the items might be ordered differently. Nothing in the table itself shows which grouping was used; that takes the processing script.
 
 ```{r verbagg-wide}
 #| echo: true
@@ -353,7 +353,7 @@ The Mini-IPIP ([Donnellan et al., 2006](https://doi.org/10.1037/1040-3590.18.2.1
 
 Nothing is missing (386 × 20 = 7,720). Item means run from 3.0 to 4.5, the highest for `IPIP_17R`, "Am not really interested in others" ([Donnellan et al., 2006](https://doi.org/10.1037/1040-3590.18.2.192); wording checked against the [IPIP scoring key](https://ipip.ori.org/MiniIPIPKey.htm)). Taken at face value, most respondents strongly agree that they aren't interested in other people.
 
-The ten items ending in `R` are worded in reverse. Stored as answered, or already reversed? The deposit's SPSS file labels every item, `R` items included, 1 = strongly disagree to 5 = strongly agree, suggesting the former. If so, each `R` item would correlate *negatively* with its trait's forward items.
+The ten items ending in `R` are worded in reverse. Stored as answered, or already reversed? The deposit's SPSS file labels every item, `R` items included, 1 = strongly disagree to 5 = strongly agree, suggesting they are stored as answered. If so, each `R` item would correlate *negatively* with its trait's forward items.
 
 ```{r ipip-keying}
 #| echo: true
@@ -362,7 +362,7 @@ The ten items ending in `R` are worded in reverse. Stored as answered, or alread
 
 Every within-trait correlation is positive (0.18 to 0.59), as is every within-trait item-rest correlation. The ten `R` items arrive **already reverse-scored**: higher means more of the trait on all 20, and `IPIP_17R`'s 4.5 means most respondents *disagreed*. (The IRW's [item-text notes](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_342/notes.csv) agree, and record that respondents answered a Greek translation.) Keying: higher means more Extraversion, Agreeableness, Conscientiousness, Neuroticism (not emotional stability) or Intellect.
 
-How should an analyst decide which way items run? One route trusts the documentation, the scoring key and codebook; the other reads the direction off the data, from signs like these. The documentation says which way each item was meant to run; the data say which way it runs as stored, and the two can disagree. Here the codebook would have had us reverse ten items twice; [Classical test theory and reliability](ctt-reliability.qmd) meets an item the data can't settle.
+How should an analyst decide which way items run? One route trusts the documentation, the scoring key and codebook; the other reads the direction off the data, from signs like these. The documentation states which way each item was meant to run; the data show which way it runs as stored, and the two can disagree. Here the codebook would have had us reverse ten items twice; [Classical test theory and reliability](ctt-reliability.qmd) meets an item the data can't settle.
 
 ```{r ipip-sums}
 #| echo: true

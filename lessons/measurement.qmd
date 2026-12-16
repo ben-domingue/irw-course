@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-A vocabulary program for second graders raised scores on a 24-item test by about two-thirds of a standard deviation. Is that a fact about the children's vocabulary, or partly a fact about how we chose to count points on the test? Every model in this course produces numbers. Before building any, we should ask what would make those numbers *measurements*, and which conclusions survive when we aren't sure they are. This lesson takes them up with thermometers, a box of minerals and two randomized trials from the IRW. Model fitting starts in [The likelihood and logistic regression](likelihood.qmd).
+A vocabulary program for second graders raised scores on a 24-item test by about two-thirds of a standard deviation. Is that a fact about the children's vocabulary, or partly a fact about how we chose to count points on the test? Every model in this course produces numbers. Before building any, we should ask what would make those numbers *measurements*, and which conclusions survive when we aren't sure they are. This lesson takes up those questions with thermometers, a box of minerals and two randomized trials from the IRW. Model fitting starts in [The likelihood and logistic regression](likelihood.qmd).
 
 ## Goals
 
@@ -32,7 +32,7 @@ By the end of this lesson you should be able to:
 
 ### Constructs, probes and responses
 
-Height is **manifest**: we can put a tape measure against it. Anxiety, reading comprehension and the disposition to argue are **latent**: nobody observes them directly. Psychometrics is largely the business of measuring latent attributes. The attribute under study is a **construct**, a postulated trait that shows up, imperfectly, in what people do ([Cronbach & Meehl, 1955](https://doi.org/10.1037/h0040957)); [Constructs and construct maps](constructs.qmd) says more.
+Height is **manifest**: we can put a tape measure against it. Anxiety, reading comprehension and the disposition to argue are **latent**: nobody observes them directly. Psychometrics is largely the business of measuring latent attributes. The attribute under study is a **construct**, a postulated trait that shows up, imperfectly, in what people do ([Cronbach & Meehl, 1955](https://doi.org/10.1037/h0040957)); [Constructs and construct maps](constructs.qmd) has more.
 
 Since we can't see the construct, we ask people to do things that depend on it:
 
@@ -40,19 +40,19 @@ Since we can't see the construct, we ask people to do things that depend on it:
 - an **item** is a probe whose response is recorded and scored (a spelling word, a chess position, a survey statement rated 1 to 5); the scored response, $x_{ij}$ for respondent $j$ on item $i$, is the datum;
 - a **stimulus** is the material an item is built on: a reading passage, a picture. Several items can share one stimulus, as when five questions follow one passage.
 
-From here on the course says "item". The data every later lesson analyses are the responses to items ([Item response data and the IRW](irw-data.qmd) shows how the IRW stores them). Probes are also **standardized**: the same items, given under the same conditions and scored by the same rules, so that differences in responses reflect differences between respondents rather than in how they were asked.
+From here on the course uses "item". The data every later lesson analyses are the responses to items ([Item response data and the IRW](irw-data.qmd) shows how the IRW stores them). Probes are also **standardized**: the same items, given under the same conditions and scored by the same rules, so that differences in responses reflect differences between respondents rather than in how they were asked.
 
 ### Two definitions of measurement
 
-What is measurement? One answer comes from the physical sciences. To measure an attribute is to estimate how large a magnitude of it is relative to a unit of the same attribute: a board is 2.4 metres long because it is 2.4 times the length of the metre ([Michell, 1997](https://doi.org/10.1111/j.2044-8295.1997.tb02641.x); [1999](https://doi.org/10.1017/CBO9780511490040)). This assumes that the attribute is *quantitative* (its magnitudes stand in ratios to one another, as lengths do) and that we have a unit. Both are claims about the world, and both can be false.
+What is measurement? One answer comes from the physical sciences. To measure an attribute is to estimate how large a magnitude of it is relative to a unit of the same attribute: a board is 2.4 metres long because it is 2.4 times the length of the metre ([Michell, 1997](https://doi.org/10.1111/j.2044-8295.1997.tb02641.x); [1999](https://doi.org/10.1017/CBO9780511490040)). The definition assumes that the attribute is *quantitative* (its magnitudes stand in ratios to one another, as lengths do) and that we have a unit. Both are claims about the world, and both can be false.
 
-The other answer, from [Stevens (1946)](https://doi.org/10.1126/science.103.2684.677), makes measurement the assignment of numbers to objects or events by a rule. Any consistent rule counts, and the kind of rule decides what we may do with the numbers. This asks for much less. It describes what a test publisher does when it scores a test, and it supplies the vocabulary of the next section.
+The other answer, from [Stevens (1946)](https://doi.org/10.1126/science.103.2684.677), makes measurement the assignment of numbers to objects or events by a rule. Any consistent rule counts, and the kind of rule decides what we may do with the numbers. Stevens's definition asks for much less. It describes what a test publisher does when it scores a test, and it supplies the vocabulary of the next section.
 
-The two part company on one question: is a number a measurement because the attribute has a structure the number reflects, or because a rule produced it? Take temperature. A thermoscope, a bulb of liquid feeding a glass tube, shows that one bath is warmer than another: the liquid rises. Mark the tube at melting ice and at boiling water, divide the space between into 100 equal steps, and you have numbers. Are they measurements? Only if equal steps along the tube are equal steps of temperature, and nothing about the tube tells you that.
+The two definitions part company on one question: is a number a measurement because the attribute has a structure the number reflects, or because a rule produced it? Take temperature. A thermoscope, a bulb of liquid feeding a glass tube, shows that one bath is warmer than another: the liquid rises. Mark the tube at melting ice and at boiling water, divide the space between into 100 equal steps, and you have numbers. Are they measurements? Only if equal steps along the tube are equal steps of temperature, and nothing about the tube tells you that.
 
 #### Try it: two thermometers
 
-Two tubes hold different liquids. Both are marked at melting ice (0) and boiling water (100), and the space between is divided evenly. Liquid A expands evenly with temperature: every degree of warming adds the same volume, so the column climbs the same distance per degree anywhere in the tube. Liquid B expands unevenly: a degree of warming adds more volume at one end of the range than at the other, so its column climbs faster per degree near one mark and slower near the other. The first slider sets how uneven that is (0 is even; the sign says which end expands faster). On the left, the disagreement is drawn on the tubes: the liquid stands at the same height in both, and only the graduations differ. Tube A's marks are evenly spaced. Tube B's marks sit where tube B would read 0, 10, 20 and so on, so they crowd together where liquid B runs ahead of liquid A and spread out where it falls behind. On the right, the two readings are plotted against each other. The picture is stylized, not data on real liquids.
+Two tubes hold different liquids. Both are marked at melting ice (0) and boiling water (100), and the space between is divided evenly. Liquid A expands evenly with temperature: every degree of warming adds the same volume, so the column climbs the same distance per degree anywhere in the tube. Liquid B expands unevenly: a degree of warming adds more volume at one end of the range than at the other, so its column climbs faster per degree near one mark and slower near the other. The first slider sets how uneven that is (0 is even; the sign sets which end expands faster). On the left, the disagreement is drawn on the tubes: the liquid stands at the same height in both, and only the graduations differ. Tube A's marks are evenly spaced. Tube B's marks sit where tube B would read 0, 10, 20 and so on, so they crowd together where liquid B runs ahead of liquid A and spread out where it falls behind. On the right, the two readings are plotted against each other. The picture is stylized, not data on real liquids.
 
 ```{ojs}
 //| echo: false
@@ -100,9 +100,9 @@ htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: fle
 md`Where tube A reads ${th_a}, tube B reads ${th_b(th_a).toFixed(1)}. They differ by ${Math.abs(th_b(th_a) - th_a).toFixed(1)} degrees here, and by nothing at 0 and 100.`
 ```
 
-Same column, same bath, two readings. Nothing in the glass says which set of marks is right; that is a question about the liquids.
+Same column, same bath, two readings. Nothing in the glass shows which set of marks is right; that is a question about the liquids.
 
-The thermometers agree at the marks and disagree between them, and nothing in either tube says which is right. Both put every bath in the same order; they differ only in spacing. Early thermometry faced exactly this problem. Making the two marks reliable was hard work in itself ([Chang, 2004, ch. 1](https://doi.org/10.1093/0195171276.003.0001)), and settling on a numerical scale between them, which meant deciding which liquid (if any) expands evenly, took more than a century of argument and experiment ([Chang, 2004, ch. 2](https://doi.org/10.1093/0195171276.003.0002)). Temperature was there all along. What took work was the theory that says what an equal step of temperature is.
+The thermometers agree at the marks and disagree between them, and nothing in either tube shows which is right. Both put every bath in the same order; they differ only in spacing. Early thermometry faced exactly this problem. Making the two marks reliable was hard work in itself ([Chang, 2004, ch. 1](https://doi.org/10.1093/0195171276.003.0001)), and settling on a numerical scale between them, which meant deciding which liquid (if any) expands evenly, took more than a century of argument and experiment ([Chang, 2004, ch. 2](https://doi.org/10.1093/0195171276.003.0002)). Temperature was there all along. What took work was the theory that defines what an equal step of temperature is.
 
 That is the sense in which measurement is a discovery: whether an attribute can be measured depends on the attribute and on how well we understand it. This course takes the first definition as the aim, and works, most days, with numbers that meet only the second. Whether a psychological attribute is quantitative at all is a question [Scale properties](scale-properties.qmd) and [Validity as causation](validity-causal.qmd) return to.
 
@@ -111,7 +111,7 @@ That is the sense in which measurement is a discovery: whether an attribute can 
 quiz({
   q: "Two thermometers agree at melting ice and boiling water but differ by 7 degrees in a bath halfway between. What would settle which one is right?",
   options: [
-    {text: "Average the two readings", correct: false, why: "Averaging gives a third scale with no better claim than the first two. Nothing says the truth lies between them."},
+    {text: "Average the two readings", correct: false, why: "Averaging gives a third scale with no better claim than the first two. Nothing puts the truth between them."},
     {text: "Use the one with finer markings", correct: false, why: "Finer marks give more precise readings on that scale, but the question is whether its steps are equal, and precision doesn't answer it."},
     {text: "Evidence, from theory or experiment, that equal steps on one tube are equal steps of temperature", correct: true, why: "The disagreement is about spacing, and only an account of what an equal step of temperature is can settle spacing."}
   ]
@@ -120,17 +120,17 @@ quiz({
 
 ### Levels of measurement
 
-Stevens paired his definition with a classification that is still in use: scales are **nominal**, **ordinal**, **interval** or **ratio**, and each is defined by the transformations that leave it intact ([Stevens, 1946](https://doi.org/10.1126/science.103.2684.677)). Rocks illustrate them.
+Stevens paired his definition with a classification that is still in use: scales are **nominal**, **ordinal**, **interval** or **ratio**, and each is defined by the transformations that leave it intact ([Stevens, 1946](https://doi.org/10.1126/science.103.2684.677)). Rocks illustrate the four levels.
 
 - **Nominal.** Igneous, sedimentary, metamorphic. The labels sort rocks into kinds; any relabelling that keeps the kinds apart will do. We can count rocks of each kind.
 - **Ordinal.** Mohs hardness orders minerals by which scratches which: talc is 1, gypsum 2, calcite 3, and so on up to diamond at 10. Any relabelling that keeps the order (any increasing function) will do. We can say quartz (7) is harder than apatite (5), but not that the step from calcite to fluorite equals the step from fluorite to apatite: an order-preserving relabelling can make those steps anything we like. Indentation hardness, measured on the Mohs minerals themselves, doesn't rise evenly with the Mohs number ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)).
 - **Interval.** A unit means the same thing anywhere on the scale. Only linear relabellings, $\beta_0 + \beta_1 x$ with $\beta_1 > 0$, are allowed, and differences can be compared. For minerals this takes a different kind of test: instead of asking which mineral scratches which, press a diamond point into the surface with a known force and measure the dent (indentation hardness; [Smith & Sandland, 1922](https://doi.org/10.1243/pime_proc_1922_102_033_02)), or drop a small body onto it and measure how fast it bounces back (rebound hardness; [Leeb, 1979](<https://doi.org/10.1016/0308-9126(79)90087-7>)). Each gives a number in physical units, so a difference of ten units means the same thing at the soft end as at the hard end. The two tests measure different physical properties, though, and needn't agree about spacing, much as the two thermometers above disagree between their marks. A ratio scale adds a true zero, so ratios ("twice as long") mean something too.
 
-Each level licenses more claims than the one before, because it allows fewer relabellings. A statement is safe at a level if it stays true under every relabelling that level allows. Test one. A box holds three specimens of each Mohs mineral, thirty in all. Counted by Mohs number it looks uniform: three at every level. Is hardness uniformly distributed in the box? Would a geologist accept that?
+Each level licenses more claims than the one before, because it allows fewer relabellings. A statement is safe at a level if it stays true under every relabelling that level allows. Here is a statement to test. A box holds three specimens of each Mohs mineral, thirty in all. Counted by Mohs number it looks uniform: three at every level. Is hardness uniformly distributed in the box? Would a geologist accept that?
 
 #### Try it: a box of minerals
 
-The picture has two rulers. The top one is the Mohs scale: the ten minerals sit at equal spacing, because Mohs numbers are all the box tells us. The bottom one is a scale with a unit, of the kind an indentation test gives, and each grey line carries a mineral from the top ruler down to its place on it. Both rulers are cut into ten bins of equal width, and the number under each bin counts the specimens in it. Underneath, the histogram is the box's distribution on the bottom ruler; the dashed line marks the flat one the Mohs counts suggest. We don't draw real indentation values: the Mohs steps are known to be unequal, and indentation hardness tends to climb much faster toward the hard end, but the steps don't even grow consistently ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)), so no single spacing is right. The slider sets how much the steps grow toward the hard end; at 0 they are equal and the two rulers match. The spacing is stylized.
+The picture has two rulers. The top one is the Mohs scale: the ten minerals sit at equal spacing, because Mohs numbers are all the box tells us. The bottom one is a scale with a unit, of the kind an indentation test gives, and each grey line carries a mineral from the top ruler down to its place on it. Both rulers are cut into ten bins of equal width, and the number under each bin counts the specimens in it. Underneath, the histogram is the box's distribution on the bottom ruler; the dashed line marks the flat distribution the Mohs counts suggest. We don't draw real indentation values: the Mohs steps are known to be unequal, and indentation hardness tends to climb much faster toward the hard end, but the steps don't even grow consistently ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)), so no single spacing is right. The slider sets how much the steps grow toward the hard end; at 0 they are equal and the two rulers match. The spacing is stylized.
 
 ```{ojs}
 //| echo: false
@@ -181,7 +181,7 @@ htl.html`<div>${mh_rulers}${mh_hist}</div>`
 md`On the bottom ruler, the fullest bin holds ${Math.max(...mh_counts)} of the thirty specimens and ${mh_counts.filter(c => c === 0).length} of the ten bins are empty.`
 ```
 
-The top ruler reads 3 in every bin whatever the slider says, because it counts Mohs labels. The bottom ruler is flat only when the steps are equal; otherwise the same thirty specimens pile up at the soft end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to decline. What survives every relabelling is order: the median specimen lies between apatite and orthoclase on both rulers, at every setting of the slider. Means and the shapes of distributions need a unit.
+The top ruler reads 3 in every bin whatever the slider's setting, because it counts Mohs labels. The bottom ruler is flat only when the steps are equal; otherwise the same thirty specimens pile up at the soft end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to decline. What survives every relabelling is order: the median specimen lies between apatite and orthoclase on both rulers, at every setting of the slider. Means and the shapes of distributions need a unit.
 
 ```{ojs}
 //| echo: false
@@ -197,11 +197,11 @@ quiz({
 
 ### What hangs on an equal unit
 
-Test scores raise the thermometers' question. A sum score gives every correct answer one point. Is the step from 3 to 4 correct the same amount of vocabulary as the step from 20 to 21? Nothing in the scoring rule says so. [Bond and Lang (2013)](https://doi.org/10.1162/rest_a_00370) point out that test scores are typically treated as interval scales although the scales they are reported on are only ordinal. If a score is only ordinal, any order-preserving rescaling of it is as legitimate as the original, and the question becomes: does our conclusion survive them?
+Test scores raise the thermometers' question. A sum score gives every correct answer one point. Is the step from 3 to 4 correct the same amount of vocabulary as the step from 20 to 21? Nothing in the scoring rule implies it. [Bond and Lang (2013)](https://doi.org/10.1162/rest_a_00370) point out that test scores are typically treated as interval scales although the scales they are reported on are only ordinal. If a score is only ordinal, any order-preserving rescaling of it is as legitimate as the original, and the question becomes: does our conclusion survive those rescalings?
 
 For a difference in group means, the answer can be no. Bond and Lang rescaled the Black–White reading gap from kindergarten entry to third grade with plausible order-preserving transformations. In one of their two national surveys the growth of the gap reversed, and in the other it shrank a great deal.
 
-Three respondents per group are enough to see it. Suppose the scores are these, and we rescale by squaring, which keeps the order of scores that are zero or more.
+Three respondents per group are enough to see a reversal. Suppose the scores are these, and we rescale by squaring, which keeps the order of scores that are zero or more.
 
 | Group | Scores | Mean | Squared scores | Mean of squares |
 |---|---|---:|---|---:|
@@ -304,7 +304,7 @@ Try these in order.
 2. **Unequal SDs.** Set the treated SD to 1.5. The treated group now has more high scorers *and* more low scorers than the control group. Push $k$ below about −0.5. Squeezing the top shrinks the treated group's advantage among high scorers, spreading the bottom magnifies its extra low scorers, and the control mean ends up ahead.
 3. **The third plot.** Watch it while you move $k$. A rescaling slides the curves sideways but never up or down, so whether they cross can't depend on $k$. With equal SDs they never cross; at SD 1.5 they do.
 
-The third plot carries the argument: for each score, the share of each group at or above it. If the treated share is at least the control share at every score, the treated group **stochastically dominates** the control group, and then the treated mean is at least the control mean on *every* order-preserving rescaling. If the curves cross anywhere, some rescaling reverses the sign. So on an ordinal scale, the sign of a mean difference is safe exactly when one distribution sits above the other everywhere, and its size is never safe. The callout below proves it.
+The third plot carries the argument: for each score, the share of each group at or above it. If the treated share is at least the control share at every score, the treated group **stochastically dominates** the control group, and then the treated mean is at least the control mean on *every* order-preserving rescaling. If the curves cross anywhere, some rescaling reverses the sign. So on an ordinal scale, the sign of a mean difference is safe exactly when one distribution sits above the other everywhere, and its size is never safe. The callout below proves the result.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: when a mean difference survives every rescaling
@@ -337,7 +337,7 @@ quiz({
 })
 ```
 
-Is there a way out other than dominance? Later lessons take up two routes to a unit. One makes the unit a consequence of a model: if respondents and items combine additively, the model fixes the spacing. The Lexile Framework for Reading takes this route, modelling comprehension as the difference between a reader measure and a text measure ([Stenner, Burdick, Sanford & Burdick, 2006](https://pubmed.ncbi.nlm.nih.gov/16807496/)); [The Rasch model](rasch.qmd) and [Scale properties](scale-properties.qmd) say what such a model licenses. The other route borrows the unit of an outside quantity: [Bond and Lang (2018)](https://doi.org/10.3368/jhr.53.4.0916.8242r) rescale each test score by the average years of education eventually completed by students with that score. Problem 3 weighs the two.
+Is there a way out other than dominance? Later lessons take up two routes to a unit. One makes the unit a consequence of a model: if respondents and items combine additively, the model fixes the spacing. The Lexile Framework for Reading takes this route, modelling comprehension as the difference between a reader measure and a text measure ([Stenner, Burdick, Sanford & Burdick, 2006](https://pubmed.ncbi.nlm.nih.gov/16807496/)); [The Rasch model](rasch.qmd) and [Scale properties](scale-properties.qmd) take up what such a model licenses. The other route borrows the unit of an outside quantity: [Bond and Lang (2018)](https://doi.org/10.3368/jhr.53.4.0916.8242r) rescale each test score by the average years of education eventually completed by students with that score. Problem 3 weighs the two.
 
 ### What we want from a psychological measure
 
@@ -418,7 +418,7 @@ At every score from 2 to 24, a larger share of the treated group than of the con
 
 - *Is a reversal possible?* Yes. Neither group sits above the other at every score in this sample, so some increasing rescaling puts the control group ahead.
 - *Is the spacing it needs defensible?* That is a substantive question. It would take an argument that going from 0 to 1 correct represents vastly more vocabulary than any other step.
-- *Do the curves cross in the population?* This sample says little either way. The discrepancy turns on one child in each group, so it is weak evidence of a crossing, and it doesn't show that there isn't one.
+- *Do the curves cross in the population?* This sample shows little either way. The discrepancy turns on one child in each group, so it is weak evidence of a crossing, and it doesn't show that there isn't one.
 
 So the treated group is ahead among these children on every smooth rescaling we tried, and the reversal we can construct puts nearly all the weight on one step.
 
@@ -443,7 +443,7 @@ The effect is 0.05 SD, and the curves cross near the top: at 9 correct, the trea
 
 About 4.2% of treated children scored 9 or 10, against 4.7% of control children. Making the step from 8 to 9 correct worth 21 ordinary steps ($M = 20$) puts the control group ahead; the vocabulary test needed about 38,000. The smooth rescalings never reverse this effect (it stays between 0.012 and 0.052), because none puts its weight on that one step. The crossing, a difference of 0.005 with a standard error of 0.007, is well within sampling noise, and so is the effect itself.
 
-Both effects are positive on the sum score, but they are not equally robust. What does each license? Neither sample shows one group above the other at every score, so in both some spacing reverses the sign. On the vocabulary test that takes an extreme weight on the lowest step, and the sign holds over a wide range of spacings, while the size is one member of a family. On the Raven's items a much milder spacing is enough, and the shares at or above the scores that matter say what the data can. Only an argument for the unit earns more.
+Both effects are positive on the sum score, but they are not equally robust. What does each license? Neither sample shows one group above the other at every score, so in both some spacing reverses the sign. On the vocabulary test that takes an extreme weight on the lowest step, and the sign holds over a wide range of spacings, while the size is one member of a family. On the Raven's items a much milder spacing is enough, and the shares at or above the scores that matter show what the data can. Only an argument for the unit earns more.
 
 ## Problems
 
@@ -452,7 +452,7 @@ Both effects are positive on the sum score, but they are not equally robust. Wha
 3. **Two routes to a unit.** The Lexile Framework defines its unit through a model of reader and text ([Stenner et al., 2006](https://pubmed.ncbi.nlm.nih.gov/16807496/)); [Bond and Lang (2018)](https://doi.org/10.3368/jhr.53.4.0916.8242r) anchor test scores to years of education eventually completed. Make the strongest case for each and name what each assumes. Which would you use to compare two reading programs? (PS1#4)
 4. **The box of minerals.** What evidence would a geologist need before accepting that a box of minerals has a uniform distribution of hardness? Design a study that could provide it, and say what scale of hardness it would use.
 5. **Your measure.** Pick a measure you know well. At what level of measurement does it operate, on what evidence? How does it fare on the three desiderata?
-6. **Challenge: a thermometer for reading.** Temperature took more than a century to go from ordered to measured. What would a thermometer for reading comprehension require: what plays the fixed points, the liquid, and the theory that says equal steps are equal? This is open; say how far you think we are.
+6. **Challenge: a thermometer for reading.** Temperature took more than a century to go from ordered to measured. What would a thermometer for reading comprehension require: what plays the fixed points, the liquid, and the theory that establishes that equal steps are equal? This is open; say how far you think we are.
 
 ```{r}
 #| output: asis

@@ -39,7 +39,7 @@ By the end of this lesson you should be able to:
 ### Why a response is missing is part of the data
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Item response data and the IRW](irw-data.qmd): a missing response is an absent row in a long table, and it becomes an empty cell when the table is reshaped. Skipped at random, missing by booklet design and stopped early leave different patterns of gaps, and the table alone doesn't say which produced a given gap.
+**Recall** from [Item response data and the IRW](irw-data.qmd): a missing response is an absent row in a long table, and it becomes an empty cell when the table is reshaped. Skipped at random, missing by booklet design and stopped early leave different patterns of gaps, and the table alone doesn't show which produced a given gap.
 :::
 
 Write $m_{ij} = 1$ when respondent $j$'s response to item $i$ is missing, so that every cell carries a pair $(x_{ij}, m_{ij})$, with $x_{ij}$ unseen when $m_{ij} = 1$. [Rubin (1976)](https://doi.org/10.1093/biomet/63.3.581) sorted the ways the $m_{ij}$ can arise into three kinds ([Little & Rubin, 2019](https://doi.org/10.1002/9781119482260); [Schafer & Graham, 2002](https://doi.org/10.1037/1082-989X.7.2.147)):
@@ -48,7 +48,7 @@ Write $m_{ij} = 1$ when respondent $j$'s response to item $i$ is missing, so tha
 - **Missing at random (MAR):** it depends only on what we observe. A booklet design, an adaptive test (the next item depends on the answers so far) and a stopping rule on the first half of a test are MAR.
 - **Missing not at random (MNAR):** it depends on something unobserved, such as the response itself ("skip it if I'd get it wrong") or $\theta$ (weaker readers skip more).
 
-The labels describe the process that produced the gaps, not the gaps ([Seaman, Galati, Jackson & Carlin, 2013](https://doi.org/10.1214/13-STS415), state them with care). The design and the source's missing codes say which kind we have; the long table rarely does.
+The labels describe the process that produced the gaps, not the gaps ([Seaman, Galati, Jackson & Carlin, 2013](https://doi.org/10.1214/13-STS415), state them with care). The design and the source's missing codes show which kind we have; the long table rarely does.
 
 #### Try it: three mechanisms
 
@@ -84,7 +84,7 @@ mm_nogap = mm.theta.filter((_, j) => !mm.M[j].some(Boolean))
 md`Missing: **${(100 * mm_mean(mm.M.flat().map(Number))).toFixed(0)}%** of cells. Proportion correct among the observed responses: **${mm_mean(mm_obs).toFixed(2)}**, against **${mm_mean(mm.X.flat()).toFixed(2)}** with nothing missing. Mean true θ of respondents with at least one gap: **${mm_gap.length ? mm_mean(mm_gap).toFixed(2) : "none"}**; without a gap: **${mm_nogap.length ? mm_mean(mm_nogap).toFixed(2) : "none"}**.`
 ```
 
-Under MCAR the observed responses are a fair sample: 0.50 correct, as in the complete data. Under the other three the observed proportion correct rises (to 0.61, 0.55 and 0.63 at the default share), because the missing responses would more likely have been wrong. On this summary the stopping rule looks no better than the two MNAR mechanisms; what separates them is what a model can do about it.
+Under MCAR the observed responses are a fair sample: 0.50 correct, as in the complete data. Under the other three the observed proportion correct rises (to 0.61, 0.55 and 0.63 at the default share), because the missing responses would more likely have been wrong. On this summary the stopping rule looks no better than the two MNAR mechanisms; what separates them is what a model can do about each mechanism.
 
 ```{ojs}
 //| echo: false
@@ -93,7 +93,7 @@ quiz({
   options: [
     {text: "Missing completely at random", correct: true, why: "Which items go unseen is decided by a random draw that has nothing to do with the respondent or their answers. (Because the draw is recorded, it is also MAR; MCAR is the stronger statement.)"},
     {text: "Missing not at random, because respondents differ in which items they saw", correct: false, why: "MNAR means the missingness depends on something unobserved, such as the response or $\\theta$. Here it depends on a random draw only."},
-    {text: "It can't be classified without fitting a model", correct: false, why: "The mechanism is a fact about how the data were collected, and here the design says it: a random draw. Fitting a model can't establish the mechanism."}
+    {text: "It can't be classified without fitting a model", correct: false, why: "The mechanism is a fact about how the data were collected, and here the design settles it: a random draw. Fitting a model can't establish the mechanism."}
   ]
 })
 ```
@@ -126,13 +126,13 @@ If $\phi$ and $\beta$ are *distinct* (no restriction ties them), the first facto
 
 ### Omitted: wrong, missing, or something in between?
 
-A student who reads an item and leaves it blank has omitted it. The two simple treatments are each an assumption: scoring it wrong assumes the student would have got it wrong, and leaving it missing assumes the omit says nothing about $\theta$. [Lord (1974)](https://doi.org/10.1007/BF02291471) argued that the first is not justified when estimating abilities or item parameters, and gave a method that uses what omits reveal. Treatments are compared in simulation by [De Ayala, Plake and Impara (2001)](https://doi.org/10.1111/j.1745-3984.2001.tb01124.x) and reviewed for large-scale assessments by [Robitzsch (2021)](https://doi.org/10.3390/ejihpe11040117).
+A student who reads an item and leaves it blank has omitted it. The two simple treatments are each an assumption: scoring it wrong assumes the student would have got it wrong, and leaving it missing assumes the omit carries no information about $\theta$. [Lord (1974)](https://doi.org/10.1007/BF02291471) argued that scoring omits wrong is not justified when estimating abilities or item parameters, and gave a method that uses what omits reveal. Treatments are compared in simulation by [De Ayala, Plake and Impara (2001)](https://doi.org/10.1111/j.1745-3984.2001.tb01124.x) and reviewed for large-scale assessments by [Robitzsch (2021)](https://doi.org/10.3390/ejihpe11040117).
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Estimating abilities](ability-estimation.qmd): the EAP is pulled toward the prior mean, most where the likelihood is flattest, which includes short tests; and a respondent who gets every item right has no maximum-likelihood estimate.
 :::
 
-Leaving an omit missing shortens the respondent's test, so both apply. A respondent who answers only the items they know can have a perfect pattern on those items, and no MLE; their EAP is pulled toward the population mean, which moves a below-average respondent up.
+Leaving an omit missing shortens the respondent's test, so both the pull toward the mean and the missing MLE apply. A respondent who answers only the items they know can have a perfect pattern on those items, and no MLE; their EAP is pulled toward the population mean, which moves a below-average respondent up.
 
 #### Try it: one respondent, omits scored two ways
 
@@ -190,7 +190,7 @@ quiz({
 
 ### Modelling the propensity to respond
 
-If omitting goes with ability, can a model use it? The latent-ignorability models add a second latent variable, the **response propensity** $\xi_j$, which drives the indicators $m_{ij}$ and correlates with $\theta_j$ ([Holman & Glas, 2005](https://doi.org/10.1348/000711005X47168); [Rose, von Davier & Xu, 2010](https://doi.org/10.1002/j.2333-8504.2010.tb02218.x)). Given both, the gaps are ignorable, and the correlation carries what omitting says about $\theta$. The model of [Mislevy and Wu (1996)](https://doi.org/10.1002/j.2333-8504.1996.tb01708.x) also lets an omit depend on the response the student would have given; scoring omits wrong and latent ignorability are special cases of it ([Rose, von Davier & Nagengast, 2017](https://doi.org/10.1007/s11336-016-9544-7)). Each rests on an assumption about unseen responses that the data can't check directly. On the German National Educational Panel Study's competence tests, the model-based treatments and leaving the gaps missing gave similar results, and scoring omits wrong different ones ([Pohl, Gräfe & Rose, 2014](https://doi.org/10.1177/0013164413504926); [Köhler, Pohl & Carstensen, 2015](https://doi.org/10.1177/0013164414561785)).
+If omitting goes with ability, can a model use that association? The latent-ignorability models add a second latent variable, the **response propensity** $\xi_j$, which drives the indicators $m_{ij}$ and correlates with $\theta_j$ ([Holman & Glas, 2005](https://doi.org/10.1348/000711005X47168); [Rose, von Davier & Xu, 2010](https://doi.org/10.1002/j.2333-8504.2010.tb02218.x)). Given both, the gaps are ignorable, and the correlation carries what omitting reveals about $\theta$. The model of [Mislevy and Wu (1996)](https://doi.org/10.1002/j.2333-8504.1996.tb01708.x) also lets an omit depend on the response the student would have given; scoring omits wrong and latent ignorability are special cases of it ([Rose, von Davier & Nagengast, 2017](https://doi.org/10.1007/s11336-016-9544-7)). Each rests on an assumption about unseen responses that the data can't check directly. On the German National Educational Panel Study's competence tests, the model-based treatments and leaving the gaps missing gave similar results, and scoring omits wrong different ones ([Pohl, Gräfe & Rose, 2014](https://doi.org/10.1177/0013164413504926); [Köhler, Pohl & Carstensen, 2015](https://doi.org/10.1177/0013164414561785)).
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [IRTrees](irtrees.qmd): a first node "answered?" is a propensity model ([Debeer, Janssen & De Boeck, 2017](https://doi.org/10.1111/jedm.12147)). There, simulated heavy skippers came out 0.24 too low with skips wrong, 0.41 too high with skips missing, and 0.02 off with the skip node.
@@ -227,7 +227,7 @@ At a correlation of 0, leaving omits missing is right on average (−0.02), the 
 
 ### Not reached: time, not knowledge
 
-A not-reached item sits at the end of a timed part the respondent never finished, and it says something about speed, which may or may not go with ability. The IEA, which runs TIMSS and PIRLS, defines it by position: within a part of the booklet, an unanswered item is not reached if the item before it is also unanswered and no later item in the part is answered ([Foy, Galia & Li, 2008](https://timssandpirls.bc.edu/TIMSS2007/PDF/T07_TR_Chapter11.pdf), §11.3.3). So the first blank of a trailing run counts as omitted, and a run of one is an omit. TIMSS 2007 treated not-reached items as not administered when it estimated item parameters, and as wrong when it scored students (the same section).
+A not-reached item sits at the end of a timed part the respondent never finished, and it carries information about speed, which may or may not go with ability. The IEA, which runs TIMSS and PIRLS, defines it by position: within a part of the booklet, an unanswered item is not reached if the item before it is also unanswered and no later item in the part is answered ([Foy, Galia & Li, 2008](https://timssandpirls.bc.edu/TIMSS2007/PDF/T07_TR_Chapter11.pdf), §11.3.3). So the first blank of a trailing run counts as omitted, and a run of one is an omit. TIMSS 2007 treated not-reached items as not administered when it estimated item parameters, and as wrong when it scored students (the same section).
 
 Why treat them differently for items? Scored wrong, an item late in a timed test looks harder than it is. In TIMSS 2003 the same item looked harder when it came late in a booklet than when it came early (the same report, §11.3.1), and [Oshima (1994)](https://doi.org/10.1111/j.1745-3984.1994.tb00443.x) showed the effect in simulation. Speeded respondents can also be modelled as a latent class ([Bolt, Cohen & Wollack, 2002](https://doi.org/10.1111/j.1745-3984.2002.tb01146.x)) or with a propensity for speed ([Glas & Pimentel, 2008](https://doi.org/10.1177/0013164408315262)); [van der Linden (2018)](https://www.taylorfrancis.com/chapters/edit/10.1201/9781315117430-12) treats speededness in full.
 
@@ -327,7 +327,7 @@ The source file keeps the codes, so we can check the rule. It also carries each 
 #| code-fold: true
 ```
 
-The rule reproduces the source's codes on every cell: 4,032 of 4,032 not reached and 3,107 of 3,107 omitted. The 17 cells blank in the source, with neither code, come out as 11 not reached and 6 omitted, and there is nothing to check those against. With the item order, the IRW table holds the codes. A code isn't a reason, though: "not reached" says where the blanks fall, not whether the learner ran out of time, gave up or chose to stop. Order, timing and response behaviour can help with that question; the code alone can't settle it.
+The rule reproduces the source's codes on every cell: 4,032 of 4,032 not reached and 3,107 of 3,107 omitted. The 17 cells blank in the source, with neither code, come out as 11 not reached and 6 omitted, and there is nothing to check those against. With the item order, the IRW table holds the codes. A code isn't a reason, though: "not reached" records where the blanks fall, not whether the learner ran out of time, gave up or chose to stop. Order, timing and response behaviour can help with that question; the code alone can't settle it.
 
 ```{r}
 #| include: false
@@ -364,7 +364,7 @@ What do the treatments do? We fit the partial credit model ([Masters, 1982](http
 #| code-fold: show
 ```
 
-With every gap wrong, the last five items sit 0.40 logits higher on average than under the split, and the first five only 0.06 higher: the late items absorb the time limit. The 427 learners with five or more not-reached items average −0.51 SD with every gap wrong, −0.10 with every gap missing and −0.20 under the split. Each fit is standardized on its own, so these are changes in relative standing; shifts in a common unit would need the calibrations linked first. For the 322 learners with four or more omits, the last two change places: −0.31 with gaps missing, −0.56 under the split.
+With every gap wrong, the last five items sit 0.40 logits higher on average than under the split, and the first five only 0.06 higher: the late items absorb the time limit. The 427 learners with five or more not-reached items average −0.51 SD with every gap wrong, −0.10 with every gap missing and −0.20 under the split. Each fit is standardized on its own, so these are changes in relative standing; shifts in a common unit would need the calibrations linked first. For the 322 learners with four or more omits, leaving gaps missing and the split change places: −0.31 with gaps missing, −0.56 under the split.
 
 A propensity model gives the omits a second latent variable; not-reached items stay missing on both the item and its indicator.
 
@@ -388,7 +388,7 @@ The rule splits the missing cells into 7.2% omitted and 1.3% not reached. Here b
 
 ### A twist: a table that has already decided
 
-In [borges_brazil_residency_2024_cbt](https://itemresponsewarehouse.org/tables/borges_brazil_residency_2024_cbt/), 3,223 applicants to medical residency at a Brazilian hospital took a 120-item computer-based exam ([Borges et al., 2024](https://doi.org/10.3352/jeehp.2024.21.32); CC0). Its job is to show a table in which the gaps have already been scored. The source marks some responses "X" (on a computer-based test most likely an item with no option chosen, though the deposit doesn't say); the IRW script scores an X as 0 and leaves `resp_raw` empty, so those rows can still be found.
+In [borges_brazil_residency_2024_cbt](https://itemresponsewarehouse.org/tables/borges_brazil_residency_2024_cbt/), 3,223 applicants to medical residency at a Brazilian hospital took a 120-item computer-based exam ([Borges et al., 2024](https://doi.org/10.3352/jeehp.2024.21.32); CC0). Its job is to show a table in which the gaps have already been scored. The source marks some responses "X" (on a computer-based test most likely an item with no option chosen, though the deposit doesn't specify); the IRW script scores an X as 0 and leaves `resp_raw` empty, so those rows can still be found.
 
 ```{r borges}
 #| echo: true
@@ -412,9 +412,9 @@ No student saw every item, as a booklet design intends. With the parts known, th
 
 ### What each treatment assumes
 
-Each treatment is an assumption. Leaving omits missing assumes they say nothing about $\theta$; scoring them 0, that the respondent would have got them wrong; a propensity model, that the correlation between answering and ability carries what omitting reveals. Treating not-reached items as not administered assumes the student would have answered them like those who reached them; scoring them wrong counts running out of time as part of the performance.
+Each treatment is an assumption. Leaving omits missing assumes they carry no information about $\theta$; scoring them 0, that the respondent would have got them wrong; a propensity model, that the correlation between answering and ability carries what omitting reveals. Treating not-reached items as not administered assumes the student would have answered them like those who reached them; scoring them wrong counts running out of time as part of the performance.
 
-Some of these assumptions the data can speak to. Whether omitting goes with ability is observable: in PIRLS 2023 South Africa it does, weakly (−0.16 with the plausible value, and a propensity correlation of 0.30), so the simple treatments of omits part company for the learners who omit most (−0.31 left missing, −0.56 scored 0, −0.46 with the propensity model). Where omitting is rare and unrelated to ability, they would barely differ. What an omitted response would have been is never observed, so no fit settles the last step; how far the estimates move across treatments shows how much a conclusion leans on it. For not-reached items, the TIMSS rule (missing when calibrating, wrong when scoring) separates what an item is from what a respondent did, and each half of it rests on one of the assumptions above.
+Some of these assumptions the data can speak to. Whether omitting goes with ability is observable: in PIRLS 2023 South Africa it does, weakly (−0.16 with the plausible value, and a propensity correlation of 0.30), so the simple treatments of omits part company for the learners who omit most (−0.31 left missing, −0.56 scored 0, −0.46 with the propensity model). Where omitting is rare and unrelated to ability, they would barely differ. What an omitted response would have been is never observed, so no fit settles the assumptions about the missing values; how far the estimates move across treatments shows how much a conclusion leans on those assumptions. For not-reached items, the TIMSS rule (missing when calibrating, wrong when scoring) separates what an item is from what a respondent did, and each half of it rests on one of the assumptions above.
 
 ## Problems
 

@@ -114,12 +114,12 @@ Plot.plot({
 md`${mm_phiUsed < mm_phi ? `*No three traits can correlate ${mm_phi12.toFixed(2)}, ${mm_phi.toFixed(2)} and ${mm_phi.toFixed(2)}: with traits 1 and 2 at ${mm_phi12.toFixed(2)}, the other pairs can go no higher than ${mm_phiMax.toFixed(2)}, which is used here.*\n\n` : ""}${mm.checks.map(c => `**Trait ${c.trait}:** validity ${c.validity.toFixed(2)}; largest different-trait, different-method value ${c.maxHTHM.toFixed(2)}; largest different-trait, same-method value ${c.maxHTMM.toFixed(2)}. ${c.beatsHTMM ? "It passes" : "It **fails**"} the same-method comparison.`).join("\n\n")}`
 ```
 
-At the starting values every validity value (0.56) beats both comparisons. Raise the correlation of traits 1 and 2 to 0.6: their same-method correlation reaches 0.58 and the comparison fails for both, although nothing is wrong with either measure. Set that correlation to 0.3 and the colleague's method share to 0.5: the validity values fall to 0.47 and the colleague's ratings of traits 1 and 2 correlate 0.52, another failure. Close traits and a strong method both produce it, and the matrix alone doesn't say which.
+At the starting values every validity value (0.56) beats both comparisons. Raise the correlation of traits 1 and 2 to 0.6: their same-method correlation reaches 0.58 and the comparison fails for both, although nothing is wrong with either measure. Set that correlation to 0.3 and the colleague's method share to 0.5: the validity values fall to 0.47 and the colleague's ratings of traits 1 and 2 correlate 0.52, another failure. Close traits and a strong method can each make a comparison fail, and the matrix alone doesn't show which.
 
 ```{ojs}
 //| echo: false
 quiz({
-  q: "Self-reports and parent reports of anxiety correlate 0.40. Self-reported anxiety and self-reported depression correlate 0.60, and parent-reported anxiety and parent-reported depression correlate 0.55. What does Campbell and Fiske's comparison say?",
+  q: "Self-reports and parent reports of anxiety correlate 0.40. Self-reported anxiety and self-reported depression correlate 0.60, and parent-reported anxiety and parent-reported depression correlate 0.55. What does Campbell and Fiske's comparison show?",
   options: [
     {text: "It fails for anxiety: within each informant, anxiety agrees more with depression than with the other informant's anxiety", correct: true, why: "The validity value (0.40) is below both same-method values. Either the two constructs are close, or each informant's reports share something beyond the traits, and the matrix can't tell which."},
     {text: "It passes, because 0.40 is well above zero", correct: false, why: "That is only the first requirement. The comparison with same-method values is the one that guards against shared method, and here it fails."},
@@ -136,11 +136,11 @@ A **criterion** measures the outcome a score should predict, such as a later gra
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd), problem 2: a correlation between two error-laden scores is attenuated, $\text{cor}(X, Y) = \text{cor}(T_X, T_Y)\sqrt{\rho_{XX'}\,\rho_{YY'}}$ ([Spearman, 1904](https://doi.org/10.2307/1412159)), so a test's correlation with anything is bounded by $\sqrt{\rho_{XX'}}$.
 :::
 
-Turned around, it gives the **correction for attenuation**, $r_{XY}/\sqrt{\rho_{XX'}\rho_{YY'}}$, the correlation the measures would have without their error. It assumes the classical model, and that the reliability estimate counts as error exactly what the two measures don't share; the real data test the second assumption.
+Turned around, the attenuation formula gives the **correction for attenuation**, $r_{XY}/\sqrt{\rho_{XX'}\rho_{YY'}}$, the correlation the measures would have without their error. It assumes the classical model, and that the reliability estimate counts as error exactly what the two measures don't share; the real data test the second assumption.
 
-The bound also explains the **reliability paradox** that [Classical test theory and reliability](ctt-reliability.qmd) pointed to. Tasks that produce robust experimental effects, such as the Stroop task, do so partly because respondents differ little in the effect, which leaves low reliability ([Hedge, Powell & Sumner, 2018](https://doi.org/10.3758/s13428-017-0935-1)). A task with reliability 0.3 can correlate at most $\sqrt{0.3} \approx 0.55$ even with a perfectly measured criterion, so its small criterion correlations say more about its reliability than about its construct.
+The bound also explains the **reliability paradox** that [Classical test theory and reliability](ctt-reliability.qmd) pointed to. Tasks that produce robust experimental effects, such as the Stroop task, do so partly because respondents differ little in the effect, which leaves low reliability ([Hedge, Powell & Sumner, 2018](https://doi.org/10.3758/s13428-017-0935-1)). A task with reliability 0.3 can correlate at most $\sqrt{0.3} \approx 0.55$ even with a perfectly measured criterion, so its small criterion correlations reveal more about its reliability than about its construct.
 
-Criterion evidence can be **incremental**: does the new score predict beyond what we already have ([Sechrest, 1963](https://doi.org/10.1177/001316446302300113))? That is the change in $R^2$ when it joins a regression.
+Criterion evidence can be **incremental**: does the new score predict beyond what we already have ([Sechrest, 1963](https://doi.org/10.1177/001316446302300113))? The increment is the change in $R^2$ when the new score joins a regression.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): reliability is a property of scores in a population, the share of observed-score variance that is true-score variance.
@@ -184,7 +184,7 @@ With half kept, the correlation drops from 0.52 to 0.34, and the correction retu
 
 The correction is Thorndike's **case II** ([Thorndike, 1949](https://openlibrary.org/works/OL3700883W)): with $r$ the correlation among the selected and $u$ the ratio of the pool's predictor SD to the selected group's,
 $$\hat R = \frac{r\,u}{\sqrt{1 - r^2 + r^2u^2}}.$$
-It assumes selection on the predictor alone and a linear regression with the same residual spread everywhere. When selection works on something related to both, such as an admissions officer's overall judgment, the restriction is **indirect** and case II corrects too little ([Sackett & Yang, 2000](https://doi.org/10.1037/0021-9010.85.1.112); [Hunter, Schmidt & Le, 2006](https://doi.org/10.1037/0021-9010.91.3.594)), as the simulation shows.
+Case II assumes selection on the predictor alone and a linear regression with the same residual spread everywhere. When selection works on something related to both, such as an admissions officer's overall judgment, the restriction is **indirect** and case II corrects too little ([Sackett & Yang, 2000](https://doi.org/10.1037/0021-9010.85.1.112); [Hunter, Schmidt & Le, 2006](https://doi.org/10.1037/0021-9010.91.3.594)), as the simulation shows.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: where case II comes from
@@ -219,12 +219,12 @@ quiz({
 When a score classifies, the criterion is usually a category and the evidence a cross-tabulation. **Sensitivity** is the share of cases flagged; **specificity** the share of non-cases cleared.
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Validity as an argument](validity-argument.qmd): in the Children's Attention Project tables, six or more symptoms in either domain matched the ADHD indicator for all 355 children, because the indicator was that rule applied to the same parent reports. A criterion built from the test's own items makes agreement certain, and says nothing about extrapolation.
+**Recall** from [Validity as an argument](validity-argument.qmd): in the Children's Attention Project tables, six or more symptoms in either domain matched the ADHD indicator for all 355 children, because the indicator was that rule applied to the same parent reports. A criterion built from the test's own items makes agreement certain, and is no evidence about extrapolation.
 :::
 
 So a classification study needs a criterion **independent** of the test: an interview by a clinician who hasn't seen the screener, or a later outcome. Against the ADHD indicator, sensitivity and specificity were both 1 by construction. The box "What is the AUC?" in [that lesson](validity-argument.qmd) defines the **ROC curve**, sensitivity against $1 - \text{specificity}$ as the cut moves, and the **AUC**, the chance that a random case outscores a random non-case ([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747); [Swets, 1988](https://doi.org/10.1126/science.3287615)).
 
-What neither number says is how many flagged respondents are cases. That is the **positive predictive value** (PPV), and it depends on the **base rate**, the share of cases in the population screened ([Meehl & Rosen, 1955](https://doi.org/10.1037/h0048070)).
+What neither number gives is how many flagged respondents are cases. That is the **positive predictive value** (PPV), and it depends on the **base rate**, the share of cases in the population screened ([Meehl & Rosen, 1955](https://doi.org/10.1037/h0048070)).
 
 #### Try it: a cut, a curve and a base rate
 
@@ -260,14 +260,14 @@ htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${rc_p1}${rc_p2
 md`Sensitivity **${rc.sens.toFixed(2)}**, specificity **${rc.spec.toFixed(2)}**, AUC **${rc.auc.toFixed(2)}**. The screener flags ${(100 * rc.flagged).toFixed(1)}% of the population, and of those flagged, **${(100 * rc.ppv).toFixed(0)}%** are cases (the PPV). Of those cleared, ${(100 * rc.npv).toFixed(1)}% are non-cases.`
 ```
 
-At the starting values (AUC 0.92), 43% of flagged respondents are cases; move the base rate to 0.03 and it falls to 17%, with sensitivity and specificity unchanged. In counts per 1,000 people screened:
+At the starting values (AUC 0.92), 43% of flagged respondents are cases; move the base rate to 0.03 and the PPV falls to 17%, with sensitivity and specificity unchanged. In counts per 1,000 people screened:
 
 | Base rate | Cases flagged | Non-cases flagged | Share of flagged who are cases |
 |---|---:|---:|---:|
 | 10% | 79 | 104 | 43% |
 | 3% | 24 | 112 | 17% |
 
-A follow-up program has to see everyone flagged: 183 people at 10%, 136 at 3%, most of them non-cases. Moving the cut slides the point along the curve, trading one error for the other. Youden's $J$, sensitivity + specificity − 1 ([Youden, 1950](https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3)), weighs the two error *rates* equally, which isn't the same as weighing each misclassified person equally unless the base rate is one half; problem 1 asks what happens when they aren't.
+A follow-up program has to see everyone flagged: 183 people at 10%, 136 at 3%, most of them non-cases. Moving the cut slides the point along the curve, trading one error for the other. Youden's $J$, sensitivity + specificity − 1 ([Youden, 1950](https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3)), weighs the two error *rates* equally, which isn't the same as weighing each misclassified person equally unless the base rate is one half; problem 1 asks what happens when the base rate isn't one half.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [What does a score mean?](score-meaning.qmd): there the PHQ-9's cut of 10 was a decision, chosen from a range of cuts that did about equally well against diagnostic interviews. Accuracy against a criterion narrows the range; where to cut within it depends on what each kind of error costs.
@@ -305,7 +305,7 @@ Everything above comes from item responses and a few covariates, which is what a
 
 Shepard's point about this list is that several studies backing the first three assumptions can't make up for missing evidence on the fifth and sixth (p. 432). For placement in particular she puts the effects of the placement at the centre: students on each side of the cut should end up better off than they would have been without the test (p. 441). Her own cases (the SAT, the General Aptitude Test Battery, and placement in special education and two-year kindergartens; pp. 432–443) follow the same pattern. Response data are strongest on assumptions 3 and 4, the ones that can't compensate for the rest. The others need course records, studies of instruction and outcomes across the cut, gathered for that use in that setting.
 
-Suppose the department can fund one study: a review of what calculus actually demands (assumption 1), an estimate of how reproducible scores are near the cut (3), or a comparison of how similar students fare when placed on either side of it (7). The test already has an alpha of 0.95. Which would you fund? Is there a case in which another reliability study is still the right call? (There can be: alpha says nothing about precision *at the cut*, where the decisions are made.)
+Suppose the department can fund one study: a review of what calculus actually demands (assumption 1), an estimate of how reproducible scores are near the cut (3), or a comparison of how similar students fare when placed on either side of it (7). The test already has an alpha of 0.95. Which would you fund? Is there a case in which another reliability study is still the right call? (There can be: alpha is silent on precision *at the cut*, where the decisions are made.)
 
 ## Simulate
 
@@ -408,7 +408,7 @@ Alpha is 0.95, and 526 students have a grade and a GPA. The SAT column merits a 
 #| code-fold: show
 ```
 
-116 students have an SAT total of 1036.86, a value no test reports and close to the mean of the others (1038): probably a missing score filled in with the mean, though the documentation doesn't say. These 116 pull the SAT–grade correlation from 0.49 down to 0.43. We keep the 410 students with a reported score.
+116 students have an SAT total of 1036.86, a value no test reports and close to the mean of the others (1038): probably a missing score filled in with the mean, though the documentation doesn't confirm it. These 116 pull the SAT–grade correlation from 0.49 down to 0.43. We keep the 410 students with a reported score.
 
 ```{ojs}
 //| echo: false
@@ -416,7 +416,7 @@ predict({
   q: "The confidence scale has alpha 0.95. For these 410 students, SAT correlates 0.49 with course grade. What does the confidence scale correlate with course grade?",
   choices: ["About 0.5, like SAT", "About 0.25", "Under 0.1"],
   answer: "Under 0.1",
-  reveal: "0.07. Adding confidence to a regression of grade on SAT leaves $R^2$ at 0.24 (p = 0.77). Reliability says the scores are precise, not what they predict."
+  reveal: "0.07. Adding confidence to a regression of grade on SAT leaves $R^2$ at 0.24 (p = 0.77). Reliability shows the scores are precise, not what they predict."
 })
 ```
 
@@ -425,7 +425,7 @@ predict({
 #| code-fold: show
 ```
 
-Confidence correlates 0.07 with course grade and 0.08 with GPA; SAT, 0.49 and 0.45. Adding confidence to SAT leaves $R^2$ at 0.24 ($p$ = 0.77): no detectable incremental validity for grades in this sample, which isn't the same as showing the increment is zero. Is that evidence against the scale? Against using it to predict grades, yes. But it was built to measure motivation to write ([MacArthur et al., 2016](https://doi.org/10.1177/0731948715583115)), and better grades for confident writers was never part of its argument.
+Confidence correlates 0.07 with course grade and 0.08 with GPA; SAT, 0.49 and 0.45. Adding confidence to SAT leaves $R^2$ at 0.24 ($p$ = 0.77): no detectable incremental validity for grades in this sample, which isn't the same as showing the increment is zero. Is that evidence against the scale? Against using it to predict grades, yes. But the scale was built to measure motivation to write ([MacArthur et al., 2016](https://doi.org/10.1177/0731948715583115)), and better grades for confident writers was never part of its argument.
 
 ### Restricting the range
 
@@ -443,7 +443,7 @@ Among the 202 students above the median SAT, the correlation is 0.27, down from 
 #| code-fold: show
 ```
 
-Case II assumes the same line, with the same scatter, in both halves. The slope is 0.38 grade points per 100 SAT points in the bottom half and 0.25 in the top, and the residual SD falls from 1.13 to 0.91. Grades stop at 4.0, and 48% of the top half got one (15% of the bottom half): the widget's ceiling.
+Case II assumes the same line, with the same scatter, in both halves. The slope is 0.38 grade points per 100 SAT points in the bottom half and 0.25 in the top, and the residual SD falls from 1.13 to 0.91. Grades stop at 4.0, and 48% of the top half got a 4.0 (15% of the bottom half): the widget's ceiling.
 
 Both corrections rest on assumptions the data can question. The correction for attenuation assumes the reliability estimate counts as error exactly what two measures don't share; alpha doesn't when raters carry an impression across traits. Case II assumes direct selection and a straight, evenly scattered regression; grades have a ceiling. A corrected value reported beside the observed one, with the assumption the correction rests on, lets a reader judge whether that assumption holds; the corrected value alone doesn't. Standard 1.21 asks for both values and the method ([AERA, APA & NCME, 2014, p. 29](https://www.testingstandards.net/open-access-files.html)). A correction is a model, and it comes with a model's assumptions.
 

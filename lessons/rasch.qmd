@@ -121,7 +121,7 @@ Inputs.table(shift_people.flatMap(pp => shift_items.map(it => ({
 }))), {layout: "auto", rows: 7})
 ```
 
-The probabilities in the last column do not move. The data say how far apart people and items are, but not where zero is: without an extra constraint the model is not **identified**. Software picks one for you. `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) fixes the mean of the ability distribution at 0, as the chess fit below shows. Programs that use conditional maximum likelihood (see the Go deeper callout below) instead fix one item's difficulty at 0 or make the difficulties sum to 0 ([Mair & Hatzinger, 2007](https://doi.org/10.18637/jss.v020.i09)). The choice is arbitrary, so two programs' results can differ by exactly such a shift.
+The probabilities in the last column do not move. The data show how far apart people and items are, but not where zero is: without an extra constraint the model is not **identified**. Software picks a constraint for you. `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) fixes the mean of the ability distribution at 0, as the chess fit below shows. Programs that use conditional maximum likelihood (see the Go deeper callout below) instead fix one item's difficulty at 0 or make the difficulties sum to 0 ([Mair & Hatzinger, 2007](https://doi.org/10.18637/jss.v020.i09)). The choice is arbitrary, so two programs' results can differ by exactly such a shift.
 
 ```{ojs}
 //| echo: false
@@ -189,7 +189,7 @@ md`Expected proportion correct for this population: **${(100 * wm_pc).toFixed(0)
   "Items and people overlap well, which is where a test measures most precisely."}`
 ```
 
-Where people and items overlap, the test can tell people apart; where people sit beyond every item, it cannot. That precision depends on where you are on the scale is the subject of [Information, precision, and short forms](information.qmd).
+Where people and items overlap, the test can tell people apart; where people sit beyond every item, it cannot. How precision depends on where you are on the scale is the subject of [Information, precision, and short forms](information.qmd).
 
 ### What the model assumes
 
@@ -244,14 +244,14 @@ Inputs.table(suf_same.map(d => ({pattern: d.pattern, "MLE of θ": Number.isFinit
 
 Under the Rasch model the column is constant. Switch to the 2PL and it no longer is: getting a highly discriminating item right now counts for more. The relationship between sum scores and Rasch abilities is one-to-one but not linear. On these five items the step from 3 to 4 correct moves the estimate from 0.50 to 1.67, and 5 of 5 has no finite estimate at all.
 
-So which to report, the sum score or $\hat\theta$? It rests on two assumptions. In the case that the Rasch model fits and everyone took the same items, the sum score carries everything the model knows about the respondent, it orders people exactly as $\hat\theta$ does, and nobody needs it explained, so it may be sufficient for many purposes. When respondents take different items, as in [Linking and equating](equating.qmd), the sum scores are no longer comparable and $\theta$ is. Whether the Rasch model fits well enough is itself something the data can answer, by setting it against its rivals on held-out responses ([Model fit and out-of-sample prediction](fit-prediction.qmd)).
+So which to report, the sum score or $\hat\theta$? The choice rests on two assumptions. In the case that the Rasch model fits and everyone took the same items, the sum score carries everything the model knows about the respondent, it orders people exactly as $\hat\theta$ does, and nobody needs it explained, so it may be sufficient for many purposes. When respondents take different items, as in [Linking and equating](equating.qmd), the sum scores are no longer comparable and $\theta$ is. Whether the Rasch model fits well enough is itself something the data can answer, by setting it against its rivals on held-out responses ([Model fit and out-of-sample prediction](fit-prediction.qmd)).
 
 ```{ojs}
 //| echo: false
 quiz({
   q: "Under the Rasch model, two students both answer 3 of 5 items correctly. Student A got the three easiest items right; student B got the three hardest right. What do their ability estimates look like?",
   options: [
-    {text: "B's estimate is higher, because B solved harder items", correct: false, why: "That is the intuition the 2PL (and a lot of common sense) would support, but the Rasch model says otherwise: the sum score is sufficient."},
+    {text: "B's estimate is higher, because B solved harder items", correct: false, why: "That is the intuition the 2PL (and a lot of common sense) would support, but the Rasch model implies otherwise: the sum score is sufficient."},
     {text: "They are identical", correct: true, why: "The sum score is sufficient for θ under the Rasch model. B's pattern is less *likely* (it may suggest misfit), but the estimate is the same."},
     {text: "A's estimate is higher, because A's pattern is more consistent", correct: false, why: "Consistency affects how plausible the pattern is under the model—person fit—but not the ability estimate."}
   ]
@@ -294,7 +294,7 @@ md`${so_cross === null ? "With equal slopes the curves never cross: whoever you 
   "The slopes differ, so the curves cross somewhere—but outside the range plotted. Push the slope further from 1 to bring the crossing into view."}`
 ```
 
-This is why advocates of the Rasch model hold to it so firmly: specific objectivity and sufficiency are what classical measurement in the physical sciences looks like ([Wright, 1997](https://doi.org/10.1111/j.1745-3992.1997.tb00606.x)). The catch is that the model has to fit.
+Advocates of the Rasch model hold to it firmly because specific objectivity and sufficiency are what classical measurement in the physical sciences looks like ([Wright, 1997](https://doi.org/10.1111/j.1745-3992.1997.tb00606.x)). The catch is that the model has to fit.
 In that tradition, consistency with the Rasch model comes from hard work—iterative item development and pruning of items that don't behave—not from applying it to whatever data you have. Whether equal slopes are plausible for typical test data is an empirical question, and the [2PL discrimination vignette](https://itemresponsewarehouse.org/vignettes/2pl_across_datasets.html) looks at it across many IRW datasets.
 
 ```{ojs}
@@ -327,7 +327,7 @@ $\theta$ has cancelled. Given $r$, the pattern carries no further information ab
 1. **Conditional maximum likelihood.** Multiply $\Pr(\mathbf{x}_j \mid r_j)$ over respondents and you have a likelihood for the difficulties with no $\theta$ in it. Maximizing it is conditional maximum likelihood (CML). It needs no assumption about how $\theta$ is distributed, and it gives consistent estimates of the $b_i$ as the number of respondents grows ([Andersen, 1970](https://doi.org/10.1111/j.2517-6161.1970.tb00842.x)). Estimating every $\theta_j$ jointly with the $b_i$ does not, because the number of person parameters grows with the data ([Neyman & Scott, 1948](https://doi.org/10.2307/1914288)). The `wirs` analysis below uses $\Pr(x_i = 1 \mid r)$ to compare the model with the data without estimating anyone's $\theta$.
 2. **Specific objectivity is a theorem.** Take two items, $i$ and $k$, and condition on the respondent getting exactly one of them right. The same cancellation, with two items, gives
 $$\Pr(x_i = 1 \mid x_i + x_k = 1, \theta) = \frac{\varepsilon_i}{\varepsilon_i + \varepsilon_k} = \frac{1}{1 + e^{b_i - b_k}},$$
-which contains no $\theta$. Whoever the respondents are, strong or weak, the comparison of the two items comes out the same. Swap the roles of people and items (two respondents, one item, exactly one of them right) and the comparison depends on $\theta_j - \theta_l$ and not on $b$. This is Rasch's specific objectivity, derived rather than assumed. When the model fails, it fails in a checkable way: CML estimates of the difficulties from high and low scorers should agree, and [Andersen (1973)](https://doi.org/10.1007/BF02291180) turned that into a likelihood-ratio test. Problem 3 tries the two-item version on the chess data.
+which contains no $\theta$. Whoever the respondents are, strong or weak, the comparison of the two items comes out the same. Swap the roles of people and items (two respondents, one item, exactly one of them right) and the comparison depends on $\theta_j - \theta_l$ and not on $b$. This is Rasch's specific objectivity, derived rather than assumed. When the model fails, it fails in a checkable way: CML estimates of the difficulties from high and low scorers should agree, and [Andersen (1973)](https://doi.org/10.1007/BF02291180) turned that comparison into a likelihood-ratio test. Problem 3 tries the two-item version on the chess data.
 3. **The converse.** For dichotomous items, if some statistic is sufficient for $\theta$ and is the same statistic whatever the item parameters, it is the sum score, and the model must be the Rasch model: logistic curves with equal slopes ([Andersen, 1977](https://doi.org/10.1007/BF02293746)). [Fischer (1995)](https://doi.org/10.1007/978-1-4612-4230-7_2) collects this and other derivations of the Rasch model. Under the 2PL, the weighted score $\sum_i a_i x_i$ plays the part of $r$, but its weights are item parameters, which is where [From the 1PL to the 4PL](1pl-to-4pl.qmd) picks up.
 :::
 
@@ -356,7 +356,7 @@ Try changing `np` to 50, then to 2000, and watch the scatter around the line. Wi
 knitr::read_chunk("code/rasch-irw.R")
 ```
 
-Our main example is [chess_lnirt](https://itemresponsewarehouse.org/tables/chess_lnirt/), the 40 problems of the Amsterdam Chess Test ([van der Maas & Wagenmakers, 2005](https://doi.org/10.2307/30039042)), which we met in [The likelihood and logistic regression](likelihood.qmd); its job here is to show what the Rasch model says about a test built for a wide range of skill. A response is 1 if the player solved the problem; [download the code](code/rasch-irw.R) behind every number below.
+Our main example is [chess_lnirt](https://itemresponsewarehouse.org/tables/chess_lnirt/), the 40 problems of the Amsterdam Chess Test ([van der Maas & Wagenmakers, 2005](https://doi.org/10.2307/30039042)), which we met in [The likelihood and logistic regression](likelihood.qmd); its job here is to show what the Rasch model implies about a test built for a wide range of skill. A response is 1 if the player solved the problem; [download the code](code/rasch-irw.R) behind every number below.
 
 ```{r fetch}
 #| echo: true
@@ -393,7 +393,7 @@ How do these difficulties relate to the simplest measure of item difficulty, the
 #| fig-height: 4.5
 ```
 
-The rank correlation is −0.9998. That is sufficiency from the item side: with complete data an item's total is sufficient for its difficulty ([Mair & Hatzinger, 2007](https://doi.org/10.18637/jss.v020.i09)). No responses are missing here. What keeps it from exactly −1 is ties: 14 items share their total with another item, and each pair's estimates differ only in the optimizer's last digits, which the rank correlation treats as an order. Rounded to four decimals, the difficulties give −1. The relationship is not linear, though: the Rasch scale stretches out the extremes, where a few percentage points correct correspond to a large difference in difficulty.
+The rank correlation is −0.9998. That is sufficiency from the item side: with complete data an item's total is sufficient for its difficulty ([Mair & Hatzinger, 2007](https://doi.org/10.18637/jss.v020.i09)). No responses are missing here. What keeps the correlation from exactly −1 is ties: 14 items share their total with another item, and each pair's estimates differ only in the optimizer's last digits, which the rank correlation treats as an order. Rounded to four decimals, the difficulties give −1. The relationship is not linear, though: the Rasch scale stretches out the extremes, where a few percentage points correct correspond to a large difference in difficulty.
 
 ```{r wright}
 #| echo: true
@@ -402,7 +402,7 @@ The rank correlation is −0.9998. That is sufficiency from the item side: with 
 #| fig-height: 5
 ```
 
-The mean ability is 0.00, the constraint `mirt` imposes, and adding 1 to every ability and difficulty leaves every probability unchanged (`all.equal` returns `TRUE`). So the mean difficulty says how hard the test is for this sample: 0.12, about a tenth of a logit, against an SD of ability of 1.22. The test is well targeted.
+The mean ability is 0.00, the constraint `mirt` imposes, and adding 1 to every ability and difficulty leaves every probability unchanged (`all.equal` returns `TRUE`). So the mean difficulty shows how hard the test is for this sample: 0.12, about a tenth of a logit, against an SD of ability of 1.22. The test is well targeted.
 
 Does the model fit? One first look is the infit and outfit statistics ([Wright & Masters, 1982](https://www.rasch.org/rsa.htm)): mean squared standardized residuals, which should be near 1 if the model is right. Values well below 1 mean an item is *more* predictable than the Rasch model expects (typically an item that discriminates better than average); values well above 1 mean it is noisier. How far from 1 is too far is the subject of [Model fit and out-of-sample prediction](fit-prediction.qmd).
 
@@ -423,9 +423,9 @@ predict({
 #| fig-height: 4.5
 ```
 
-Four of the five worst-fitting items by $|z|$ *overfit* (outfit from 0.64 to 0.73): they separate strong and weak players more sharply than a common slope allows. The exception is Y15, whose outfit of 2.2 is the largest of all 40 items under `mirt`'s default: by the size of its misfit, it is among the worst-fitting items on the test. It is the problem whose success barely moved with Elo in [The likelihood and logistic regression](likelihood.qmd). The empirical plot compares the model's curve with the proportions solved among players grouped by ability. Those proportions barely rise: below-average players solve Y15 more often than the model expects, and the strongest group less often. Why is a question about the problem itself, which the responses alone can't answer. These outfits come from `mirt`'s default EAP abilities, which pull outfit below 1 even when the model is true ([Model fit and out-of-sample prediction](fit-prediction.qmd)). With maximum-likelihood abilities the median is 1.01 rather than 0.95, but the four overfitting items stay at 0.63 to 0.74, and Y15 (2.45) is second only to Y2 (2.46).
+Four of the five worst-fitting items by $|z|$ *overfit* (outfit from 0.64 to 0.73): they separate strong and weak players more sharply than a common slope allows. The exception is Y15, whose outfit of 2.2 is the largest of all 40 items under `mirt`'s default: by the size of its misfit, it is among the worst-fitting items on the test. It is the problem whose success barely moved with Elo in [The likelihood and logistic regression](likelihood.qmd). The empirical plot compares the model's curve with the proportions solved among players grouped by ability. Those proportions barely rise: below-average players solve Y15 more often than the model expects, and the strongest group less often. Why Y15 misfits is a question about the problem itself, which the responses alone can't answer. These outfits come from `mirt`'s default EAP abilities, which pull outfit below 1 even when the model is true ([Model fit and out-of-sample prediction](fit-prediction.qmd)). With maximum-likelihood abilities the median is 1.01 rather than 0.95, but the four overfitting items stay at 0.63 to 0.74, and Y15 (2.45) is second only to Y2 (2.46).
 
-For contrast, a table whose job is to show a setting where one ability and equal slopes describe the data less well: [wirs](https://itemresponsewarehouse.org/tables/wirs/), six items from the 1990 Workplace Industrial Relations Survey analysed by [Bartholomew (1998)](https://doi.org/10.1111/1467-9876.00094). Each item asks whether a kind of consultation took place about the most recent introduction of new equipment (1 = yes), from informal discussion with individual workers (item 1) through joint consultative committees (item 3) to paid union officials (wording from the `ltm` documentation, [Rizopoulos, 2006](https://doi.org/10.18637/jss.v017.i05)). Because the sum score is sufficient, the Rasch model says what proportion of respondents with each sum score should say yes to each item, without estimating anyone's $\theta$ (the Go deeper callout gives the formula).
+For contrast, a table whose job is to show a setting where one ability and equal slopes describe the data less well: [wirs](https://itemresponsewarehouse.org/tables/wirs/), six items from the 1990 Workplace Industrial Relations Survey analysed by [Bartholomew (1998)](https://doi.org/10.1111/1467-9876.00094). Each item asks whether a kind of consultation took place about the most recent introduction of new equipment (1 = yes), from informal discussion with individual workers (item 1) through joint consultative committees (item 3) to paid union officials (wording from the `ltm` documentation, [Rizopoulos, 2006](https://doi.org/10.18637/jss.v017.i05)). Because the sum score is sufficient, the Rasch model predicts what proportion of respondents with each sum score should answer yes to each item, without estimating anyone's $\theta$ (the Go deeper callout gives the formula).
 
 ```{r wirs}
 #| echo: true
@@ -441,7 +441,7 @@ Item 3 (a joint consultative committee) rises more steeply than the model allows
 ## Problems
 
 1. **The logit.** Show that $\frac{e^x}{1+e^x} = \frac{1}{1+e^{-x}}$. Then show that under the Rasch model, $\log\frac{\Pr(x=1)}{\Pr(x=0)} = \theta - b$. What does a one-unit increase in $\theta$ do to the odds of a correct response, on any item?
-2. **Indeterminacy.** Suppose $\theta' = \theta + C$ and $b' = b + C$. Show that $\Pr(x = 1)$ is unchanged. Now suppose instead $\theta' = k\theta$ and $b' = kb$ for some $k \ne 1$. Is the Rasch model still unchanged? What does your answer say about which feature of the scale the Rasch model *does* pin down, and how does it square with the difficulty pool's chess SD of 1.75 against our 2.1?
+2. **Indeterminacy.** Suppose $\theta' = \theta + C$ and $b' = b + C$. Show that $\Pr(x = 1)$ is unchanged. Now suppose instead $\theta' = k\theta$ and $b' = kb$ for some $k \ne 1$. Is the Rasch model still unchanged? What does your answer imply about which feature of the scale the Rasch model *does* pin down, and how does it square with the difficulty pool's chess SD of 1.75 against our 2.1?
 3. **Specific objectivity in the chess data.** By the Go deeper callout, among players who solved exactly one of problems $i$ and $k$, the proportion who solved $i$ should be $1/(1 + e^{b_i - b_k})$ whatever their ability. Pick two problems of middling difficulty, take the players who solved exactly one, and split them at the median of their sum score on the other 38. Compare the two halves with each other and with the prediction. Repeat for a pair that includes Y15. What do you see?
 4. **Targeting.** Draw the Wright map for `chess_lnirt`. For which players does this test give the least information, and why? Suggest the difficulty of two items you would add to the test to improve measurement for them.
 5. **Fit, two ways.** Using `itemfit(..., empirical.plot = i)`, compare several items in `chess_lnirt` and in `wirs`. Which dataset does the Rasch model describe better? Now run the simulation above with `np = 2000` and `ni = 50` and look at the same plots. What does "good fit" look like when you know the model is true?

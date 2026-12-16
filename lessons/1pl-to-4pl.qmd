@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-The Rasch model gives every item the same slope, and the chess data have already turned up an item that doesn't go along: problem Y15, about as hard as Y29, whose success barely moves with skill. What happens when each item gets its own slope, and then its own floor and ceiling? This lesson builds that family, from the 1PL to the 4PL, asks what each new parameter costs and what the data can say about it, and fits all four to the Reading the Mind in the Eyes Test. On that test the evidence here points to the 2PL, and most of the lesson is that evidence.
+The Rasch model gives every item the same slope, and the chess data have already turned up an item that doesn't go along: problem Y15, about as hard as Y29, whose success barely moves with skill. What happens when each item gets its own slope, and then its own floor and ceiling? This lesson builds that family, from the 1PL to the 4PL, asks what each new parameter costs and what the data can reveal about it, and fits all four to the Reading the Mind in the Eyes Test. On that test the evidence here points to the 2PL, and most of the lesson is that evidence.
 
 ## Goals
 
@@ -31,8 +31,8 @@ By the end of this lesson you should be able to:
 - write down the 4PL, say what $a$, $b$, $c$ and $u$ do to a curve, and which constraints give the 3PL, 2PL and Rasch model;
 - explain why the weighted score $\sum_i a_i x_i$ replaces the sum score under the 2PL, and why crossing curves give up specific objectivity;
 - convert `mirt`'s intercept to a difficulty, and say how each model fixes the unit of the scale;
-- explain why a lower asymptote is hard to estimate, and what data would let one be estimated;
-- fit all four models with `mirt` and compare them by BIC and by what they say about respondents.
+- explain why a lower asymptote is hard to estimate, and what data would let it be estimated;
+- fit all four models with `mirt` and compare them by BIC and by what they imply about respondents.
 
 ## Core ideas
 
@@ -132,7 +132,7 @@ quiz({
 ### What slopes cost: sufficiency and crossing curves
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The Rasch model](rasch.qmd): under the Rasch model the sum score $r$ is sufficient for $\theta$: patterns with the same sum score share an ability estimate. That lesson's widget broke this by switching to a 2PL.
+**Recall** from [The Rasch model](rasch.qmd): under the Rasch model the sum score $r$ is sufficient for $\theta$: patterns with the same sum score share an ability estimate. That lesson's widget broke this sufficiency by switching to a 2PL.
 :::
 
 What takes the sum score's place under the 2PL? Write out one person's likelihood, as the Rasch lesson's Go deeper callout did:
@@ -192,9 +192,9 @@ quiz({
 
 **Assumptions:** one respondent answers $I$ dichotomous items; responses are locally independent given $\theta$; the item parameters are known. Write $L_i = \text{logit}^{-1}(a_i(\theta - b_i))$.
 
-**2PL.** The factorization in the main text puts $\theta$ and the data together only in $\exp(\theta \sum_i a_i x_i)$, so by the factorization theorem $t = \sum_i a_i x_i$ is sufficient. The score equation says the same thing: differentiating the log likelihood,
+**2PL.** The factorization in the main text puts $\theta$ and the data together only in $\exp(\theta \sum_i a_i x_i)$, so by the factorization theorem $t = \sum_i a_i x_i$ is sufficient. The score equation shows the same thing: differentiating the log likelihood,
 $$\frac{\partial \ell}{\partial \theta} = \sum_i a_i\,(x_i - L_i) = t - \sum_i a_i L_i,$$
-so the MLE solves $\sum_i a_i L_i(\theta) = t$, which involves the data only through $t$. Conditioning on $t$ removes $\theta$, just as conditioning on $r$ did for the Rasch model. It buys little here: with slopes that are real numbers, nearly every pattern has its own weighted score, so the conditional distribution given $t$ usually has one pattern in it and nothing to estimate from.
+so the MLE solves $\sum_i a_i L_i(\theta) = t$, which involves the data only through $t$. Conditioning on $t$ removes $\theta$, just as conditioning on $r$ did for the Rasch model. Conditioning on $t$ gains little here: with slopes that are real numbers, nearly every pattern has its own weighted score, so the conditional distribution given $t$ usually has one pattern in it and nothing to estimate from.
 
 **3PL.** Now $P_i = c_i + (1 - c_i) L_i$, and $\partial P_i/\partial\theta = a_i (P_i - c_i)(1 - P_i)/(1 - c_i)$. The same calculation gives
 $$\frac{\partial \ell}{\partial \theta} = \sum_i a_i\,(x_i - P_i)\,\frac{P_i - c_i}{P_i\,(1 - c_i)}.$$
@@ -205,11 +205,11 @@ With $c_i = 0$ the last fraction is 1 and we're back to the 2PL. With $c_i > 0$ 
 
 `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) writes these models with an intercept, $\Pr(x = 1) = g + (u - g)\,\text{logit}^{-1}(a\theta + d)$; its `g` is our $c$ and its `u` is our $u$. Matching $a\theta + d$ with $a(\theta - b)$ gives $b = -d/a$, the conversion every chunk below uses. When $a$ is near 0, that ratio can be enormous, as the chess data will show.
 
-What fixes the unit of $\theta$? The model only sees $a(\theta - b)$, so multiplying every $\theta$ and $b$ by $k$ and dividing every $a$ by $k$ changes no probability. The unit is a convention the software sets, as the origin was ([The Rasch model](rasch.qmd)): the Rasch fit fixes the slopes at 1 and estimates the SD of $\theta$; the 2PL fixes that SD at 1. A Rasch fit and a 1PL with one common, estimated slope are then the same model reporting different $a$ and $b$. That matters when reading output or comparing numbers across fits, the problem [Linking and equating](equating.qmd) takes up, but it says nothing about the data.
+What fixes the unit of $\theta$? The model only sees $a(\theta - b)$, so multiplying every $\theta$ and $b$ by $k$ and dividing every $a$ by $k$ changes no probability. The unit is a convention the software sets, as the origin was ([The Rasch model](rasch.qmd)): the Rasch fit fixes the slopes at 1 and estimates the SD of $\theta$; the 2PL fixes that SD at 1. A Rasch fit and a 1PL with one common, estimated slope are then the same model reporting different $a$ and $b$. The convention matters when reading output or comparing numbers across fits, the problem [Linking and equating](equating.qmd) takes up, but it carries no information about the data.
 
 ### What the lower asymptote needs
 
-The lower asymptote describes people far below an item's difficulty. If few respondents are down there, the data say little about it, and a 2PL, with a lower slope and a shifted difficulty, can imitate a 3PL where the respondents are.
+The lower asymptote describes people far below an item's difficulty. If few respondents are down there, the data carry little information about it, and a 2PL, with a lower slope and a shifted difficulty, can imitate a 3PL where the respondents are.
 
 #### Try it: can a 2PL stand in for a 3PL?
 
@@ -244,7 +244,7 @@ md`Closest 2PL, weighting by where respondents are (shaded): a = ${la_fit.a.toFi
 
 As the widget loads, mean ability is 1.5, so the item is easy for most respondents. The curves differ by at most about 0.01 where respondents are, parting only to the left, where almost nobody is. Slide the mean ability down to −2 and the largest difference grows eight-fold, to 0.08: now many respondents sit near the floor, and the floor matters.
 
-[Domingue et al. (2024)](https://doi.org/10.1007/s11336-024-09977-2) looked at this through prediction. They simulated data from the 3PL and asked how much better a fitted 3PL predicted new responses than a fitted 2PL, using the IMV, a measure of predictive gain that [Model fit and out-of-sample prediction](fit-prediction.qmd) teaches. The average gain never exceeded 0.001, even with pronounced guessing in the generating model, and across 89 IRW datasets it averaged 0.00016. They connect this to the difficulty of identifying the 3PL's parameters ([Maris & Bechger, 2009](https://doi.org/10.1080/15366360903070385); [Haberman, 2005](https://doi.org/10.1002/j.2333-8504.2005.tb02001.x); [von Davier, 2009](https://doi.org/10.1080/15366360903117079)), noting that 3PL estimates may still flag items with guessing problems. The data have more to say about $c$ when the items are multiple choice and a good share of respondents sits near chance, when the sample is large, or when $c$ is fixed or given a prior, as in [Guessing and priors](guessing-priors.qmd); whether the 3PL then predicts held-out responses better is a comparison the data can make.
+[Domingue et al. (2024)](https://doi.org/10.1007/s11336-024-09977-2) looked at whether the 3PL's floor matters through prediction. They simulated data from the 3PL and asked how much better a fitted 3PL predicted new responses than a fitted 2PL, using the IMV, a measure of predictive gain that [Model fit and out-of-sample prediction](fit-prediction.qmd) teaches. The average gain never exceeded 0.001, even with pronounced guessing in the generating model, and across 89 IRW datasets it averaged 0.00016. They connect the small gain to the difficulty of identifying the 3PL's parameters ([Maris & Bechger, 2009](https://doi.org/10.1080/15366360903070385); [Haberman, 2005](https://doi.org/10.1002/j.2333-8504.2005.tb02001.x); [von Davier, 2009](https://doi.org/10.1080/15366360903117079)), noting that 3PL estimates may still flag items with guessing problems. The data carry more information about $c$ when the items are multiple choice and a good share of respondents sits near chance, when the sample is large, or when $c$ is fixed or given a prior, as in [Guessing and priors](guessing-priors.qmd); whether the 3PL then predicts held-out responses better is a comparison the data can make.
 
 ### The upper asymptote: ceilings and slips
 
@@ -265,7 +265,7 @@ Some of the disagreement is about values, which data can't settle; some is empir
 
 ### Beyond four: asymmetric curves
 
-All four models give point-symmetric curves. [Samejima (2000)](https://doi.org/10.1007/BF02296149) proposed the logistic positive exponent family, which raises a logistic curve to a positive power so that it can rise slowly and then steeply, or the reverse. [Lee and Bolt (2018)](https://doi.org/10.1007/s11336-017-9586-5) study what asymmetry can say about item complexity, and the IRW's [asymmetric models vignette](https://itemresponsewarehouse.org/vignettes/asymmetric_irt.html) fits such models across its tables.
+All four models give point-symmetric curves. [Samejima (2000)](https://doi.org/10.1007/BF02296149) proposed the logistic positive exponent family, which raises a logistic curve to a positive power so that it can rise slowly and then steeply, or the reverse. [Lee and Bolt (2018)](https://doi.org/10.1007/s11336-017-9586-5) study what asymmetry can reveal about item complexity, and the IRW's [asymmetric models vignette](https://itemresponsewarehouse.org/vignettes/asymmetric_irt.html) fits such models across its tables.
 
 ## Simulate
 
@@ -303,7 +303,7 @@ All 17,680 respondents answered all 36 items. The items are easy for this sample
 #| code-fold: show
 ```
 
-BIC ([Schwarz, 1978](https://doi.org/10.1214/aos/1176344136)) adds a penalty for each parameter to minus twice the log likelihood; smaller is better. It prefers the 2PL (204,337) to the Rasch model (205,192, or 855 higher), the 3PL (204,617) and the 4PL (204,707). The 4PL hadn't converged at EM's 500-cycle limit, itself a sign that the data say little about four parameters per item. BIC says *whether* a model is preferred, not how much it improves predictions of new responses; that is for [Model fit and out-of-sample prediction](fit-prediction.qmd).
+BIC ([Schwarz, 1978](https://doi.org/10.1214/aos/1176344136)) adds a penalty for each parameter to minus twice the log likelihood; smaller is better. It prefers the 2PL (204,337) to the Rasch model (205,192, or 855 higher), the 3PL (204,617) and the 4PL (204,707). The 4PL hadn't converged at EM's 500-cycle limit, itself a sign that the data carry little information about four parameters per item. BIC shows *whether* a model is preferred, not how much it improves predictions of new responses; that is for [Model fit and out-of-sample prediction](fit-prediction.qmd).
 
 ```{r ceiling-rmet}
 #| echo: true
@@ -334,7 +334,7 @@ predict({
 #| code-fold: show
 ```
 
-The median estimate of $c$ is 0.01. Why so far from 0.25? Only 84 of the 17,680 respondents (0.48%) answered 9 or fewer items correctly, the score expected from picking words at random; the median respondent answered 26. The lower asymptote describes people almost absent from these data. This says not that RMET respondents never guess, but that these data can't tell how often. Which wrong words they chose is a question for [Nominal response and multiple-choice models](nominal.qmd), with the same data.
+The median estimate of $c$ is 0.01. Why so far from 0.25? Only 84 of the 17,680 respondents (0.48%) answered 9 or fewer items correctly, the score expected from picking words at random; the median respondent answered 26. The lower asymptote describes people almost absent from these data. The estimate of 0.01 means not that RMET respondents never guess, but that these data can't tell how often. Which wrong words they chose is a question for [Nominal response and multiple-choice models](nominal.qmd), with the same data.
 
 ```{r abilities-rmet}
 #| echo: true
@@ -343,7 +343,7 @@ The median estimate of $c$ is 0.01. Why so far from 0.25? Only 84 of the 17,680 
 
 The four models' abilities correlate from 0.972 to 0.999, and the three with free slopes at 0.987 or above. The choice matters little for ranking respondents, more for what we say about items.
 
-What does the evidence say about the RMET? The slopes differ six-fold, BIC prefers the 2PL to the Rasch model by 855 points, the lower asymptote can't be estimated from a sample with almost no one near chance, and the richer models' abilities correlate with the 2PL's at 0.987 or above. On this evidence the 2PL describes the test as it stands; how much better it predicts held-out responses is the comparison [Model fit and out-of-sample prediction](fit-prediction.qmd) makes. If the RMET were being revised, the Rasch tradition's question (which items to rewrite so that one slope fits them all) would be a fair one.
+What does the evidence show about the RMET? The slopes differ six-fold, BIC prefers the 2PL to the Rasch model by 855 points, the lower asymptote can't be estimated from a sample with almost no one near chance, and the richer models' abilities correlate with the 2PL's at 0.987 or above. On this evidence the 2PL describes the test as it stands; how much better it predicts held-out responses is the comparison [Model fit and out-of-sample prediction](fit-prediction.qmd) makes. If the RMET were being revised, the Rasch tradition's question (which items to rewrite so that one slope fits them all) would be fair to ask.
 
 ### Chess, again
 
@@ -445,7 +445,7 @@ if (is.null(dd)) {
 }
 ```
 
-This answers the Rasch lesson's question: are equal slopes plausible? The nearer a table's SD of $\log a$ is to 0, the more so. The IRW's [2PL discrimination vignette](https://itemresponsewarehouse.org/vignettes/2pl_across_datasets.html) takes the question to its cognitive tables, slope by slope. Whether the extra parameters improve predictions of new responses is the other half, reported in [Model fit and out-of-sample prediction](fit-prediction.qmd).
+The spread across tables answers the Rasch lesson's question: are equal slopes plausible? The nearer a table's SD of $\log a$ is to 0, the more plausible equal slopes are. The IRW's [2PL discrimination vignette](https://itemresponsewarehouse.org/vignettes/2pl_across_datasets.html) takes the question to its cognitive tables, slope by slope. Whether the extra parameters improve predictions of new responses is the other half, reported in [Model fit and out-of-sample prediction](fit-prediction.qmd).
 
 ## Going further
 
@@ -461,7 +461,7 @@ This answers the Rasch lesson's question: are equal slopes plausible? The nearer
 - Andrich, D. (2004). Controversy and the Rasch model: A characteristic of incompatible paradigms? *Medical Care*, 42(1 Suppl.), I-7–I-16. <https://doi.org/10.1097/01.mlr.0000103528.48582.7c>. The two traditions, set out side by side.
 - Wright, B. D. (1997). A history of social science measurement. *Educational Measurement: Issues and Practice*, 16(4), 33–45. <https://doi.org/10.1111/j.1745-3992.1997.tb00606.x>. The case for choosing items that fit the Rasch model.
 - Samejima, F. (2000). Logistic positive exponent family of models: Virtue of asymmetric item characteristic curves. *Psychometrika*, 65(3), 319–335. <https://doi.org/10.1007/BF02296149>. Curves that aren't symmetric.
-- Lee, S., & Bolt, D. M. (2018). Asymmetric item characteristic curves and item complexity: Insights from simulation and real data analyses. *Psychometrika*, 83(2), 453–475. <https://doi.org/10.1007/s11336-017-9586-5>. What asymmetry might say about items.
+- Lee, S., & Bolt, D. M. (2018). Asymmetric item characteristic curves and item complexity: Insights from simulation and real data analyses. *Psychometrika*, 83(2), 453–475. <https://doi.org/10.1007/s11336-017-9586-5>. What asymmetry might reveal about items.
 - Schwarz, G. (1978). Estimating the dimension of a model. *The Annals of Statistics*, 6(2), 461–464. <https://doi.org/10.1214/aos/1176344136>. The BIC.
 - Chalmers, R. P. (2012). mirt: A multidimensional item response theory package for the R environment. *Journal of Statistical Software*, 48(6). <https://doi.org/10.18637/jss.v048.i06>. The package, including its intercept parameterization.
 - Baron-Cohen, S., Wheelwright, S., Hill, J., Raste, Y., & Plumb, I. (2001). The "Reading the Mind in the Eyes" Test revised version: A study with normal adults, and adults with Asperger syndrome or high-functioning autism. *Journal of Child Psychology and Psychiatry*, 42(2), 241–251. <https://doi.org/10.1111/1469-7610.00715>. The source of the RMET.

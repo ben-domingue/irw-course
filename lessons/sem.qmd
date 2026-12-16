@@ -31,7 +31,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Does grit go with feeling good? A regression of one sum score on another answers a smaller question than it seems to: it relates two error-laden measures, and error shrinks and shuffles the coefficients. [Factor analysis II](fa-confirmatory.qmd) modelled each construct as a factor behind its items. A **structural equation model** (SEM) keeps those factors and adds regressions between them, so the relations are estimated between the constructs rather than between their scores ([Jöreskog, 1970](https://doi.org/10.1002/j.2333-8504.1970.tb00783.x); [Bollen, 1989](https://doi.org/10.1002/9781118619179)). That buys a correction for measurement error, and it costs assumptions: a measurement model that must be right before the paths mean anything, and paths that look causal whether or not they are. We use the Grit-O and the PANAS, answered by the same children and adolescents in the Florida Twin Project.
+Does grit go with feeling good? A regression of one sum score on another answers a smaller question than it seems to: it relates two error-laden measures, and error shrinks and shuffles the coefficients. [Factor analysis II](fa-confirmatory.qmd) modelled each construct as a factor behind its items. A **structural equation model** (SEM) keeps those factors and adds regressions between them, so the relations are estimated between the constructs rather than between their scores ([Jöreskog, 1970](https://doi.org/10.1002/j.2333-8504.1970.tb00783.x); [Bollen, 1989](https://doi.org/10.1002/9781118619179)). Modelling the factors brings a correction for measurement error, and it costs assumptions: a measurement model that must be right before the paths mean anything, and paths that look causal whether or not they are. We use the Grit-O and the PANAS, answered by the same children and adolescents in the Florida Twin Project.
 
 ## Goals
 
@@ -201,13 +201,13 @@ quiz({
 
 A global fit index compares the whole implied covariance matrix with the data. In an SEM most of that matrix is the measurement model: in ours, 32 items supply 528 variances and covariances, and the structural claims concern at most six factor correlations. Misfit among the items can swamp the structure, and a structural part with few degrees of freedom of its own can be wrong without the global indices showing it. [Anderson and Gerbing (1988)](https://doi.org/10.1037/0033-2909.103.3.411) proposed two steps: fit the measurement model alone, with every factor correlated, and settle it; then fit the structural model and test its constraints against the measurement model. The cutoffs of [Hu and Bentler (1999)](https://doi.org/10.1080/10705519909540118) come from simulations of factor models, and a structural model inherits whatever misfit its measurement model carries.
 
-Fitting everything in one step gives the same estimates. In the case that the measurement model is well established in similar samples, one step may be sufficient for some purposes; what it can't do is say which part a misfit belongs to.
+Fitting everything in one step gives the same estimates. In the case that the measurement model is well established in similar samples, one step may be sufficient for some purposes; what one-step fitting can't do is show which part a misfit belongs to.
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Factor analysis II](fa-confirmatory.qmd): fit indices say how far off a model is, and the residuals and modification indices show where. [Zhang et al. (2026)](https://doi.org/10.1080/00273171.2026.2645212) add prediction on held-out respondents, measured by the IMV, as a complement to fit for CFA with binary items.
+**Recall** from [Factor analysis II](fa-confirmatory.qmd): fit indices show how far off a model is, and the residuals and modification indices show where. [Zhang et al. (2026)](https://doi.org/10.1080/00273171.2026.2645212) add prediction on held-out respondents, measured by the IMV, as a complement to fit for CFA with binary items.
 :::
 
-Fitting and inspecting the measurement model first says how well the items measure each factor before any structural path is read. A path between factors that the items don't measure well is an estimate of something, but not of the relation the diagram names, and the structural fit indices won't say so.
+Fitting and inspecting the measurement model first shows how well the items measure each factor before any structural path is read. A path between factors that the items don't measure well is an estimate of something, but not of the relation the diagram names, and the structural fit indices won't reveal it.
 
 **Factors or composites?** Everything here models a construct as a common factor, the source of what its items share. Composite-based SEM (partial least squares, consistent PLS, generalized structured component analysis) models a construct as a weighted sum of its items instead. It is a different model with different assumptions, closer to a construct that is defined by its indicators, as an index of socioeconomic status is. In R it is fitted by `cSEM` ([Rademaker & Schuberth, 2020](https://doi.org/10.32614/cran.package.csem); on the model, [Schuberth, Henseler & Dijkstra, 2018](https://doi.org/10.3389/fpsyg.2018.02541)), and in jamovi by the [Composite-SEM module](https://github.com/AbdullahAlarfaj101/Composite-SEM), a small project without a licence file as of September 2026. For point-and-click factor-based SEM, jamovi's [SEMLj](https://semlj.github.io/) module builds `lavaan` models from menus.
 
@@ -249,7 +249,7 @@ eq === null ? md`*These three correlations can't occur together; move one.*` :
 md`χ² = **${eq.chisq.toFixed(1)}** on 1 df · implied correlation X–Y: **${eq.implied.toFixed(2)}** (observed ${eq_xy.toFixed(2)}) · paths: ${eq_m === "collider" ? `X → M **${eq.paths.XM.toFixed(2)}**, Y → M **${eq.paths.YM.toFixed(2)}**` : `between X and M **${eq.paths.XM.toFixed(2)}**, between M and Y **${eq.paths.MY.toFixed(2)}**`}`
 ```
 
-The chain, the reversed chain and the fork all give χ² = 8.0 on 1 df, and they stay equal wherever the sliders sit: each says only that X and Y are unrelated given M. Set the X–Y correlation to 0.20, the product of the other two, and all three fit perfectly. They tell three causal stories (M a mediator one way, M a mediator the other way, M a common cause) that no amount of data of this kind can separate. The collider claims instead that X and Y are unrelated, and its χ² of 47.2 differs.
+The chain, the reversed chain and the fork all give χ² = 8.0 on 1 df, and they stay equal wherever the sliders sit: each implies only that X and Y are unrelated given M. Set the X–Y correlation to 0.20, the product of the other two, and all three fit perfectly. They tell three causal stories (M a mediator one way, M a mediator the other way, M a common cause) that no amount of data of this kind can separate. The collider claims instead that X and Y are unrelated, and its χ² of 47.2 differs.
 
 ```{ojs}
 //| echo: false
@@ -329,7 +329,7 @@ predict({
 #| code-fold: show
 ```
 
-The fit is identical to the measurement model's, to the last digit: the structural part is saturated, as the builder widget said. Perseverance predicts positive affect strongly (0.66) and lower negative affect a little (−0.16); consistency predicts lower negative affect (−0.27) and nothing about positive affect (−0.01). In words: respondents who say they finish what they begin report feeling more interested, enthusiastic and alert, and those whose interests stay put report somewhat less distress.
+The fit is identical to the measurement model's, to the last digit: the structural part is saturated, as the builder widget showed. Perseverance predicts positive affect strongly (0.66) and lower negative affect a little (−0.16); consistency predicts lower negative affect (−0.27) and nothing about positive affect (−0.01). In words: respondents who say they finish what they begin report feeling more interested, enthusiastic and alert, and those whose interests stay put report somewhat less distress.
 
 Count the parameters. Among four factors there are six pairwise associations. The correlated-factor model estimates six correlations; the path model estimates one correlation between the predictors, four paths and one residual covariance between the outcomes: six again. So the arrows add no claim the data could contradict. To give the structural model a way to be wrong, leave a path out. Consistency's path to positive affect is near zero, so set it to zero:
 
@@ -340,7 +340,7 @@ Count the parameters. Among four factors there are six pairwise associations. Th
 
 Dropping the path frees one degree of freedom and costs almost nothing (a scaled Δχ² of 0.04 on 1 df), and the other paths don't move. Dropping perseverance's path instead costs a great deal (139 on 1 df), and consistency's path to positive affect jumps to 0.31 to make up for it. One caution: we chose the first restriction after seeing the estimate, so its passing is no surprise. A restriction is a test when it is stated before the data are seen.
 
-### What the sum scores would have said
+### What the sum scores would have shown
 
 ```{r sumscores}
 #| echo: true

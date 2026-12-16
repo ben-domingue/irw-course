@@ -86,16 +86,16 @@ Plot.plot({
 md`At θ = ${dp_th.toFixed(1)}, P(agree) is **${p2pl(dp_th, dp_b, 1.5).toFixed(2)}** under the dominance curve and **${hcm(dp_th, dp_b, dp_tau).toFixed(2)}** under the ideal-point curve. At θ = ${dp_mirror.toFixed(1)}, as far on the other side of the statement, it is **${p2pl(dp_mirror, dp_b, 1.5).toFixed(2)}** and **${hcm(dp_mirror, dp_b, dp_tau).toFixed(2)}**.`
 ```
 
-Under the dominance curve the two respondents answer very differently (0.05 and 0.95 at the defaults); under the ideal-point curve they answer alike (0.37 each), since only the distance to $b$ matters. A disagreement doesn't say which side the respondent is on. This ideal-point curve never reaches 1: even respondents at the statement's location sometimes disagree.
+Under the dominance curve the two respondents answer very differently (0.05 and 0.95 at the defaults); under the ideal-point curve they answer alike (0.37 each), since only the distance to $b$ matters. A disagreement doesn't show which side the respondent is on. This ideal-point curve never reaches 1: even respondents at the statement's location sometimes disagree.
 
 ```{ojs}
 //| echo: false
 quiz({
   q: "Under an ideal-point process, a respondent disagrees with a statement located at $b = 0.5$. What can you conclude about their $\\theta$?",
   options: [
-    {text: "That it is probably some distance from 0.5, on one side or the other", correct: true, why: "The ideal-point curve is symmetric about $b$, so a disagreement is equally consistent with $\\theta$ well below and well above the statement. Other responses have to say which side."},
+    {text: "That it is probably some distance from 0.5, on one side or the other", correct: true, why: "The ideal-point curve is symmetric about $b$, so a disagreement is equally consistent with $\\theta$ well below and well above the statement. Other responses have to show which side."},
     {text: "That it is probably below 0.5", correct: false, why: "That is the dominance reading. Under an ideal-point process, respondents far above the statement disagree too."},
-    {text: "Nothing at all", correct: false, why: "It does say something: respondents near $b$ agree most often, so a disagreement makes a $\\theta$ near 0.5 less likely."}
+    {text: "Nothing at all", correct: false, why: "It does carry information: respondents near $b$ agree most often, so a disagreement makes a $\\theta$ near 0.5 less likely."}
   ]
 })
 ```
@@ -143,7 +143,7 @@ md`In this order, **${pg_pos.filter(d => d.run).length}** of the 54 patterns are
 Shuffled (seed 1), the matrix looks scattered, and 5 patterns are single runs; across the 50 seeds most orders give fewer than 10 and none more than 25. In Andrich's order a band appears, and 39 of the 54 are single runs: respondents who oppose capital punishment agree with the first three or four statements, those in favour with the last three or four, and a few in between with the middle.
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): scales mix items worded in both directions, and each has to be reverse-keyed before the items are summed. One Mach IV item, m19, had an item-rest correlation of −0.05 keyed one way and 0.05 the other, so the data couldn't say which way it ran.
+**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): scales mix items worded in both directions, and each has to be reverse-keyed before the items are summed. One Mach IV item, m19, had an item-rest correlation of −0.05 keyed one way and 0.05 the other, so the data couldn't show which way it ran.
 :::
 
 Unfolding produces items like m19 by design. A statement in the middle of the scale is neither forward nor reversed: reversing it turns a peak into a trough, and neither correlates with the total. Keying presumes a dominance process.
@@ -208,7 +208,7 @@ The HCM has a location and a width for each statement, and no slope. The **gener
 **Recall** from [The Rasch model](rasch.qmd): the model assumed that a single $\theta$ drives every response and that responses are locally independent given $\theta$, and it paired these with an item curve that rises.
 :::
 
-The unfolding models keep the first two assumptions and drop the third. Given $\theta$, agreements are still independent and the likelihood is still a product over statements; only the shape of each curve changes.
+The unfolding models keep the first two assumptions and drop the rising curve. Given $\theta$, agreements are still independent and the likelihood is still a product over statements; only the shape of each curve changes.
 
 There is also a nonparametric counterpart. **MUDFOLD** ([van Schuur, 1992](https://doi.org/10.1093/pan/4.1.41); the `mudfold` package, [Balafas, Krijnen, Post & Wit, 2020](https://doi.org/10.32614/rj-2020-002)) looks for the longest order of statements in which triples behave as unfolding predicts, and reports a scalability coefficient $H$: one minus the ratio of observed to expected violations, so that 1 means none. It asks for no curve shape, only an order, which suits the question whether the statements can be placed on one line at all.
 
@@ -272,7 +272,7 @@ At $b = 2.5$ the best 2PL (slope 0.93) stays within 0.03 of the ideal-point curv
 ```{ojs}
 //| echo: false
 quiz({
-  q: "You want to know whether a set of attitude statements follows an ideal-point process. Which design gives the data the best chance to say?",
+  q: "You want to know whether a set of attitude statements follows an ideal-point process. Which design gives the data the best chance to show it?",
   options: [
     {text: "Several statements written to sit in the middle of the scale, and many respondents near the middle", correct: true, why: "Middle statements with respondents on both sides are where the rise and fall show. At the ends a sloped 2PL matches the ideal-point curve."},
     {text: "Many strongly worded statements at both ends", correct: false, why: "End statements see mostly one side of their curve, which a 2PL with a positive or negative slope matches closely."},
@@ -363,7 +363,7 @@ predict({
 #| code-fold: show
 ```
 
-All three models are well ahead of a baseline that ignores the respondent (−1.5300). The GGUM everywhere does slightly *worse* than the GRM on held-out responses (a difference of −0.0112, standard error 0.0078): its in-sample advantage doesn't carry over. Statement by statement, it predicts IMM_2, IMM_4 and IMM_6 better than the GRM (by 0.060, 0.035 and 0.030) and the end statements, such as IMM_5 and IMM_10, worse (by 0.065 and 0.060). The mixed model keeps the gains and avoids the losses, beating the GRM by 0.0118 (standard error 0.0051). Two checks in the last lines change part of this. Responses from one respondent aren't independent, so the standard errors are clustered by respondent (0.0076 and 0.0050, close to the originals). And the predictions above plug in each respondent's EAP. For an ideal-point curve, a posterior with mass on both sides of the peak can have its mean near the peak with little probability there. Averaging each prediction over the respondent's training posterior instead, the GGUM everywhere draws level with the GRM (+0.0017, standard error 0.0052), while the mixed model keeps its gain (+0.0110, 0.0043). The case against the GGUM everywhere rested partly on the plug-in; the case for the mixed model doesn't. One caution: the four compromise statements were chosen by reading them, but after the correlations had been seen, so a set fixed before looking at any data would be a fairer test (problem 2).
+All three models are well ahead of a baseline that ignores the respondent (−1.5300). The GGUM everywhere does slightly *worse* than the GRM on held-out responses (a difference of −0.0112, standard error 0.0078): its in-sample advantage doesn't carry over. Statement by statement, it predicts IMM_2, IMM_4 and IMM_6 better than the GRM (by 0.060, 0.035 and 0.030) and the end statements, such as IMM_5 and IMM_10, worse (by 0.065 and 0.060). The mixed model keeps the gains and avoids the losses, beating the GRM by 0.0118 (standard error 0.0051). Two checks in the last lines change part of this comparison. Responses from one respondent aren't independent, so the standard errors are clustered by respondent (0.0076 and 0.0050, close to the originals). And the predictions above plug in each respondent's EAP. For an ideal-point curve, a posterior with mass on both sides of the peak can have its mean near the peak with little probability there. Averaging each prediction over the respondent's training posterior instead, the GGUM everywhere draws level with the GRM (+0.0017, standard error 0.0052), while the mixed model keeps its gain (+0.0110, 0.0043). The case against the GGUM everywhere rested partly on the plug-in; the case for the mixed model doesn't. One caution: the four compromise statements were chosen by reading them, but after the correlations had been seen, so a set fixed before looking at any data would be a fairer test (problem 2).
 
 ### Capital punishment, again
 
@@ -402,7 +402,7 @@ For contrast, [eurpar2_mudfold](https://itemresponsewarehouse.org/tables/eurpar2
 #| code-fold: show
 ```
 
-MUDFOLD orders five of the six parties from left to right (communists, social democrats, liberals, Christian democrats, conservatives), with $H = 0.79$. The four commonest pairs are the four neighbouring pairs in that order (437 + 341 + 217 + 202 = 1,197 of the 1,786 choices); communists with conservatives came up 4 times. MUDFOLD leaves out the democratic progressives, paired with the liberals (124), social democrats (106) and conservatives (77) alike: a second dimension, or a party chosen for reasons other than left and right, would do that.
+MUDFOLD orders five of the six parties from left to right (communists, social democrats, liberals, Christian democrats, conservatives), with $H = 0.79$. The four commonest pairs are the four neighbouring pairs in that order (437 + 341 + 217 + 202 = 1,197 of the 1,786 choices); communists with conservatives came up 4 times. MUDFOLD leaves out the democratic progressives, paired with the liberals (124), social democrats (106) and conservatives (77) alike: a second dimension, or a party chosen for reasons other than left and right, would explain the omission.
 
 ### Roll calls in the Senate
 
@@ -414,7 +414,7 @@ $$
 \operatorname{logit}\Pr(\text{yea}) = (\theta_j - n_i)^2 - (\theta_j - y_i)^2 = 2(y_i - n_i)\,\theta_j - (y_i^2 - n_i^2) = a_i(\theta_j - b_i),
 $$
 
-with $a_i = 2(y_i - n_i)$ and $b_i = (y_i + n_i)/2$. The utility is single-peaked, but the vote is a 2PL. The slope's sign says which side of the chamber the yea outcome sits on, and $b_i$, the midpoint between the outcomes, is the cutting point: senators to one side vote yea, those to the other nay. Nothing folds, because the vote is a choice between two positions, both on the scale. A survey respondent who disagrees with a statement isn't choosing a second statement, so disagreement can come from either side. Clinton, Jackman and Rivers assume a normal error, which makes the curve a probit rather than a logistic.
+with $a_i = 2(y_i - n_i)$ and $b_i = (y_i + n_i)/2$. The utility is single-peaked, but the vote is a 2PL. The slope's sign shows which side of the chamber the yea outcome sits on, and $b_i$, the midpoint between the outcomes, is the cutting point: senators to one side vote yea, those to the other nay. Nothing folds, because the vote is a choice between two positions, both on the scale. A survey respondent who disagrees with a statement isn't choosing a second statement, so disagreement can come from either side. Clinton, Jackman and Rivers assume a normal error, which makes the curve a probit rather than a logistic.
 
 We take the 118th Congress (2023–2024), in which the Democrats held the Senate by a seat or two. Clinton, Jackman and Rivers fit the model in a Bayesian way; here `mirt` fits the same 2PL with normal priors on the slopes and intercepts, since on a party-line vote the parties separate perfectly and the slope would otherwise grow without bound.
 
@@ -428,7 +428,7 @@ We take the 118th Congress (2023–2024), in which the Democrats held the Senate
 #| code-fold: show
 ```
 
-With Republicans pointed positive, the parties don't overlap: Democrats run from −4.24 to −1.73 and Republicans from −0.10 to 4.99. The three independents sit among the Democrats (−2.38 to −1.47), and Joe Manchin, who left the Democrats to sit as an independent in 2024, falls between the parties (−0.79). On 522 of the 659 roll calls the yea lies to the left, including 434 of the 438 nominations: in 2023–2024 the nominees were a Democratic president's, brought up by a Democratic majority. Of the other 221 votes, 133 put the yea to the right. The negative slopes aren't reversed items. They say which way each question was put.
+With Republicans pointed positive, the parties don't overlap: Democrats run from −4.24 to −1.73 and Republicans from −0.10 to 4.99. The three independents sit among the Democrats (−2.38 to −1.47), and Joe Manchin, who left the Democrats to sit as an independent in 2024, falls between the parties (−0.79). On 522 of the 659 roll calls the yea lies to the left, including 434 of the 438 nominations: in 2023–2024 the nominees were a Democratic president's, brought up by a Democratic majority. Of the other 221 votes, 133 put the yea to the right. The negative slopes aren't reversed items. They show which way each question was put.
 
 Is every vote a dominance item, then? The algebra assumes each senator weighs only the distance to the two outcomes, on one scale. When both ends of the chamber oppose a bill for opposite reasons, one side because it goes too far and the other because it doesn't go far enough, the curve rises and falls, the pattern [Duck-Mayr and Montgomery (2023)](https://doi.org/10.1017/pan.2022.33) call "ends against the middle".
 
@@ -460,12 +460,12 @@ Twenty-one of the 659 roll calls are flagged. Most are votes where a coalition o
 
 Look at where the peak sits, though: in the gap between the parties, where only two senators are. As in the mimicry widget, the data see a curve only where there are respondents. They show that both ends voted nay, but not the shape of the curve in between. The other 638 votes show no such turn, which is why a monotone model describes most roll calls. Whether the flagged votes call for a folded curve, or for a second dimension on which the ends agree, is a question the data could be asked (problem 6).
 
-Whether a statement needs an ideal-point curve is hard to know in advance: a 2PL, with negative slopes at one end, traces one wherever few respondents lie beyond the statement. The immigration data show why in-sample fit isn't enough, since the GGUM won by AIC and lost on held-out responses. Responses the models haven't seen are the acid test: fit the candidates, compare their predictions, and let that comparison guide the choice.
+Whether a statement needs an ideal-point curve is hard to know in advance: a 2PL, with negative slopes at one end, traces an ideal-point curve wherever few respondents lie beyond the statement. The immigration data show why in-sample fit isn't enough, since the GGUM won by AIC and lost on held-out responses. Responses the models haven't seen are the acid test: fit the candidates, compare their predictions, and let that comparison guide the choice.
 
 ## Problems
 
 1. **Folding the PCM.** Starting from a three-category PCM with steps $b - \tau$ and $b + \tau$, derive $\Pr(\text{agree}) = e^{\tau}/(e^{\tau} + 2\cosh(\theta - b))$. Show that the curve peaks at $\theta = b$, find the height of the peak, and show that far from $b$ the log odds of agreeing fall by one for each unit of $\theta$.
-2. **Read, then fit (PS9#3).** Read the ten immigration statements (the full wording is in the replication data's `lucid_data.tab`, and summarized above) and, before looking at any more output, say which you'd give an ideal-point curve and why. Fit the mixed model with your set in place of `compromise`, using a new seed for the held-out responses. Does your set beat the GRM out of sample? Then do the same for the eight capital-punishment statements ([Andrich, 1988](https://doi.org/10.1177/014662168801200105)), where the 2PL and `mirt`'s `"ideal"` item can be mixed the same way. Where did the data agree with your reading, and where couldn't they say?
+2. **Read, then fit (PS9#3).** Read the ten immigration statements (the full wording is in the replication data's `lucid_data.tab`, and summarized above) and, before looking at any more output, say which you'd give an ideal-point curve and why. Fit the mixed model with your set in place of `compromise`, using a new seed for the held-out responses. Does your set beat the GRM out of sample? Then do the same for the eight capital-punishment statements ([Andrich, 1988](https://doi.org/10.1177/014662168801200105)), where the 2PL and `mirt`'s `"ideal"` item can be mixed the same way. Where did the data agree with your reading, and where couldn't they settle it?
 3. **Judgment.** DONTBELIEV correlates with no other statement above 0.18, gets a 2PL slope of −0.11, and gets a GGUM location near 0. With 54 respondents, what could change your mind about whether it follows an ideal-point process? What would you look for in a new sample, and roughly how large would it need to be?
 4. **Design.** Write eight statements about a policy you know well, for 300 respondents, so that a dominance model and an unfolding model could be told apart. Where on the scale must the statements sit, and where must the respondents be? Check your design in the simulation: set `delta` to your planned locations and `np` to 300, and see whether the ideal-point model wins.
 5. **Order from pairs.** In `eurpar2_mudfold`, recover a left-to-right order of the six parties from the pair counts alone (for example, treat the counts as similarities and scale them in one dimension with `cmdscale`). Compare with MUDFOLD's order. Where do the democratic progressives land, and does that fit what the counts showed?
@@ -475,7 +475,7 @@ Whether a statement needs an ideal-point curve is hard to know in advance: a 2PL
 
 ```{r}
 #| output: asis
-ask_claude("unfolding", "It covers unfolding (ideal-point) models for attitude statements: dominance versus ideal-point response processes, what unfolding leaves in the data (runs of agreement, the parallelogram, negative correlations between the ends), the hyperbolic cosine model as a folded partial credit model, the generalized graded unfolding model (GGUM), mirt's ideal-point item type, MUDFOLD and its H coefficient, and why a 2PL with negative slopes can mimic an ideal-point model when statements sit near the ends of the scale, with fits in R (mirt, GGUM, mudfold) to Duck-Mayr and Montgomery's (2023) immigration-policy statements (GRM, GGUM and a mixed model, compared in and out of sample), Andrich's capital-punishment statements, European party activists' pick-two-of-six choices, and roll calls in the 118th U.S. Senate (why a spatial voting model with quadratic utility gives a 2PL whose slope sign says which side the yea is on, and a screen for ends-against-the-middle votes such as the 2024 FISA reauthorization).")
+ask_claude("unfolding", "It covers unfolding (ideal-point) models for attitude statements: dominance versus ideal-point response processes, what unfolding leaves in the data (runs of agreement, the parallelogram, negative correlations between the ends), the hyperbolic cosine model as a folded partial credit model, the generalized graded unfolding model (GGUM), mirt's ideal-point item type, MUDFOLD and its H coefficient, and why a 2PL with negative slopes can mimic an ideal-point model when statements sit near the ends of the scale, with fits in R (mirt, GGUM, mudfold) to Duck-Mayr and Montgomery's (2023) immigration-policy statements (GRM, GGUM and a mixed model, compared in and out of sample), Andrich's capital-punishment statements, European party activists' pick-two-of-six choices, and roll calls in the 118th U.S. Senate (why a spatial voting model with quadratic utility gives a 2PL whose slope sign shows which side the yea is on, and a screen for ends-against-the-middle votes such as the 2024 FISA reauthorization).")
 ```
 
 ## Going further

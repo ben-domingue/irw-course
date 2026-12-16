@@ -23,7 +23,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-A test given on a screen records two things for every response: whether it was right, and how long it took. What should we do with the second? One answer is a model in which each respondent has an ability and a speed, each item a difficulty and a time intensity, joined by correlations. It rests on two assumptions: each respondent works at one speed throughout, and once ability and speed are known, a response's time says nothing more about whether it was right. This lesson fits log time with the crossed random effects of [Explanatory item response models](explanatory-irt.qmd), separates what happens across people from what happens within a person, and asks four IRW tables whether the assumptions hold. They give different answers, and that is the lesson.
+A test given on a screen records two things for every response: whether it was right, and how long it took. What should we do with the second? One answer is a model in which each respondent has an ability and a speed, each item a difficulty and a time intensity, joined by correlations. It rests on two assumptions: each respondent works at one speed throughout, and once ability and speed are known, a response's time carries no further information about whether it was right. This lesson fits log time with the crossed random effects of [Explanatory item response models](explanatory-irt.qmd), separates what happens across people from what happens within a person, and asks four IRW tables whether the assumptions hold. They give different answers, and that is the lesson.
 
 ## Goals
 
@@ -88,7 +88,7 @@ The seconds have a long tail; the log times don't. Raise σ and the mean pulls a
 ```{ojs}
 //| echo: false
 quiz({
-  q: "Under the lognormal model, respondent A's speed $\\tau$ is 0.2 above respondent B's. What does the model say about their times?",
+  q: "Under the lognormal model, respondent A's speed $\\tau$ is 0.2 above respondent B's. What does the model imply about their times?",
   options: [
     {text: "A takes about 18% less time than B on every item", correct: true, why: "Log time is 0.2 lower on every item, so time is multiplied by $e^{-0.2} \\approx 0.82$ whatever the item's time intensity."},
     {text: "A is 0.2 seconds faster on every item", correct: false, why: "The model is additive in log time, so a difference in speed is a ratio of times, not a difference in seconds. On a 60-second item 18% is about 11 seconds."},
@@ -108,7 +108,7 @@ What does it buy? Estimates of $\rho$ (are abler respondents faster?) and of how
 1. **One speed per respondent.** $\tau_j$ has no item subscript: respondent $j$ works at the same speed on the first item and the last.
 2. **Conditional independence.** Given $\theta_j$, $\tau_j$ and the item parameters, $x_{ij}$ and $t_{ij}$ are independent. A response slower than expected is no more and no less likely to be right.
 
-[Bolsinova, De Boeck and Tijmstra (2017)](https://doi.org/10.1007/s11336-016-9537-6) relax the second: on a low-stakes test, slow responses were more often right on hard items and less often on easy ones. Below, we fit the halves separately with `lme4` and correlate their estimates: a rough version of the joint model, but one that makes each assumption visible.
+[Bolsinova, De Boeck and Tijmstra (2017)](https://doi.org/10.1007/s11336-016-9537-6) relax conditional independence: on a low-stakes test, slow responses were more often right on hard items and less often on easy ones. Below, we fit the halves separately with `lme4` and correlate their estimates: a rough version of the joint model, but one that makes each assumption visible.
 
 ### The speed–accuracy tradeoff is a claim about a person
 
@@ -155,7 +155,7 @@ quiz({
   q: "In a class, students who finish a quiz faster tend to score higher. A teacher concludes that urging everyone to hurry would raise scores. What is the problem?",
   options: [
     {text: "The pattern is between students; hurrying changes each student's own speed, a within-person question the pattern doesn't answer", correct: true, why: "Faster students may simply know more. For a given student, the speed–accuracy tradeoff predicts that hurrying *lowers* accuracy."},
-    {text: "The class is too small to see a correlation", correct: false, why: "Size isn't the issue: even in a very large class, a correlation across students says nothing about what one student does when made to go faster."},
+    {text: "The class is too small to see a correlation", correct: false, why: "Size isn't the issue: even in a very large class, a correlation across students shows nothing about what one student does when made to go faster."},
     {text: "Scores and times should be log-transformed first", correct: false, why: "A transformation changes the scale, not the level of the comparison. The pattern would still be between students."}
   ]
 })
@@ -166,7 +166,7 @@ quiz({
 
 **Assumptions:** the hierarchical model with conditional independence: $\text{logit}\Pr(x_{ij} = 1) = \theta_j - b_i$ and $\log t_{ij} = \kappa_i - \tau_j + \varepsilon_{ij}$, with $\varepsilon_{ij} \sim N(0, \sigma^2)$ independent of everything else; $(\theta_j, \tau_j)$ bivariate normal with correlation $\rho$ and SDs $\sigma_\theta, \sigma_\tau$; $(b_i, \kappa_i)$ bivariate normal with correlation $\rho_I$ and SDs $\sigma_b, \sigma_\kappa$; persons and items independent.
 
-Condition on respondent $j$ and item $i$. Then $\log t_{ij}$ varies only through $\varepsilon_{ij}$, and $\Pr(x_{ij} = 1 \mid \varepsilon_{ij}, j, i) = \text{logistic}(\theta_j - b_i)$ doesn't involve $\varepsilon_{ij}$. So a regression of $x$ on the residual $\varepsilon$ with person and item effects has slope zero. The within-person slope is identified, and conditional independence says it is 0.
+Condition on respondent $j$ and item $i$. Then $\log t_{ij}$ varies only through $\varepsilon_{ij}$, and $\Pr(x_{ij} = 1 \mid \varepsilon_{ij}, j, i) = \text{logistic}(\theta_j - b_i)$ doesn't involve $\varepsilon_{ij}$. So a regression of $x$ on the residual $\varepsilon$ with person and item effects has slope zero. The within-person slope is identified, and conditional independence implies it is 0.
 
 Now pool. Across all responses, log time and the logit of accuracy covary through the random effects:
 $$\text{Cov}(\log t_{ij},\ \theta_j - b_i) = \text{Cov}(-\tau_j, \theta_j) + \text{Cov}(\kappa_i, -b_i) = -\rho\,\sigma_\tau\sigma_\theta - \rho_I\,\sigma_\kappa\sigma_b.$$
@@ -212,7 +212,7 @@ With "none", the curve wobbles around the dashed line: the sampling noise of 600
 quiz({
   q: "The widget's inverted U gives a linear slope near 0. Does conditional independence hold in those data?",
   options: [
-    {text: "No: accuracy depends on residual time, just not linearly", correct: true, why: "Conditional independence says the curve is flat everywhere. A curve that rises and falls violates it, and a straight line through it averages the two halves to about zero."},
+    {text: "No: accuracy depends on residual time, just not linearly", correct: true, why: "Conditional independence implies the curve is flat everywhere. A curve that rises and falls violates it, and a straight line through it averages the two halves to about zero."},
     {text: "Yes: the slope is zero", correct: false, why: "A flat curve gives a zero *linear* slope, but so does a symmetric one. Look at the deciles, not only at the slope."},
     {text: "We can't tell without the person parameters", correct: false, why: "The residual already removes each respondent's speed and each item's time intensity; the pattern across deciles is the evidence."}
   ]
@@ -221,7 +221,7 @@ quiz({
 
 ### Is speed constant?
 
-Checking the first assumption needs the order in which items were given. [Domingue, Kanopka, Stenhaug, Soland, Kuhfeld, Wise and Piech (2021)](https://doi.org/10.1111/jedm.12291) had it for an adaptive reading test and found **response acceleration**: a response ten positions later took about 88% as long, and one thirty positions later about $0.88^3 \approx 68\%$ as long. Respondents with lower ability estimates accelerated more, and for them faster responses were less accurate than expected. Very fast responses at chance are the extreme case, **rapid guesses** ([Wise & Kong, 2005](https://doi.org/10.1207/s15324818ame1802_2)).
+Checking the first assumption needs the order in which items were given. [Domingue, Kanopka, Stenhaug, Soland, Kuhfeld, Wise and Piech (2021)](https://doi.org/10.1111/jedm.12291) had the order for an adaptive reading test and found **response acceleration**: a response ten positions later took about 88% as long, and one thirty positions later about $0.88^3 \approx 68\%$ as long. Respondents with lower ability estimates accelerated more, and for them faster responses were less accurate than expected. Very fast responses at chance are the extreme case, **rapid guesses** ([Wise & Kong, 2005](https://doi.org/10.1207/s15324818ame1802_2)).
 
 #### Try it: response acceleration
 
@@ -331,14 +331,14 @@ predict({
 #| fig-height: 3.5
 ```
 
-The curve falls through every decile, from 0.83 to 0.56, and the slope with person and item effects is −1.0. A slow response signals difficulty that neither $b$ nor $\theta$ captures. And the first assumption? The table doesn't record item order, so we can't look for acceleration, but we can ask whether a respondent's speed is the same on two halves of the items.
+The curve falls through every decile, from 0.83 to 0.56, and the slope with person and item effects is −1.0. A slow response signals difficulty that neither $b$ nor $\theta$ captures. And one speed per respondent? The table doesn't record item order, so we can't look for acceleration, but we can ask whether a respondent's speed is the same on two halves of the items.
 
 ```{r halves-cf}
 #| echo: true
 #| code-fold: show
 ```
 
-It is: the two speeds correlate at 1 (to two decimals). Whether one speed holds across time, these data can't say.
+It is: the two speeds correlate at 1 (to two decimals). Whether one speed holds across time, these data can't show.
 
 ### Lexical decision
 
@@ -391,7 +391,7 @@ Whether to model response time depends on the question. When it is about how peo
 **If you've done** [Model fit and out-of-sample prediction](fit-prediction.qmd): the IMV is the expected gain from betting on one model's predictions against another's. For the 2PL over the Rasch model when slopes vary substantially, it is about 0.01 ([Domingue et al., 2024](https://doi.org/10.1007/s11336-024-09977-2)).
 :::
 
-So in a typical table response time adds to prediction about half what the 2PL does (0.0054 against 0.01, a rough benchmark from different analyses), though in some, the licensure exam among them, it adds more (*Across the IRW*). What was predicted matters here. In these comparisons the model sees the held-out response's own time, which carries information about that one trial. That shows time helps explain the response just made, not that it improves what we know about the person; for that, give the model times from earlier items and predict accuracy on a fresh block with its times hidden. As it stands, timing says more about how people took the test than about what they know.
+So in a typical table response time adds to prediction about half what the 2PL does (0.0054 against 0.01, a rough benchmark from different analyses), though in some, the licensure exam among them, it adds more (*Across the IRW*). What was predicted matters here. In these comparisons the model sees the held-out response's own time, which carries information about that one trial. That shows time helps explain the response just made, not that it improves what we know about the person; for that, give the model times from earlier items and predict accuracy on a fresh block with its times hidden. As it stands, timing reveals more about how people took the test than about what they know.
 
 ## Problems
 

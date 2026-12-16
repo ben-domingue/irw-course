@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Every model so far has assumed one measurement model for every respondent. What if some respondents answer a different question, or none at all? On an online extraversion survey analysed below, about half the respondents from one platform answer as if the content of the items didn't matter, and their sum scores are exactly as high as everyone else's. A **mixture model** lets respondents belong to latent classes, each with its own measurement model, and asks the data who is in which. [Guessing and priors](guessing-priors.qmd) fitted the simplest one. This lesson takes the idea to inattentive responding and response styles, and asks when a class is a kind of respondent and when it merely patches the model.
+Every model so far has assumed one measurement model for every respondent. What if some respondents answer a different question, or none at all? On an online extraversion survey analysed below, about half the respondents from one platform answer as if the content of the items didn't matter, and their sum scores are exactly as high as everyone else's. A **mixture model** lets respondents belong to latent classes, each with its own measurement model, and asks the data who is in which. [Guessing and priors](guessing-priors.qmd) fitted the simplest mixture. This lesson takes the idea to inattentive responding and response styles, and asks when a class is a kind of respondent and when it merely patches the model.
 
 ## Goals
 
@@ -45,7 +45,7 @@ $$\Pr(\mathbf{x}) = \sum_{k=1}^K \pi_k \Pr(\mathbf{x} \mid k), \qquad \Pr(k \mid
 **Recall** from [Guessing and priors](guessing-priors.qmd): in the "safety valve" of [Xiao et al. (2026)](https://doi.org/10.31234/osf.io/7gtwd_v1), a share $\pi$ of respondents follow the Rasch model and the rest answer at chance; on `roar_lexical`, $\hat\pi$ was 0.87. One class's model is fixed in advance.
 :::
 
-Here neither class is fixed. On a survey, the second class might be a **content-free class**: respondents who agree (or disagree) whatever an item says.
+Here neither class is fixed. On a survey, the second class might be a **content-free class**: respondents who agree (or disagree) whatever an item states.
 
 #### Try it: whose pattern is it?
 
@@ -82,7 +82,7 @@ At the start, the five forward items are scored 1: a sum of 5, and a posterior o
 **Recall** from [The Rasch model](rasch.qmd): the sum score is sufficient for $\theta$, and item comparisons don't depend on who took the items (specific objectivity).
 :::
 
-Both hold within a class, not between classes. Why can the pattern carry the class when the sum can't? If two classes' difficulties differ only by a constant, the class posterior depends on the pattern only through the sum (first Go deeper callout): the classes are levels of one continuum. Only when the difficulty profiles cross does the pattern carry the class, and then the classes differ in kind. If you've done [Latent classes and cognitive diagnosis](cdm.qmd), classes there were fixed by the attributes mastered; here a class is defined by the model a respondent follows.
+Sufficiency and specific objectivity both hold within a class, not between classes. Why can the pattern carry the class when the sum can't? If two classes' difficulties differ only by a constant, the class posterior depends on the pattern only through the sum (first Go deeper callout): the classes are levels of one continuum. Only when the difficulty profiles cross does the pattern carry the class, and then the classes differ in kind. If you've done [Latent classes and cognitive diagnosis](cdm.qmd), classes there were fixed by the attributes mastered; here a class is defined by the model a respondent follows.
 
 ```{ojs}
 //| echo: false
@@ -119,7 +119,7 @@ The first term is a function of the sum. The second is where the pattern comes i
 The usual first pass is person-level screens ([Meade & Craig, 2012](https://doi.org/10.1037/a0028085); [Curran, 2016](https://doi.org/10.1016/j.jesp.2015.07.006)): *speed*, with a cut set by how long reading takes ([Huang et al., 2012](https://doi.org/10.1007/s10869-011-9231-8); [Wise & Kong, 2005](https://doi.org/10.1207/s15324818ame1802_2)); *sameness*, the longest run of one option or the within-person SD ([Johnson, 2005](https://doi.org/10.1016/j.jrp.2004.09.009)); *inconsistency* between two halves of a scale; *oddness*, the Mahalanobis distance or person fit; and *direct checks*, instructed-response and nonsense items ([Oppenheimer et al., 2009](https://doi.org/10.1016/j.jesp.2009.03.009); [Maniaci & Rogge, 2014](https://doi.org/10.1016/j.jrp.2013.09.008)).
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Person fit](person-fit.qmd): $l_z$ (`mirt`'s `Zh`) standardizes a pattern's log likelihood at $\hat\theta$; below 0 is underfit, above 0 overfit. Misfit says the model doesn't describe the respondent, not why.
+**Recall** from [Person fit](person-fit.qmd): $l_z$ (`mirt`'s `Zh`) standardizes a pattern's log likelihood at $\hat\theta$; below 0 is underfit, above 0 overfit. Misfit shows that the model doesn't describe the respondent, not why.
 :::
 
 A mixture proposes the model that does. But first, do the screens agree?
@@ -153,7 +153,7 @@ Plot.plot({
 md`Engaged respondents flagged by the speed cut: **${(100 * sg.speedEngaged).toFixed(1)}%**.`
 ```
 
-No screen sees every kind: sameness flags every straight line and no random responder; even–odd and Mahalanobis catch some random responders and almost no fast readers; speed flags about three-quarters of all three fast kinds, readers included. Careless responding isn't one behaviour, and each screen sees one of them ([Niessen et al., 2016](https://doi.org/10.1016/j.jrp.2016.04.010)). A straight line also overfits: it is more predictable than the model expects.
+No screen sees every kind: sameness flags every straight line and no random responder; even–odd and Mahalanobis catch some random responders and almost no fast readers; speed flags about three-quarters of all three fast kinds, readers included. Careless responding isn't one behaviour, and each screen sees one kind ([Niessen et al., 2016](https://doi.org/10.1016/j.jrp.2016.04.010)). A straight line also overfits: it is more predictable than the model expects.
 
 ### The content-free class
 
@@ -167,7 +167,7 @@ What does a content-free class do to a scale? That depends on keying.
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): alpha is a lower bound on reliability only when errors are uncorrelated; correlated errors can push it above reliability.
 :::
 
-That widget gave every respondent a little acquiescence. Here a few respondents have all of it.
+The instrument-building lesson's widget gave every respondent a little acquiescence. Here a few respondents have all of it.
 
 #### Try it: balanced or all forward?
 
@@ -297,7 +297,7 @@ quiz({
 
 ### When responses can't tell, times can
 
-On a test with no chance floor, a disengaged respondent and an engaged one who finds every item too hard may both get everything wrong. No mixture of response models can separate identical patterns. What else did the respondent give us? Their time: a disengaged respondent tends to answer quickly and an engaged low scorer slowly ([Wang & Xu, 2015](https://doi.org/10.1111/bmsp.12054); [Ulitzsch, Pohl et al., 2022](https://doi.org/10.1007/s11336-021-09817-7)). The simplest version gives each class its own distribution of mean log time per item. If you've done [Response time and the speed-accuracy tradeoff](response-time.qmd), it modelled log time item by item; the full joint model is beyond this lesson.
+On a test with no chance floor, a disengaged respondent and an engaged one who finds every item too hard may both get everything wrong. No mixture of response models can separate identical patterns. What else did the respondent give us? Their time: a disengaged respondent tends to answer quickly and an engaged low scorer slowly ([Wang & Xu, 2015](https://doi.org/10.1111/bmsp.12054); [Ulitzsch, Pohl et al., 2022](https://doi.org/10.1007/s11336-021-09817-7)). The simplest version gives each class its own distribution of mean log time per item. If you've done [Response time and the speed-accuracy tradeoff](response-time.qmd), that lesson modelled log time item by item; the full joint model is beyond this lesson.
 
 ## Simulate
 
@@ -368,7 +368,7 @@ On held-out responses, two classes gain an IMV of 0.17 over the Rasch model, mor
 Our contrast is a pair of tables from a mandatory online mental-health screening of students at a Chinese medical university ([Su et al., 2024](https://doi.org/10.1038/s41597-024-03888-8)), with a time for every response: the balanced Perceived Stress Scale ([Cohen, Kamarck & Mermelstein, 1983](https://doi.org/10.2307/2136404)) in [su_2024_pss14](https://itemresponsewarehouse.org/tables/su_2024_pss14/) and the all-forward PHQ-9 ([Kroenke, Spitzer & Williams, 2001](https://doi.org/10.1046/j.1525-1497.2001.016009606.x)) in [su_2024_phq9](https://itemresponsewarehouse.org/tables/su_2024_phq9/). Their one job: the same respondents on both keying designs.
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Item response data and the IRW](irw-data.qmd): check keying in the documentation and in the data. The landing page doesn't say, but the deposit's total equals the sum of the codes minus one, so the stored PSS codes are already keyed (higher = more stress).
+**Recall** from [Item response data and the IRW](irw-data.qmd): check keying in the documentation and in the data. The landing page doesn't state the keying, but the deposit's total equals the sum of the codes minus one, so the stored PSS codes are already keyed (higher = more stress).
 :::
 
 ```{r fetch-su}
@@ -410,11 +410,11 @@ Our last table is [test_taking_much_2025_mr](https://itemresponsewarehouse.org/t
 #| code-fold: show
 ```
 
-Of 1,243 respondents, 231 got every item they answered wrong; six of them skipped items, which the score ignores. From responses alone, the second class holds 226 respondents, all zero scorers, with a success rate of 0.000. The other five zero scorers all skipped items, and their posteriors fall below 0.5. Adding times changes the classification of 94 respondents: 78 move out of the second class and 16 move in (14 with a nonzero score and 2 zero scorers who skipped items). That leaves 164 respondents with a posterior above 0.5. Set against raw scores, 81 zero scorers are now assigned to the engaged class and 14 nonzero scorers to the other one. The estimated engaged share, $\hat\pi$, is 0.87 (0.905 from responses alone). It averages the posteriors rather than counting those above a threshold, though here the two roughly agree: 164 is 13% of the sample.
+Of 1,243 respondents, 231 got every item they answered wrong; six of them skipped items, which the score ignores. From responses alone, the second class holds 226 respondents, all zero scorers, with a success rate of 0.000. The other five zero scorers all skipped items, and their posteriors fall below 0.5. Adding times changes the classification of 94 respondents: 78 move out of the second class and 16 move in (14 with a nonzero score and 2 zero scorers who skipped items). That leaves 164 respondents with a posterior above 0.5. Set against raw scores, 81 zero scorers are now assigned to the engaged class and 14 nonzero scorers to the second class. The estimated engaged share, $\hat\pi$, is 0.87 (0.905 from responses alone). It averages the posteriors rather than counting those above a threshold, though here the two roughly agree: 164 is 13% of the sample.
 
-The second class answers faster, a median of 17 seconds per item against 37. That is not a check on the class. Mean log time went into the model, so the contrast is part of how the class was built. The checks have to come from outside the model. A quarter of the class reported not understanding the task, partly or at all, against 7% of the rest; the attention checks barely separate them (13% of those passing all three are in the class, 15% of those passing two). So the class may hold people who misunderstood the task as well as people who stopped trying. The two need different responses. Someone who misunderstood might be helped by clearer instructions, a worked example, and a second attempt. Someone who disengaged might be helped by a shorter test or a reason to try, and in the meantime their score says little about their ability.
+The second class answers faster, a median of 17 seconds per item against 37. That is not a check on the class. Mean log time went into the model, so the contrast is part of how the class was built. The checks have to come from outside the model. A quarter of the class reported not understanding the task, partly or at all, against 7% of the rest; the attention checks barely separate them (13% of those passing all three are in the class, 15% of those passing two). So the class may hold people who misunderstood the task as well as people who stopped trying. The two groups need different responses. Someone who misunderstood might be helped by clearer instructions, a worked example, and a second attempt. Someone who disengaged might be helped by a shorter test or a reason to try, and in the meantime their score reveals little about their ability.
 
-So what does a class license? The assumptions are on the table: the classes are kinds of respondent, not a continuum the model gets wrong; the cuts and $K$ were fixed before the substantive analysis; outside evidence agrees. The two kinds of evidence answer different questions. Held-out responses say whether a class predicts: on the Kay data two classes gained 0.17 over the Rasch model, but the 2PL gained 0.16 on its own and the mixture only 0.0088 more, so comparing the mixture with its rivals, not only with one class, is what tells you how much the class adds. Evidence the model never saw says what the class is: the platform and the nonsense items on the Kay data, the self-reports on the matrix test. Evidence that helped form the class, like the times, can't also confirm it. Where a score feeds a decision about a person, as in a campus screening, a high posterior is a probability about how someone answered, and a class is a hypothesis about that, not a verdict on who they are.
+So what does a class license? The assumptions are on the table: the classes are kinds of respondent, not a continuum the model gets wrong; the cuts and $K$ were fixed before the substantive analysis; outside evidence agrees. The two kinds of evidence answer different questions. Held-out responses show whether a class predicts: on the Kay data two classes gained 0.17 over the Rasch model, but the 2PL gained 0.16 on its own and the mixture only 0.0088 more, so comparing the mixture with its rivals, not only with one class, is what tells you how much the class adds. Evidence the model never saw shows what the class is: the platform and the nonsense items on the Kay data, the self-reports on the matrix test. Evidence that helped form the class, like the times, can't also confirm it. Where a score feeds a decision about a person, as in a campus screening, a high posterior is a probability about how someone answered, and a class is a hypothesis about that, not a verdict on who they are.
 
 ## Problems
 
@@ -423,7 +423,7 @@ So what does a class license? The assumptions are on the table: the classes are 
 3. **Judgment.** In [depression_anxiety_stress](https://itemresponsewarehouse.org/tables/depression_anxiety_stress/), a voluntary online DASS ([Lovibond & Lovibond, 1995](https://doi.org/10.1016/0005-7967(94)00075-U)), some respondents answered "applied to me very much" to all 42 items. Is that a straight line, or severe distress? Use their times, the fake words in the checklist that followed, and the design (items were shown in a random order). What can't the data tell, and what would you do in a campus screening where a score leads to a follow-up call?
 4. **Design.** Plan a 20-item survey on which both screens and a mixture can find inattentive respondents: keying, antonym pairs, instructed items, nonsense items, timing. Say what each buys, and set the cuts before collecting data. Then a colleague drops everyone in the Kay content-free class before correlating extraversion with political orientation (`cov_poli_cont`). What changes, and what should happen to respondents with posteriors near 0.5 ([Credé, 2010](https://doi.org/10.1177/0013164410366686))?
 5. **Real data: latent DIF.** Which Kay items function differently between the two classes, and how closely does the class line up with the platform ([Cohen & Bolt, 2005](https://doi.org/10.1111/j.1745-3984.2005.00007); if you've done [Differential item functioning](dif.qmd), compare)? When is a class an observed group under another name? Then refit on the three neuroticism pairs (`mood`, `upst`, `rlxd`): is the content-free class a property of the respondent or of the scale?
-6. **Challenge (open).** Fit a mixed graded or partial credit model to the full seven-point Kay ratings and look for style classes beside the content-free one. Does the gain survive against a skewed continuum, simulated to match? I don't know of a general test that tells a real class from a non-normal continuum.
+6. **Challenge (open).** Fit a mixed graded or partial credit model to the full seven-point Kay ratings and look for style classes beside the content-free class. Does the gain survive against a skewed continuum, simulated to match? I don't know of a general test that tells a real class from a non-normal continuum.
 
 ```{r}
 #| output: asis

@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Who gains more in a year of learning to read, the child who starts behind or the child who starts ahead? In the Project KIDS reading studies, the bottom quarter in the fall gained more than twice as much by spring, in Rasch logits, as the top quarter. Is that a fact about reading or about the scale? A gain compares intervals at two places on the scale, and [What is measurement?](measurement.qmd) showed that rescaling can change a mean difference. This lesson asks what would give $\theta$ an equal unit, what the [Rasch model](rasch.qmd) licenses when it fits, and which conclusions about gains, growth and gaps survive when we can't be sure it does.
+Who gains more in a year of learning to read, the child who starts behind or the child who starts ahead? In the Project KIDS reading studies, the bottom quarter in the fall gained more than twice as much by spring, in Rasch logits, as the top quarter. Is that a fact about reading or about the scale? A gain compares intervals at two places on the scale, and [What is measurement?](measurement.qmd) showed that rescaling can change a mean difference. This lesson asks what would give $\theta$ an equal unit, what the [Rasch model](rasch.qmd) licenses when it fits, and which conclusions about gains, growth and gaps survive when we can't be sure the model fits.
 
 ## Goals
 
@@ -42,7 +42,7 @@ By the end of this lesson you should be able to:
 **Recall** from [What is measurement?](measurement.qmd): an interval scale allows only linear relabellings, and rescaling a vocabulary trial's sum score moved its 0.68 SD effect anywhere from 0.16 to 0.71.
 :::
 
-Where would an equal unit come from? [Stevens (1946)](https://doi.org/10.1126/science.103.2684.677) settles it by rule: a scale is interval if we agree to allow only linear transformations of it. [Michell (1997)](https://doi.org/10.1111/j.2044-8295.1997.tb02641.x) answers that whether an attribute is quantitative is an empirical hypothesis, one that psychology has mostly assumed rather than tested. [Borsboom and Mellenbergh (2004)](https://doi.org/10.1177/0959354304040200) reply that item response models are checked against data as a matter of course, and that at least one class of them is a form of additive conjoint measurement, so its fit tests the quantitative hypothesis jointly with the model's other assumptions.
+Where would an equal unit come from? [Stevens (1946)](https://doi.org/10.1126/science.103.2684.677) settles the question by rule: a scale is interval if we agree to allow only linear transformations of it. [Michell (1997)](https://doi.org/10.1111/j.2044-8295.1997.tb02641.x) answers that whether an attribute is quantitative is an empirical hypothesis, one that psychology has mostly assumed rather than tested. [Borsboom and Mellenbergh (2004)](https://doi.org/10.1177/0959354304040200) reply that item response models are checked against data as a matter of course, and that at least one class of them is a form of additive conjoint measurement, so its fit tests the quantitative hypothesis jointly with the model's other assumptions.
 
 We can lay rods end to end to check that two units of length make a double unit; we can't do that with reading ability. What evidence could show that the step from $\theta = -2$ to $-1$ equals the step from $1$ to $2$?
 
@@ -53,7 +53,7 @@ quiz({
   options: [
     {text: "The scores were computed by IRT software", correct: false, why: "That is a rule for assigning numbers, which is Stevens's standard. Any consistent rule produces numbers; it doesn't show that equal steps are equal amounts."},
     {text: "The response data satisfy the ordering conditions that an additive person-plus-item structure implies", correct: true, why: "Those conditions (cancellation, below) can fail in data. Passing them is evidence that the attribute has additive, quantitative structure."},
-    {text: "The scores are normally distributed", correct: false, why: "Any continuous distribution can be made normal by an order-preserving transformation, so a normal shape says nothing about the spacing."}
+    {text: "The scores are normally distributed", correct: false, why: "Any continuous distribution can be made normal by an order-preserving transformation, so a normal shape reveals nothing about the spacing."}
   ]
 })
 ```
@@ -106,7 +106,7 @@ Additivity also shows in a table.
 **Recall** from [The Rasch model](rasch.qmd): the sum score is sufficient for $\theta$, and conditioning on it gives **specific objectivity**: whether item $i$ is easier than item $k$ comes out the same whoever the respondents are, because the ICCs never cross.
 :::
 
-Sufficiency also says what $\theta$ adds: with everyone on the same items, $\hat\theta$ orders respondents exactly as $r$ does, so $\theta$ contributes only spacing, and the spacing is only as good as the additive structure behind it.
+Sufficiency also shows what $\theta$ adds: with everyone on the same items, $\hat\theta$ orders respondents exactly as $r$ does, so $\theta$ contributes only spacing, and the spacing is only as good as the additive structure behind it.
 
 That every respondent orders the items the same way is the first cancellation condition (single cancellation). The second, **double cancellation**, links three respondents and three items: two inequalities between cells imply a third, because under additivity the premises add up to the conclusion (Go deeper, below).
 
@@ -152,7 +152,7 @@ At 0 both counts are zero. Let the slopes differ by 0.25 and some curves cross: 
 
 **Assumptions:** respondents $j$ and items $i$; $P_{ji}$ is the probability that respondent $j$ answers item $i$ correctly. The structure is **additive** if there are numbers $\theta_j$ and $e_i$ (an easiness, $e_i = -b_i$) and a strictly increasing $F$ with $P_{ji} = F(\theta_j + e_i)$.
 
-**Single cancellation.** If $P_{ji} \ge P_{ki}$ for one item, then $\theta_j \ge \theta_k$ (apply $F^{-1}$ and cancel $e_i$), so $P_{ji'} \ge P_{ki'}$ for every item $i'$. The same argument with the roles swapped says every respondent orders the items the same way.
+**Single cancellation.** If $P_{ji} \ge P_{ki}$ for one item, then $\theta_j \ge \theta_k$ (apply $F^{-1}$ and cancel $e_i$), so $P_{ji'} \ge P_{ki'}$ for every item $i'$. The same argument with the roles swapped shows that every respondent orders the items the same way.
 
 ```{ojs}
 //| echo: false
@@ -240,7 +240,7 @@ A comparison of gains is a difference of differences. If two groups start from t
 
 #### Try it: overlap or not
 
-Two groups, normal with SD 1 in the fall; the low group gains more on the scale as drawn. Pull the groups apart and watch the range of $k$ over which it still does. Gains are in fall-SD units of the rescaled score.
+Two groups, normal with SD 1 in the fall; the low group gains more on the scale as drawn. Pull the groups apart and watch the range of $k$ over which the low group still gains more. Gains are in fall-SD units of the rescaled score.
 
 ```{ojs}
 //| echo: false
@@ -290,7 +290,7 @@ Each bracket is the share of a group that crossed the threshold $s_k$ between fa
 **Two cases.**
 
 1. *A common start* ($X_A$ and $X_B$ equally distributed, as in a randomized trial). The fall terms cancel and $c_k = \Pr(Y_A \ge s_k) - \Pr(Y_B \ge s_k)$: the condition is dominance of the spring distributions, the measurement lesson's result.
-2. *Separate ranges.* Suppose A's scores lie below some $s_j$ in both waves and B's lie at or above it, and in each group scores rise at some threshold. At a threshold inside A's range, B crosses nothing (it is above it both times), so $c_k \ge 0$, and strictly positive somewhere; inside B's range A crosses nothing, so $c_k \le 0$, and strictly negative somewhere. The $c_k$ take both signs, so some rescaling makes A's gain larger and another makes B's larger. Groups whose scores don't overlap can't have a scale-free answer to "who gained more?"
+2. *Separate ranges.* Suppose A's scores lie below some $s_j$ in both waves and B's lie at or above it, and in each group scores rise at some threshold. At a threshold inside A's range, B crosses nothing (B is above the threshold both times), so $c_k \ge 0$, and strictly positive somewhere; inside B's range A crosses nothing, so $c_k \le 0$, and strictly negative somewhere. The $c_k$ take both signs, so some rescaling makes A's gain larger and another makes B's larger. Groups whose scores don't overlap can't have a scale-free answer to "who gained more?"
 
 Metric-free alternatives follow the same logic. [Ho (2009)](https://doi.org/10.3102/1076998609332755) summarizes a gap by $V$, a transformation of the probability that a randomly chosen member of one group outscores a randomly chosen member of the other, which no monotone rescaling can change.
 :::
@@ -346,7 +346,7 @@ Plot.plot({
 md`Growth from grade to grade: ${vs_inc.map(v => v.toFixed(2)).join(", ")}. Growth from grade 3 to 4 is **${(vs_inc[3] / vs_inc[0]).toFixed(2)}** times growth from K to 1, and the SD in grade 4 is **${(vs_r[4].sd / vs_r[0].sd).toFixed(2)}** times the SD in kindergarten.`
 ```
 
-At $k = 0$ growth decelerates (the last step is 0.35 of the first) with equal spread in every grade. Near $k = 0.3$ growth is roughly even and the grade 4 spread nearly five times kindergarten's; negative $k$ steepens the deceleration and shrinks the spread. None of these patterns is a finding until something fixes the unit. [Briggs and Domingue (2013)](https://doi.org/10.3102/1076998613508317) ask when this matters: for normative comparisons of gain scores, mainly under marked shrinkage; for the size of students' growth trajectories, most of all.
+At $k = 0$ growth decelerates (the last step is 0.35 of the first) with equal spread in every grade. Near $k = 0.3$ growth is roughly even and the grade 4 spread nearly five times kindergarten's; negative $k$ steepens the deceleration and shrinks the spread. None of these patterns is a finding until something fixes the unit. [Briggs and Domingue (2013)](https://doi.org/10.3102/1076998613508317) ask when the choice of scale matters: for normative comparisons of gain scores, mainly under marked shrinkage; for the size of students' growth trajectories, most of all.
 
 ## Simulate
 
@@ -409,7 +409,7 @@ Now the gains, for the 3,009 children with a fall and a spring score, by quarter
 #| code-fold: show
 ```
 
-The bottom quarter gained 3.2 logits and the top quarter 1.2. By grade, growth decelerates: about 3 logits in kindergarten and grade 1, then 1.5 and 1.0 in grades 2 and 3. The quarters' fall ranges don't overlap. That alone doesn't show that a rescaling can reverse the comparison of bottom and top, since the spring scores do overlap, but it suggests one might. How strong a rescaling?
+The bottom quarter gained 3.2 logits and the top quarter 1.2. By grade, growth decelerates: about 3 logits in kindergarten and grade 1, then 1.5 and 1.0 in grades 2 and 3. The quarters' fall ranges don't overlap. That alone doesn't show that a rescaling can reverse the comparison of bottom and top, since the spring scores do overlap, but it suggests a rescaling might. How strong a rescaling?
 
 ```{ojs}
 //| echo: false
@@ -448,7 +448,7 @@ Now the forms. Fall and spring are on the same form for 2,950 of the 3,009 child
 #| code-fold: show
 ```
 
-Form B's mean is 0.86, 0.82 and 0.53 logits below form A's in the fall, winter and spring. Either the children given form B were weaker readers, or the forms are placed up to almost a logit from where they belong, or both. These data can't say which; records of how forms were assigned, or a study that gave both forms to the same children, could. Any comparison of a form A score with a form B score rests on that outside evidence. The gains need less of it if we stay within one form.
+Form B's mean is 0.86, 0.82 and 0.53 logits below form A's in the fall, winter and spring. Either the children given form B were weaker readers, or the forms are placed up to almost a logit from where they belong, or both. These data can't settle which; records of how forms were assigned, or a study that gave both forms to the same children, could. Any comparison of a form A score with a form B score rests on that outside evidence. The gains need less of it if we stay within one form.
 
 ```{r sameform}
 #| echo: true
@@ -497,7 +497,7 @@ The 2PL's AIC is lower by about 15,500, the slopes run from 2.4 to 7.1 (10th to 
 #| code-fold: show
 ```
 
-The design matters: in the copy, where the Rasch model is true, 78 items overfit and the 2PL still improves the likelihood (a likelihood-ratio statistic of 2,728). The real table goes much further (15,793, and 113 overfitting items). This is one simulated copy. It shows that the design can make Rasch data look overfit, but it changes the ceiling rule, the starting points and the forms all at once, so it can't say which of them is responsible.
+The design matters: in the copy, where the Rasch model is true, 78 items overfit and the 2PL still improves the likelihood (a likelihood-ratio statistic of 2,728). The real table goes much further (15,793, and 113 overfitting items). This is one simulated copy. It shows that the design can make Rasch data look overfit, but it changes the ceiling rule, the starting points and the forms all at once, so it can't show which of them is responsible.
 
 Fit statistics ask whether the Rasch curves match the data; the cancellation conditions ask whether any additive structure could. The ConjointChecks package tests them ([Domingue, 2014](https://doi.org/10.1007/s11336-013-9342-4)); how much the resulting statistic can tell you at a given sample size, and how to calibrate it by bootstrap, is studied by [Student and Read (2025)](https://doi.org/10.3758/s13428-025-02844-7). The package needs complete data, so we take a block that every record in it read: form A's positions 2 to 40, for records that reached position 40. It runs when the page is built, not in the browser.
 
@@ -526,7 +526,7 @@ What might these data support? That the ISI arms gained more, by an amount that 
 3. **Caught up?** A district reports that its lowest readers "caught up" with average readers between grades 3 and 5 on a vertically scaled test. What would you need to know before believing it? Which parts of the claim could be checked without an equal unit?
 4. **Design a test of the unit.** You are building a reading scale for grades 1 to 6. What data, which check, and what result would persuade you that it is equal-interval?
 5. **A metric-free comparison.** For the ISI contrast, compute Ho's $V = \sqrt 2\, \Phi^{-1}(P)$ for spring $\theta$, where $P$ is the probability that a random treated child outscores a random control child ([Ho, 2009](https://doi.org/10.3102/1076998609332755)). Compare it with the standardized mean difference, and show that $V$ doesn't move under rescaling.
-6. **Challenge: what would convince them?** [Michell (2000)](https://doi.org/10.1177/0959354300105004) argues that psychometrics treats its attributes as quantitative without testing it; [Borsboom and Mellenbergh (2004)](https://doi.org/10.1177/0959354304040200) answer that fitting item response models tests it jointly with other assumptions. What evidence would satisfy each, and would any satisfy both? This is open.
+6. **Challenge: what would convince them?** [Michell (2000)](https://doi.org/10.1177/0959354300105004) argues that psychometrics treats its attributes as quantitative without testing that assumption; [Borsboom and Mellenbergh (2004)](https://doi.org/10.1177/0959354304040200) answer that fitting item response models tests the assumption jointly with other assumptions. What evidence would satisfy each, and would any satisfy both? This is open.
 
 ```{r}
 #| output: asis

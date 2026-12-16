@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-A licensure program suspects 46 of its 1,636 respondents of inappropriate behaviour. Their scores look like everyone else's. Can the responses themselves say which patterns the model doesn't describe? Every fit statistic so far has asked whether an item behaves as the model says, over all its respondents. Person fit asks it of one respondent, over all their items. This lesson builds the two families of person-fit statistics, group-based and IRT-based, shows that estimating $\theta$ from the same responses changes what "unlikely" means, and then asks the licensure data, a personality inventory and a matrix reasoning test what a flag can and can't tell us.
+A licensure program suspects 46 of its 1,636 respondents of inappropriate behaviour. Their scores look like everyone else's. Can the responses themselves show which patterns the model doesn't describe? Every fit statistic so far has asked whether an item behaves as the model predicts, over all its respondents. Person fit asks the same question of one respondent, over all their items. This lesson builds the two families of person-fit statistics, group-based and IRT-based, shows that estimating $\theta$ from the same responses changes what "unlikely" means, and then asks the licensure data, a personality inventory and a matrix reasoning test what a flag can and can't tell us.
 
 ## Goals
 
@@ -42,7 +42,7 @@ By the end of this lesson you should be able to:
 **Recall** from [The Rasch model](rasch.qmd): under the Rasch model the sum score is sufficient, so two students who get 3 of 5 items right have the same ability estimate, whether they got the three easiest or the three hardest. That lesson's quiz added that the second pattern is less *likely*, which is a question of person fit.
 :::
 
-Person-fit statistics come in two families ([Meijer & Sijtsma, 2001](https://doi.org/10.1177/01466210122031957)). **Group-based** (nonparametric) statistics use only the data: an ordering of the items by how many respondents got each right and, for some, the other respondents' patterns. They need no model and no $\theta$, but have no reference distribution of their own. **IRT-based** statistics compare a pattern with the probabilities a model gives at the respondent's $\theta$. They need item parameters and, in practice, $\hat\theta$; in return, the model says how the statistic is distributed if it holds.
+Person-fit statistics come in two families ([Meijer & Sijtsma, 2001](https://doi.org/10.1177/01466210122031957)). **Group-based** (nonparametric) statistics use only the data: an ordering of the items by how many respondents got each right and, for some, the other respondents' patterns. They need no model and no $\theta$, but have no reference distribution of their own. **IRT-based** statistics compare a pattern with the probabilities a model gives at the respondent's $\theta$. They need item parameters and, in practice, $\hat\theta$; in return, the model specifies how the statistic is distributed if it holds.
 
 ### Group-based statistics: Guttman errors and $H^T$
 
@@ -94,7 +94,7 @@ quiz({
 ```
 
 ::: {.callout-tip appearance="simple"}
-**If you've done** [Nonparametric IRT: Mokken scaling](nonparametric-irt.qmd): Loevinger's $H$ compares the Guttman errors between two items with the number expected if they were unrelated, and $H^T$ was an $H$ computed with the roles of respondents and items swapped, to say how accurately the items' order can be read off. The person-fit $H^T$ below is that coefficient's version for one respondent, as $H_i$ is $H$'s for one item.
+**If you've done** [Nonparametric IRT: Mokken scaling](nonparametric-irt.qmd): Loevinger's $H$ compares the Guttman errors between two items with the number expected if they were unrelated, and $H^T$ was an $H$ computed with the roles of respondents and items swapped, to measure how accurately the items' order can be read off. The person-fit $H^T$ below is that coefficient's version for one respondent, as $H_i$ is $H$'s for one item.
 :::
 
 $G^*$ compares a pattern with an ordering of the items. $H^T$ (Sijtsma, 1986; [Sijtsma & Meijer, 1992](https://doi.org/10.1177/014662169201600204)) compares it with the other respondents' patterns. It is Loevinger's $H$ for one respondent of the transposed data: the covariance, across items, between their responses and everyone else's summed responses, over the largest it could be given everyone's proportions correct. Write $\pi_j = r_j/n$ for the share of items respondent $j$ got right and $\pi_{jk}$ for the share that both $j$ and $k$ got right. Then
@@ -109,7 +109,7 @@ Each term in the numerator is the covariance of two respondents' responses acros
 
 Average the same squared residuals over one respondent's items instead of one item's respondents and you have **person outfit** and **person infit** ([Wright & Masters, 1982](https://www.rasch.org/rsa.htm)). A strong respondent who misses an easy item gets a large $z^2$ from it, just as an item does from a strong respondent who misses it.
 
-Outfit and infit are Rasch statistics. They were built for the Rasch model, and their usual reading, a mean square near 1 with fixed limits such as 0.7 to 1.3, comes from that tradition. The formulas take any model's $P_{ij}$, and `mirt`'s `personfit()` computes them for a 2PL too, as the widgets below do; but outside the Rasch model they are borrowed. Even under it, fixed limits have a catch: the spread of a mean square under the model depends on how many residuals it averages, so one pair of limits is too strict for a short test and too lax for a long one ([Smith, Schumacker & Bush, 1998](https://pubmed.ncbi.nlm.nih.gov/9661732/), for items and sample size).
+Outfit and infit are Rasch statistics. They were built for the Rasch model, and their usual reading, a mean square near 1 with fixed limits such as 0.7 to 1.3, comes from that tradition. The formulas take any model's $P_{ij}$, and `mirt`'s `personfit()` computes them for a 2PL too, as the widgets below do; but outside the Rasch model they are borrowed. Even under the Rasch model, fixed limits have a catch: the spread of a mean square under the model depends on how many residuals it averages, so one pair of limits is too strict for a short test and too lax for a long one ([Smith, Schumacker & Bush, 1998](https://pubmed.ncbi.nlm.nih.gov/9661732/), for items and sample size).
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Estimating abilities](ability-estimation.qmd): with the item parameters known, the likelihood of a respondent's pattern at $\theta$ is $\prod_i P_i^{x_i}(1 - P_i)^{1 - x_i}$; its first widget drew it for every pattern of three items.
@@ -158,7 +158,7 @@ Under the Rasch model the points fall close to a line: more Guttman errors, lowe
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A respondent's $l_z$ is +2.1 and their person outfit is 0.55. What does that say about their pattern?",
+  q: "A respondent's $l_z$ is +2.1 and their person outfit is 0.55. What does that imply about their pattern?",
   options: [
     {text: "It is more predictable than the model expects: close to a Guttman pattern", correct: true, why: "Positive $l_z$ and outfit below 1 both mean overfit: the easy items right and the hard ones wrong, more consistently than the item curves allow."},
     {text: "It is less likely than the model expects, so the respondent may have been careless", correct: false, why: "That is underfit, which shows as negative $l_z$ and outfit above 1."},
@@ -233,7 +233,7 @@ md`With ${nl_n} items (${nl.dropped} respondents with a perfect or zero score se
 
 At the true $\theta$ the SD is about 1, but short tests give a skewed distribution, and 6–7% fall below −1.645 with 10 to 40 items ([Molenaar & Hoijtink, 1990](https://doi.org/10.1007/bf02294745)). At the estimate the SD drops to about 0.8 and the flag rate to 2–4%, at every length: a longer test doesn't remove the shrinkage ([Nering, 1995](https://doi.org/10.1177/014662169501900201)). [Snijders (2001)](https://doi.org/10.1007/BF02294437) derived the null distribution of any statistic that is a weighted sum of residuals, with $\hat\theta$ in place of $\theta$, and from it the corrected $l_z^*$, whose SD is about 1 at every length here. [Magis, Raîche and Béland (2012)](https://doi.org/10.3102/1076998610396894) set it out step by step for the logistic models and the MLE and WLE.
 
-The correction is short. At the ML estimate, the score equation has already set $\sum_i a_i(x_i - P_i)$ to zero, so the part of each weight $w_i = \log\frac{P_i}{1 - P_i}$ that lies along the slopes can't vary any more. $l_z^*$ removes it before standardizing:
+The correction is short. At the ML estimate, the score equation has already set $\sum_i a_i(x_i - P_i)$ to zero, so the part of each weight $w_i = \log\frac{P_i}{1 - P_i}$ that lies along the slopes can't vary any more. $l_z^*$ removes that part before standardizing:
 $$l_z^* = \frac{\sum_i (x_i - P_i)\,\tilde w_i}{\sqrt{\sum_i P_i(1 - P_i)\,\tilde w_i^2}}, \qquad \tilde w_i = w_i - c\,a_i, \quad c = \frac{\sum_i P_i(1 - P_i)\,a_i w_i}{\sum_i P_i(1 - P_i)\,a_i^2},$$
 all evaluated at $\hat\theta$. For the MLE the numerator equals that of $l_z$; only the denominator shrinks, to match. For the WLE, Snijders adds a term for the estimator's own correction. What the WLE offers in return: it is less biased on average than the MLE, whose estimates are pushed outward, most on short tests ([Warm, 1989](https://doi.org/10.1007/bf02294627)).
 
@@ -340,7 +340,7 @@ With preknowledge of the 4 hardest of 20 items, $l_z^*$ flags 72% of the aberran
 
 ### What can misfit mean?
 
-A low $l_z^*$ says that the model, with these item parameters, describes this pattern poorly. It doesn't say why. The candidates include carelessness or inattention ([Meade & Craig, 2012](https://doi.org/10.1037/a0028085); [Niessen, Meijer & Tendeiro, 2016](https://doi.org/10.1016/j.jrp.2016.04.010)); preknowledge or copying ([Cizek & Wollack, 2016](https://doi.org/10.4324/9781315743097)); guessing; answering a different question from the one the scale asks, as when a respondent describes an ideal self; a trait that organizes some people's answers less than others' ([Reise & Waller, 1993](https://doi.org/10.1037/0022-3514.65.1.143)); and item parameters that are wrong for this respondent, a statement about the model, which a mixture Rasch model ([Rost, 1990](https://doi.org/10.1177/014662169001400305)) turns into a model of its own. Overfit is a finding too.
+A low $l_z^*$ means that the model, with these item parameters, describes this pattern poorly. It doesn't explain why. The candidates include carelessness or inattention ([Meade & Craig, 2012](https://doi.org/10.1037/a0028085); [Niessen, Meijer & Tendeiro, 2016](https://doi.org/10.1016/j.jrp.2016.04.010)); preknowledge or copying ([Cizek & Wollack, 2016](https://doi.org/10.4324/9781315743097)); guessing; answering a different question from the one the scale asks, as when a respondent describes an ideal self; a trait that organizes some people's answers less than others' ([Reise & Waller, 1993](https://doi.org/10.1037/0022-3514.65.1.143)); and item parameters that are wrong for this respondent, a statement about the model, which a mixture Rasch model ([Rost, 1990](https://doi.org/10.1177/014662169001400305)) turns into a model of its own. Overfit is a finding too.
 
 The model can also be wrong for everyone. Every IRT-based statistic assumes that the fitted model is the one that generated the responses. Fit a 2PL where there is guessing, or one dimension where there are two, and the flags change. [Hong, Monroe and Falk (2020)](https://doi.org/10.1111/jedm.12207) found that the share flagged across all respondents can look about right while the rate at a given $\theta$ is far above nominal, and that respondents with extreme $\theta$ are affected most. A flag is then partly a statement about the model, so how well the model fits ([Model fit and out-of-sample prediction](fit-prediction.qmd)) bears on what any flag can mean.
 
@@ -419,7 +419,7 @@ At the maximum-likelihood $\hat\theta$, $l_z$ has SD 0.76 and flags 2.0% below �
 #| code-fold: show
 ```
 
-The IRT-based statistics largely agree: the rank correlation of $l_z^*$ with $l_z$ is 0.99, with person infit −0.96, and with outfit −0.80 (−0.86 once corrected). The group-based ones agree less: −0.61 with $G^*$ and 0.70 with $H^T$. With the sum score it is 0.04. Split by score, though:
+The IRT-based statistics largely agree: the rank correlation of $l_z^*$ with $l_z$ is 0.99, with person infit −0.96, and with outfit −0.80 (−0.86 once corrected). The group-based ones agree less: −0.61 with $G^*$ and 0.70 with $H^T$. The rank correlation with the sum score is 0.04. Split by score, though:
 
 ```{r band-cf}
 #| echo: true
@@ -460,7 +460,7 @@ About a fifth of the respondents educated in India (19.9%) or the Philippines (1
 
 ### A personality inventory
 
-For contrast, [psychtools_epi](https://itemresponsewarehouse.org/tables/psychtools_epi/) holds the Eysenck Personality Inventory (Eysenck & Eysenck, 1968, as distributed in the R package [psychTools](https://cran.r-project.org/web/packages/psychTools/index.html)). Its job is to show misfit next to a measure of one possible cause: besides neuroticism and extraversion, the inventory has a Lie scale, nine items on which one answer describes an implausibly virtuous self. We analyse the 24 neuroticism items. In the IRW table 1 means "no" (the processing script subtracts 1 from psychTools' 1 = yes, 2 = no); we reverse it once, so that 1 is yes, the neurotic answer for every item.
+For contrast, [psychtools_epi](https://itemresponsewarehouse.org/tables/psychtools_epi/) holds the Eysenck Personality Inventory (Eysenck & Eysenck, 1968, as distributed in the R package [psychTools](https://cran.r-project.org/web/packages/psychTools/index.html)). Its job is to show misfit next to a measure of one possible cause: besides neuroticism and extraversion, the inventory has a Lie scale, nine items on which one answer describes an implausibly virtuous self. We analyse the 24 neuroticism items. In the IRW table 1 means "no" (the processing script subtracts 1 from psychTools' 1 = yes, 2 = no); we reverse the coding once, so that 1 is yes, the neurotic answer for every item.
 
 ```{r fetch-epi}
 #| echo: true
@@ -479,7 +479,7 @@ Of the 3,232 respondents who answered every neuroticism and Lie item, 3,216 have
 #| code-fold: show
 ```
 
-The share flagged rises with the Lie score: 5.4% of respondents with Lie scores of 0–2, 10.6% at 3–4 and 19.2% at 5–9. It isn't a score effect: in each neuroticism band above 6, respondents with Lie scores of 5–9 are flagged most often (23–33%, against 5–10% at Lie scores of 0–2). A respondent who presents an ideal self may deny some neuroticism items and not others, in an order that doesn't follow the items' difficulties: a different question answered on some of the items.
+The share flagged rises with the Lie score: 5.4% of respondents with Lie scores of 0–2, 10.6% at 3–4 and 19.2% at 5–9. The rise isn't a score effect: in each neuroticism band above 6, respondents with Lie scores of 5–9 are flagged most often (23–33%, against 5–10% at Lie scores of 0–2). A respondent who presents an ideal self may deny some neuroticism items and not others, in an order that doesn't follow the items' difficulties: a different question answered on some of the items.
 
 ### A matrix reasoning test
 
@@ -506,7 +506,7 @@ Of the 29 who reported a complete lack of understanding of the task, 20 scored 0
 
 Among the 924 respondents with a statistic, the 58 who reported not understanding the task, fully or partly, have a *higher* mean $l_z^*$ (0.39) than those who reported no issues (0.13), and fewer are flagged (3.4% against 7.7%). Attention checks make little difference either. A respondent who hasn't understood the task gets items wrong in a way that looks like low ability, and person fit, which asks only whether a pattern is consistent with *some* $\theta$, finds nothing to flag.
 
-So what does a person-fit flag license? Each statistic rests on assumptions. $l_z^*$ assumes the fitted model, with these item parameters, describes every respondent, and corrects for $\theta$ being estimated from the same responses; $G^*$ and $H^T$ assume only an ordering of the items and the other respondents' patterns, and a value means something only within its sample. Granting those, a low value says that the pattern is less likely under the model than patterns like it, and nothing about why. The three tables show how far that is from a finding about the respondent. The vendor's flagged respondents fit slightly better than the rest; the overfit tail in the licensure data tracks where respondents were educated, which points at the item parameters as much as at the people; the EPI flags rise with the Lie scale, a different question answered on some items; and respondents who reported not understanding the matrix task were flagged less often than those reporting no issues, while most of those who didn't understand it at all scored zero and got no statistic. Disengagement that looks like low ability is consistent with *some* $\theta$. A flag is a reason to look at the pattern with those other explanations in view, not a finding about the respondent.
+So what does a person-fit flag license? Each statistic rests on assumptions. $l_z^*$ assumes the fitted model, with these item parameters, describes every respondent, and corrects for $\theta$ being estimated from the same responses; $G^*$ and $H^T$ assume only an ordering of the items and the other respondents' patterns, and a value means something only within its sample. Granting those, a low value means that the pattern is less likely under the model than patterns like it, and nothing about why. The three tables show how far that is from a finding about the respondent. The vendor's flagged respondents fit slightly better than the rest; the overfit tail in the licensure data tracks where respondents were educated, which points at the item parameters as much as at the people; the EPI flags rise with the Lie scale, a different question answered on some items; and respondents who reported not understanding the matrix task were flagged less often than those reporting no issues, while most of those who didn't understand it at all scored zero and got no statistic. Disengagement that looks like low ability is consistent with *some* $\theta$. A flag is a reason to look at the pattern with those other explanations in view, not a finding about the respondent.
 
 ## Problems
 

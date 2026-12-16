@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-On an online vocabulary checklist, respondents aged 40 and over check more words than respondents under 25, and native speakers of English check more than non-native speakers. Is the checklist unfair to the young, or to non-native speakers? The gaps alone can't say. [Validity as an argument](validity-argument.qmd) called anything in a score that has nothing to do with the construct **construct-irrelevant variance**; when it lines up with group membership, it is a question of fairness. This lesson separates a difference in the construct (**impact**) from a difference in how the measure works (**bias**), asks what it means for a measure to be the same measure in two groups (**measurement invariance**), and looks at bias in what scores predict. By the end, the checklist gives two different answers for its two groupings.
+On an online vocabulary checklist, respondents aged 40 and over check more words than respondents under 25, and native speakers of English check more than non-native speakers. Is the checklist unfair to the young, or to non-native speakers? The gaps alone can't settle the question. [Validity as an argument](validity-argument.qmd) called anything in a score that has nothing to do with the construct **construct-irrelevant variance**; when that variance lines up with group membership, it is a question of fairness. This lesson separates a difference in the construct (**impact**) from a difference in how the measure works (**bias**), asks what it means for a measure to be the same measure in two groups (**measurement invariance**), and looks at bias in what scores predict. By the end, the checklist gives two different answers for its two groupings.
 
 ## Goals
 
@@ -58,7 +58,7 @@ quiz({
   options: [
     {text: "The gap is a reason to look for sources of bias, but does not by itself show the test is biased", correct: true, why: "The *Standards* set aside equal outcomes as a definition of fairness. A gap can reflect real differences in what students have had the chance to learn, bias, or both; it calls for scrutiny, not a verdict."},
     {text: "The test is biased against students eligible for free lunch", correct: false, why: "That reads a difference in outcomes as bias. The gap may be a real difference in mathematics, which is impact, not bias."},
-    {text: "Nothing: group differences are irrelevant to fairness", correct: false, why: "The *Standards* say the opposite: differences should trigger a closer look for bias. They just aren't evidence of bias on their own."}
+    {text: "Nothing: group differences are irrelevant to fairness", correct: false, why: "The *Standards* state the opposite: differences should trigger a closer look for bias. They just aren't evidence of bias on their own."}
   ]
 })
 ```
@@ -112,7 +112,7 @@ Set impact to 1 and bias to 0, then 0.5 and 0.5, then 0 and 1. The observed gap 
 
 Where does bias come from? From the **instrument**: an item that leans on knowledge or language one group is less likely to have, as with the mathematics test that leans on reading. From **administration**: when respondents to the Health and Retirement Study were randomly assigned to answer its cognitive items on the web or by phone, those on the web scored higher, on every item ([Domingue et al., 2023](https://doi.org/10.1093/geronb/gbad068)). Random assignment made the two groups comparable in cognition, so the difference came from the mode. And from **culture**: [Kroupin et al. (2025)](https://doi.org/10.1073/pnas.2407955122) argue that standard tasks of executive function draw on skills that develop mainly with formal schooling, so they may not measure the same thing in children who haven't been to school.
 
-Comparisons are easiest to check when the people compared start in similar situations. The bigger the impact, the harder bias is to find, because our checks compare respondents at the same level of the attribute, and when groups barely overlap there are few of them.
+Comparisons are easiest to check when the people compared start in similar situations. The bigger the impact, the harder bias is to find, because our checks compare respondents at the same level of the attribute, and when groups barely overlap there are few respondents at the same level.
 
 ```{ojs}
 //| echo: false
@@ -120,7 +120,7 @@ quiz({
   q: "Children aged 7 and 11 take the same reading test. The 11-year-olds score 1.5 SD higher. Which statement is right?",
   options: [
     {text: "The gap is compatible with no bias at all, since 11-year-olds read better; it takes a comparison at equal reading ability to look for bias", correct: true, why: "Older children read better, so a large gap is expected impact. Bias would show up as the test working differently for the two ages at the same level of reading."},
-    {text: "A gap that large must include some bias", correct: false, why: "The size of a gap says nothing about its source. Heights of 3- and 10-year-olds differ enormously, with no bias in the tape."},
+    {text: "A gap that large must include some bias", correct: false, why: "The size of a gap reveals nothing about its source. Heights of 3- and 10-year-olds differ enormously, with no bias in the tape."},
     {text: "The gap is impact, so the test can't be biased", correct: false, why: "Impact and bias can coexist. A gap that is mostly impact can still hide some bias, and large impact makes that harder to find."}
   ]
 })
@@ -142,7 +142,7 @@ When one or two items fail, **partial invariance** frees their parameters and ke
 **If you've done** [Measurement invariance](measurement-invariance.qmd): this is the multigroup ladder you fitted with `lavaan` to the DASS-21, where equal loadings and equal intercepts cost almost nothing across women and men, so their factor means could be compared. Here the same ladder is fitted with an item response model.
 :::
 
-These checks have a limit. The model places the two groups on one scale using the items themselves, since the attribute is never observed. If every item were harder for the focal group by the same amount, its respondents would answer exactly as if they were that much lower on the attribute.
+These checks have a limit. The model places the two groups on one scale using the items themselves, since the attribute is never observed. If every item were harder for the focal group by the same amount, the focal group's respondents would answer exactly as if they were that much lower on the attribute.
 
 #### Try it: what the data can see
 
@@ -235,7 +235,7 @@ cl = simCleary({seed: 9, n: 300, impact: cl_impact, rel: cl_rel, bias: cl_bias})
 md`The focal group's criterion sits **${cl.focalResid.toFixed(2)}** from the common line, on average (negative: the common line over-predicts the focal group). Each group's own line crosses a test score of 0 at ${cl.ref.intercept.toFixed(2)} (reference) and ${cl.foc.intercept.toFixed(2)} (focal).`
 ```
 
-Start with reliability 1 and no disadvantage: the three lines nearly coincide and the focal group's average residual is close to 0. Lower reliability to 0.7. The focal group's line drops below the reference group's and the common line over-predicts the focal group by 0.14, though nothing about the criterion has changed. That error is real for the people predicted: a focal-group member with a given score is expected to do worse than the common line says. If predictions drive decisions, it matters whatever its source. (The 0.14 is an average residual from the common line; the Go deeper derives the gap between the two groups' intercepts, a different quantity.) Each group's scores regress toward its own mean, so a given test score means a lower true standing in the lower-scoring group. [Linn and Werts (1971)](https://doi.org/10.1111/j.1745-3984.1971.tb00898.x) discuss this effect of unreliability on studies of predictive bias (the Go deeper below derives it). Now add a real disadvantage of 0.3 at reliability 1: the common line over-predicts again, by 0.12, for a reason that has nothing to do with error.
+Start with reliability 1 and no disadvantage: the three lines nearly coincide and the focal group's average residual is close to 0. Lower reliability to 0.7. The focal group's line drops below the reference group's and the common line over-predicts the focal group by 0.14, though nothing about the criterion has changed. That error is real for the people predicted: a focal-group member with a given score is expected to do worse than the common line predicts. If predictions drive decisions, it matters whatever its source. (The 0.14 is an average residual from the common line; the Go deeper derives the gap between the two groups' intercepts, a different quantity.) Each group's scores regress toward its own mean, so a given test score means a lower true standing in the lower-scoring group. [Linn and Werts (1971)](https://doi.org/10.1111/j.1745-3984.1971.tb00898.x) discuss this effect of unreliability on studies of predictive bias (the Go deeper below derives it). Now add a real disadvantage of 0.3 at reliability 1: the common line over-predicts again, by 0.12, for a reason that has nothing to do with error.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: why a fallible test over-predicts the lower group
@@ -248,7 +248,7 @@ The slopes are equal ($\beta_1\rho$) and the intercepts differ by $\beta_1(1-\rh
 
 **What it means.** At reliability 1 the intercepts agree; at any lower reliability, the group with the lower mean has the lower line. A common line fitted to both groups lies between the two, so it over-predicts the lower group and under-predicts the higher, with no bias anywhere. With $\beta_1 = 1$, $\rho = 0.7$ and a gap of 1, the intercepts differ by 0.3, and the common line's average error for each group is somewhat smaller than that (0.14 in the widget, with equal group sizes).
 
-**Where else it appears.** Any comparison of groups at the same observed score inherits the same shrinkage toward group means. [Differential item functioning](dif.qmd) meets it when it matches respondents on their total score.
+**Where else it appears.** Any comparison of groups at the same observed score inherits the same shrinkage toward group means. [Differential item functioning](dif.qmd) meets the same shrinkage when it matches respondents on their total score.
 :::
 
 The outside criterion is what makes a shared shift visible: a test that understates one group on every item passes an invariance check but under-predicts that group's criterion (see the simulation). The two kinds of evidence can also disagree: a test can show no measurement bias yet differ between groups in its regression lines, and the reverse ([AERA, APA & NCME, 2014, p. 52](https://www.testingstandards.net/open-access-files.html); [Millsap, 2007](https://doi.org/10.1007/s11336-007-9039-7)).
@@ -355,7 +355,7 @@ predict({
 
 The gap grows to −0.51, about a quarter larger, and BIC prefers the partial model to both the scalar (17,873 against 18,009) and the configural. The same responses chose which words to free and then judged the result, so the partial model is exploratory. The cognate explanation for *epistemology* and *pastiche* is testable with each respondent's first language, which this table doesn't record.
 
-What should a practitioner do with a failed invariance test? One position treats scalar invariance as a gate: if the test rejects, don't compare means. It assumes the test's null is the right standard, and in these data the test rejected in 4 of 10 random splits. Another treats non-invariance as a matter of degree, sized by what it does to the comparison. It assumes the items left equal are themselves invariant, since they set the scale. Both positions can be checked against the same evidence: free the items that fail and see whether the comparison that matters for the use moves. By age it barely moves (1.25 to 1.19); by native language it moves by a quarter. How much movement is too much depends on what the scores are for.
+What should a practitioner do with a failed invariance test? One position treats scalar invariance as a gate: if the test rejects, don't compare means. The gate assumes the test's null is the right standard, and in these data the test rejected in 4 of 10 random splits. Another treats non-invariance as a matter of degree, sized by what it does to the comparison. This second position assumes the items left equal are themselves invariant, since they set the scale. Both positions can be checked against the same evidence: free the items that fail and see whether the comparison that matters for the use moves. By age it barely moves (1.25 to 1.19); by native language it moves by a quarter. How much movement is too much depends on what the scores are for.
 
 Is the native-language gap, then, bias? That depends on the use. If the scores are read as familiarity with English words, English belongs in the target, and if the ten anchor words are themselves invariant, most of the gap is impact; a checklist still leaves open how much respondents actually know (the three invented words are there for that). If the same scores were used as a measure of verbal ability in an international sample, English exposure could affect every word, a shift shared by all of them that no invariance test would see. How much of the gap would remain on an equally demanding task given in each respondent's strongest language, this analysis can't tell us.
 

@@ -86,7 +86,7 @@ bk_txt = g => g.fit ? `a = ${g.fit.a.toFixed(2)}, b = ${g.fit.b.toFixed(2)}` : "
 md`True item (dashed): a = 1.27, b = −0.39. Group 1: ${bk_txt(bk_g1)}. Group 2: ${bk_txt(bk_g2)}.`
 ```
 
-With sampling error off, both groups recover the true curve exactly, wherever you put them: that is Baker's figure. Turn sampling error on and the estimates wobble, most for a group far from the item. At the defaults, group 2 sits where nearly everyone answers correctly, and its proportions say little about the curve's shape. Add respondents and both fits close in on the dashed line. Invariance is a statement about the curve; estimates only approach it.
+With sampling error off, both groups recover the true curve exactly, wherever you put them: that is Baker's figure. Turn sampling error on and the estimates wobble, most for a group far from the item. At the defaults, group 2 sits where nearly everyone answers correctly, and its proportions reveal little about the curve's shape. Add respondents and both fits close in on the dashed line. Invariance is a statement about the curve; estimates only approach it.
 
 Compare the classical difficulty, the proportion correct. At the defaults it is about 0.15 in group 1 and above 0.9 in group 2 (read the points). Baker makes the same contrast: the proportion correct describes an item *in a group*, while $b$ describes the item.
 
@@ -144,7 +144,7 @@ Plot.plot({
 md`${ls_link ? `Linked: B's estimates are multiplied by ${ls_Aconst.toFixed(2)} and shifted by ${ls_Bconst.toFixed(2)}, and the points fall on the identity line (dashed) up to estimation error.` : `Unlinked: the points lie near a line with slope ${(1 / ls_sd).toFixed(2)} (one over B's relative SD) and intercept ${(-ls_mu / ls_sd).toFixed(2)}, not on the identity line (dashed).`}`
 ```
 
-Before linking, the fifteen items lie on a straight line, just not the identity line: its intercept comes from the difference in means and its slope from the ratio of SDs. With B's mean at 0 and SD at 1 the line is the identity. Link, and the points fall on it whatever the sliders say. A straight line in this plot is what invariance predicts. What it doesn't predict is an item off the line.
+Before linking, the fifteen items lie on a straight line, just not the identity line: its intercept comes from the difference in means and its slope from the ratio of SDs. With B's mean at 0 and SD at 1 the line is the identity. Link, and the points fall on it whatever the slider settings. A straight line in this plot is what invariance predicts. What it doesn't predict is an item off the line.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Linking and equating](equating.qmd): these are the mean–sigma constants that lesson used on TIMSS booklets, and its Stocking–Lord method does the same job through the characteristic curves.
@@ -172,7 +172,7 @@ quiz({
   q: "Two groups' 2PL difficulty estimates satisfy $b_B \\approx 0.5\\,b_A - 1$ for every item. What is the most likely explanation?",
   options: [
     {text: "Every item works differently in the two groups", correct: false, why: "A common linear relation for all items is what invariance predicts when the groups differ in ability. Differential functioning would put individual items off the line."},
-    {text: "Group B is stronger and more spread out than group A", correct: true, why: "The slope is $\\sigma_A/\\sigma_B = 0.5$, so B's SD is twice A's, and the negative intercept says B's mean is higher: items look easier to B. Linking removes both."},
+    {text: "Group B is stronger and more spread out than group A", correct: true, why: "The slope is $\\sigma_A/\\sigma_B = 0.5$, so B's SD is twice A's, and the negative intercept means B's mean is higher: items look easier to B. Linking removes both."},
     {text: "Group B's estimates didn't converge", correct: false, why: "Non-convergence wouldn't produce a clean linear relation across every item."}
   ]
 })
@@ -339,7 +339,7 @@ Read the table a row at a time.
 #| code-fold: show
 ```
 
-Among high scorers the 2PL slopes run from −0.68 to 0.75; in the full sample the same items run from 0.21 to 1.19, median 0.60. A negative slope says that stronger respondents are less likely to answer correctly, and selection produced it here from items that all rise with ability in the full sample. With slopes near zero, $b = -d/a$ divides by almost nothing, which is why some difficulties fall off the plot, as Y15's did in [From the 1PL to the 4PL](1pl-to-4pl.qmd).
+Among high scorers the 2PL slopes run from −0.68 to 0.75; in the full sample the same items run from 0.21 to 1.19, median 0.60. A negative slope means that stronger respondents are less likely to answer correctly, and selection produced it here from items that all rise with ability in the full sample. With slopes near zero, $b = -d/a$ divides by almost nothing, which is why some difficulties fall off the plot, as Y15's did in [From the 1PL to the 4PL](1pl-to-4pl.qmd).
 
 What does the Rasch model's 0.96 on that split mean? Under conditional ML the split is Andersen's test, and legitimate:
 

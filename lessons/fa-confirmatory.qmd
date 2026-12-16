@@ -31,7 +31,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-The Grit-O scale was written around two facets of grit, perseverance of effort and consistency of interest. Does it measure one thing or two? [Factor analysis I](fa-exploratory.qmd) let the data propose a structure. This lesson states a structure first and asks whether the data agree: **confirmatory factor analysis** (CFA). A written-down structure also answers three more questions. How well does it fit? How reliable is a score built on it (**omega**)? And what is it, seen from item response theory? Each fit also needs an **estimator**, and we choose one out loud for both of our scales. Along the way we settle whether the DASS-21 yields one score or three.
+The Grit-O scale was written around two facets of grit, perseverance of effort and consistency of interest. Does it measure one thing or two? [Factor analysis I](fa-exploratory.qmd) let the data propose a structure. This lesson states a structure first and asks whether the data agree: **confirmatory factor analysis** (CFA). A written-down structure also answers three more questions. How well does it fit? How reliable is a score built on it (**omega**)? And what is a factor model, seen from item response theory? Each fit also needs an **estimator**, and we choose one out loud for both of our scales. Along the way we settle whether the DASS-21 yields one score or three.
 
 The lesson has two routes through it. The first asks *what should we score?*: specify and fit the grit models, then decide what the DASS-21 should report, using omega. The second asks *what probability model produced the categories?*: it reads an ordinal factor model as an item response model, and assumes you have met the 2PL in [From the 1PL to the 4PL](1pl-to-4pl.qmd). The first route stands on its own; the sections on item response theory belong to the second.
 
@@ -65,7 +65,7 @@ The factors may correlate (lavaan's default), and each item keeps a unique varia
 
 The zeros pin the frame, since rotating would move them. One indeterminacy is left: a factor has no natural unit. The model is identified once each factor's scale is set, by fixing one loading per factor to 1 (lavaan's default) or each factor's variance to 1 (`std.lv = TRUE`). The two choices fit identically and report loadings in different units, as the grit output shows.
 
-What can the data test? They supply $p(p+1)/2$ variances and covariances. The model spends one parameter on each free loading, unique variance and factor correlation. The **degrees of freedom** are the difference, and each one is a constraint the data could violate.
+What can the data test? They supply $p(p+1)/2$ variances and covariances. The model spends one parameter on each free loading, unique variance and factor correlation. The **degrees of freedom** are the difference, and each degree of freedom is a constraint the data could violate.
 
 ```{ojs}
 //| echo: false
@@ -83,7 +83,7 @@ quiz({
 
 Every fit index compares the covariance matrix the model implies with the one the data supply. The likelihood-ratio **χ²** tests exact fit: it is $N - 1$ times the discrepancy, so a large sample rejects any model that is slightly wrong, and every model is. The other indices ask how wrong. **RMSEA** is the misfit per degree of freedom ([Steiger, 1990](https://doi.org/10.1207/s15327906mbr2502_4)). **CFI** ([Bentler, 1990](https://doi.org/10.1037/0033-2909.107.2.238)) and **TLI** ([Tucker & Lewis, 1973](https://doi.org/10.1007/BF02291170)) compare the model's misfit with that of a baseline in which the items are uncorrelated. **SRMR** is the root mean square residual correlation.
 
-[Hu and Bentler (1999)](https://doi.org/10.1080/10705519909540118) proposed, from simulations of maximum-likelihood estimation, cutoffs near 0.95 for CFI and TLI, 0.06 for RMSEA and 0.08 for SRMR for calling a fit good. [Marsh, Hau and Wen (2004)](https://doi.org/10.1207/s15328007sem1103_2) argue against reading them as fixed rules, and with ordinal estimators the same indices tell a different story ([Xia & Yang, 2019](https://doi.org/10.3758/s13428-018-1055-2)). They describe how far off a model is; the residuals show where.
+[Hu and Bentler (1999)](https://doi.org/10.1080/10705519909540118) proposed, from simulations of maximum-likelihood estimation, cutoffs near 0.95 for CFI and TLI, 0.06 for RMSEA and 0.08 for SRMR for calling a fit good. [Marsh, Hau and Wen (2004)](https://doi.org/10.1207/s15328007sem1103_2) argue against reading them as fixed rules, and with ordinal estimators the same indices tell a different story ([Xia & Yang, 2019](https://doi.org/10.3758/s13428-018-1055-2)). The indices describe how far off a model is; the residuals show where.
 
 #### Try it: what misfit does to fit indices
 
@@ -133,7 +133,7 @@ quiz({
   q: "A CFA fitted to 20,000 respondents has χ² = 450 on 100 degrees of freedom ($p < .001$) and CFI = 0.98. What should you make of the χ²?",
   options: [
     {text: "The model should be rejected", correct: false, why: "It is rejected as *exactly* true, but no model is exactly true, and with 20,000 respondents χ² detects tiny misfit. The misfit per respondent is small: RMSEA $= \\sqrt{(450 - 100)/(100 \\times 19{,}999)} \\approx 0.013$."},
-    {text: "It says the model isn't exactly right, which with this N was always going to happen; how wrong, and where, is the question", correct: true, why: "χ² grows with $N$ for a fixed misfit (the widget shows it). RMSEA here is about 0.013 and CFI 0.98; the residuals show where the misfit is."},
+    {text: "It shows the model isn't exactly right, which with this N was always going to happen; how wrong, and where, is the question", correct: true, why: "χ² grows with $N$ for a fixed misfit (the widget shows it). RMSEA here is about 0.013 and CFI 0.98; the residuals show where the misfit is."},
     {text: "χ² is invalid with a sample this large", correct: false, why: "It is valid; it answers a question (exact fit) that large samples always answer 'no'."}
   ]
 })
@@ -200,7 +200,7 @@ quiz({
 
 [Factor analysis I](fa-exploratory.qmd) treated an ordered response as a coarsened continuous one and factored polychoric correlations. Write that down for one item: a latent response $y^* = \lambda\eta + \varepsilon$, with $\text{var}(y^*) = 1$, and $x = 1$ when $y^*$ passes a threshold $\tau$. Then
 $$\Pr(x = 1 \mid \eta) = \Phi\!\left(\frac{\lambda\eta - \tau}{\sqrt{1 - \lambda^2}}\right) = \Phi\big(a(\eta - b)\big), \quad a = \frac{\lambda}{\sqrt{1-\lambda^2}},\; b = \frac{\tau}{\lambda}.$$
-That is the normal-ogive 2PL. The factor model for dichotomous items *is* an item response model ([Takane & de Leeuw, 1987](https://doi.org/10.1007/bf02294363)), and with more categories each threshold becomes a category boundary of the graded response model ([Samejima, 1969](https://doi.org/10.1007/BF03372160); [Kamata & Bauer, 2008](https://doi.org/10.1080/10705510701758406)). For the logistic metric of `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) and this course, multiply the slope by about 1.7 ([Camilli, 1994](https://doi.org/10.3102/10769986019003293), on where the constant comes from); this is the only place in the course it appears.
+That is the normal-ogive 2PL. The factor model for dichotomous items *is* an item response model ([Takane & de Leeuw, 1987](https://doi.org/10.1007/bf02294363)), and with more categories each threshold becomes a category boundary of the graded response model ([Samejima, 1969](https://doi.org/10.1007/BF03372160); [Kamata & Bauer, 2008](https://doi.org/10.1080/10705510701758406)). For the logistic metric of `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) and this course, multiply the slope by about 1.7 ([Camilli, 1994](https://doi.org/10.3102/10769986019003293), on where the constant comes from); this is the only place in the course the constant appears.
 
 #### Try it: loading to slope
 
@@ -261,7 +261,7 @@ Which estimator should a fit use? That depends on the categories and how they ar
 
 `lavaan` drops incomplete respondents by default; with ML or MLR, `missing = "ml"` gives **full-information ML** (FIML), which uses every observed response. With responses missing at random ([Rubin, 1976](https://doi.org/10.1093/biomet/63.3.581)), FIML was unbiased and more efficient than listwise or pairwise deletion in the simulations of [Enders and Bandalos (2001)](https://doi.org/10.1207/S15328007SEM0803_5). WLSMV has no FIML in `lavaan`; for ordered items, the full-information route is the same model as a graded response model in `mirt` ([Bock & Aitkin, 1981](https://doi.org/10.1007/BF02293801)).
 
-When do they part ways? In simulations by [Rhemtulla, Brosseau-Liard and Savalei (2012)](https://doi.org/10.1037/a0029315), the categorical estimator recovered loadings and standard errors better, especially with fewer than five categories, and robust ML did as well on factor correlations and fit; ML was the more sensitive to asymmetric thresholds, the categorical estimator to small samples and non-normal latent responses. With two or three categories, WLSMV's χ² held its nominal rejection rate better ([Beauducel & Herzberg, 2006](https://doi.org/10.1207/s15328007sem1302_2)). [Li (2016)](https://doi.org/10.3758/s13428-015-0619-7) found WLSMV's loadings less biased almost everywhere, but MLR's standard errors better in small samples with non-normal latent responses. Summarized, with the caveat that each study speaks only for the conditions it simulated:
+When do the estimators part ways? In simulations by [Rhemtulla, Brosseau-Liard and Savalei (2012)](https://doi.org/10.1037/a0029315), the categorical estimator recovered loadings and standard errors better, especially with fewer than five categories, and robust ML did as well on factor correlations and fit; ML was the more sensitive to asymmetric thresholds, the categorical estimator to small samples and non-normal latent responses. With two or three categories, WLSMV's χ² held its nominal rejection rate better ([Beauducel & Herzberg, 2006](https://doi.org/10.1207/s15328007sem1302_2)). [Li (2016)](https://doi.org/10.3758/s13428-015-0619-7) found WLSMV's loadings less biased almost everywhere, but MLR's standard errors better in small samples with non-normal latent responses. Summarized, with the caveat that each study speaks only for the conditions it simulated:
 
 | The responses | Where the simulations leaned | In `lavaan` |
 |---|---|---|
@@ -341,7 +341,7 @@ Five categories, each holding 11.8% to 26.4% of the responses, and no item far f
 #| code-fold: show
 ```
 
-The data reject it: one factor gives a robust CFI of 0.758 and an RMSEA of 0.127. The designed facets improve both (0.898 and 0.084, SRMR 0.066), and the scaled difference test is decisive, though by the conventional cutoffs two factors still fall short. The facets correlate 0.61. The two-factor model describes these responses better, but its two groups of items differ in both content and wording, so this comparison can't say how much of the separation belongs to each. What items could fill the two empty cells?
+The data reject it: one factor gives a robust CFI of 0.758 and an RMSEA of 0.127. The designed facets improve both (0.898 and 0.084, SRMR 0.066), and the scaled difference test is decisive, though by the conventional cutoffs two factors still fall short. The facets correlate 0.61. The two-factor model describes these responses better, but its two groups of items differ in both content and wording, so this comparison can't show how much of the separation belongs to each. What items could fill the two empty cells?
 
 ```{r grit-estimators}
 #| echo: true
@@ -452,7 +452,7 @@ ask_claude("fa-confirmatory", "It covers confirmatory factor analysis with lavaa
 - Xia, Y., & Yang, Y. (2019). RMSEA, CFI, and TLI in structural equation modeling with ordered categorical data: The story they tell depends on the estimation methods. *Behavior Research Methods*, 51(1), 409–428. <https://doi.org/10.3758/s13428-018-1055-2>. Why the grit indices changed with the estimator.
 - McDonald, R. P. (1999). *Test theory: A unified treatment*. Erlbaum. <https://doi.org/10.4324/9781410601087>. Omega, and test theory built on the factor model.
 - Revelle, W., & Zinbarg, R. E. (2009). Coefficients alpha, beta, omega, and the glb: Comments on Sijtsma. *Psychometrika*, 74(1), 145–154. <https://doi.org/10.1007/s11336-008-9102-z>. Omega hierarchical beside the other coefficients.
-- Reise, S. P. (2012). The rediscovery of bifactor measurement models. *Multivariate Behavioral Research*, 47(5), 667–696. <https://doi.org/10.1080/00273171.2012.715555>. What a bifactor model can say about subscales.
+- Reise, S. P. (2012). The rediscovery of bifactor measurement models. *Multivariate Behavioral Research*, 47(5), 667–696. <https://doi.org/10.1080/00273171.2012.715555>. What a bifactor model can show about subscales.
 - Rodriguez, A., Reise, S. P., & Haviland, M. G. (2016). Evaluating bifactor models: Calculating and interpreting statistical indices. *Psychological Methods*, 21(2), 137–150. <https://doi.org/10.1037/met0000045>. Omega hierarchical and its relatives, computed and read.
 - Green, S. B., & Yang, Y. (2009). Reliability of summed item scores using structural equation modeling: An alternative to coefficient alpha. *Psychometrika*, 74(1), 155–167. <https://doi.org/10.1007/s11336-008-9099-3>. Omega for ordinal items, on the scale of the sum score.
 - Takane, Y., & de Leeuw, J. (1987). On the relationship between item response theory and factor analysis of discretized variables. *Psychometrika*, 52(3), 393–408. <https://doi.org/10.1007/bf02294363>. The equivalence, proved.

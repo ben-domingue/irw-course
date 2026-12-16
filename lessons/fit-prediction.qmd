@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-[The Rasch model](rasch.qmd) left open how far from 1 an outfit statistic can stray, and [From the 1PL to the 4PL](1pl-to-4pl.qmd) noted that BIC says *whether* one model beats another, not by how much. Most fit statistics answer yes or no, and with thousands of respondents the answer is nearly always that the model misfits. The more useful question is how much a richer model helps. We answer it by predicting responses the model never saw, and scoring those predictions with the InterModel Vigorish (IMV), a measure of predictive gain built to be compared across datasets.
+[The Rasch model](rasch.qmd) left open how far from 1 an outfit statistic can stray, and [From the 1PL to the 4PL](1pl-to-4pl.qmd) noted that BIC shows *whether* one model beats another, not by how much. Most fit statistics answer yes or no, and with thousands of respondents the answer is nearly always that the model misfits. The more useful question is how much a richer model helps. We answer it by predicting responses the model never saw, and scoring those predictions with the InterModel Vigorish (IMV), a measure of predictive gain built to be compared across datasets.
 
 ## Goals
 
@@ -86,7 +86,7 @@ Plot.plot({
 md`Across ${on_vals.length} simulated items the SD of outfit is **${on_sd.toFixed(3)}**; the model-based SD for this item is ${on_exact.toFixed(3)}, and the rule √(2/n) gives ${Math.sqrt(2 / on_n).toFixed(3)}. ${(100 * on_out).toFixed(0)}% of items fall outside 0.8–1.2. An outfit of 1.08 here would be ${(0.08 / on_exact).toFixed(1)} SDs above 1.`
 ```
 
-With 50 respondents, a fifth of the outfits fall outside 0.8–1.2 although the model is right; with 5,000, 1.08 sits several SDs out. Move the difficulty away from 0 and the spread grows (a strong respondent missing an easy item gives a huge $z^2$), so $\sqrt{2/n}$ is only a rough anchor. A fixed band says little about chance in small samples, and a $z$ says little about size in large ones. The two answer different questions: the $z$ says whether a misfit could be chance, the size whether it is large enough to matter for a given use.
+With 50 respondents, a fifth of the outfits fall outside 0.8–1.2 although the model is right; with 5,000, 1.08 sits several SDs out. Move the difficulty away from 0 and the spread grows (a strong respondent missing an easy item gives a huge $z^2$), so $\sqrt{2/n}$ is only a rough anchor. A fixed band shows little about chance in small samples, and a $z$ shows little about size in large ones. The two answer different questions: the $z$ tests whether a misfit could be chance, the size whether it is large enough to matter for a given use.
 
 ```{ojs}
 //| echo: false
@@ -95,7 +95,7 @@ quiz({
   options: [
     {text: "The misfit is real but small: about 8% more noise than the model expects", correct: true, why: "With $n = 2000$, $\\sqrt{2/n} \\approx 0.03$, so 1.08 is unlikely under the model, but it is well inside the ranges used for acceptable items. Size and significance are separate questions."},
     {text: "It fits: 1.08 is inside 0.8–1.2", correct: false, why: "The band ignores sample size. At this $n$ an outfit of 1.08 is unlikely to be chance; the question is whether an 8% excess matters."},
-    {text: "It misfits badly: $z > 2$", correct: false, why: "The $z$ says the deviation is unlikely under the model, not that it is large. With enough respondents, a small misfit gives a large $z$."}
+    {text: "It misfits badly: $z > 2$", correct: false, why: "The $z$ shows the deviation is unlikely under the model, not that it is large. With enough respondents, a small misfit gives a large $z$."}
   ]
 })
 ```
@@ -126,14 +126,14 @@ For a whole model there are four tools. The **likelihood-ratio test** compares n
 
 **Andersen's test** splits respondents by sum score, estimates the difficulties by conditional ML within each group, and compares with one set of difficulties for everyone, with no assumption about how $\theta$ is distributed.
 
-Each asks whether the data are consistent with a model (or with the smaller of two) up to sampling error. That is the question the tests are built for, and the criteria compare models on it in modest samples. But sampling error shrinks as $n$ grows while a model's small departures from the data don't, so with thousands of respondents every test rejects, and none says how much better the preferred model predicts.
+Each asks whether the data are consistent with a model (or with the smaller of two) up to sampling error. That is the question the tests are built for, and the criteria compare models on it in modest samples. But sampling error shrinks as $n$ grows while a model's small departures from the data don't, so with thousands of respondents every test rejects, and none measures how much better the preferred model predicts.
 
 ```{ojs}
 //| echo: false
 quiz({
   q: "The same test is given to 500 and to 50,000 respondents, and the 2PL describes both samples equally well. What happens to the BIC difference between the Rasch model and the 2PL?",
   options: [
-    {text: "It grows roughly in proportion to the sample size", correct: true, why: "The log-likelihood gain from the 2PL is summed over respondents, so it grows with $n$, while the penalty grows only with $\\log n$. The difference says ever more confidently *that* the 2PL is preferred, not *how much* it helps."},
+    {text: "It grows roughly in proportion to the sample size", correct: true, why: "The log-likelihood gain from the 2PL is summed over respondents, so it grows with $n$, while the penalty grows only with $\\log n$. The difference shows ever more confidently *that* the 2PL is preferred, not *how much* it helps."},
     {text: "It stays about the same, because the models fit equally well", correct: false, why: "The gain per response stays the same, but BIC sums over responses. Its differences are on a scale that depends on $n$."},
     {text: "It shrinks, because BIC's penalty grows with $\\log n$", correct: false, why: "The penalty does grow, but only with $\\log n$; the likelihood gain grows with $n$ and outpaces it."}
   ]
@@ -142,7 +142,7 @@ quiz({
 
 ### Predict what you didn't fit
 
-A model with more parameters fits its own data at least as well as the model it extends, partly by fitting noise. To tell them apart, judge a model by responses it wasn't fitted to ([Yarkoni & Westfall, 2017](https://doi.org/10.1177/1745691617693393)). With item responses, hold out responses, not respondents: assign each response at random to one of $k$ folds, fit the model to all but one fold, and predict the held-out responses from the fitted abilities and item parameters. Every respondent and item keeps most of its responses, so every held-out response can be predicted ([Stenhaug & Domingue, 2022](https://doi.org/10.1177/01466216211066603)). The task is filling gaps in a response matrix whose people and items all stay in training. Predicting a new examinee's responses, or responses to a new item, is a different task.
+A model with more parameters fits its own data at least as well as the model it extends, partly by fitting noise. To tell a real improvement from fitted noise, judge a model by responses it wasn't fitted to ([Yarkoni & Westfall, 2017](https://doi.org/10.1177/1745691617693393)). With item responses, hold out responses, not respondents: assign each response at random to one of $k$ folds, fit the model to all but one fold, and predict the held-out responses from the fitted abilities and item parameters. Every respondent and item keeps most of its responses, so every held-out response can be predicted ([Stenhaug & Domingue, 2022](https://doi.org/10.1177/01466216211066603)). The task is filling gaps in a response matrix whose people and items all stay in training. Predicting a new examinee's responses, or responses to a new item, is a different task.
 
 #### Try it: more parameters, better in-sample
 
@@ -201,11 +201,11 @@ Plot.plot({
 md`In-sample, the fit improves from ${of_rows[1].train.toFixed(3)} with 2 parameters to ${of_rows[6].train.toFixed(3)} with 7. Out-of-sample, the best model has **${of_best.k}** parameters (${of_best.test.toFixed(3)}), and the one with 7 scores ${of_rows[6].test.toFixed(3)}.`
 ```
 
-What should you have seen? The in-sample line only rises: each added parameter lets the curve bend toward the training responses, noise included. The out-of-sample line rises from 1 parameter to 2, because the item really does depend on $\theta$, and then flattens or falls. With 30 or 100 training respondents the 7-parameter curve in the lower plot wiggles to follow a few responses, and the wiggles are wrong for new respondents; with 1,000 the extra terms stay near zero and both lines are flat after 2 parameters. The gap between the lines is in-sample advantage that doesn't carry over. Held-out responses measure what does; the next section puts it on a scale comparable across tests.
+What should you have seen? The in-sample line only rises: each added parameter lets the curve bend toward the training responses, noise included. The out-of-sample line rises from 1 parameter to 2, because the item really does depend on $\theta$, and then flattens or falls. With 30 or 100 training respondents the 7-parameter curve in the lower plot wiggles to follow a few responses, and the wiggles are wrong for new respondents; with 1,000 the extra terms stay near zero and both lines are flat after 2 parameters. The gap between the lines is in-sample advantage that doesn't carry over. Held-out responses measure the advantage that does carry over; the next section puts that advantage on a scale comparable across tests.
 
 ### The IMV: how much better, on a portable scale
 
-Held-out log likelihoods say which model predicts better, but their size depends on how predictable the responses were anyway. The **InterModel Vigorish** ([Domingue et al., 2025](https://doi.org/10.1371/journal.pone.0316491); for item response models, [Domingue et al., 2024](https://doi.org/10.1007/s11336-024-09977-2)) puts predictive gains on a common scale in three steps.
+Held-out log likelihoods show which model predicts better, but their size depends on how predictable the responses were anyway. The **InterModel Vigorish** ([Domingue et al., 2025](https://doi.org/10.1371/journal.pone.0316491); for item response models, [Domingue et al., 2024](https://doi.org/10.1007/s11336-024-09977-2)) puts predictive gains on a common scale in three steps.
 
 1. **A coin for each set of predictions.** From a model's mean log likelihood on held-out responses, $\bar\ell$, find the weight $w \ge 0.5$ of a coin with the same expected log likelihood per toss: $w\log w + (1-w)\log(1-w) = \bar\ell$. Guessing gives $w = 0.5$; confident, correct predictions give $w$ near 1.
 2. **A bet.** You are offered fair odds on heads for the baseline's coin, $w_0$, but the coin is really the better model's, $w_1$.
@@ -377,7 +377,7 @@ Andersen's test gives 459 on 19 degrees of freedom. Relative to the other items,
 ### Out of sample
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [From the 1PL to the 4PL](1pl-to-4pl.qmd): the data say little about the lower asymptote when few respondents sit near chance, and a 2PL can imitate a 3PL where the respondents are. There, [Domingue et al. (2024)](https://doi.org/10.1007/s11336-024-09977-2) reported that the 3PL's gain in prediction over the 2PL never exceeded 0.001 on average in simulation.
+**Recall** from [From the 1PL to the 4PL](1pl-to-4pl.qmd): the data carry little information about the lower asymptote when few respondents sit near chance, and a 2PL can imitate a 3PL where the respondents are. There, [Domingue et al. (2024)](https://doi.org/10.1007/s11336-024-09977-2) reported that the 3PL's gain in prediction over the 2PL never exceeded 0.001 on average in simulation.
 :::
 
 ```{r imv-functions}
@@ -390,7 +390,7 @@ Andersen's test gives 459 on 19 degrees of freedom. Relative to the other items,
 #| code-fold: show
 ```
 
-Each fit got up to 5,000 EM cycles, and all 15 converged; two 3PL fits needed more than the default 500 (836 and 2,891 cycles). With the default cap those two stop early, but the IMVs below are the same to four decimals. Out of sample, the Rasch model's IMV over item proportions is 0.125, a little above the 0.1 benchmark; the 2PL's over the Rasch model is 0.012, near the 0.01 benchmark for substantial slope variation; the 3PL's over the 2PL is 0.0001. The 2PL's gain is positive in every fold (0.0085 to 0.0150); the 3PL's changes sign from fold to fold (−0.0024 to 0.0033), and its average, 0.0001, lies well inside that range. The RMSE moves from 0.454 to 0.451, a change with no obvious scale; the IMV says the 2PL's gain is about a tenth of the gain from modelling abilities at all.
+Each fit got up to 5,000 EM cycles, and all 15 converged; two 3PL fits needed more than the default 500 (836 and 2,891 cycles). With the default cap those two stop early, but the IMVs below are the same to four decimals. Out of sample, the Rasch model's IMV over item proportions is 0.125, a little above the 0.1 benchmark; the 2PL's over the Rasch model is 0.012, near the 0.01 benchmark for substantial slope variation; the 3PL's over the 2PL is 0.0001. The 2PL's gain is positive in every fold (0.0085 to 0.0150); the 3PL's changes sign from fold to fold (−0.0024 to 0.0033), and its average, 0.0001, lies well inside that range. The RMSE moves from 0.454 to 0.451, a change with no obvious scale; the IMV shows the 2PL's gain is about a tenth of the gain from modelling abilities at all.
 
 ```{r insample-gm2}
 #| echo: true
@@ -432,7 +432,7 @@ predict({
 
 The 2PL's IMV is 0.0088, smaller than in `gilbert_meta_2` despite the wider slopes: 0.0015 on items with fewer than 10% correct, 0.0154 on the rest. So "for which test does the 2PL help more?" depends on which responses we ask about. The IMV puts both gains on one scale, but no scale makes a test's items less extreme.
 
-What does this say about `gilbert_meta_2`? The tests said the Rasch model misfits, which at this sample size they would say of almost any test. The held-out responses say more: the 2PL's gain over the Rasch model, 0.012, is the size the benchmarks associate with substantial slope variation, while the 3PL's gain over the 2PL, 0.0035 in-sample, shrank to 0.0001 on new responses. Whether a gain is worth a parameter per item depends on what the scores are for, but the comparison puts the two gains on one scale, more than a hundredfold apart, and a choice between the models can rest on it.
+What does the contrast say about `gilbert_meta_2`? The tests rejected the Rasch model, as at this sample size they would reject almost any model. The held-out responses show more: the 2PL's gain over the Rasch model, 0.012, is the size the benchmarks associate with substantial slope variation, while the 3PL's gain over the 2PL, 0.0035 in-sample, shrank to 0.0001 on new responses. Whether a gain is worth a parameter per item depends on what the scores are for, but the comparison puts the two gains on one scale, more than a hundredfold apart, and a choice between the models can rest on it.
 
 ## Problems
 
@@ -488,7 +488,7 @@ if (is.null(dd)) {
 }
 ```
 
-The pilot checks the pipeline: `gilbert_meta_2` lands near this lesson's values. On five-item tables, a 2PL or 3PL fitted without priors can lose a few hundredths to estimation noise. The full run will say how often the 2PL helps and, read against the slope spreads in [From the 1PL to the 4PL](1pl-to-4pl.qmd), whether slope variation predicts the gain. The IRW's [2PL discrimination vignette](https://itemresponsewarehouse.org/vignettes/2pl_across_datasets.html) looks at the slopes themselves.
+The pilot checks the pipeline: `gilbert_meta_2` lands near this lesson's values. On five-item tables, a 2PL or 3PL fitted without priors can lose a few hundredths to estimation noise. The full run will show how often the 2PL helps and, read against the slope spreads in [From the 1PL to the 4PL](1pl-to-4pl.qmd), whether slope variation predicts the gain. The IRW's [2PL discrimination vignette](https://itemresponsewarehouse.org/vignettes/2pl_across_datasets.html) looks at the slopes themselves.
 
 ## Going further
 

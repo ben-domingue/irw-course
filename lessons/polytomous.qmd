@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Every model so far has been for dichotomous responses: right or wrong, scored 0 or 1. Much of what respondents give us isn't like that. A Likert rating runs from strongly disagree to strongly agree, a problem earns partial credit for a correct method with a wrong answer, and a symptom item asks how often, from never to always. We could collapse them to 0 and 1, but [Information, precision, and short forms](information.qmd) showed that an item measures well near its difficulty, and five ordered categories have four boundaries, so four places to be informative; collapsing keeps one. This lesson builds the standard models for ordered categories, each splitting a response into binary questions answered by a model we already know. It fits four to seven PROMIS pain items and asks what the choice among them changes, and what collapsing would cost. The short answers: not much, and most of the information above the middle of the scale.
+Every model so far has been for dichotomous responses: right or wrong, scored 0 or 1. Much of what respondents give us isn't like that. A Likert rating runs from strongly disagree to strongly agree, a problem earns partial credit for a correct method with a wrong answer, and a symptom item asks how often, from never to always. We could collapse them to 0 and 1, but [Information, precision, and short forms](information.qmd) showed that an item measures well near its difficulty, and five ordered categories have four boundaries, so four places to be informative; collapsing keeps one. This lesson builds the standard models for ordered categories, each splitting a response into binary questions answered by a model we already know. It fits four models to seven PROMIS pain items and asks what the choice among the models changes, and what collapsing would cost. The short answers: not much, and most of the information above the middle of the scale.
 
 ## Goals
 
@@ -60,7 +60,7 @@ In [Thissen and Steinberg's (1986)](https://doi.org/10.1007/BF02295596) terms, t
 
 #### Try it: three ways to split a response
 
-Pick a response on a 0–3 item and a set of splits. Each row is one binary question; the cells say how each category answers it. The outlined column is the chosen response.
+Pick a response on a 0–3 item and a set of splits. Each row is one binary question; the cells show how each category answers it. The outlined column is the chosen response.
 
 ```{ojs}
 //| echo: false
@@ -97,7 +97,7 @@ Same response, three sets of binary data, three models.
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A respondent answers 1 on a 0–3 item. Under the sequential model, what does that response say about step 3 (going from 2 to 3)?",
+  q: "A respondent answers 1 on a 0–3 item. Under the sequential model, what does that response reveal about step 3 (going from 2 to 3)?",
   options: [
     {text: "Nothing: the respondent never reached it", correct: true, why: "The sequential model passes steps in order and stops at the first failure. This respondent passed step 1 and failed step 2, so step 3 was never attempted."},
     {text: "That the respondent failed it", correct: false, why: "That is the cumulative reading ($x \\ge 3$? no). The sequential model only records a failure at the step where the respondent stopped."},
@@ -150,7 +150,7 @@ md`${cr_model === "GRM" && (cr_b1 > cr_b2 || cr_b2 > cr_b3) ? "The GRM needs ord
 
 At the defaults each category has its turn as the most likely response; under the GPCM the dashed lines sit where neighbouring curves cross. The same $b$ values mean different things in each model: the expected score at $\theta = 0$ is 1.50 under the GRM and GPCM, 1.40 under the sequential model.
 
-Now, under the GPCM, set $b_1 = 0.5$ and $b_2 = -0.5$. The steps are **disordered**, and category 1 is never the most likely response. The GRM can't do this: it reorders the same values, and category 1 becomes most likely between them. What do disordered steps say? Not that the categories are out of order, since the expected score still rises with $\theta$, but that a middle category is seldom chosen. What to do about it depends on an assumption. [Andrich (2013)](https://doi.org/10.1177/0013164412450877) takes the categories to be designed so that each should be most likely somewhere, and reads disordered steps as a reason to revisit them. [Adams, Wu and Wilson (2012)](https://doi.org/10.1177/0013164411432166) take the steps as describing category frequencies, which a small middle category explains without any problem in the ordering. The pain data below have three such items.
+Now, under the GPCM, set $b_1 = 0.5$ and $b_2 = -0.5$. The steps are **disordered**, and category 1 is never the most likely response. The GRM can't have disordered boundaries: it reorders the same values, and category 1 becomes most likely between them. What do disordered steps mean? Not that the categories are out of order, since the expected score still rises with $\theta$, but that a middle category is seldom chosen. What to do about it depends on an assumption. [Andrich (2013)](https://doi.org/10.1177/0013164412450877) takes the categories to be designed so that each should be most likely somewhere, and reads disordered steps as a reason to revisit them. [Adams, Wu and Wilson (2012)](https://doi.org/10.1177/0013164411432166) take the steps as describing category frequencies, which a small middle category explains without any problem in the ordering. The pain data below have three such items.
 
 ```{ojs}
 //| echo: false
@@ -352,7 +352,7 @@ The table's 168 items (interference, behaviour and quality) were given in overla
 AIC ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)) and BIC ([Schwarz, 1978](https://doi.org/10.1214/aos/1176344136)) agree: the GRM fits best (AIC 23,992), then the sequential model and the GPCM (24,155 and 24,160), then the PCM (24,445), with six fewer parameters. PROMIS calibrated its banks with the GRM ([Cella et al., 2010](https://doi.org/10.1016/j.jclinepi.2010.04.011)). The slopes, 2.71 to 5.17, are steep beside the RMET's 0.19 to 1.13 ([From the 1PL to the 4PL](1pl-to-4pl.qmd)), and every boundary lies between $-0.11$ and 2.50, above the middle of the scale.
 
 ::: {.callout-tip appearance="simple"}
-**If you've done** [Model fit and out-of-sample prediction](fit-prediction.qmd): AIC and BIC say which model is preferred, not how much better it predicts new responses. Whether the choice among these models ever matters much across the IRW is a question the IMV could answer.
+**If you've done** [Model fit and out-of-sample prediction](fit-prediction.qmd): AIC and BIC show which model is preferred, not how much better it predicts new responses. Whether the choice among these models ever matters much across the IRW is a question the IMV could answer.
 :::
 
 ```{ojs}
@@ -386,7 +386,7 @@ For PAININ40 (walking a mile) the GRM, GPCM and sequential curves follow each ot
 #| code-fold: show
 ```
 
-Three items have disordered GPCM steps ($b_2 < b_1$): PAININ40, 41 and 42 (walking a mile, avoiding long trips, standing for an hour). For all three, category 1 (rarely) is never the most likely response, under the GPCM and equally under the GRM, whose boundaries can't be disordered. The proportions say why: 10% to 12% chose category 1 on these items, against 15% to 22% on the other four, while PAININ40 and 42 have the most responses in the top category (16% and 12%). Whether that calls for rewording, or is how people experience these activities, is a question for the item writers; the model raises it without settling it.
+Three items have disordered GPCM steps ($b_2 < b_1$): PAININ40, 41 and 42 (walking a mile, avoiding long trips, standing for an hour). For all three, category 1 (rarely) is never the most likely response, under the GPCM and equally under the GRM, whose boundaries can't be disordered. The proportions show why: 10% to 12% chose category 1 on these items, against 15% to 22% on the other four, while PAININ40 and 42 have the most responses in the top category (16% and 12%). Whether that calls for rewording, or is how people experience these activities, is a question for the item writers; the model raises it without settling it.
 
 ```{r sufficiency-pain}
 #| echo: true
@@ -395,7 +395,7 @@ Three items have disordered GPCM steps ($b_2 < b_1$): PAININ40, 41 and 42 (walki
 
 Sufficiency, in data: under the PCM, equal sum scores get equal estimates (largest spread 0.00); under the GRM they spread by up to 0.91.
 
-So which model? The PCM offers a sufficient sum score and asks for equal slopes in return. The GRM and GPCM let slopes vary, and these items' slopes vary (2.71 to 5.17); the GRM fits best by AIC and BIC. Yet all four give scores that correlate at 0.994 or above. AIC and BIC say which model is preferred, not by how much; held-out responses would put the gaps on one scale, and the scores' agreement says how much is at stake for respondents. The larger question is what we would lose by not using the categories at all.
+So which model? The PCM offers a sufficient sum score and asks for equal slopes in return. The GRM and GPCM let slopes vary, and these items' slopes vary (2.71 to 5.17); the GRM fits best by AIC and BIC. Yet all four give scores that correlate at 0.994 or above. AIC and BIC show which model is preferred, not by how much; held-out responses would put the gaps on one scale, and the scores' agreement shows how much is at stake for respondents. The larger question is what we would lose by not using the categories at all.
 
 ```{r info-pain}
 #| echo: true
@@ -416,7 +416,7 @@ Collapsed to "any interference", the seven items give about the same information
 For contrast, [science_ltm](https://itemresponsewarehouse.org/tables/science_ltm/): seven statements about science and technology put to 392 respondents in Great Britain in the 1992 Euro-Barometer 38.1 ([Reif & Melich, 1995](https://doi.org/10.3886/ICPSR06045); [European Commission, 2012](https://doi.org/10.4232/1.10904)), as distributed in the `ltm` package ([Rizopoulos, 2006](https://doi.org/10.18637/jss.v017.i05)). Each statement was rated in four categories, from strongly disagree to strongly agree. Its job is to show a short scale, in a small sample, whose responses bunch in the middle rather than at a floor. Four statements favour science (it makes life more comfortable, work more interesting and the future brighter, and its benefits outweigh its harms); three are worded against it (research doesn't matter for the environment, new technology or industry), all summarized from the `ltm` documentation.
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): items worded against the construct have to be reverse-keyed before they are combined, and the data don't always say which ones they are. For a rating scale, reversing maps category $k$ to $K - k$: the whole order of the categories flips, not just a 0 and a 1.
+**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): items worded against the construct have to be reverse-keyed before they are combined, and the data don't always show which ones they are. For a rating scale, reversing maps category $k$ to $K - k$: the whole order of the categories flips, not just a 0 and a 1.
 :::
 
 ```{r fetch-sci}
@@ -424,7 +424,7 @@ For contrast, [science_ltm](https://itemresponsewarehouse.org/tables/science_ltm
 #| code-fold: show
 ```
 
-The `resp_raw` labels, from the `ltm` package, say 4 means strongly agree for every item. Read that way, 85% of respondents agreed that research does not matter to industrial development, while majorities agreed with every statement favouring science. The IRW's [item-text check](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_169/verify_science_ltm.R) compared each item's distribution with the 1992 codebook's figures for Great Britain: for the three statements worded against science, 4 is strongly *disagree*. The data arrive already reverse-keyed, every item running toward a favourable view of science; only the labels weren't updated. Could the correlations have told us?
+The `resp_raw` labels, from the `ltm` package, state that 4 means strongly agree for every item. Read that way, 85% of respondents agreed that research does not matter to industrial development, while majorities agreed with every statement favouring science. The IRW's [item-text check](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_169/verify_science_ltm.R) compared each item's distribution with the 1992 codebook's figures for Great Britain: for the three statements worded against science, 4 is strongly *disagree*. The data arrive already reverse-keyed, every item running toward a favourable view of science; only the labels weren't updated. Could the correlations have told us?
 
 ```{r clusters-sci}
 #| echo: true
