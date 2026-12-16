@@ -31,7 +31,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-The Grit-O scale was written around two facets of grit, perseverance of effort and consistency of interest. Does it measure one thing or two? [Factor analysis I](fa-exploratory.qmd) let the data propose a structure. This lesson states a structure first and asks whether the data agree: **confirmatory factor analysis** (CFA). A written-down structure also answers three more questions. How well does it fit? How reliable is a score built on it (**omega**)? And what is a factor model, seen from item response theory? Each fit also needs an **estimator**, and we choose one out loud for both of our scales. Along the way we settle whether the DASS-21 yields one score or three.
+The Grit-O scale was written around two facets of grit, perseverance of effort and consistency of interest. Does it measure one thing or two? [Factor analysis I](fa-exploratory.qmd) let the data propose a structure. This lesson states a structure first and asks whether the data agree: **confirmatory factor analysis** (CFA). A written-down structure also answers three more questions. How well does it fit? How reliable is a score built on it (omega)? And what is a factor model, seen from item response theory? Each fit also needs an **estimator**, and we choose one out loud for both of our scales. Along the way we settle whether the DASS-21 yields one score or three.
 
 The lesson has two routes through it. The first asks *what should we score?*: specify and fit the grit models, then decide what the DASS-21 should report, using omega. The second asks *what probability model produced the categories?*: it reads an ordinal factor model as an item response model, and assumes you have met the 2PL in [From the 1PL to the 4PL](1pl-to-4pl.qmd). The first route stands on its own; the sections on item response theory belong to the second.
 
@@ -201,7 +201,7 @@ quiz({
 
 [Factor analysis I](fa-exploratory.qmd) treated an ordered response as a coarsened continuous one and factored polychoric correlations. Write that down for one item: a latent response $y^* = \lambda\eta + \varepsilon$, with $\text{var}(y^*) = 1$, and $x = 1$ when $y^*$ passes a threshold $\tau$. Then
 $$\Pr(x = 1 \mid \eta) = \Phi\!\left(\frac{\lambda\eta - \tau}{\sqrt{1 - \lambda^2}}\right) = \Phi\big(a(\eta - b)\big), \quad a = \frac{\lambda}{\sqrt{1-\lambda^2}},\; b = \frac{\tau}{\lambda}.$$
-That is the normal-ogive 2PL. The factor model for dichotomous items *is* an item response model ([Takane & de Leeuw, 1987](https://doi.org/10.1007/bf02294363)), and with more categories each threshold becomes a category boundary of the graded response model ([Samejima, 1969](https://doi.org/10.1007/BF03372160); [Kamata & Bauer, 2008](https://doi.org/10.1080/10705510701758406)). For the logistic metric of `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) and this course, multiply the slope by about 1.7 ([Camilli, 1994](https://doi.org/10.3102/10769986019003293), on where the constant comes from); this is the only place in the course the constant appears.
+That is the normal-ogive 2PL. The factor model for dichotomous items is an item response model ([Takane & de Leeuw, 1987](https://doi.org/10.1007/bf02294363)), and with more categories each threshold becomes a category boundary of the graded response model ([Samejima, 1969](https://doi.org/10.1007/BF03372160); [Kamata & Bauer, 2008](https://doi.org/10.1080/10705510701758406)). For the logistic metric of `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) and this course, multiply the slope by about 1.7 ([Camilli, 1994](https://doi.org/10.3102/10769986019003293), on where the constant comes from); this is the only place in the course the constant appears.
 
 #### Try it: loading to slope
 
@@ -333,7 +333,7 @@ Our main example is [grit](https://itemresponsewarehouse.org/tables/grit/): the 
 #| code-fold: show
 ```
 
-On keying: the source coded 1 = "Very much like me" to 5 = "Not like me at all" (its [codebook](https://openpsychometrics.org/_rawdata/duckworth-grit-scale-data.zip), in the data download), and the IRW's processing script reversed the six consistency items, which are worded against grit. So every item in the table runs toward *less* grit, and reversing all twelve gives higher = more grit. No inter-item correlation is left below −0.03. Because the consistency items are exactly the ones worded against grit, facet and wording direction coincide here:
+On keying: the source coded 1 = "Very much like me" to 5 = "Not like me at all" (its [codebook](https://openpsychometrics.org/_rawdata/duckworth-grit-scale-data.zip), in the data download), and the IRW's processing script reversed the six consistency items, which are worded against grit. So every item in the table runs toward less grit, and reversing all twelve gives higher = more grit. No inter-item correlation is left below −0.03. Because the consistency items are exactly the ones worded against grit, facet and wording direction coincide here:
 
 | Facet | Worded toward grit | Worded against grit |
 |---|---:|---:|

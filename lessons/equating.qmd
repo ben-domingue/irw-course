@@ -16,46 +16,121 @@ lesson_header("equating")
 ```{ojs}
 //| echo: false
 import {grid, rng, palette} from "./widgets/irt.js"
-import {scoreDist, percentileRank, equipercentile, moments, bivariate, tcc, transform, slLoss, slFit, momentLinks, ringWalk, equatingCurve, itemCurve} from "./widgets/equating.js"
+import {scoreDist, percentileRank, equipercentile, moments, bivariate, tcc, transform, slLoss, slFit, momentLinks, ringWalk, equatingCurve, itemCurve, sampleDist, smoothDist} from "./widgets/equating.js"
 import {quiz, predict} from "./widgets/quiz.js"
 ```
 
 ## What this is for
 
-In 2011, Austrian fourth graders sitting TIMSS each took one of 14 mathematics booklets. Students given booklet 13 averaged 15.0 of its 26 items; those given booklet 11 averaged 11.6. Is the booklet-13 group better at mathematics, or is booklet 13 easier? The booklets were handed out at random, so it is the booklet. [The Rasch model](rasch.qmd) said that $\hat\theta$ earns its keep when respondents take different items, and this lesson collects. Putting scores from different forms on one scale is **linking**; its strictest form, **equating**, makes them interchangeable. Whether either is possible is settled mostly by the design. After that, everything rests on an assumption about the items the forms share, which the TIMSS booklets let us check: it is off by a small amount per link, and fourteen links add it up.
+Give one 25-item form to the students on the left side of a classroom and another to those on the right. The left side averages two points higher. Are they better at the subject, or was their form easier? From the scores alone we can't tell. Putting scores from different forms on one scale is linking; its strictest form, equating, makes them interchangeable. Whether either is possible is settled mostly by the design: how forms and respondents were brought together. We start with equivalent groups, where the forms are the only difference, then let the groups differ and lean on items the forms share. The lesson ends with TIMSS 2011, whose 14 booklets let us check the assumption linking rests on: each link is off by a small amount, and fourteen links add the small amounts up.
 
 ## Goals
 
 By the end of this lesson you should be able to:
 
-- say what equating requires (symmetry, equity, population invariance) and which data-collection designs make it possible;
-- equate two forms by mean, linear and equipercentile equating, and say what each assumes about the forms;
-- put two IRT calibrations on one scale with mean-mean, mean-sigma, Haebara or Stocking–Lord linking, or with one concurrent fit, and convert raw scores by IRT true-score equating;
-- say what linking assumes about the common items, and check it in data (position effects, items that behave differently across groups);
-- tell equating from the looser kinds of linking: vertical scaling and concordance.
+- separate a difference between forms from a difference between groups, and say which designs make the separation possible;
+- say what equating requires (symmetry, equity, population invariance), and tell it from the looser kinds of linking: vertical scaling and concordance;
+- equate two forms by mean, linear and equipercentile equating, and say what each assumes and how much data it needs;
+- put two IRT calibrations on one scale (saying first whether any linking is needed) with mean-mean, mean-sigma, Haebara or Stocking–Lord linking, or with one concurrent fit, and convert raw scores by IRT true-score equating;
+- say what linking assumes about the common items, and check that assumption in data (position effects, items that behave differently across groups).
 
 ## Core ideas
 
-### Two scenarios, one problem
+### Form or group?
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Where CTT breaks](ctt-limits.qmd): the sum score depends on which items were taken. The same 664 students averaged 9.6 on an easy half of a test and 5.7 on a hard half, and no single constant converted one half's score into the other's.
 :::
 
-A testing program writes a new form each year to the same blueprint and needs a score of 30 this year to mean what 30 meant last year. That is **equating**: afterwards, which form a respondent took shouldn't matter. A grade 3 test and a grade 4 test that share some items are built to different specifications; their scores can go on one scale, to talk about growth, but can't be made interchangeable. That is **vertical scaling**, one kind of the broader family called **linking** ([Linn, 1993](https://doi.org/10.1207/s15324818ame0601_5); [Dorans, Pommerich & Holland, 2007](https://doi.org/10.1007/978-0-387-49771-6); [Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7)). What growth on such a scale means is a question for [Scale properties](scale-properties.qmd). Looser still, a **concordance** pairs scores with the same percentile rank on tests built by different programs, such as the SAT and the ACT, without claiming the scores are interchangeable ([Dorans, 2004](https://doi.org/10.1177/0146621604265031)). This lesson is about equating, and about linking forms through the items they share.
+Two things could differ between the sides of the room: the forms, and the students who took them. Can the scores tell them apart?
+
+#### Try it: two sides of a room
+
+Form A has 25 Rasch items centred at 0 and goes to the left side, whose abilities are normal with mean 0 and SD 1. Form B goes to the right side. You set how much harder form B is, and how far the right side's mean sits from the left's.
+
+```{ojs}
+//| echo: false
+viewof tr_form = Inputs.range([-1, 1], {value: 0.5, step: 0.05, label: "Form B: harder than form A by (logits)"})
+viewof tr_group = Inputs.range([-1, 1], {value: 0, step: 0.05, label: "Right side: mean ability above the left's (logits)"})
+viewof tr_anchor = Inputs.toggle({label: "Both sides also answer the same 10 items", value: false})
+```
+
+```{ojs}
+//| echo: false
+tr_items = m => Array.from({length: 25}, (_, i) => m - 1.5 + 3 * i / 24)
+tr_common = Array.from({length: 10}, (_, i) => -1.5 + 3 * i / 9)
+tr_L = scoreDist(tr_items(0))
+tr_R = scoreDist(tr_items(tr_form), tr_group)
+tr_mL = moments(tr_L).mean
+tr_mR = moments(tr_R).mean
+tr_aL = moments(scoreDist(tr_common)).mean
+tr_aR = moments(scoreDist(tr_common, tr_group)).mean
+Plot.plot({
+  width: 640, height: 260, x: {label: "Score on the side's own form", domain: [0, 25]}, y: {label: "Share of students"},
+  color: {legend: true, domain: ["Left side, form A", "Right side, form B"], range: [palette.main, palette.contrast]},
+  marks: [
+    Plot.line([...tr_L.map((p, s) => ({s, p, who: "Left side, form A"})), ...tr_R.map((p, s) => ({s, p, who: "Right side, form B"}))],
+      {x: "s", y: "p", z: "who", stroke: "who", strokeWidth: 2.5}),
+    Plot.ruleY([0], {stroke: palette.rule})
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+md`The left side averages **${tr_mL.toFixed(1)}** on form A, the right side **${tr_mR.toFixed(1)}** on form B: a gap of **${(tr_mL - tr_mR).toFixed(1)}** points. ${tr_anchor ? `On the 10 items both sides answer, the left averages **${tr_aL.toFixed(1)}** and the right **${tr_aR.toFixed(1)}**.` : ""}`
+```
+
+As the widget loads, form B is half a logit harder and the two sides are alike: a gap of 2.3 points. Now set form B's difficulty to 0 and the right side's mean to −0.5: the same gap, and the same curves. The responses depend on ability and difficulty only through their difference ([The Rasch model](rasch.qmd)), so the scores can't tell us which of the two moved. Turn on the 10 shared items: their averages differ when the groups differ and not when the forms do. Separating the two takes something outside the forms' own scores: how students were assigned, or items they all answered.
+
+Which way of collecting the data separates the two, and what can it support? It depends on whether the groups are equivalent and on whether the forms were built to be alike ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1):
+
+| | Forms built to be parallel | Forms built to differ in difficulty |
+|---|---|---|
+| **Equivalent groups** (randomly assigned halves, or the same people taking both) | Equating. No common items needed; the adjustment should be small. | Linking. No common items needed; the adjustment can be large, mostly in the mean. |
+| **Groups that may differ** (different years, grades, countries) | Equating through common items, an **anchor**. | Linking through an anchor: vertical scaling, for instance. |
+
+Three designs fill the cells: **random groups**; a **single group** taking both forms in counterbalanced order, so that order effects cancel (a special case of equivalent groups); and **common-item nonequivalent groups** (NEAT: nonequivalent groups with an anchor test).
+
+::: {.callout-note collapse="true"}
+## Linking, equating, scaling: the terms
+
+**Linking** is the family: any method that puts scores from two tests on one scale ([Linn, 1993](https://doi.org/10.1207/s15324818ame0601_5); [Dorans, Pommerich & Holland, 2007](https://doi.org/10.1007/978-0-387-49771-6)). **Equating** is the strictest member: forms written to one blueprint, scores made interchangeable, so that which form a respondent took shouldn't matter. Vertical scaling links tests built to differ, a grade 3 test and a grade 4 test with some items in common, to talk about growth; what growth on such a scale means is a question for [Scale properties](scale-properties.qmd). Looser still, a **concordance** pairs scores with the same percentile rank on tests built by different programs, such as the SAT and the ACT, without claiming the scores are interchangeable ([Dorans, 2004](https://doi.org/10.1177/0146621604265031)). And choosing the reported scale itself (200 to 800, say) is **scaling**.
+:::
+
+```{ojs}
+//| echo: false
+quiz({
+  q: "A state gives form A in spring 2024 and form B in spring 2025, to different cohorts. The forms share no items. Which equating design is this?",
+  options: [
+    {text: "Random groups", correct: false, why: "Random groups needs the forms assigned at random within one population, so that the groups are equivalent. Two cohorts in different years weren't assigned at random."},
+    {text: "Common-item nonequivalent groups", correct: false, why: "That design needs an anchor: items on both forms. With no common items there's nothing to estimate the cohort difference from."},
+    {text: "None: nothing in the data can separate a change in the cohort from a change in the form", correct: true, why: "The groups aren't randomly equivalent (different years), nobody took both forms, and there are no common items. Any difference in scores could be the cohort or the form."}
+  ]
+})
+```
 
 ### What equating asks for
 
 What would make a converted score as good as the original? The literature asks for three properties ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1; [Dorans & Holland, 2000](https://doi.org/10.1111/j.1745-3984.2000.tb01088.x)):
 
 - **Symmetry.** Converting form X to form Y and back again returns the score we started with.
-- **Equity.** A respondent at any level of the construct should be indifferent to which form they get ([Lord, 1980](https://doi.org/10.4324/9780203056615)).
+- **Equity.** A respondent at any level of the construct should be indifferent to which form they get ([Lord, 1980](https://doi.org/10.4324/9780203056615)). Lord showed that this holds exactly only for forms that are already parallel, which need no conversion, so in practice equity is a target to come close to.
 - **Population invariance.** The conversion shouldn't depend on the group it was computed in; Dorans and Holland read one that does as a sign that the tests shouldn't be equated.
 
-Why not regression? To predict a respondent's score on Y from their score on X, regression is the right tool. But predictions shrink toward the mean, so predicting Y from X doesn't invert predicting X from Y, and symmetry fails.
+### Equivalent groups: match the score distributions
+
+With equivalent groups, the two score distributions estimate how one population would score on each form, and any difference between them belongs to the forms. Matching the distributions matches the forms. How much of a distribution should be matched?
+
+- **Mean equating** adds a constant: $y = x - \mu_X + \mu_Y$. It assumes the forms differ only in difficulty, so that their score distributions have the same SD and shape.
+- **Linear equating** matches means and SDs: $y = \mu_Y + \frac{\sigma_Y}{\sigma_X}(x - \mu_X)$. It allows the forms to differ in spread too, and assumes the distributions have similar shapes.
+- **Equipercentile equating** sends a score on X to the score on Y with the same [percentile rank](score-meaning.qmd) ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 2). It doesn't assume similar shapes, which matters when they differ, for instance when one form has a ceiling. In small samples the distributions are bumpy, so they are usually smoothed first, for instance by log-linear models that keep their first few moments ([Holland & Thayer, 2000](https://doi.org/10.3102/10769986025002133)).
+
+The `equate` package ([Albano, 2016](https://doi.org/10.18637/jss.v074.i08)) does all three.
 
 #### Try it: regression is not equating
 
+Why not use regression, the usual tool for predicting one score from another? 
 Three hundred respondents take both forms (a single-group design). Form X has mean 12 and SD 4.5, form Y mean 15 and SD 4.3.
 
 ```{ojs}
@@ -95,59 +170,36 @@ Plot.plot({
 md`Sample correlation ${rg_r.toFixed(2)}. A score of 20 on X becomes **${rg_lines[0].f(20).toFixed(1)}** by predicting Y from X, **${rg_lines[1].f(20).toFixed(1)}** by inverting the prediction of X from Y, and **${rg_lines[2].f(20).toFixed(1)}** by linear equating.`
 ```
 
-The two regression lines disagree, each pulling toward the mean from its own side. Linear equating sits between them, matching means and SDs and ignoring the correlation. Only at a correlation of 1 do the three lines meet.
-
-**Design comes first.** Equating is impossible unless the data were collected so that a solution exists. Three designs do that ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1):
-
-- **Random groups.** Forms are handed out at random, so any difference in scores belongs to the forms. No common items are needed.
-- **Single group, counterbalanced.** Everyone takes both forms, half in each order, so that order effects cancel.
-- **Common-item nonequivalent groups** (NEAT: nonequivalent groups with an anchor test). The groups may differ (this year's cohort and last year's), and common items, the anchor, carry the link, so everything depends on the anchor behaving the same way in both groups.
-
-TIMSS combines two of these: booklets are spiralled through classrooms (random groups), and each booklet also shares a block of items with the next (common items).
-
-```{ojs}
-//| echo: false
-quiz({
-  q: "A state gives form A in spring 2024 and form B in spring 2025, to different cohorts. The forms share no items. Which equating design is this?",
-  options: [
-    {text: "Random groups", correct: false, why: "Random groups needs the forms assigned at random within one population, so that the groups are equivalent. Two cohorts in different years weren't assigned at random."},
-    {text: "Common-item nonequivalent groups", correct: false, why: "That design needs an anchor: items on both forms. With no common items there's nothing to estimate the cohort difference from."},
-    {text: "None: nothing in the data can separate a change in the cohort from a change in the form", correct: true, why: "The groups aren't randomly equivalent (different years), nobody took both forms, and there are no common items. Any difference in scores could be the cohort or the form."}
-  ]
-})
-```
-
-### Observed-score equating
-
-With random groups, the two score distributions estimate how one population would score on each form, so matching the distributions matches the forms.
-
-- **Mean equating** adds a constant: $y = x - \mu_X + \mu_Y$. It assumes the forms differ only in overall difficulty.
-- **Linear equating** matches means and SDs: $y = \mu_Y + \frac{\sigma_Y}{\sigma_X}(x - \mu_X)$, the black line in the widget above. It allows the forms to differ in spread too, and assumes the distributions have similar shapes.
-- **Equipercentile equating** sends a score on X to the score on Y with the same **percentile rank** ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 2). It doesn't assume similar shapes, which matters when they differ, for instance when one form has a ceiling. Small samples give bumpy distributions, so they are usually smoothed first, for instance by log-linear models that keep their first few moments ([Holland & Thayer, 2000](https://doi.org/10.3102/10769986025002133)).
-
-The `equate` package ([Albano, 2016](https://doi.org/10.18637/jss.v074.i08)) does all three.
+The two regression lines disagree, each pulling toward the mean from its own side. Linear equating sits between them. Compare the formulas: the regression of Y on X has slope $\rho\,\sigma_Y/\sigma_X$, and linear equating has slope $\sigma_Y/\sigma_X$. Equating is regression with the correlation set to 1. Why throw the correlation away? Because the conversion has to run both ways: only with $\rho = 1$ does predicting Y from X invert predicting X from Y, which is what symmetry asks for (problem 1). At a correlation of 1 the three lines meet.
 
 #### Try it: equipercentile by hand
 
-Two 25-item Rasch forms, equivalent groups (ability normal, mean 0, SD 1). Each form's items span three logits around the mean difficulty you set.
+Two 25-item Rasch forms, equivalent groups (ability normal, mean 0, SD 1). Each form's items span three logits around the mean difficulty you set. Draw a sample of respondents for each form, or use the whole population.
 
 ```{ojs}
 //| echo: false
 viewof ep_bx = Inputs.range([-2, 2], {value: 0.5, step: 0.1, label: "Form X mean difficulty"})
 viewof ep_by = Inputs.range([-2, 2], {value: -1.5, step: 0.1, label: "Form Y mean difficulty"})
 viewof ep_x = Inputs.range([0, 25], {value: 20, step: 1, label: "Score on form X"})
+viewof ep_n = Inputs.radio(["Population", "2000", "500", "200"], {value: "Population", label: "Respondents per form"})
+viewof ep_sm = Inputs.toggle({label: "Smooth first (log-linear, three moments)", value: false})
+viewof ep_seed = Inputs.range([1, 20], {value: 1, step: 1, label: "Sample (seed)"})
 ```
 
 ```{ojs}
 //| echo: false
 ep_items = m => Array.from({length: 25}, (_, i) => m - 1.5 + 3 * i / 24)
-ep_dX = scoreDist(ep_items(ep_bx))
-ep_dY = scoreDist(ep_items(ep_by))
+ep_PX = scoreDist(ep_items(ep_bx))
+ep_PY = scoreDist(ep_items(ep_by))
+ep_draw = (P, seed) => { const d = ep_n === "Population" ? P : sampleDist(P, +ep_n, seed); return ep_sm ? smoothDist(d) : d; }
+ep_dX = ep_draw(ep_PX, ep_seed)
+ep_dY = ep_draw(ep_PY, ep_seed + 100)
 ep_pr = percentileRank(ep_dX, ep_x)
 ep_y = equipercentile(ep_dX, ep_dY, ep_x)
 ep_MX = moments(ep_dX)
 ep_MY = moments(ep_dY)
-ep_lin = ep_MY.mean + ep_MY.sd / ep_MX.sd * (ep_x - ep_MX.mean)
+ep_linf = x => ep_MY.mean + ep_MY.sd / ep_MX.sd * (x - ep_MX.mean)
+ep_lin = ep_linf(ep_x)
 ep_curve = (d, form) => grid(-0.5, 25.5, 261).map(s => ({score: s, pr: percentileRank(d, s), form}))
 ep_left = Plot.plot({
   width: 470, height: 340, x: {label: "Score", domain: [-0.5, 25.5]}, y: {label: "Percentile rank", domain: [0, 1]},
@@ -159,11 +211,18 @@ ep_left = Plot.plot({
   ]
 })
 ep_conv = equatingCurve(ep_dX, ep_dY)
+ep_popconv = equatingCurve(ep_PX, ep_PY)
+ep_lines = [
+  ...ep_popconv.map(d => ({...d, what: "Equipercentile, population"})),
+  ...ep_conv.map(d => ({...d, what: "Equipercentile, these data"})),
+  ...grid(0, 25, 51).map(x => ({x, y: ep_linf(x), what: "Linear, these data"}))].filter(d => d.y <= 30)
 ep_right = Plot.plot({
-  width: 380, height: 340, x: {label: "Score on form X", domain: [0, 25.5]}, y: {label: "Equivalent score on form Y", domain: [0, 25.5]},
+  width: 380, height: 340, x: {label: "Score on form X", domain: [0, 25.5]}, y: {label: "Equivalent score on form Y", domain: [0, 30]},
+  color: {legend: true, domain: ["Equipercentile, population", "Equipercentile, these data", "Linear, these data"], range: [palette.light, palette.ink, palette.contrast]},
   marks: [
     Plot.line([{x: 0, y: 0}, {x: 25, y: 25}], {x: "x", y: "y", stroke: palette.guide, strokeDasharray: "4,3"}),
-    Plot.line(ep_conv, {x: "x", y: "y", stroke: palette.ink, strokeWidth: 2.5}),
+    Plot.ruleY([25], {stroke: palette.rule}),
+    Plot.line(ep_lines, {x: "x", y: "y", z: "what", stroke: "what", strokeWidth: 2.5}),
     Plot.ruleX([ep_x], {stroke: palette.rule}),
     Plot.dot([{x: ep_x, y: ep_y}], {x: "x", y: "y", r: 6, fill: palette.contrast})
   ]
@@ -173,10 +232,27 @@ htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: fle
 
 ```{ojs}
 //| echo: false
-md`A score of ${ep_x} on X has percentile rank **${ep_pr.toFixed(2)}**. Equipercentile equating sends it to **${ep_y.toFixed(1)}** on Y; linear equating to **${ep_lin.toFixed(1)}**${ep_lin > 25 ? ", above the form's maximum of 25" : ""}.`
+ep_truth = Array.from({length: 26}, (_, x) => equipercentile(ep_PX, ep_PY, x))
+ep_rms = f => Math.sqrt(ep_PX.reduce((u, p, x) => u + p * (f(x) - ep_truth[x]) ** 2, 0))
+ep_err = {
+  if (ep_n === "Population") return null;
+  const lin = (a, b) => { const A = moments(a), B = moments(b); return x => B.mean + B.sd / A.sd * (x - A.mean); };
+  const out = {raw: 0, smooth: 0, linear: 0}, R = 30;
+  for (let k = 1; k <= R; k++) {
+    const x = sampleDist(ep_PX, +ep_n, 1000 + k), y = sampleDist(ep_PY, +ep_n, 2000 + k);
+    const xs = smoothDist(x), ys = smoothDist(y);
+    out.raw += ep_rms(v => equipercentile(x, y, v)) / R;
+    out.smooth += ep_rms(v => equipercentile(xs, ys, v)) / R;
+    out.linear += ep_rms(lin(x, y)) / R;
+  }
+  return out;
+}
+md`A score of ${ep_x} on X has percentile rank **${ep_pr.toFixed(2)}**. Equipercentile equating sends it to **${ep_y.toFixed(1)}** on Y; linear equating to **${ep_lin.toFixed(1)}**${ep_lin > 25 ? ", above the form's maximum of 25" : ""}. ${ep_err ? `Over 30 samples of ${ep_n} per form, the conversion's typical error against the population's (root mean square over form X's respondents) is **${ep_err.raw.toFixed(2)}** points unsmoothed, **${ep_err.smooth.toFixed(2)}** smoothed, and **${ep_err.linear.toFixed(2)}** for linear equating.` : ""}`
 ```
 
-The right panel draws the whole conversion, your score marked, against the identity line (dashed). As the widget loads, form Y is two logits easier and many respondents are near its top. Linear equating sends 20 on X to 27.0, more than form Y has; equipercentile equating sends it to 24.7, and the curve bends to stay under 25. Equal difficulties put the curve on the identity line.
+The right panel draws the whole conversion against the identity line (dashed). As the widget loads, form Y is two logits easier and many respondents are near its top. Linear equating sends 20 on X to 27.0, more than form Y has; equipercentile equating sends it to 24.7, and the curve bends to stay under 25. Equal difficulties put the curve on the identity line.
+
+How much data does equipercentile equating need? At 200 respondents per form the conversion turns jagged, and smoothing helps. At 2,000 the unsmoothed conversion is closer, because a cubic can't quite follow the pile-up at form Y's ceiling: smoothing trades noise for a small bias. Linear equating is off by more than a point at every size, since its error here comes from the shapes, not from sampling. One rule of thumb from operational practice is about 1,500 to 2,000 respondents per form for unsmoothed equipercentile equating, and 400 to 500 with smoothing. With fewer, the simpler methods' assumptions may cost less than the noise.
 
 ```{ojs}
 //| echo: false
@@ -190,15 +266,34 @@ quiz({
 })
 ```
 
-### IRT linking: through common items, or in one fit
+### Groups that differ: the anchor
+
+When the groups may differ, the anchor carries the link. An internal anchor's items count toward the score on each form; an external anchor is a separate set that doesn't ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1). The rest of each form, its unique items, is tied to the anchor within each group, where nothing differs but the items. The tie holds when the anchor is a small version of the whole test, and its scores correlate highly with each form's unique items, so what the anchor shows about the groups carries over to them. Observed-score methods built on this idea include chained and post-stratification equipercentile equating ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), chs. 4–5). IRT does the same job through the common items' parameters.
+
+### IRT linking: one scale or two?
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [The Rasch model](rasch.qmd): only $\theta - b$ is identified, so the scale has no origin, and `mirt` sets one by fixing the mean ability at 0. [From the 1PL to the 4PL](1pl-to-4pl.qmd) added the unit: the 2PL sees only $a(\theta - b)$, so software fixes the SD of ability at 1.
 :::
 
-Calibrate form X in one group and form Y in another, and each fit sets its origin and unit by its own group. The same item then gets parameters in the two fits related by a linear map: with $\theta_Y = A\,\theta_X + B$,
+Calibrate form X in one group and form Y in another, each with the usual constraint: the group's ability distribution has mean 0 and SD 1. Each fit has set its scale by its own group. When do the two scales agree?
+
+```{ojs}
+//| echo: false
+quiz({
+  q: "Two randomly equivalent groups take two forms with no items in common, one built harder than the other. Each form gets its own 2PL fit, with ability mean 0 and SD 1. Which linking method puts the two sets of item parameters on one scale?",
+  options: [
+    {text: "Stocking–Lord, through the test characteristic curves", correct: false, why: "Stocking–Lord needs common items, and there are none. It also isn't needed: see the right answer."},
+    {text: "None: they are already on one scale, up to sampling error", correct: true, why: "Each fit set its scale by its group's mean and SD, and the groups are equivalent, so the two constraints pick the same scale. The design did the linking. The harder form's difficulties simply come out higher."},
+    {text: "None can: without common items the forms can't be linked", correct: false, why: "That is true when the groups may differ. With equivalent groups, the identification constraint itself ties the scales together."},
+    {text: "Mean-sigma on the two forms' difficulties", correct: false, why: "Matching the forms' difficulties would erase the very difference between the forms that we want to keep."}
+  ]
+})
+```
+
+With equivalent groups, no common items are needed; the TIMSS ring below rests on this property of equivalent groups. When the groups may differ, the two constraints set different scales, and the same item gets parameters in the two fits related by a linear map. With $\theta_Y = A\,\theta_X + B$,
 $$b_Y = A\,b_X + B, \qquad a_Y = a_X / A,$$
-which leaves every $a(\theta - b)$, and so every probability, unchanged. Under the Rasch model $A = 1$ and only the shift $B$ is needed. The common items give two sets of estimates of the same parameters, from which to find $A$ and $B$:
+which leaves every $a(\theta - b)$, and so every probability, unchanged. The same map moves the respondents: transformed, the second group's ability distribution has mean $B$ and SD $A$ on the first scale, where its own fit had set them to 0 and 1. Where did the group's spread go before linking? Into the slopes: fixing the SD at 1 makes the slopes carry it. Under the Rasch model the slopes are fixed instead, the group's SD is estimated, $A = 1$, and only the shift $B$ is needed. Linking estimates what each fit's constraint held fixed. The common items give two sets of estimates of the same parameters, from which to find $A$ and $B$:
 
 - **Mean-mean** ([Loyd & Hoover, 1980](https://doi.org/10.1111/j.1745-3984.1980.tb00825.x)): $A = \bar a_X / \bar a_Y$, then $B = \bar b_Y - A\,\bar b_X$.
 - **Mean-sigma** ([Marco, 1977](https://doi.org/10.1111/j.1745-3984.1977.tb00033.x)): $A = s(b_Y)/s(b_X)$, then $B$ as before.
@@ -265,8 +360,6 @@ md`Stocking–Lord criterion at your A and B: **${slLoss(sl_cal.base, sl_cal.oth
 
 The small panels show nine of the items: each one's second-calibration curve before (light) and after (blue) your $A$ and $B$, and its first-calibration curve (dashed), the target. Move one slider and every item moves at once: a link transforms the whole scale, not one item. Close the shaded gap and you have done Stocking–Lord by eye. With no estimation error all three methods recover 1.2 and 0.5. With error they part: at the default SD of 0.15, Stocking–Lord gives 1.23 and 0.55, mean-sigma 1.28 and 0.57. Mean-sigma rests on the difficulties' spread, which estimation error inflates.
 
-**Or skip the linking.** IRT handles responses missing by design, so we can stack every form's data, leave each respondent's unseen items empty and fit once: **concurrent calibration**. In the TIMSS booklets most pairs of items are never answered by the same student ([Item response data and the IRW](irw-data.qmd) counted them), and one fit copes. In simulations it generally gave smaller errors than separate calibration and linking, though not always ([Kim & Cohen, 1998](https://doi.org/10.1177/01466216980222003); [Hanson & Béguin, 2002](https://doi.org/10.1177/0146621602026001001)). Both routes assume a common item's parameters are the same in every group; a concurrent fit builds that in, while separate calibrations let you compare. A concurrent fit assumes the groups come from one population or differ only in their ability distributions; separate calibrations let you see how the common items behaved.
-
 ::: {.callout-note collapse="true"}
 ## Go deeper: how the characteristic-curve methods weight items
 
@@ -283,10 +376,11 @@ and $\partial F/\partial A$ has the same form, with a further factor $(\theta_q 
 **What follows.** The characteristic-curve methods match what the link is for, expected scores where the respondents are, and are less sensitive to poorly estimated items. Moment methods have closed forms, and a large gap between the two families is itself a sign that some common items need a look. The same idea returns when choosing anchor items in [Differential item functioning](dif.qmd) and when adding items to a bank in [Item banks and adaptive testing](item-banks-cat.qmd).
 :::
 
+
 ```{ojs}
 //| echo: false
 quiz({
-  q: "Two separate 2PL calibrations share 15 items. In the second, every common item's slope is about 0.8 times its slope in the first. With $\\theta_1 = A\\,\\theta_2 + B$, what does that say?",
+  q: "Two separate 2PL calibrations share 15 items. In the second, every common item's slope is about 0.8 times its slope in the first. With $\\theta_1 = A\\,\\theta_2 + B$, what does that imply?",
   options: [
     {text: "$A \\approx 1.25$", correct: false, why: "That is the ratio the other way up. From $a_1 = a_2 / A$, $A = a_2/a_1 \\approx 0.8$."},
     {text: "$A \\approx 0.8$: on the first scale, the second group's SD is about 0.8", correct: true, why: "Slopes transform as $a_1 = a_2/A$, so $A = a_2/a_1 \\approx 0.8$. Each fit set its own group's SD to 1; on the first scale the second group's SD is $A$."},
@@ -296,9 +390,21 @@ quiz({
 })
 ```
 
+### Concurrent calibration, and TIMSS
+
+Or skip the linking. IRT handles responses missing by design, so we can stack every form's data, leave each respondent's unseen items empty and fit once: **concurrent calibration**. Both routes assume a common item's parameters are the same in every group. A concurrent fit builds that in; separate calibrations let you compare.
+
+::: {.callout-note collapse="true"}
+## Concurrent calibration when the groups differ
+
+When the groups differ, a concurrent fit needs a **multiple-group** model ([Bock & Zimowski, 1997](https://doi.org/10.1007/978-1-4757-2691-6_25)): every group shares the item parameters and has its own ability distribution, with one group's fixed at mean 0 and SD 1 to set the scale. Which group informs an item's curve where? In estimation, each respondent's answers are spread over the $\theta$ values their posterior allows, so at a given $\theta$ each group contributes in proportion to how many of its respondents sit there. A strong group pins down the top of the curve, a weak one the bottom, and the common items join the two. And each respondent's EAP uses their own group's distribution as its prior, so the same answers can give different estimates in different groups.
+:::
+
+Concurrent calibration is the setting for our main example, TIMSS. In 2011, Austrian fourth graders each took one of 14 mathematics booklets. The booklets were spiralled through classrooms (random groups), and each shares a block of items with the next (common items). Most pairs of items are never answered by the same student ([Item response data and the IRW](irw-data.qmd) counted them), and one fit copes. In simulations, concurrent calibration generally gave smaller errors than separate calibration and linking, though not always ([Kim & Cohen, 1998](https://doi.org/10.1177/01466216980222003); [Hanson & Béguin, 2002](https://doi.org/10.1177/0146621602026001001)). When the aim is to describe countries rather than score students, TIMSS adds a population model with background variables and reports plausible values ([Mislevy, 1991](https://doi.org/10.1007/BF02294457)); this lesson leaves population models aside.
+
 ### How linking breaks
 
-Every method above assumes that a common item is the same item in both places. What can make it not so? Its position or context: an item late in a long test, or next to different items, can be harder there ([Leary & Dorans, 1985](https://doi.org/10.2307/1170392); [Debeer & Janssen, 2013](https://doi.org/10.1111/jedm.12009)). Drift: an item reused over years can become easier as it is taught to or exposed. Translation: an item in another language is, strictly, another item. [Michaelides (2010)](https://doi.org/10.3389/fpsyg.2010.00167) reviews what such items do to linking. Each is a form of differential item functioning, an item working differently in two groups matched on the construct ([Differential item functioning](dif.qmd)). And links chain: link C to B and B to A, and each link's error, and any bias it carries, is passed along. [Haberman (2009)](https://doi.org/10.1002/j.2333-8504.2009.tb02197.x) develops a regression that links many separately calibrated forms at once rather than pair by pair.
+Every method above assumes that a common item is the same item in both places. What can make a common item change between them? Its position or context: an item late in a long test, or next to different items, can be harder there ([Leary & Dorans, 1985](https://doi.org/10.2307/1170392); [Debeer & Janssen, 2013](https://doi.org/10.1111/jedm.12009)). Drift: an item reused over years can become easier as it is taught to or exposed. Translation: an item in another language is, strictly, another item. [Michaelides (2010)](https://doi.org/10.3389/fpsyg.2010.00167) reviews what such items do to linking. Each is a form of differential item functioning, an item working differently in two groups matched on the construct ([Differential item functioning](dif.qmd)). And links chain: link C to B and B to A, and each link's error, and any bias it carries, is passed along. [Haberman (2009)](https://doi.org/10.1002/j.2333-8504.2009.tb02197.x) develops a regression that links many separately calibrated forms at once rather than pair by pair.
 
 #### Try it: a ring of links
 
@@ -331,7 +437,7 @@ md`After 14 links form 1 is **${rw_path[14].position.toFixed(2)}** logits from w
 
 With no bias the path wanders and the gap is modest (0.15 with the first seed). Random errors grow with the square root of the number of links, so they partly cancel. A bias doesn't: set it to 0.05 and the path climbs, whatever the seed. A ring is useful because it tells us where we should end up.
 
-A link is an assumption about the common items, and the design decides whether you can check it.
+A link is an assumption about the common items, and the design decides whether you can check that assumption.
 
 ## Simulate
 
@@ -355,7 +461,7 @@ options(digits = 7)  # R's default, so the page prints what a fresh R session pr
 
 ### TIMSS 2011: random groups and a ring of booklets
 
-Our main example is [cdm_timss11](https://itemresponsewarehouse.org/tables/cdm_timss11/), 4,668 Austrian fourth graders' mathematics responses in TIMSS 2011, released with the `CDM` package by [George and Robitzsch (2014)](https://cran.r-project.org/web/packages/CDM/index.html). Its job is to show both kinds of design on one table and to test the assumption linking rests on; [Item response data and the IRW](irw-data.qmd) used it for missingness by design. TIMSS 2011 put its 14 mathematics blocks into 14 booklets, each block in two: M02 is the second mathematics block of booklet 1 and the first of booklet 2, and booklet 14 carries M01 round to booklet 1 ([Mullis, Martin, Ruddock, O'Sullivan & Preuschoff, 2009](https://timssandpirls.bc.edu/timss2011/downloads/TIMSS2011_Frameworks.pdf), Exhibit 11). Booklets were distributed so that their groups are approximately equivalent (the same source, ch. 4). A response is 1 when correct; parts of one question (IDs ending A, B, C) are treated as separate items. [Download the code](code/equating-irw.R) to run every chunk yourself.
+Our main example is [cdm_timss11](https://itemresponsewarehouse.org/tables/cdm_timss11/), 4,668 Austrian fourth graders' mathematics responses in TIMSS 2011, released with the `CDM` package by [George and Robitzsch (2014)](https://cran.r-project.org/web/packages/CDM/index.html). Its job is to show both kinds of design on one table and to test the assumption linking rests on. Each of the 14 mathematics blocks sits in two booklets: M02 is the second mathematics block of booklet 1 and the first of booklet 2, and booklet 14 carries M01 round to booklet 1 ([Mullis, Martin, Ruddock, O'Sullivan & Preuschoff, 2009](https://timssandpirls.bc.edu/timss2011/downloads/TIMSS2011_Frameworks.pdf), Exhibit 11). Booklets were distributed so that their groups are approximately equivalent (the same source, ch. 4). A response is 1 when correct; parts of one question (IDs ending A, B, C) are treated as separate items. [Download the code](code/equating-irw.R) to run every chunk yourself.
 
 ```{r fetch-timss}
 #| echo: true
@@ -382,7 +488,7 @@ A score of 12 on booklet 11 converts to 15.4 by mean equating, 15.3 by linear an
 
 A score of 12 converts to 15.3, against 15.5. Two routes with different assumptions agree within 0.65 of a point from scores 6 to 18, where most students are, and differ more low down, where few are (by 2.3 at a score of 2).
 
-**The ring.** The design also lets us check the common items. Calibrate each booklet on its own (Rasch), so each fit centres its own group at 0. With equivalent groups those origins should agree, and mean-mean linking from each booklet to the next should find shifts near zero. Chain the links from booklet 1 through 14 and back to 1.
+**The ring.** The design also lets us check the common items. Calibrate each booklet on its own (Rasch), so each fit centres its own group at 0. With equivalent groups those origins should agree (the quiz in *IRT linking* above), and mean-mean linking from each booklet to the next should find shifts near zero. Chain the links from booklet 1 through 14 and back to 1.
 
 ```{ojs}
 //| echo: false
@@ -399,14 +505,14 @@ predict({
 #| code-fold: show
 ```
 
-The ring misses by 1.08 logits, an average of 1.08 / 14 ≈ 0.077 per link. Why? Each link's common block is the second mathematics block of one booklet and the first of the next, so if an item is harder when it comes second, every link picks up the same bias. A Rasch model with a term for the second block, fit as a mixed logistic regression ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)), estimates it directly:
+The ring misses by 1.08 logits, an average of 1.08 / 14 ≈ 0.077 per link. Why? Each link's common block is the second mathematics block of one booklet and the first of the next, so if an item is harder when it comes second, every link picks up the same bias. A Rasch model with a term for the second block, fit as a mixed logistic regression ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)), estimates the position effect directly:
 
 ```{r position}
 #| echo: true
 #| code-fold: show
 ```
 
-An item is 0.077 logits harder in the second block (SE 0.014), and 14 × 0.077 = 1.08: the position effect accounts for the gap. The agreement is informative but not independent, since the ring and the model use the same responses and design. And a position contrast alone can't say whether the cause is fatigue, practice or the material that came before. Most of it is at the end. An item costs 0.12 logits more in position 4, the last block of the test, than in position 1 (SE 0.034); between positions 2 and 3, either side of the break, the difference is 0.035, within its error. Per item the effect is small; fourteen links make it large.
+An item is 0.077 logits harder in the second block (SE 0.014), and 14 × 0.077 = 1.08: the position effect accounts for the gap. The agreement is informative but not independent, since the ring and the model use the same responses and design. And a position contrast alone can't show whether the cause is fatigue, practice or the material that came before. Most of the effect is at the end. An item costs 0.12 logits more in position 4, the last block of the test, than in position 1 (SE 0.034); between positions 2 and 3, either side of the break, the difference is 0.035, within its error. Per item the effect is small; fourteen links make it large.
 
 What does each route show for booklets like these? Both assume a common item has one set of parameters wherever it appears. The concurrent fit builds that in, giving each item one difficulty averaged over its two positions, and uses all the data at once; separate calibrations show whether the common items agree, which is how the ring turned up this position effect. A joint model with position terms, like the mixed model above, can estimate such an effect directly once someone thinks to include it; then the assumption becomes a term in a model, and the data can speak to it.
 
@@ -446,7 +552,7 @@ After Stocking–Lord linking, Dutch difficulties differ from Austrian ones by �
 
 ```{r}
 #| output: asis
-ask_claude("equating", "It covers linking and equating: symmetry, equity and population invariance; random-groups, single-group and common-item nonequivalent-groups designs; mean, linear and equipercentile equating; IRT linking by mean-mean, mean-sigma, Haebara and Stocking-Lord, IRT true-score equating and concurrent calibration; and how linking breaks through position effects, drift and translation, with R examples on TIMSS 2011 booklets from Austria and one PIRLS 2011 booklet in four countries.")
+ask_claude("equating", "It covers linking and equating, starting from how a difference between forms is told from a difference between groups: symmetry, equity and population invariance; random-groups, single-group and common-item nonequivalent-groups designs; mean, linear and equipercentile equating; IRT linking by mean-mean, mean-sigma, Haebara and Stocking-Lord, IRT true-score equating and concurrent calibration; and how linking breaks through position effects, drift and translation, with R examples on TIMSS 2011 booklets from Austria and one PIRLS 2011 booklet in four countries.")
 ```
 
 ## Going further
@@ -474,6 +580,9 @@ ask_claude("equating", "It covers linking and equating: symmetry, equity and pop
 - Battauz, M. (2015). equateIRT: An R package for IRT test equating. *Journal of Statistical Software*, 68(7). <https://doi.org/10.18637/jss.v068.i07>. IRT linking methods, including chains of forms.
 - Mullis, I. V. S., Martin, M. O., Ruddock, G. J., O'Sullivan, C. Y., & Preuschoff, C. (2009). *TIMSS 2011 assessment frameworks*. TIMSS & PIRLS International Study Center, Boston College. <https://timssandpirls.bc.edu/timss2011/downloads/TIMSS2011_Frameworks.pdf>. Chapter 4 sets out the booklet design.
 - Bates, D., Mächler, M., Bolker, B., & Walker, S. (2015). Fitting linear mixed-effects models using lme4. *Journal of Statistical Software*, 67(1). <https://doi.org/10.18637/jss.v067.i01>. The package for the position model.
+- Bock, R. D., & Zimowski, M. F. (1997). Multiple group IRT. In W. J. van der Linden & R. K. Hambleton (Eds.), *Handbook of modern item response theory* (pp. 433–448). Springer. <https://doi.org/10.1007/978-1-4757-2691-6_25>. Item response models with a separate ability distribution for each group.
+- Mislevy, R. J. (1991). Randomization-based inference about latent variables from complex samples. *Psychometrika*, 56(2), 177–196. <https://doi.org/10.1007/BF02294457>. The population models and plausible values behind TIMSS's reports.
+- Weeks, J. P. (2010). plink: An R package for linking mixed-format tests using IRT-based methods. *Journal of Statistical Software*, 35(12). <https://doi.org/10.18637/jss.v035.i12>. Separate-calibration linking, including chains of forms and mixed item types.
 - Chalmers, R. P. (2012). mirt: A multidimensional item response theory package for the R environment. *Journal of Statistical Software*, 48(6). <https://doi.org/10.18637/jss.v048.i06>. The package for every IRT fit here.
 - van der Linden, W. J., & Barrett, M. D. (2017). Parameter linking. In W. J. van der Linden (Ed.), *Handbook of item response theory: Vol. 3. Applications* (pp. 21–46). Chapman and Hall/CRC. <https://doi.org/10.1201/9781315117430>. A handbook chapter on linking item response model parameters across calibrations.
 - van der Linden, W. J. (2017). IRT observed-score equating. In W. J. van der Linden (Ed.), *Handbook of item response theory: Vol. 3. Applications* (pp. 143–164). Chapman and Hall/CRC. <https://doi.org/10.1201/9781315117430>. A handbook chapter on observed-score equating with item response models.
@@ -487,6 +596,7 @@ data_sources("equating")
 
 - **Source:** EDUC 252 class 6 (slides c6, 33–47), problem set 6 (#4), and the code in `ben-domingue/252`: `c6/equate-obsscore.R`, `c6/equate-irt.R`, `c6/concurrent.R`, `ps6/equating.R`, `ps6/equating_simstudy.R`.
 - **Timing:** the core ideas and widgets take about 60 minutes; the TIMSS and PIRLS analysis works as a 30-minute lab. Locally, the position model takes about a minute and everything else seconds.
+- **Order (revised 12-14, after review):** the lesson opens on two forms in one classroom and a 2×2 of form and group differences, takes equivalent groups and observed-score methods before anchors and IRT, puts regression after linear equating, asks whether separate fits of equivalent groups need linking at all before any linking method, and introduces TIMSS at concurrent calibration. The equipercentile widget gained sample size, smoothing and a linear line.
 - **Changed from 252:** the slides and problem set equate ENEM booklets; this lesson uses TIMSS 2011 instead (Ben, 09-24), whose ring of booklets teaches random groups and common items on one table and turns up a real position effect. PIRLS 2011 across four countries is new, as the nonequivalent-groups contrast. The simulation adds a fourth design with a position effect.
 - **Held back:** vertical scales and growth ([Scale properties](scale-properties.qmd)); calibrating new items onto a bank's scale ([Item banks and adaptive testing](item-banks-cat.qmd)); position effects as an explanatory model ([Explanatory item response models](explanatory-irt.qmd)); DIF in the anchor ([Differential item functioning](dif.qmd)). Kernel equating, equating standard errors and linking across languages (alignment) are not covered.
 - **Solutions:** held back in `solutions/equating.qmd` (not published).

@@ -38,7 +38,7 @@ By the end of this lesson you should be able to:
 
 ### Ordered categories
 
-A response is **polytomous** when it can fall in more than two categories. The models here need the categories to be mutually exclusive and ordered, each step up meaning more of what is measured: a rating from strongly disagree to strongly agree, a frequency from never to always, or partial credit on a problem (0 for nothing, 1 for a correct setup, 2 for a correct method, 3 for a correct answer). We score the categories $0, 1, \dots, K$, so an item has $K$ steps; [Ostini and Nering (2006)](https://doi.org/10.4135/9781412985413) survey the models. More categories carry more information but take more parameters, and when a person scores the response, the rater becomes a source of error ([Many sources of error: generalizability theory](g-theory.qmd)).
+A response is [polytomous](irw-data.qmd) when it can fall in more than two categories. The models here need the categories to be mutually exclusive and ordered, each step up meaning more of what is measured: a rating from strongly disagree to strongly agree, a frequency from never to always, or partial credit on a problem (0 for nothing, 1 for a correct setup, 2 for a correct method, 3 for a correct answer). We score the categories $0, 1, \dots, K$, so an item has $K$ steps; [Ostini and Nering (2006)](https://doi.org/10.4135/9781412985413) survey the models. More categories carry more information but take more parameters, and when a person scores the response, the rater becomes a source of error ([Many sources of error: generalizability theory](g-theory.qmd)).
 
 ### Three ways to split a response
 
@@ -424,7 +424,7 @@ For contrast, [science_ltm](https://itemresponsewarehouse.org/tables/science_ltm
 #| code-fold: show
 ```
 
-The `resp_raw` labels, from the `ltm` package, state that 4 means strongly agree for every item. Read that way, 85% of respondents agreed that research does not matter to industrial development, while majorities agreed with every statement favouring science. The IRW's [item-text check](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_169/verify_science_ltm.R) compared each item's distribution with the 1992 codebook's figures for Great Britain: for the three statements worded against science, 4 is strongly *disagree*. The data arrive already reverse-keyed, every item running toward a favourable view of science; only the labels weren't updated. Could the correlations have told us?
+The `resp_raw` labels, from the `ltm` package, state that 4 means strongly agree for every item. Read that way, 85% of respondents agreed that research does not matter to industrial development, while majorities agreed with every statement favouring science. The IRW's [item-text check](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_169/verify_science_ltm.R) compared each item's distribution with the 1992 codebook's figures for Great Britain: for the three statements worded against science, 4 is strongly disagree. The data arrive already reverse-keyed, every item running toward a favourable view of science; only the labels weren't updated. Could the correlations have told us?
 
 ```{r clusters-sci}
 #| echo: true

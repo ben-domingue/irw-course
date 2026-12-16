@@ -54,7 +54,7 @@ G theory and a rater model can be fitted to the same ratings ([Sudweeks, Reeve &
 
 Add a rater. For respondent $j$, task $i$ and rater $r$, the **many-facet Rasch model** ([Linacre, 1989](https://www.winsteps.com/a/Linacre-MFRM-book.pdf); [Eckes, 2011](https://doi.org/10.3726/978-3-653-04844-5)) writes the log-odds of category $k$ over $k-1$ as
 $$\log\frac{\Pr(x_{ijr} = k)}{\Pr(x_{ijr} = k-1)} = \theta_j - b_i - \rho_r - \tau_k .$$
-$\rho_r$ is the rater's **severity**: a harsh rater acts like a harder item. The steps $\tau_k$ are shared by every task and rater. Raters are a third **facet**, and go on the Wright map beside the tasks ([Engelhard, 1994](https://doi.org/10.1111/j.1745-3984.1994.tb00436.x), for essays; [Eckes, 2005](https://doi.org/10.1207/s15434311laq0203_2), for writing and speaking tests).
+$\rho_r$ is the rater's **severity**: a harsh rater acts like a harder item. The steps $\tau_k$ are shared by every task and rater. Raters are a third [facet](g-theory.qmd), and go on the Wright map beside the tasks ([Engelhard, 1994](https://doi.org/10.1111/j.1745-3984.1994.tb00436.x), for essays; [Eckes, 2005](https://doi.org/10.1207/s15434311laq0203_2), for writing and speaking tests).
 
 The Rasch algebra carries over: given the raters a respondent drew, the sum of the ratings is sufficient, and the estimate solves "expected total = observed total". The expected total depends on the raters, so equal raw totals from different raters give different estimates. That is the adjustment. Its usual report is the **fair average**, the rating a respondent would be expected to get from an average rater on average tasks ([Linacre, Facets manual](https://www.winsteps.com/facetman/fairaverage.htm)).
 
@@ -148,7 +148,7 @@ quiz({
 ### The hierarchical rater model: raters rate the response
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The Rasch model](rasch.qmd): responses are assumed **locally independent**, so once we know $\theta$, one response carries no further information about another.
+**Recall** from [The Rasch model](rasch.qmd): responses are assumed locally independent, so once we know $\theta$, one response carries no further information about another.
 :::
 
 The many-facet model applies that assumption to ratings: five ratings of one response count as five items, and each extra rater shrinks the standard error of $\hat\theta$ as an extra item would. But the five raters read the same response. If the respondent had an off day on the rope task, all five see a weaker list.

@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Almost every model in this course is fit the same way: write down the probability of the responses we saw, as a function of unknown parameters, and find the parameter values that make those responses most probable. That function is the **likelihood**, and it will be an object of keen interest from here on. It gives us estimates, it tells us how precise they are, and it lets us compare models. This lesson builds the likelihood up from coin flips, uses it to fit a logistic regression, and then points it at real item responses: 40 chess problems and the Elo ratings of the players who tried them. By the end, one small change to that logistic regression leaves us looking at the Rasch model.
+Almost every model in this course is fit the same way: write down the probability of the responses we saw, as a function of unknown parameters, and find the parameter values that make those responses most probable. That function is the likelihood, and it will be an object of keen interest from here on. It gives us estimates, it tells us how precise they are, and it lets us compare models. This lesson builds the likelihood up from coin flips, uses it to fit a logistic regression, and then points it at real item responses: 40 chess problems and the Elo ratings of the players who tried them. By the end, one small change to that logistic regression leaves us looking at the Rasch model.
 
 ## Goals
 
@@ -125,7 +125,7 @@ Plot.plot({
 Inputs.table(cv_ns.map(n => ({n, "standard error of p̂": Math.sqrt(cv_phat * (1 - cv_phat) / n).toFixed(3)})), {layout: "auto"})
 ```
 
-The peak is in the same place each time, but with more data it is narrower: the log likelihood falls away faster as we move from the estimate, so fewer values of $p$ remain plausible. That **curvature** is the precision of the estimate. For the coin, the second derivative of $\ell$ at the peak is $-n/(\hat p(1-\hat p))$, and one over the square root of its negative is the familiar standard error, $\sqrt{\hat p(1-\hat p)/n}$, shown in the table. This link between curvature and precision runs through the whole course: it becomes **information** in [Information, precision, and short forms](information.qmd) and the standard error of an ability estimate in [Estimating abilities](ability-estimation.qmd).
+The peak is in the same place each time, but with more data it is narrower: the log likelihood falls away faster as we move from the estimate, so fewer values of $p$ remain plausible. That **curvature** is the precision of the estimate. For the coin, the second derivative of $\ell$ at the peak is $-n/(\hat p(1-\hat p))$, and one over the square root of its negative is the familiar standard error, $\sqrt{\hat p(1-\hat p)/n}$, shown in the table. This link between curvature and precision runs through the whole course: it becomes information in [Information, precision, and short forms](information.qmd) and the standard error of an ability estimate in [Estimating abilities](ability-estimation.qmd).
 
 ```{ojs}
 //| echo: false
@@ -256,10 +256,10 @@ For logistic regression, `glm()` does the maximizing for us (it uses a version o
 ### Item responses as a logistic regression
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Item response data and the IRW](irw-data.qmd): IRW tables are *long*, with one row per respondent–item response and extra columns (such as a respondent covariate) alongside.
+**Recall** from [Item response data and the IRW](irw-data.qmd): IRW tables are long, with one row per respondent–item response and extra columns (such as a respondent covariate) alongside.
 :::
 
-One row per response is the shape a logistic regression wants: each row is one binary outcome. So if we have a predictor for each respondent, we can regress responses on it directly. That is what we do with the chess data below: each row is one player's attempt at one problem, and the predictor is the player's Elo rating. What makes item responses different from a generic binary outcome is that they come from *different items*, and items differ. How we account for that matters a great deal.
+One row per response is the shape a logistic regression wants: each row is one binary outcome. So if we have a predictor for each respondent, we can regress responses on it directly. That is what we do with the chess data below: each row is one player's attempt at one problem, and the predictor is the player's Elo rating. What makes item responses different from a generic binary outcome is that they come from different items, and items differ. How we account for that matters a great deal.
 
 ## Simulate
 
@@ -280,7 +280,7 @@ Try `n <- 50`, then `n <- 5000`. How does the curve change, and what happens to 
 knitr::read_chunk("code/likelihood-irw.R")
 ```
 
-We use [chess_lnirt](https://itemresponsewarehouse.org/tables/chess_lnirt/): 40 chess problems attempted by 256 players, from the Amsterdam Chess Test (van der Maas & Wagenmakers, 2005). Each player also has an **Elo rating**, the standard measure of playing strength from tournament results, stored in `cov_elo` and standardized to mean 0 and SD 1. Elo gives us something rare in item response data: an outside measure of each respondent's skill. [Download the code](code/likelihood-irw.R); it needs only base R.
+We use [chess_lnirt](https://itemresponsewarehouse.org/tables/chess_lnirt/): 40 chess problems attempted by 256 players, from the Amsterdam Chess Test (van der Maas & Wagenmakers, 2005). Each player also has an [Elo rating](competitions.qmd), the standard measure of playing strength from tournament results, stored in `cov_elo` and standardized to mean 0 and SD 1. Elo gives us something rare in item response data: an outside measure of each respondent's skill. [Download the code](code/likelihood-irw.R); it needs only base R.
 
 ```{r fetch}
 #| echo: true
@@ -301,7 +301,7 @@ Start with the simplest model: one logistic regression for all 10,240 responses.
 #| code-fold: show
 ```
 
-It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by $e^{0.50} \approx 1.6$. The standard error, 0.021, is small, but it rests on an assumption: that the 10,240 responses are independent once we know Elo. They come from only 256 players, 40 responses each, and two responses from the same player may stay related after accounting for Elo (some players are better at these problems than their rating suggests). One check is to resample whole *players*, keeping all 40 responses of each, refit, and see how much the slope moves:
+It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by $e^{0.50} \approx 1.6$. The standard error, 0.021, is small, but it rests on an assumption: that the 10,240 responses are independent once we know Elo. They come from only 256 players, 40 responses each, and two responses from the same player may stay related after accounting for Elo (some players are better at these problems than their rating suggests). One check is to resample whole players, keeping all 40 responses of each, refit, and see how much the slope moves:
 
 ```{r playerboot}
 #| echo: true
@@ -393,12 +393,12 @@ Go one step further and fit a separate regression for each problem.
 
 The slopes run from essentially zero to about 2. Two of the flat ones are flat for different reasons. Y31 is the easiest problem in the test (98% of players solve it), and when nearly everyone succeeds there is little room for Elo to matter. Y15 is another matter. It is about as hard as Y29 (8% and 7% of players solve them), yet success on Y29 rises steeply with Elo and success on Y15 barely moves. Hold on to Y15: when we fit the Rasch model to these data in [The Rasch model](rasch.qmd), it is among the items that fit worst. Slopes that differ from item to item are the subject of [From the 1PL to the 4PL](1pl-to-4pl.qmd).
 
-Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each *player* an unknown parameter of their own, estimated from their responses alongside the problems' intercepts? We would still know which player and which problem each response came from, but every effect on the right-hand side would be unknown. That is [the Rasch model](rasch.qmd).
+Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each player an unknown parameter of their own, estimated from their responses alongside the problems' intercepts? We would still know which player and which problem each response came from, but every effect on the right-hand side would be unknown. That is [the Rasch model](rasch.qmd).
 
 ## Problems
 
 1. **The derivative.** Starting from $\ell = \sum_i [y_i \log p_i + (1-y_i)\log(1-p_i)]$ with $p_i = e^{\beta x_i}/(1+e^{\beta x_i})$ (no intercept), show that $\partial \ell/\partial \beta = \sum_i (y_i - p_i) x_i$. Then use the simulation with true slopes of 0.5 and 2 and plot this derivative against candidate values of $\beta$ for each. How does the shape of the derivative change as the true $\beta$ grows, and what does that mean for how precisely $\beta$ is estimated? (PS1#5)
-2. **A normal likelihood.** Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the *log* likelihood for the mean over a grid of candidate values, subtracting its maximum so that the peak sits at zero; then repeat with 10 and with 1,000 draws. Describe how the curve changes, compute the negative second derivative of the log likelihood at the peak (the curvature), and compare $1/\sqrt{\text{curvature}}$ with the usual standard error of a mean. Why use the log likelihood, and not the likelihood, for the curvature? (PS1#1)
+2. **A normal likelihood.** Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the log likelihood for the mean over a grid of candidate values, subtracting its maximum so that the peak sits at zero; then repeat with 10 and with 1,000 draws. Describe how the curve changes, compute the negative second derivative of the log likelihood at the peak (the curvature), and compare $1/\sqrt{\text{curvature}}$ with the usual standard error of a mean. Why use the log likelihood, and not the likelihood, for the curvature? (PS1#1)
 3. **Chess, your way.** Using `chess_lnirt`, fit logistic regressions of `resp` on `cov_elo` with (a) no item terms, (b) item intercepts, and (c) item intercepts and item-specific slopes (`resp ~ factor(item) * cov_elo`). Compare the log likelihoods (`logLik()`). Which step improves the fit more, and is either worth its extra parameters? (PS1#2)
 4. **Two readings.** A colleague looks at the pooled Elo slope and its standard error and says "there is a 95% chance the slope is between 0.46 and 0.54." What would a frequentist say about that sentence? What would a Bayesian need to add before saying it?
 5. **No maximum.** Construct a dataset of six observations for which the logistic regression MLE doesn't exist, run `glm()` on it, and describe what R reports. Then change one observation so that the MLE exists. What is the item-response analogue of your first dataset?

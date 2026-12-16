@@ -197,7 +197,7 @@ Two assumptions merit emphasis ([Lord, 1980](https://doi.org/10.4324/97802030566
 
 ### The sum score is sufficient
 
-The Rasch model has a property that sets it apart from nearly every other item response model: the sum score $r$ is a **sufficient statistic** for $\theta$ ([Fisher, 1922](https://doi.org/10.1098/rsta.1922.0009)). Once you know how many items someone got right, nothing else in their responses, not even *which* items, changes what we can learn about their ability. 
+The Rasch model has a property that sets it apart from nearly every other item response model: the sum score $r$ is a **sufficient statistic** for $\theta$ ([Fisher, 1922](https://doi.org/10.1098/rsta.1922.0009)). Once you know how many items someone got right, nothing else in their responses, not even which items, changes what we can learn about their ability. 
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [The likelihood and logistic regression](likelihood.qmd): in a logistic regression with an intercept, the derivative of the log likelihood with respect to the intercept is $\sum_i (y_i - p_i)$, so at the maximum the model's predicted number of successes equals the observed number.
@@ -262,7 +262,7 @@ quiz({
 
 The Rasch tradition has a name for the property it prizes: **specific objectivity** ([Rasch, 1977](https://doi.org/10.1163/24689300-01401006)). Comparisons between people should not depend on which items we happened to use, and comparisons between items should not depend on which people happened to take them. It is a demand we place on the data, not something the data grants us for free.
 
-If two items' curves never cross, then *everyone* finds item A easier than item B, whatever their ability. If they cross, the ordering of the items depends on who you ask—and the statement "item A is easier than item B" stops meaning anything on its own.
+If two items' curves never cross, then everyone finds item A easier than item B, whatever their ability. If they cross, the ordering of the items depends on who you ask—and the statement "item A is easier than item B" stops meaning anything on its own.
 
 #### Try it: do the curves cross?
 
@@ -312,7 +312,7 @@ quiz({
 ::: {.callout-note collapse="true"}
 ## Go deeper: why the sum score is sufficient, and what follows
 
-**Assumptions:** one respondent answers $I$ dichotomous items; the Rasch model holds for every item; responses are locally independent given $\theta$; the difficulties $b_1, \dots, b_I$ are fixed. Write $\varepsilon_i = e^{-b_i}$ (the item's *easiness*) and $r = \sum_i x_i$.
+**Assumptions:** one respondent answers $I$ dichotomous items; the Rasch model holds for every item; responses are locally independent given $\theta$; the difficulties $b_1, \dots, b_I$ are fixed. Write $\varepsilon_i = e^{-b_i}$ (the item's easiness) and $r = \sum_i x_i$.
 
 **Factorize the likelihood.** Using $\Pr(x_i \mid \theta) = e^{x_i(\theta - b_i)}/(1 + e^{\theta - b_i})$ for $x_i \in \{0, 1\}$,
 $$\Pr(\mathbf{x} \mid \theta) = \prod_{i=1}^{I} \frac{e^{x_i(\theta - b_i)}}{1 + e^{\theta - b_i}} = \frac{e^{r\theta} \; \prod_i \varepsilon_i^{x_i}}{\prod_i \big(1 + e^{\theta - b_i}\big)}.$$
@@ -339,13 +339,13 @@ Nothing on the right-hand side is known, so fitting takes two steps. `mirt` esti
 
 The code below simulates responses from the Rasch model, fits the model with `mirt`, and compares the estimated difficulties to the truth. It runs here in your browser; the first run takes about 20 seconds while R and `mirt` load.
 
-Try changing `np` to 50, then to 2000, and watch the scatter around the line. With the seed as written, the root mean squared error of the estimated difficulties is 0.34 with 50 people, 0.13 with 500 and 0.04 with 2,000. Now change `ni` to 40: with 500 people the error barely moves (0.13), because each difficulty rests on the people who answered that item. More items sharpen the *abilities* instead, which is where [Information, precision, and short forms](information.qmd) picks up.
+Try changing `np` to 50, then to 2000, and watch the scatter around the line. With the seed as written, the root mean squared error of the estimated difficulties is 0.34 with 50 people, 0.13 with 500 and 0.04 with 2,000. Now change `ni` to 40: with 500 people the error barely moves (0.13), because each difficulty rests on the people who answered that item. More items sharpen the abilities instead, which is where [Information, precision, and short forms](information.qmd) picks up.
 
 ```{webr}
 {{< include code/rasch-sim.R >}}
 ```
 
-`mirt` writes the Rasch model as $\Pr(x = 1) = 1/(1 + \exp(-(\theta + d)))$, so its parameter `d` is an *easiness*. Our difficulty is $b = -d$, which is why the code negates it.
+`mirt` writes the Rasch model as $\Pr(x = 1) = 1/(1 + \exp(-(\theta + d)))$, so its parameter `d` is an easiness. Our difficulty is $b = -d$, which is why the code negates it.
 
 [Download this code](code/rasch-sim.R) to run it as large as you like in your own R session.
 
@@ -404,7 +404,7 @@ The rank correlation is −0.9998. That is sufficiency from the item side: with 
 
 The mean ability is 0.00, the constraint `mirt` imposes, and adding 1 to every ability and difficulty leaves every probability unchanged (`all.equal` returns `TRUE`). So the mean difficulty shows how hard the test is for this sample: 0.12, about a tenth of a logit, against an SD of ability of 1.22. The test is well targeted.
 
-Does the model fit? One first look is the infit and outfit statistics ([Wright & Masters, 1982](https://www.rasch.org/rsa.htm)): mean squared standardized residuals, which should be near 1 if the model is right. Values well below 1 mean an item is *more* predictable than the Rasch model expects (typically an item that discriminates better than average); values well above 1 mean it is noisier. How far from 1 is too far is the subject of [Model fit and out-of-sample prediction](fit-prediction.qmd).
+Does the model fit? One first look is the infit and outfit statistics ([Wright & Masters, 1982](https://www.rasch.org/rsa.htm)): mean squared standardized residuals, which should be near 1 if the model is right. An item with values well below 1 **overfits**: it is more predictable than the Rasch model expects (typically because it discriminates better than average). An item with values well above 1 **underfits**: it is noisier than the model expects. How far from 1 is too far is the subject of [Model fit and out-of-sample prediction](fit-prediction.qmd).
 
 ```{ojs}
 //| echo: false
@@ -423,7 +423,7 @@ predict({
 #| fig-height: 4.5
 ```
 
-Four of the five worst-fitting items by $|z|$ *overfit* (outfit from 0.64 to 0.73): they separate strong and weak players more sharply than a common slope allows. The exception is Y15, whose outfit of 2.2 is the largest of all 40 items under `mirt`'s default: by the size of its misfit, it is among the worst-fitting items on the test. It is the problem whose success barely moved with Elo in [The likelihood and logistic regression](likelihood.qmd). The empirical plot compares the model's curve with the proportions solved among players grouped by ability. Those proportions barely rise: below-average players solve Y15 more often than the model expects, and the strongest group less often. Why Y15 misfits is a question about the problem itself, which the responses alone can't answer. These outfits come from `mirt`'s default EAP abilities, which pull outfit below 1 even when the model is true ([Model fit and out-of-sample prediction](fit-prediction.qmd)). With maximum-likelihood abilities the median is 1.01 rather than 0.95, but the four overfitting items stay at 0.63 to 0.74, and Y15 (2.45) is second only to Y2 (2.46).
+Four of the five worst-fitting items by $|z|$ overfit (outfit from 0.64 to 0.73): they separate strong and weak players more sharply than a common slope allows. The exception is Y15, whose outfit of 2.2 is the largest of all 40 items under `mirt`'s default: by the size of its misfit, it is among the worst-fitting items on the test. It is the problem whose success barely moved with Elo in [The likelihood and logistic regression](likelihood.qmd). The empirical plot compares the model's curve with the proportions solved among players grouped by ability. Those proportions barely rise: below-average players solve Y15 more often than the model expects, and the strongest group less often. Why Y15 misfits is a question about the problem itself, which the responses alone can't answer. These outfits come from `mirt`'s default EAP abilities, which pull outfit below 1 even when the model is true ([Model fit and out-of-sample prediction](fit-prediction.qmd)). With maximum-likelihood abilities the median is 1.01 rather than 0.95, but the four overfitting items stay at 0.63 to 0.74, and Y15 (2.45) is second only to Y2 (2.46).
 
 For contrast, a table whose job is to show a setting where one ability and equal slopes describe the data less well: [wirs](https://itemresponsewarehouse.org/tables/wirs/), six items from the 1990 Workplace Industrial Relations Survey analysed by [Bartholomew (1998)](https://doi.org/10.1111/1467-9876.00094). Each item asks whether a kind of consultation took place about the most recent introduction of new equipment (1 = yes), from informal discussion with individual workers (item 1) through joint consultative committees (item 3) to paid union officials (wording from the `ltm` documentation, [Rizopoulos, 2006](https://doi.org/10.18637/jss.v017.i05)). Because the sum score is sufficient, the Rasch model predicts what proportion of respondents with each sum score should answer yes to each item, without estimating anyone's $\theta$ (the Go deeper callout gives the formula).
 
@@ -441,7 +441,7 @@ Item 3 (a joint consultative committee) rises more steeply than the model allows
 ## Problems
 
 1. **The logit.** Show that $\frac{e^x}{1+e^x} = \frac{1}{1+e^{-x}}$. Then show that under the Rasch model, $\log\frac{\Pr(x=1)}{\Pr(x=0)} = \theta - b$. What does a one-unit increase in $\theta$ do to the odds of a correct response, on any item?
-2. **Indeterminacy.** Suppose $\theta' = \theta + C$ and $b' = b + C$. Show that $\Pr(x = 1)$ is unchanged. Now suppose instead $\theta' = k\theta$ and $b' = kb$ for some $k \ne 1$. Is the Rasch model still unchanged? What does your answer imply about which feature of the scale the Rasch model *does* pin down, and how does it square with the difficulty pool's chess SD of 1.75 against our 2.1?
+2. **Indeterminacy.** Suppose $\theta' = \theta + C$ and $b' = b + C$. Show that $\Pr(x = 1)$ is unchanged. Now suppose instead $\theta' = k\theta$ and $b' = kb$ for some $k \ne 1$. Is the Rasch model still unchanged? What does your answer imply about which feature of the scale the Rasch model does pin down, and how does it square with the difficulty pool's chess SD of 1.75 against our 2.1?
 3. **Specific objectivity in the chess data.** By the Go deeper callout, among players who solved exactly one of problems $i$ and $k$, the proportion who solved $i$ should be $1/(1 + e^{b_i - b_k})$ whatever their ability. Pick two problems of middling difficulty, take the players who solved exactly one, and split them at the median of their sum score on the other 38. Compare the two halves with each other and with the prediction. Repeat for a pair that includes Y15. What do you see?
 4. **Targeting.** Draw the Wright map for `chess_lnirt`. For which players does this test give the least information, and why? Suggest the difficulty of two items you would add to the test to improve measurement for them.
 5. **Fit, two ways.** Using `itemfit(..., empirical.plot = i)`, compare several items in `chess_lnirt` and in `wirs`. Which dataset does the Rasch model describe better? Now run the simulation above with `np = 2000` and `ni = 50` and look at the same plots. What does "good fit" look like when you know the model is true?

@@ -23,9 +23,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Classical test theory gives a score one error term. Suppose 202 people list unusual uses for a paperclip, a garbage bag and a rope, and five raters judge how clever each list is. A respondent might have done better with other objects, and would have got a different score from other raters. Now suppose you can afford ten ratings per person. Would you choose ten objects scored by one rater, one object scored by ten raters, or something in between? What would you need to know to decide? Keep your answer; we come back to it.
-
-The choice turns on which source of error is larger. **Generalizability theory** (G theory) asks what the score should generalize over, then splits the error into those sources and prices each one ([Cronbach, Rajaratnam & Gleser, 1963](https://doi.org/10.1111/j.2044-8317.1963.tb00206.x)). The answer needn't be the same for every assessment, and our two examples, the cleverness ratings and teachers' ratings of essays, point in opposite directions. Like CTT, G theory is a theory of observed scores. Item response theory, from [The Rasch model](rasch.qmd) on, is a latent-trait theory that models each response, and the two rest on different assumptions.
+Suppose 202 people each list unusual uses for three objects (a paperclip, a garbage bag and a rope), and five raters judge how clever each list is. Each person ends up with 15 ratings, and their score is the average. How far can we trust that score? Classical test theory answers with one reliability coefficient, which lumps every source of error together. Here there are at least two: a respondent might have done better with other objects, and other raters might have judged the same lists differently. Which one matters more is a practical question. If you could afford ten ratings per person, would you collect ten objects scored by one rater, one object scored by ten raters, or something in between? **Generalizability theory** (G theory) is built for that question ([Cronbach, Rajaratnam & Gleser, 1963](https://doi.org/10.1111/j.2044-8317.1963.tb00206.x)). The lesson takes it in three steps. First, we say what the score should generalize over: the three objects stand in for other objects we could have used, the five raters for other raters. Second, we estimate how much each source contributes to the variance of the ratings, using data in which everyone meets every object and every rater (a G study). Third, we use those estimates to work out what other designs would give, such as more objects or more raters (a D study). The answer depends on the assessment, and our two examples, the cleverness ratings and teachers' ratings of essays, come out in opposite directions.
 
 ## Goals
 
@@ -45,17 +43,21 @@ By the end of this lesson you should be able to:
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): an observed score is $X = T + E$, reliability is $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$, alpha estimates it from the items of one administration, and the Spearman–Brown formula predicts what lengthening the test does.
 :::
 
-Where does $E$ come from? The items behind alpha are one source; [From construct map to items](instrument-building.qmd) added another, the rater who scores a constructed response; occasions and forms are more. G theory calls each such source a **facet**, and each of its values (this rater, that task) a **condition** ([Cronbach, Gleser, Nanda & Rajaratnam, 1972](https://doi.org/10.1126/science.178.4067.1275), a book with no DOI, linked here through Bock's review in *Science*).
+Where does $E$ come from? The items behind alpha are one source; [From construct map to items](instrument-building.qmd) added another, the rater who scores a constructed response; occasions and forms are more. G theory calls each such source a **facet**, and each of its values (this rater, that task) a **condition** ([Cronbach, Gleser, Nanda & Rajaratnam, 1972](https://eric.ed.gov/?id=ED014766)). Like CTT, G theory is a theory of observed scores. Item response theory, from [The Rasch model](rasch.qmd) on, is a latent-trait theory that models each response, and the two rest on different assumptions.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Constructs and construct maps](constructs.qmd): a test built from a blueprint supports a claim about a domain, and its items can be seen as a sample from a larger pool.
 :::
 
-G theory applies that view to every facet. The tasks we used are a sample from the tasks we could have used; the raters, from the raters we would accept. Together these make up the **universe of admissible observations**, which the investigator, not the data, defines. A decision maker may care about only part of it (raters trained on this rubric, say); that part is the **universe of generalization**. A respondent's average over it is the **universe score**, G theory's counterpart of the true score, and the question of this lesson is how well an average over the few conditions we used stands in for it ([Shavelson, Webb & Rowley, 1989](https://doi.org/10.1037/0003-066X.44.6.922)). A facet we generalize over is **random**; a facet we don't (these three objects and no others) is **fixed**, and what is specific to its conditions stops being error ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)).
+G theory applies that view to every facet. The three objects we used are a sample from the objects we could have used; the five raters, a sample from the raters we would accept. All the observations we would accept, any admissible object rated by any admissible rater, make up the **universe of admissible observations**. The investigator defines it, not the data.
+
+A respondent's average over that whole universe is their **universe score**, G theory's counterpart of the true score. We never see it. We see an average over three objects and five raters, and the question of this lesson is how well that average stands in for the universe score ([Shavelson, Webb & Rowley, 1989](https://doi.org/10.1037/0003-066X.44.6.922)).
+
+Two refinements. First, a decision maker may care about only part of the universe (raters trained on this rubric, say); that part is the **universe of generalization**, and the universe score is the average over it. Second, we needn't generalize over every facet. A facet we generalize over is **random**; a facet we don't (these three objects and no others) is **fixed**, and what is specific to its conditions stops being error ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)).
 
 ### Variance components
 
-Take the cleverness design: every person $p$ does every task $t$, and every rater $r$ rates every response, so all three are **crossed**. A rating is a sum of effects:
+How big is each source of error? To find out, write a rating as a sum of pieces, one for each source. Take the cleverness design: every person $p$ does every task $t$, and every rater $r$ rates every response, so all three are **crossed**. A rating is a sum of effects:
 $$X_{ptr} = \mu + \nu_p + \nu_t + \nu_r + \nu_{pt} + \nu_{pr} + \nu_{tr} + \nu_{ptr,e}.$$
 Each $\nu$ is a random effect with mean zero and its own variance, and the effects are uncorrelated, so the variance of one rating splits into seven **variance components**, $\sigma^2_p + \sigma^2_t + \dots + \sigma^2_{ptr,e}$ ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)). $\sigma^2_p$ is how much people differ, the signal; $\sigma^2_r$, how much raters differ in severity; $\sigma^2_{pt}$, how much people's standing changes from task to task; $\sigma^2_{pr}$, raters disagreeing about who is better. The last term mixes the three-way interaction with whatever else the design can't separate from it, hence the $e$.
 
@@ -82,7 +84,7 @@ Both have the form of reliability in [Classical test theory and reliability](ctt
 
 #### Try it: the two coefficients side by side
 
-Each bar is one coefficient's denominator: the universe score plus the error it counts; the light pieces count only for Φ. The sliders start at the cleverness estimates from *With real data*; switch to the essays to see raters that differ in severity (there, "task" is a rating criterion).
+Each bar is one coefficient's denominator: the universe score plus the error it counts; the light pieces count only for Φ. The sliders start at the variance components we estimate for the cleverness ratings [below](#cleverness-ratings-tasks-or-raters). Switch to the essays to see raters who differ in severity (there, "task" is a rating criterion).
 
 ```{ojs}
 //| echo: false
@@ -172,7 +174,7 @@ quiz({
 })
 ```
 
-### D studies: what would another design buy?
+### D studies: what would another design give?
 
 A **decision study** (D study) uses the G study's components to ask what a different design would give for the universe of generalization: which facets are random, and how many conditions of each are averaged over. Change $n_t$ and $n_r$ in the formulas and recompute. With one facet this is Spearman–Brown (problem 1); with two, the components show which lever moves the coefficient more.
 
@@ -204,7 +206,11 @@ Plot.plot({
 md`Ten tasks with one rater: **${gCoef(wv, 10, 1).erho2.toFixed(2)}** (relative). One task with ten raters: **${gCoef(wv, 1, 10).erho2.toFixed(2)}**. *The cleverness data had 3 tasks and 5 raters, the essays 4 criteria and 1 to 7 teachers per essay: points beyond those are projections, which assume new tasks and raters are exchangeable with the ones observed.*`
 ```
 
-With the cleverness components, ten tasks with one rater reach 0.74, one task with ten raters 0.49: person × task (0.284) dwarfs person × rater (0.053). That answers the question we opened with, going by precision alone: spend the ten ratings on ten tasks. Cost may pull the other way. Ten ratings are ten ratings to the raters, but ten tasks ask far more of each respondent than one does (problem 2 puts prices on both). Switch the previous widget to the essays and raters become the lever. Every curve flattens: past a point only the *other* facet helps.
+With the cleverness components, ten tasks with one rater reach 0.74, one task with ten raters 0.49: person × task (0.284) dwarfs person × rater (0.053). That answers the question we opened with, going by precision alone: spend the ten ratings on ten tasks. Cost may pull the other way. Ten ratings are ten ratings to the raters, but ten tasks ask far more of each respondent than one does (problem 2 puts prices on both).
+
+Do the essays give the same answer? No. Set the previous widget to "Essay ratings" and this plot redraws with the essay components. There, essay × rater (0.640) is far larger than essay × criterion (0.243), so the answer flips: one criterion scored by ten teachers reaches 0.67, ten criteria scored by one teacher only 0.51. For the essays, the ten ratings are better spent on more teachers. Which facet to add depends on which interaction with the person is larger, and that is a property of the assessment, not of G theory: the same formulas give opposite advice for the two examples.
+
+Every curve also flattens. Adding tasks shrinks only the error that comes from tasks; the person × rater error stays until raters are added too. With one rater, no number of cleverness tasks takes the relative coefficient past 0.85, $\sigma^2_p/(\sigma^2_p + \sigma^2_{pr})$.
 
 What are we assuming when a D study adds raters we never had, ten when the data had five? That new raters are exchangeable draws from the universe of generalization, disagreeing with the others as much as the old ones did, and that the design stays crossed. Raters from a different pool change $\sigma^2_r$ and $\sigma^2_{pr}$; if each respondent gets different raters, severity joins the relative error (next section). And components estimated from a handful of raters make a far projection uncertain (Simulate shows how noisy a facet with three levels is).
 
@@ -364,7 +370,7 @@ The picture reverses. Teachers differ in severity (rater, 9.7% of the variance, 
 #| code-fold: show
 ```
 
-These coefficients describe designs we could run, not the one that was run: they suppose that *the same* teachers rate every essay on the same criteria. With one such teacher and four criteria, the relative coefficient is 0.47 and the absolute 0.40. A second teacher brings them to 0.62 and 0.56; five, to 0.78 and 0.73. One teacher on unlimited criteria (a mathematical limit, not a design) reaches only 0.54: the lever is raters.
+These coefficients describe designs we could run, not the one that was run: they suppose that the same teachers rate every essay on the same criteria. With one such teacher and four criteria, the relative coefficient is 0.47 and the absolute 0.40. A second teacher brings them to 0.62 and 0.56; five, to 0.78 and 0.73. One teacher on unlimited criteria (a mathematical limit, not a design) reaches only 0.54: the lever is raters.
 
 What if each essay gets different teachers, closer to what happened here? It depends on which error each comparison feels:
 
@@ -447,7 +453,7 @@ ask_claude("g-theory", "It covers generalizability theory: facets and universe s
 - Shavelson, R. J., Webb, N. M., & Rowley, G. L. (1989). Generalizability theory. *American Psychologist*, 44(6), 922–932. <https://doi.org/10.1037/0003-066X.44.6.922>. A short overview.
 - Brennan, R. L. (2000). Performance assessments from the perspective of generalizability theory. *Applied Psychological Measurement*, 24(4), 339–353. <https://doi.org/10.1177/01466210022031796>. Which facets matter for performance assessments, and how popular reliability estimates for them, interrater reliability among them, look from G theory.
 - Brennan, R. L. (1992). Generalizability theory. *Educational Measurement: Issues and Practice*, 11(4), 27–34. <https://doi.org/10.1111/j.1745-3992.1992.tb00260.x>. An instructional module on G and D studies.
-- Cronbach, L. J., Gleser, G. C., Nanda, H., & Rajaratnam, N. (1972). *The dependability of behavioral measurements: Theory of generalizability for scores and profiles*. Wiley. No DOI; see [Bock's (1972) review](https://doi.org/10.1126/science.178.4067.1275). The book-length statement of the theory.
+- Cronbach, L. J., Gleser, G. C., Nanda, H., & Rajaratnam, N. (1972). *The dependability of behavioral measurements: Theory of generalizability for scores and profiles*. Wiley. No DOI; the link goes to a 1967 preliminary version, a Stanford technical report on ERIC: <https://eric.ed.gov/?id=ED014766>. The book-length statement of the theory.
 - Cronbach, L. J., Rajaratnam, N., & Gleser, G. C. (1963). Theory of generalizability: A liberalization of reliability theory. *British Journal of Statistical Psychology*, 16(2), 137–163. <https://doi.org/10.1111/j.2044-8317.1963.tb00206.x>. Where the theory starts.
 - McGraw, K. O., & Wong, S. P. (1996). Forming inferences about some intraclass correlation coefficients. *Psychological Methods*, 1(1), 30–46. <https://doi.org/10.1037/1082-989X.1.1.30>. The ICCs, sorted by design and by consistency versus agreement.
 - Bates, D., Mächler, M., Bolker, B., & Walker, S. (2015). Fitting linear mixed-effects models using lme4. *Journal of Statistical Software*, 67(1). <https://doi.org/10.18637/jss.v067.i01>. How `lmer` specifies and fits crossed random effects.

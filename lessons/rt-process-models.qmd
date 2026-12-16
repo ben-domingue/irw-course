@@ -34,7 +34,7 @@ By the end of this lesson you should be able to:
 ### A decision as a random walk
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Response time and the speed-accuracy tradeoff](response-time.qmd): the hierarchical model assumes **conditional independence**. Given ability, speed and the item parameters, a response's time carries no further information about whether it was right. In all four tables the conditional accuracy function showed otherwise, in a different shape each time.
+**Recall** from [Response time and the speed-accuracy tradeoff](response-time.qmd): the hierarchical model assumes conditional independence. Given ability, speed and the item parameters, a response's time carries no further information about whether it was right. In all four tables the conditional accuracy function showed otherwise, in a different shape each time.
 :::
 
 A respondent is deciding whether a string of letters is a word. Keep a running total of the evidence, $x$, that starts at $z$ and moves upward on average when the string is a word. When it reaches an upper boundary at $\alpha$ the respondent says "word"; when it falls to 0 they say "nonword". The time to get there plus a **non-decision time** $T_{er}$, for seeing the string and pressing the key, is the response time. Formally, over each small interval $dt$ the total moves by $v\,dt$ plus normal noise with SD $s\sqrt{dt}$. This is the diffusion model ([Ratcliff, 1978](https://doi.org/10.1037/0033-295X.85.2.59); [Ratcliff & McKoon, 2008](https://doi.org/10.1162/neco.2008.12-06-420)), with four parameters:
@@ -42,7 +42,7 @@ A respondent is deciding whether a string of letters is a word. Keep a running t
 - the **drift** $v$: the quality of the evidence, how fast the total moves toward the correct boundary;
 - the **boundary separation** $\alpha$: how much evidence the respondent requires, their caution;
 - the **starting point** $z$: a bias toward one response ($z = \alpha/2$ is unbiased);
-- the **non-decision time** $T_{er}$.
+- the non-decision time $T_{er}$.
 
 The noise $s$ only sets the scale ([Ratcliff & McKoon, 2008](https://doi.org/10.1162/neco.2008.12-06-420)). We fix $s = 1$; the documentation of the R package `rtdists` ([Singmann et al., 2014](https://doi.org/10.32614/CRAN.package.rtdists)) notes that Ratcliff and others often use $s = 0.1$, which makes $v$ and $\alpha$ ten times smaller. The diffusion literature calls the boundary $a$; we write $\alpha$ to keep $a$ for the item slope, though the two turn out to be the same thing.
 
@@ -102,7 +102,7 @@ So the simple model assumes conditional independence, trial by trial. [Kang, De 
 
 With an unbiased start and $s = 1$ the model gives two closed forms:
 $$\Pr(\text{correct}) = \frac{1}{1 + e^{-\alpha v}}, \qquad \text{mean decision time} = \frac{\alpha}{2v}\,\tanh\!\left(\frac{\alpha v}{2}\right).$$
-A harder stimulus lowers the drift, so the respondent is less accurate *and* slower. An instruction to hurry lowers the boundary, so they are faster but less accurate. The response-time lesson's speed–accuracy tradeoff becomes one parameter, $\alpha$, and moving along it leaves the drift alone. [Ratcliff and McKoon (2008)](https://doi.org/10.1162/neco.2008.12-06-420) review experiments in which stimulus difficulty moved the drift and speed or accuracy instructions moved the boundaries.
+A harder stimulus lowers the drift, so the respondent is less accurate and slower. An instruction to hurry lowers the boundary, so they are faster but less accurate. The response-time lesson's speed–accuracy tradeoff becomes one parameter, $\alpha$, and moving along it leaves the drift alone. [Ratcliff and McKoon (2008)](https://doi.org/10.1162/neco.2008.12-06-420) review experiments in which stimulus difficulty moved the drift and speed or accuracy instructions moved the boundaries.
 
 #### Try it: drift or boundary?
 
@@ -130,7 +130,7 @@ Plot.plot({
 md`Accuracy **${sa.point.p.toFixed(3)}**, mean response time **${sa.point.rt.toFixed(2)} s**.`
 ```
 
-Lower α and the dot slides down the blue curve, toward faster and less accurate responses. Lower the drift and it slides down the orange curve, toward slower *and* less accurate ones. The boundary and the drift leave different marks on time and accuracy together, which is how a model tells them apart.
+Lower α and the dot slides down the blue curve, toward faster and less accurate responses. Lower the drift and it slides down the orange curve, toward slower and less accurate ones. The boundary and the drift leave different marks on time and accuracy together, which is how a model tells them apart.
 
 The closed forms can be run backwards. **EZ-diffusion** ([Wagenmakers, van der Maas & Grasman, 2007](https://doi.org/10.3758/BF03194023)) takes three numbers from a set of trials (the proportion correct and the mean and variance of the correct response times) and returns $v$, $\alpha$ and $T_{er}$ in closed form. It assumes the simple model (an unbiased start, no variability across trials) and ignores the error times. [Ratcliff (2008)](https://doi.org/10.3758/PBR.15.6.1218) shows that it is sensitive to outlying times and can mislead when its assumptions don't hold, and suggests it for exploration rather than final estimates. Where the simple model roughly holds and there are many respondents with many trials each, EZ gives a first look in a few lines of base R; full fits are in *Going further*.
 
@@ -229,9 +229,9 @@ With $v = \theta_j - b_i$ this is a 2PL with slope $\alpha/s^2$ ([Tuerlinckx & D
 **Recall** from [Item response data and the IRW](irw-data.qmd): in the brightness experiment of `rr98_accuracy`, errors were slower than correct responses (median 0.65 s against 0.56 s), but within a brightness level by only about 0.02 s. Most of the gap came from errors crowding into the hard levels, which are slow for every response.
 :::
 
-The simple model predicts no gap within a condition, as the first widget showed. Data can have a gap (the motion task below does), and [Ratcliff and Rouder (1998)](https://doi.org/10.1111/1467-9280.00067) account for it with variability *across* trials. If the drift varies from trial to trial (SD $\eta$), errors come mostly from trials whose drift happened to be low, and those trials are slow however they end: errors are slower. If the starting point varies, errors come mostly from trials that began near the wrong boundary, and those end quickly: errors are faster ([Ratcliff & McKoon, 2008](https://doi.org/10.1162/neco.2008.12-06-420)).
+The simple model predicts no gap within a condition, as the first widget showed. Data can have a gap (the motion task below does), and [Ratcliff and Rouder (1998)](https://doi.org/10.1111/1467-9280.00067) account for it with variability across trials. If the drift varies from trial to trial (SD $\eta$), errors come mostly from trials whose drift happened to be low, and those trials are slow however they end: errors are slower. If the starting point varies, errors come mostly from trials that began near the wrong boundary, and those end quickly: errors are faster ([Ratcliff & McKoon, 2008](https://doi.org/10.1162/neco.2008.12-06-420)).
 
-The pooled `rr98_accuracy` gap is the same mechanism one level up, with conditions of different difficulty playing the part of trials with different drift. So slow errors are evidence about drift variability only once error and correct times are compared *within* a condition, and within a respondent.
+The pooled `rr98_accuracy` gap is the same mechanism one level up, with conditions of different difficulty playing the part of trials with different drift. So slow errors are evidence about drift variability only once error and correct times are compared within a condition, and within a respondent.
 
 #### Try it: variability across trials
 
@@ -261,7 +261,7 @@ Plot.plot({width: 700, height: 240, x: {label: "Seconds", domain: [0, 3]}, y: {l
 md`Accuracy **${se.acc.toFixed(2)}**. Median time: correct **${se.medCorrect.toFixed(2)} s**, errors **${se.medError.toFixed(2)} s** (a gap of ${(se.medError - se.medCorrect).toFixed(2)} s, from ${se.nError} errors).`
 ```
 
-With both sliders at 0 the dashed medians nearly coincide (a gap of 0.03 s). Raise η to 1 and errors become slower by about a quarter of a second, and accuracy falls. Put η back to 0 and raise the start's range to 0.8: now errors are *faster*, by about as much.
+With both sliders at 0 the dashed medians nearly coincide (a gap of 0.03 s). Raise η to 1 and errors become slower by about a quarter of a second, and accuracy falls. Put η back to 0 and raise the start's range to 0.8: now errors are faster, by about as much.
 
 ### Race models for more than two options
 
@@ -403,7 +403,7 @@ What does the diffusion model need, then? It assumes each response is a single f
 3. **Slow errors in the motion task.** Errors are slower within a child and a coherence level. Which extension of the diffusion model produces that, and what else does it predict about accuracy and about the error distribution? Check one prediction in the data. Why might the gap be largest at 100% coherence?
 4. **A non-decision time per respondent?** A colleague wants to report each respondent's $T_{er}$ from a 12-item untimed reasoning test, as a measure of processing speed. Advise them, using what EZ did on the licensure exam and what the diffusion model assumes a response is.
 5. **Separating drift from caution.** For a two-choice screening task in schools, what would you vary within respondents so that each child's drift and boundary are separately identified? How many trials per condition would you want, and how would you check by simulation that EZ recovers individual differences well enough?
-6. **Challenge (open).** Sketch a race model for a Stroop task ([Stroop, 1935](https://doi.org/10.1037/h0054651)) with three or more ink colours. What would the word's meaning do to the accumulators? How would an item's difficulty and a respondent's ability enter, and what item response model for the *choice* among colours falls out? I don't know of a derivation that gives a standard polytomous model exactly.
+6. **Challenge (open).** Sketch a race model for a Stroop task ([Stroop, 1935](https://doi.org/10.1037/h0054651)) with three or more ink colours. What would the word's meaning do to the accumulators? How would an item's difficulty and a respondent's ability enter, and what item response model for the choice among colours falls out? I don't know of a derivation that gives a standard polytomous model exactly.
 
 ```{r}
 #| output: asis
