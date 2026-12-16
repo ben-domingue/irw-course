@@ -432,6 +432,9 @@ A lesson moves to `status: done` only when every box is ticked.
 - [ ] No run of about eight or more words shared with a source.
 - [ ] No unsourced claims about what people commonly think or do.
 - [ ] Disagreements set out as assumptions before any verdict.
+- [ ] Bold only where a term is defined in its home lesson and recurs later;
+      other lessons link back instead. Italics only for a needed contrast; no
+      emphasis for stress.
 
 **Data**
 - [ ] Processing notes read for every table; keying and waves checked.
