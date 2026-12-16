@@ -11,10 +11,14 @@ resources:
 freeze: auto
 format:
   html:
-    # Both fix quarto-webr problems on pages with OJS widgets (#13): the first
-    # stops Observable's module loader from capturing the code editor's modules;
-    # the second replays a Run click that lands before the editor exists.
-    include-in-header: widgets/amd-dispatch.html
+    # amd-dispatch and webr-run-guard fix quarto-webr problems on pages with OJS
+    # widgets (#13): the first stops Observable's module loader from capturing
+    # the code editor's modules; the second replays a Run click that lands before
+    # the editor exists. webr-hide-code-links hides quarto-webr's margin box,
+    # which shows as stray letters beside the title on pages with no TOC.
+    include-in-header:
+      - widgets/amd-dispatch.html
+      - widgets/webr-hide-code-links.html
     include-after-body: widgets/webr-run-guard.html
 execute:
   echo: false
