@@ -57,6 +57,28 @@ c(reliability = round(unname(rel), 2), one_sem = round(sqrt(1 - unname(rel)), 2)
 q <- quantile(eap[, "F1"], c(0.025, 0.975))
 round(c(q, csem = 1 / sqrt(testinfo(fl_2, matrix(q)))), 2)
 
+## ---- reliabilities-fl
+# Three scores from the same responses, and a reliability for each.
+# The sum score: alpha from the covariances alone; omega from a one-factor model,
+# fit here to the 0/1 responses as if they were continuous.
+S <- cov(fl); k <- ncol(fl)
+alpha <- k / (k - 1) * (1 - sum(diag(S)) / sum(S))
+fa1 <- factanal(covmat = S, factors = 1, n.obs = nrow(fl))
+lambda <- fa1$loadings[, 1] * sqrt(diag(S))       # loadings and unique variances on
+psi    <- fa1$uniquenesses * diag(S)              # the items' own scale
+omega  <- sum(lambda)^2 / (sum(lambda)^2 + sum(psi))
+# The factor score (regression method): its squared correlation with the factor.
+h <- sum(lambda^2 / psi)
+factor_score <- h / (1 + h)
+# Theta from the 2PL: the marginal reliability from the model's information curve,
+# and the empirical one from the estimates and standard errors above.
+marginal <- marginal_rxx(fl_2)
+round(c(alpha = alpha, omega = omega, factor_score = factor_score,
+        theta_marginal = marginal, theta_empirical = unname(rel)), 3)
+# How similarly do the three scores order the respondents?
+scores <- cbind(sum = rowSums(fl), factor = drop(as.matrix(fl) %*% (lambda / psi)), theta = eap[, "F1"])
+round(cor(scores, method = "spearman"), 2)
+
 ## ---- plot-fl
 op <- par(mar = c(4, 4, 1, 4))
 hist(eap[, "F1"], breaks = seq(-4, 4, 0.25), col = "#93c5fd", border = "white",
