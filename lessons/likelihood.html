@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>The likelihood and logistic regression – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2131,7 +2125,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>Almost every model in this course is fit the same way: write down the probability of the responses we saw, as a function of unknown parameters, and find the parameter values that make those responses most probable. That function is the <strong>likelihood</strong>, and it will be an object of keen interest from here on. It gives us estimates, it tells us how precise they are, and it lets us compare models. This lesson builds it up from coin flips, uses it to fit a logistic regression, and then points it at real item responses: 40 chess problems and the Elo ratings of the players who tried them. By the end, one small change to that logistic regression leaves us looking at the Rasch model.</p>
+<p>Almost every model in this course is fit the same way: write down the probability of the responses we saw, as a function of unknown parameters, and find the parameter values that make those responses most probable. That function is the likelihood, and it will be an object of keen interest from here on. It gives us estimates, it tells us how precise they are, and it lets us compare models. This lesson builds the likelihood up from coin flips, uses it to fit a logistic regression, and then points it at real item responses: 40 chess problems and the Elo ratings of the players who tried them. By the end, one small change to that logistic regression leaves us looking at the Rasch model.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2332,7 +2326,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The peak is in the same place each time, but with more data it is narrower: the log likelihood falls away faster as we move from the estimate, so fewer values of <span class="math inline">\(p\)</span> remain plausible. That <strong>curvature</strong> is the precision of the estimate. For the coin, the second derivative of <span class="math inline">\(\ell\)</span> at the peak is <span class="math inline">\(-n/(\hat p(1-\hat p))\)</span>, and one over the square root of its negative is the familiar standard error, <span class="math inline">\(\sqrt{\hat p(1-\hat p)/n}\)</span>, shown in the table. This link between curvature and precision runs through the whole course: it becomes <strong>information</strong> in <a href="../lessons/information.html">Information, precision, and short forms</a> and the standard error of an ability estimate in <a href="../lessons/ability-estimation.html">Estimating abilities</a>.</p>
+<p>The peak is in the same place each time, but with more data it is narrower: the log likelihood falls away faster as we move from the estimate, so fewer values of <span class="math inline">\(p\)</span> remain plausible. That <strong>curvature</strong> is the precision of the estimate. For the coin, the second derivative of <span class="math inline">\(\ell\)</span> at the peak is <span class="math inline">\(-n/(\hat p(1-\hat p))\)</span>, and one over the square root of its negative is the familiar standard error, <span class="math inline">\(\sqrt{\hat p(1-\hat p)/n}\)</span>, shown in the table. This link between curvature and precision runs through the whole course: it becomes information in <a href="../lessons/information.html">Information, precision, and short forms</a> and the standard error of an ability estimate in <a href="../lessons/ability-estimation.html">Estimating abilities</a>.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2547,11 +2541,11 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/irw-data.html">Item response data and the IRW</a>: IRW tables are <em>long</em>, with one row per respondent–item response and extra columns (such as a respondent covariate) alongside.</p>
+<p><strong>Recall</strong> from <a href="../lessons/irw-data.html">Item response data and the IRW</a>: IRW tables are long, with one row per respondent–item response and extra columns (such as a respondent covariate) alongside.</p>
 </div>
 </div>
 </div>
-<p>One row per response is the shape a logistic regression wants: each row is one binary outcome. So if we have a predictor for each respondent, we can regress responses on it directly. That is what we do with the chess data below: each row is one player’s attempt at one problem, and the predictor is the player’s Elo rating. What makes item responses different from a generic binary outcome is that they come from <em>different items</em>, and items differ. How we account for that matters a great deal.</p>
+<p>One row per response is the shape a logistic regression wants: each row is one binary outcome. So if we have a predictor for each respondent, we can regress responses on it directly. That is what we do with the chess data below: each row is one player’s attempt at one problem, and the predictor is the player’s Elo rating. What makes item responses different from a generic binary outcome is that they come from different items, and items differ. How we account for that matters a great deal.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -2673,7 +2667,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 cov_elo        0.498      0.021  23.318        0</code></pre>
 </div>
 </div>
-<p>It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by <span class="math inline">\(e^{0.50} \approx 1.6\)</span>. The standard error, 0.021, is small, but it rests on an assumption: that the 10,240 responses are independent once we know Elo. They come from only 256 players, 40 responses each, and two responses from the same player may stay related after accounting for Elo (some players are better at these problems than their rating suggests). One check is to resample whole <em>players</em>, keeping all 40 responses of each, refit, and see how much the slope moves:</p>
+<p>It does, clearly. A player one SD above the mean in Elo has log odds of solving a problem 0.50 higher, so the odds are multiplied by <span class="math inline">\(e^{0.50} \approx 1.6\)</span>. The standard error, 0.021, is small, but it rests on an assumption: that the 10,240 responses are independent once we know Elo. They come from only 256 players, 40 responses each, and two responses from the same player may stay related after accounting for Elo (some players are better at these problems than their rating suggests). One check is to resample whole players, keeping all 40 responses of each, refit, and see how much the slope moves:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2692,7 +2686,7 @@ cov_elo        0.498      0.021  23.318        0</code></pre>
               0.021               0.028 </code></pre>
 </div>
 </div>
-<p>The slope has an SD of about 0.028 across resamples, roughly a third more than 0.021. The conclusion that Elo predicts success doesn’t change, but the number of players matters here as well as the number of responses. (This asks about new players on the same 40 problems; new problems would be another question.)</p>
+<p>The slope has an SD of about 0.028 across resamples, roughly a third more than 0.021. The conclusion that Elo predicts success doesn’t change, but the number of players matters here as well as the number of responses. (Resampling players asks about new players on the same 40 problems; new problems would be another question.)</p>
 <p>The same slope falls out of the likelihood directly:</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -2888,14 +2882,14 @@ glm        -0.144   0.498</code></pre>
 </details>
 </div>
 <p>The slopes run from essentially zero to about 2. Two of the flat ones are flat for different reasons. Y31 is the easiest problem in the test (98% of players solve it), and when nearly everyone succeeds there is little room for Elo to matter. Y15 is another matter. It is about as hard as Y29 (8% and 7% of players solve them), yet success on Y29 rises steeply with Elo and success on Y15 barely moves. Hold on to Y15: when we fit the Rasch model to these data in <a href="../lessons/rasch.html">The Rasch model</a>, it is among the items that fit worst. Slopes that differ from item to item are the subject of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
-<p>Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each <em>player</em> an unknown parameter of their own, estimated from their responses alongside the problems’ intercepts? We would still know which player and which problem each response came from, but every effect on the right-hand side would be unknown. That is <a href="../lessons/rasch.html">the Rasch model</a>.</p>
+<p>Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each player an unknown parameter of their own, estimated from their responses alongside the problems’ intercepts? We would still know which player and which problem each response came from, but every effect on the right-hand side would be unknown. That is <a href="../lessons/rasch.html">the Rasch model</a>.</p>
 </section>
 </section>
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">Problems</h2>
 <ol type="1">
 <li><strong>The derivative.</strong> Starting from <span class="math inline">\(\ell = \sum_i [y_i \log p_i + (1-y_i)\log(1-p_i)]\)</span> with <span class="math inline">\(p_i = e^{\beta x_i}/(1+e^{\beta x_i})\)</span> (no intercept), show that <span class="math inline">\(\partial \ell/\partial \beta = \sum_i (y_i - p_i) x_i\)</span>. Then use the simulation with true slopes of 0.5 and 2 and plot this derivative against candidate values of <span class="math inline">\(\beta\)</span> for each. How does the shape of the derivative change as the true <span class="math inline">\(\beta\)</span> grows, and what does that mean for how precisely <span class="math inline">\(\beta\)</span> is estimated? (PS1#5)</li>
-<li><strong>A normal likelihood.</strong> Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the <em>log</em> likelihood for the mean over a grid of candidate values, subtracting its maximum so that the peak sits at zero; then repeat with 10 and with 1,000 draws. Describe how the curve changes, compute the negative second derivative of the log likelihood at the peak (the curvature), and compare <span class="math inline">\(1/\sqrt{\text{curvature}}\)</span> with the usual standard error of a mean. Why use the log likelihood, and not the likelihood, for the curvature? (PS1#1)</li>
+<li><strong>A normal likelihood.</strong> Draw 100 values from a normal distribution with unknown mean and SD 1. Plot the log likelihood for the mean over a grid of candidate values, subtracting its maximum so that the peak sits at zero; then repeat with 10 and with 1,000 draws. Describe how the curve changes, compute the negative second derivative of the log likelihood at the peak (the curvature), and compare <span class="math inline">\(1/\sqrt{\text{curvature}}\)</span> with the usual standard error of a mean. Why use the log likelihood, and not the likelihood, for the curvature? (PS1#1)</li>
 <li><strong>Chess, your way.</strong> Using <code>chess_lnirt</code>, fit logistic regressions of <code>resp</code> on <code>cov_elo</code> with (a) no item terms, (b) item intercepts, and (c) item intercepts and item-specific slopes (<code>resp ~ factor(item) * cov_elo</code>). Compare the log likelihoods (<code>logLik()</code>). Which step improves the fit more, and is either worth its extra parameters? (PS1#2)</li>
 <li><strong>Two readings.</strong> A colleague looks at the pooled Elo slope and its standard error and says “there is a 95% chance the slope is between 0.46 and 0.54.” What would a frequentist say about that sentence? What would a Bayesian need to add before saying it?</li>
 <li><strong>No maximum.</strong> Construct a dataset of six observations for which the logistic regression MLE doesn’t exist, run <code>glm()</code> on it, and describe what R reports. Then change one observation so that the MLE exists. What is the item-response analogue of your first dataset?</li>
@@ -3062,8 +3056,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3072,69 +3065,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3148,7 +3080,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3311,54 +3242,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3456,9 +3377,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>IRTree models – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2142,7 +2136,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>What does a 3 mean on a scale from 1 (disagree) to 5 (agree)? The graded response model reads it as a little more of the trait than a 2. But a respondent may choose the middle because they have no view, or prefer not to commit, and a 5 may say as much about a taste for the ends of a scale as about the trait. An <strong>IRTree</strong> writes the response as a sequence of decisions (take a side? which side? how far?) and gives each its own item response model and, if we want, its own <span class="math inline">\(\theta\)</span>. <a href="../lessons/polytomous.html">Models for polytomous responses</a> split a response into binary questions fixed by the model; a tree chooses the questions to match a process we have in mind, and fitting it is a recoding followed by a <code>glmer()</code> fit from <a href="../lessons/explanatory-irt.html">What is an item?</a>. On ten conscientiousness items, leaving the middle and going to the ends turn out to be largely one tendency, which barely tracks conscientiousness.</p>
+<p>What does a 3 mean on a scale from 1 (disagree) to 5 (agree)? The graded response model reads it as a little more of the trait than a 2. But a respondent may choose the middle because they have no view, or prefer not to commit, and a 5 may reflect a taste for the ends of a scale as much as the trait. An <strong>IRTree</strong> writes the response as a sequence of decisions (take a side? which side? how far?) and gives each its own item response model and, if we want, its own <span class="math inline">\(\theta\)</span>. <a href="../lessons/polytomous.html">Models for polytomous responses</a> split a response into binary questions fixed by the model; a tree chooses the questions to match a process we have in mind, and fitting it is a recoding followed by a <code>glmer()</code> fit from <a href="../lessons/explanatory-irt.html">What is an item?</a>. On ten conscientiousness items, leaving the middle and going to the ends turn out to be largely one tendency, which barely tracks conscientiousness.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2255,7 +2249,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Under the nested tree a 3 is one pseudo-item and every other response three; under the linear tree a 1 is one and a 4 or 5 four. Each response follows exactly one path, so the five probabilities sum to one (problem 1).</p>
+<p>Under the nested tree a 3 is one pseudo-item and every other response three; under the linear tree a 1 is one pseudo-item and a 4 or 5 four. Each response follows exactly one path, so the five probabilities sum to one (problem 1).</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2381,7 +2375,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>With a <span class="math inline">\(\theta\)</span> per node, the curve for 3 is flat (0.23 at the defaults): choosing the middle depends only on the side node. Lower that <span class="math inline">\(\theta\)</span> and the curve rises everywhere; raise the extreme node’s and the 1s and 5s take over from the 2s and 4s. Now tie the nodes together: the respondents lowest on the trait choose 3 most (0.69 at <span class="math inline">\(\theta = -2\)</span>), because the <span class="math inline">\(\theta\)</span> that pushes them toward disagreeing also keeps them from taking a side. A shared <span class="math inline">\(\theta\)</span> assumes every node moves along one scale, as a linear tree’s steps do; in a nested tree it forces different questions onto one dimension.</p>
+<p>With a <span class="math inline">\(\theta\)</span> per node, the curve for 3 is flat (0.23 at the defaults): choosing the middle depends only on the side node. Lower the side node’s <span class="math inline">\(\theta\)</span> and the curve rises everywhere; raise the extreme node’s and the 1s and 5s take over from the 2s and 4s. Now tie the nodes together: the respondents lowest on the trait choose 3 most (0.69 at <span class="math inline">\(\theta = -2\)</span>), because the <span class="math inline">\(\theta\)</span> that pushes them toward disagreeing also keeps them from taking a side. A shared <span class="math inline">\(\theta\)</span> assumes every node moves along one scale, as a linear tree’s steps do; in a nested tree it forces different questions onto one dimension.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2861,7 +2855,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>At the defaults A expects 43.0 and B 35.1, from the same conscientiousness. The lines cross at <span class="math inline">\(-0.9\)</span>, the direction node’s difficulty, and below it A scores <em>lower</em> than B. Extreme responding stretches sums away from the middle in whichever direction the content points, so no constant can correct for it.</p>
+<p>At the defaults A expects 43.0 and B 35.1, from the same conscientiousness. The lines cross at <span class="math inline">\(-0.9\)</span>, the direction node’s difficulty, and below it A scores lower than B. Extreme responding stretches sums away from the middle in whichever direction the content points, so no constant can correct for it.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2895,7 +2889,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>A first node can record what the response doesn’t show. A node for “answered in under <span class="math inline">\(t\)</span> seconds” gives every respondent a speed <span class="math inline">\(\theta\)</span>, correlated with the content <span class="math inline">\(\theta\)</span>, and the content node can then be fitted to slow responses only, or given separate item parameters for fast and slow ones (<a href="https://doi.org/10.1016/j.intell.2011.11.002">Partchev &amp; De Boeck, 2012</a>; <a href="https://doi.org/10.1016/j.intell.2016.02.012">DiTrapani, Jeon, De Boeck &amp; Partchev, 2016</a>). Time as a continuous variable is the subject of <a href="../lessons/response-time.html">Response time and the speed-accuracy tradeoff</a>.</p>
-<p>A skip is usually scored as wrong or left missing, both reasonable when skipping has nothing to do with ability. When lower-ability respondents skip more, skipping carries information about <span class="math inline">\(\theta\)</span>, and the missing responses are <em>not ignorable</em> (<a href="https://doi.org/10.1348/000711005X47168">Holman &amp; Glas, 2005</a>; <a href="https://doi.org/10.1177/0013164408315262">Glas &amp; Pimentel, 2008</a>). A tree whose first node is “answered?” and second “correct, given answered?” puts that information into the model: the correlation between the two node <span class="math inline">\(\theta\)</span>s carries it to the content estimate (<a href="https://doi.org/10.1111/jedm.12147">Debeer, Janssen &amp; De Boeck, 2017</a>). None of the IRW tables with a tokenless download has enough skips to show this, so the simulation below does.</p>
+<p>A skip is usually scored as wrong or left missing, both reasonable when skipping has nothing to do with ability. When lower-ability respondents skip more, skipping carries information about <span class="math inline">\(\theta\)</span>, and the missing responses are not ignorable (<a href="https://doi.org/10.1348/000711005X47168">Holman &amp; Glas, 2005</a>; <a href="https://doi.org/10.1177/0013164408315262">Glas &amp; Pimentel, 2008</a>). A tree whose first node is “answered?” and second “correct, given answered?” puts that information into the model: the correlation between the two node <span class="math inline">\(\theta\)</span>s carries it to the content estimate (<a href="https://doi.org/10.1111/jedm.12147">Debeer, Janssen &amp; De Boeck, 2017</a>). None of the IRW tables with a tokenless download has enough skips to show this, so the simulation below does.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -3097,7 +3091,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>A <span class="math inline">\(\theta\)</span> per node improves the AIC by more than 3,000 points (82,598 against 85,738, for five more parameters). The three decisions are not one dimension. Are they three unrelated ones?</p>
+<p>A <span class="math inline">\(\theta\)</span> per node improves the AIC by more than 3,000 points (82,598 against 85,738, for five more parameters). The three decisions are not one dimension. Are they three unrelated dimensions?</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -3246,16 +3240,16 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>If you’ve done</strong> <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>: AIC compares models fitted to the same data by the same likelihood; it says which model is preferred, not how much better it predicts. The IMV puts that on a common scale.</p>
+<p><strong>If you’ve done</strong> <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>: AIC compares models fitted to the same data by the same likelihood; it shows which model is preferred, not how much better it predicts. The IMV puts that on a common scale.</p>
 </div>
 </div>
 </div>
 <p>The per-node tree’s log likelihood is <span class="math inline">\(-41{,}263\)</span> from <code>glmer</code> and <span class="math inline">\(-41{,}144\)</span> from <code>mirt</code>: 119 apart from the approximation alone. Within <code>mirt</code>, that tree beats the GRM (AIC 82,361 against 83,242, with 36 parameters against 50), and the tree with one <span class="math inline">\(\theta\)</span> falls far behind both (85,699). The tree wins because it has style dimensions the GRM lacks (problem 3 gives a rival the same advantage).</p>
-<p>What does the choice rest on? An assumption about the response process: that choosing the middle, a side and the end are separate decisions. When such a process is in view (midpoint avoidance, extreme responding, speed, skipping), the tree gives it a parameter and estimates the content net of it; the one-<span class="math inline">\(\theta\)</span> tree, which drops that, was the worst of the three here. AIC says which model is preferred, not how much better each predicts. Comparing the trees and their rivals on held-out responses with the IMV (<a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>) puts that on a common scale, and it is a comparison you can run for any set of trees on any rating scale.</p>
+<p>What does the choice rest on? An assumption about the response process: that choosing the middle, a side and the end are separate decisions. When such a process is in view (midpoint avoidance, extreme responding, speed, skipping), the tree gives it a parameter and estimates the content net of it; the one-<span class="math inline">\(\theta\)</span> tree, which gives the process no parameter, was the worst of the three here. AIC shows which model is preferred, not how much better each predicts. Comparing the trees and their rivals on held-out responses with the IMV (<a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>) puts the size of the difference on a common scale, and it is a comparison you can run for any set of trees on any rating scale.</p>
 </section>
 <section id="extraversion-and-fast-responses" class="level3">
 <h3 class="anchored" data-anchor-id="extraversion-and-fast-responses">Extraversion and fast responses</h3>
-<p>For contrast, <a href="https://itemresponsewarehouse.org/tables/introversion_extroversion/">introversion_extroversion</a>: 91 statements from the development of the Multidimensional Introversion-Extraversion Scales, answered online around 2012 through the same project (<a href="http://openpsychometrics.org/_rawdata/MIES_Dev_Data.zip">MIES development data and codebook</a>), with the time spent on each. Its job is to ask whether fast responding says anything about the trait. Items 81–85 and 89–91 are eight of the ten IPIP extraversion markers (<a href="https://doi.org/10.1037/1040-3590.4.1.26">Goldberg, 1992</a>), the same family as the conscientiousness items, and we use those. Responses run from 1 (disagree) to 5 (agree). Five of the eight are worded toward introversion (“I keep in the background”, for one; <a href="http://openpsychometrics.org/_rawdata/MIES_Dev_Data.zip">MIES codebook</a>), so we key them, higher meaning more extraverted.</p>
+<p>For contrast, <a href="https://itemresponsewarehouse.org/tables/introversion_extroversion/">introversion_extroversion</a>: 91 statements from the development of the Multidimensional Introversion-Extraversion Scales, answered online around 2012 through the same project (<a href="http://openpsychometrics.org/_rawdata/MIES_Dev_Data.zip">MIES development data and codebook</a>), with the time spent on each. Its job is to ask whether fast responding carries any information about the trait. Items 81–85 and 89–91 are eight of the ten IPIP extraversion markers (<a href="https://doi.org/10.1037/1040-3590.4.1.26">Goldberg, 1992</a>), the same family as the conscientiousness items, and we use those. Responses run from 1 (disagree) to 5 (agree). Five of the eight are worded toward introversion (“I keep in the background”, for one; <a href="http://openpsychometrics.org/_rawdata/MIES_Dev_Data.zip">MIES codebook</a>), so we key them, higher meaning more extraverted.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3321,7 +3315,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
         nodetrait 1.7392   -0.075 </code></pre>
 </div>
 </div>
-<p>Respondents differ in speed (SD 1.49 at the fast node), but the speed and extraversion <span class="math inline">\(\theta\)</span>s correlate <span class="math inline">\(-0.075\)</span>: how quickly someone answers these items says next to nothing about how extraverted they are. Are fast responses careless, then?</p>
+<p>Respondents differ in speed (SD 1.49 at the fast node), but the speed and extraversion <span class="math inline">\(\theta\)</span>s correlate <span class="math inline">\(-0.075\)</span>: how quickly someone answers these items reveals next to nothing about how extraverted they are. Are fast responses careless, then?</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3337,7 +3331,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
               4668.00                  0.73 </code></pre>
 </div>
 </div>
-<p>Not as a rule. For the 4,668 respondents with both fast and slow responses, the mean keyed response on the fast items correlates 0.73 with the mean on the slow ones. Rapid responses in <a href="../lessons/guessing-priors.html">Guessing and priors</a> were at chance; here fast answers carry substantial information about how people answer the other items, which makes a blanket 2-second exclusion hard to justify. A mix of informative and careless fast responses could still give this correlation, so it doesn’t say which individual responses were inattentive.</p>
+<p>Not as a rule. For the 4,668 respondents with both fast and slow responses, the mean keyed response on the fast items correlates 0.73 with the mean on the slow ones. Rapid responses in <a href="../lessons/guessing-priors.html">Guessing and priors</a> were at chance; here fast answers carry substantial information about how people answer the other items, which makes a blanket 2-second exclusion hard to justify. A mix of informative and careless fast responses could still give this correlation, so the correlation doesn’t show which individual responses were inattentive.</p>
 </section>
 </section>
 <section id="problems" class="level2">
@@ -3345,7 +3339,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <ol type="1">
 <li><strong>The tree’s probabilities.</strong> For Böckenholt’s tree, write <span class="math inline">\(\Pr(x = k)\)</span> for <span class="math inline">\(k = 1, \dots, 5\)</span> in terms of the three node probabilities, and show that they sum to 1. Then show that a linear tree with Rasch nodes and one <span class="math inline">\(\theta\)</span> is the sequential model, and explain why it is not the partial credit model, although both have one parameter per category boundary.</li>
 <li><strong>The other four traits.</strong> Fit Böckenholt’s tree to the other four <code>bfi_goldberg_1992_*</code> tables (key each from the <a href="https://ipip.ori.org/newBigFive5broadKey.htm">IPIP key</a>, checked in the data). Are the side and extreme <span class="math inline">\(\theta\)</span>s as strongly correlated for every trait? Do one respondent’s style <span class="math inline">\(\theta\)</span>s from different traits correlate, as a style should? (The five tables share respondent ids.)</li>
-<li><strong>Comparing the tree with the GRM.</strong> When can you compare the tree’s AIC with the GRM’s? Then give a rival without a tree the same advantage: in <code>mirt</code>, a multidimensional GPCM whose second dimension scores categories 1 and 5 as 1 and the others as 0 (the <code>gpcm_mats</code> argument) has an extreme-response dimension of its own. Compare it with the tree. What does the comparison say about the tree’s advantage over the GRM?</li>
+<li><strong>Comparing the tree with the GRM.</strong> When can you compare the tree’s AIC with the GRM’s? Then give a rival without a tree the same advantage: in <code>mirt</code>, a multidimensional GPCM whose second dimension scores categories 1 and 5 as 1 and the others as 0 (the <code>gpcm_mats</code> argument) has an extreme-response dimension of its own. Compare it with the tree. What does the comparison imply about the tree’s advantage over the GRM?</li>
 <li><strong>Two countries.</strong> A survey is given in two countries whose respondents differ in how often they choose the ends of a scale. What can Böckenholt’s tree correct for when you compare the countries’ means, and what can’t it? Would you change the instrument as well as the model?</li>
 <li><strong>The 2-second cut.</strong> Refit the speed tree with cuts at 1, 1.5 and 3 seconds. How does the share of fast responses change, and the correlation between speed and extraversion? Is there a cut below which fast responses stop tracking the trait? (PS8#4)</li>
 <li><strong>Challenge (open): the skip <span class="math inline">\(\theta\)</span>.</strong> On a low-stakes test, a skip node gives every respondent a second <span class="math inline">\(\theta\)</span>, their tendency to answer. Does it belong in the reported score? Consider what the score is for and whether a respondent could raise it by skipping less. I don’t have a general answer.</li>
@@ -3369,7 +3363,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <li>Böckenholt, U. (2017). Measuring response styles in Likert items. <em>Psychological Methods</em>, 22(1), 69–83. <a href="https://doi.org/10.1037/met0000106" class="uri">https://doi.org/10.1037/met0000106</a>. Trees for response styles, set beside other approaches.</li>
 <li>Jeon, M., &amp; De Boeck, P. (2016). A generalized item response tree model for psychological assessments. <em>Behavior Research Methods</em>, 48(3), 1070–1085. <a href="https://doi.org/10.3758/s13428-015-0631-y" class="uri">https://doi.org/10.3758/s13428-015-0631-y</a>. Trees with slopes and more flexible links between nodes and dimensions.</li>
 <li>Plieninger, H., &amp; Meiser, T. (2014). Validity of multiprocess IRT models for separating content and response styles. <em>Educational and Psychological Measurement</em>, 74(5), 875–899. <a href="https://doi.org/10.1177/0013164413514998" class="uri">https://doi.org/10.1177/0013164413514998</a>. Whether the style nodes measure style.</li>
-<li>Meiser, T., Plieninger, H., &amp; Henninger, M. (2019). IRTree models with ordinal and multidimensional decision nodes for response styles and trait-based rating responses. <em>British Journal of Mathematical and Statistical Psychology</em>, 72(3), 501–516. <a href="https://doi.org/10.1111/bmsp.12158" class="uri">https://doi.org/10.1111/bmsp.12158</a>. Ordinal nodes, relaxing the assumption that a midpoint says nothing about direction.</li>
+<li>Meiser, T., Plieninger, H., &amp; Henninger, M. (2019). IRTree models with ordinal and multidimensional decision nodes for response styles and trait-based rating responses. <em>British Journal of Mathematical and Statistical Psychology</em>, 72(3), 501–516. <a href="https://doi.org/10.1111/bmsp.12158" class="uri">https://doi.org/10.1111/bmsp.12158</a>. Ordinal nodes, relaxing the assumption that a midpoint carries no information about direction.</li>
 <li>Khorramdel, L., &amp; von Davier, M. (2014). Measuring response styles across the Big Five: A multiscale extension of an approach using multinomial processing trees. <em>Multivariate Behavioral Research</em>, 49(2), 161–177. <a href="https://doi.org/10.1080/00273171.2013.866536" class="uri">https://doi.org/10.1080/00273171.2013.866536</a>. Style dimensions shared across personality scales (problem 2).</li>
 <li>Baumgartner, H., &amp; Steenkamp, J.-B. E. M. (2001). Response styles in marketing research: A cross-national investigation. <em>Journal of Marketing Research</em>, 38(2), 143–156. <a href="https://doi.org/10.1509/jmkr.38.2.143.18840" class="uri">https://doi.org/10.1509/jmkr.38.2.143.18840</a>. Response styles across countries, and what they do to means and correlations (problem 4).</li>
 <li>Debeer, D., Janssen, R., &amp; De Boeck, P. (2017). Modeling skipped and not-reached items using IRTrees. <em>Journal of Educational Measurement</em>, 54(3), 333–363. <a href="https://doi.org/10.1111/jedm.12147" class="uri">https://doi.org/10.1111/jedm.12147</a>. Skip and not-reached nodes in achievement tests.</li>
@@ -3523,8 +3517,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3533,69 +3526,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3609,7 +3541,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3772,54 +3703,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3917,9 +3838,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

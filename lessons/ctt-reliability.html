@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Classical test theory and reliability – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2131,7 +2125,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>Every score contains error. A student who scores 27 on a test today might score 25 or 29 tomorrow for reasons that have nothing to do with what the test is meant to measure: a lucky guess, a misread question, a bad night’s sleep. <a href="../lessons/constructs.html">Constructs and construct maps</a> asked what a scale is meant to measure; this lesson asks how precisely it does so. Classical test theory (CTT) is the oldest and still the most widely used framework for thinking about that error. It is a theory of <em>test scores</em>, not of item responses: nothing in this lesson refers to the probability of answering any one item correctly. That is both its main convenience and its central limitation. The payoff is <strong>reliability</strong>, a single number that says how much of the variation in scores is signal.</p>
+<p>Every score contains error. A student who scores 27 on a test today might score 25 or 29 tomorrow for reasons that have nothing to do with what the test is meant to measure: a lucky guess, a misread question, a bad night’s sleep. <a href="../lessons/constructs.html">Constructs and construct maps</a> asked what a scale is meant to measure; this lesson asks how precisely the scale measures. Classical test theory (CTT) is the oldest and still the most widely used framework for thinking about that error. It is a theory of <em>test scores</em>, not of item responses: nothing in this lesson refers to the probability of answering any one item correctly. Working with test scores alone is both its main convenience and its central limitation. The payoff is reliability, a single number for how much of the variation in scores is signal.</p>
 <p>Reliability estimates are everywhere. That doesn’t mean they are always meaningful, and part of this lesson is about when they are not.</p>
 </section>
 <section id="goals" class="level2">
@@ -2209,7 +2203,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The two numbers at the top track each other as the slider moves, up to sampling error in 400 simulated respondents. The <strong>standard error of measurement</strong> in the last line is what reliability means for an individual. Reliability is a property of scores in a population; the standard error of measurement, <span class="math inline">\(\sigma_E = \sigma_X\sqrt{1 - \rho_{XX'}}\)</span>, is the typical distance between one respondent’s observed and true scores. A reliability of 0.8, between the two real scales below (0.70 and 0.90), still leaves each score with an error SD of <span class="math inline">\(\sqrt{1 - 0.8} \approx 0.45\)</span> times the SD of the scores, nearly half their spread. Note, too, that this is one number for everyone, an average over respondents; precision may vary from one score to another, and a single reliability can’t show how. We will see in <a href="../lessons/information.html">Information, precision, and short forms</a> that item response models let it vary.</p>
+<p>The two numbers at the top track each other as the slider moves, up to sampling error in 400 simulated respondents. The <strong>standard error of measurement</strong> in the last line is what reliability means for an individual. Reliability is a property of scores in a population; the standard error of measurement, <span class="math inline">\(\sigma_E = \sigma_X\sqrt{1 - \rho_{XX'}}\)</span>, is the typical distance between one respondent’s observed and true scores. A reliability of 0.8, between the two real scales below (0.70 and 0.90), still leaves each score with an error SD of <span class="math inline">\(\sqrt{1 - 0.8} \approx 0.45\)</span> times the SD of the scores, nearly half their spread. Note, too, that the standard error of measurement is one number for everyone, an average over respondents; precision may vary from one score to another, and a single reliability can’t show how. We will see in <a href="../lessons/information.html">Information, precision, and short forms</a> that item response models let it vary.</p>
 <p>Why keep the two apart? Give the same test, with the same error, to two populations:</p>
 <table class="caption-top table">
 <colgroup>
@@ -2268,8 +2262,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="alpha-reliability-from-one-administration" class="level3">
 <h3 class="anchored" data-anchor-id="alpha-reliability-from-one-administration">Alpha: reliability from one administration</h3>
-<p>Parallel forms are expensive, and test-retest designs have their own problems (respondents remember items, and they change between occasions). The appeal of <strong>Cronbach’s alpha</strong> (<a href="https://doi.org/10.1007/BF02310555">Cronbach, 1951</a>) is that it gives a reliability estimate from a single administration, by treating the items themselves as a set of little parallel tests. For a test of <span class="math inline">\(k\)</span> items with item variances <span class="math inline">\(\sigma^2_i\)</span> and total-score variance <span class="math inline">\(\sigma^2_X\)</span>, <span class="math display">\[\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right).\]</span> When items are scored 0/1, this is the same thing as the Kuder–Richardson formula 20, KR-20 (<a href="https://doi.org/10.1007/BF02288391">Kuder &amp; Richardson, 1937</a>); Guttman’s <span class="math inline">\(\lambda_3\)</span> is alpha under another name (<a href="https://doi.org/10.1007/BF02288892">Guttman, 1945</a>). The intuition: if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don’t, the two are similar and alpha is small.</p>
-<p>Alpha rests on an assumption, though. Split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item’s true score. Then, in the population, alpha is never larger than the reliability of the sum score (<a href="https://doi.org/10.1007/BF02289400">Novick &amp; Lewis, 1967</a>). The two are equal when the items’ true scores differ from one another only by constants (the items are “essentially tau-equivalent”); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is <em>smaller</em>. Two cautions. If item errors are correlated, the bound can fail. And it is a statement about the population: alpha computed in a sample can land above the reliability by chance.</p>
+<p>Parallel forms are expensive, and test-retest designs have their own problems (respondents remember items, and they change between occasions). The appeal of <strong>Cronbach’s alpha</strong> (<a href="https://doi.org/10.1007/BF02310555">Cronbach, 1951</a>) is that it gives a reliability estimate from a single administration, by treating the items themselves as a set of little parallel tests. For a test of <span class="math inline">\(k\)</span> items with item variances <span class="math inline">\(\sigma^2_i\)</span> and total-score variance <span class="math inline">\(\sigma^2_X\)</span>, <span class="math display">\[\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right).\]</span> When items are scored 0/1, alpha is the same thing as the Kuder–Richardson formula 20, KR-20 (<a href="https://doi.org/10.1007/BF02288391">Kuder &amp; Richardson, 1937</a>); Guttman’s <span class="math inline">\(\lambda_3\)</span> is alpha under another name (<a href="https://doi.org/10.1007/BF02288892">Guttman, 1945</a>). The intuition: if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don’t, the two are similar and alpha is small.</p>
+<p>Alpha rests on an assumption, though. Split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item’s true score. Then, in the population, alpha is never larger than the reliability of the sum score (<a href="https://doi.org/10.1007/BF02289400">Novick &amp; Lewis, 1967</a>). The two are equal when the items’ true scores differ from one another only by constants (the items are “essentially tau-equivalent”); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is smaller. Two cautions. If item errors are correlated, the bound can fail. And the bound is a statement about the population: alpha computed in a sample can land above the reliability by chance.</p>
 <section id="try-it-when-does-alpha-equal-reliability" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-when-does-alpha-equal-reliability">Try it: when does alpha equal reliability?</h4>
 <p>Six items, each scored as the same true score times a <strong>loading</strong>, plus an error of the same size. The loading says how strongly an item tracks the true score. The first slider spreads the six loadings apart: at 0 they are all 1; at 1.4 they run from −0.4 to 2.4.</p>
@@ -2369,7 +2363,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <p><strong>Step 1: rewrite alpha in terms of true scores.</strong> Because errors are uncorrelated with everything else, <span class="math display">\[\sigma^2_X = \sigma^2_T + \sum_i \sigma^2_{E_i} \qquad\text{and}\qquad \sigma^2_{X_i} = \sigma^2_{T_i} + \sigma^2_{E_i}.\]</span> Subtracting, the error variances cancel: <span class="math display">\[\sigma^2_X - \sum_i \sigma^2_{X_i} = \sigma^2_T - \sum_i \sigma^2_{T_i}.\]</span> So <span class="math display">\[\alpha = \frac{k}{k-1}\cdot\frac{\sigma^2_X - \sum_i\sigma^2_{X_i}}{\sigma^2_X} = \frac{k}{k-1}\cdot\frac{\sigma^2_T - \sum_i\sigma^2_{T_i}}{\sigma^2_X}.\]</span></p>
 <p><strong>Step 2: compare with reliability.</strong> Both <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\rho\)</span> have <span class="math inline">\(\sigma^2_X\)</span> in the denominator, so <span class="math inline">\(\alpha \le \rho\)</span> exactly when <span class="math display">\[\frac{k}{k-1}\left(\sigma^2_T - \sum_i\sigma^2_{T_i}\right) \le \sigma^2_T \quad\Longleftrightarrow\quad \sigma^2_T \le k\sum_i \sigma^2_{T_i}.\]</span></p>
 <p><strong>Step 3: that inequality always holds.</strong> Writing <span class="math inline">\(\sigma_i\)</span> for the standard deviation of <span class="math inline">\(T_i\)</span>, <span class="math display">\[\sigma^2_T = \sum_i\sum_j \text{Cov}(T_i, T_j) \le \sum_i\sum_j \sigma_i\sigma_j = \Big(\sum_i \sigma_i\Big)^2 \le k\sum_i\sigma_i^2,\]</span> where the first inequality uses <span class="math inline">\(|\text{Cov}(T_i,T_j)| \le \sigma_i\sigma_j\)</span> and the second is the Cauchy–Schwarz inequality. Hence <span class="math inline">\(\alpha \le \rho\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>When is it exact?</strong> Both inequalities in step 3 are equalities only when every pair of item true scores is perfectly correlated <em>and</em> every <span class="math inline">\(\sigma_i\)</span> is the same, that is, when the items’ true scores differ by at most a constant (<span class="math inline">\(T_i = T_j + c_{ij}\)</span>). This is <strong>essential tau-equivalence</strong>, the case the widget shows when the spread is 0. The proof leans on the errors being uncorrelated; if they are correlated (items that share a passage, say), alpha can <em>overstate</em> reliability, and the lower-bound guarantee is gone (<a href="https://doi.org/10.1207/S15328007SEM0702_6">Green &amp; Hershberger, 2000</a>).</p>
+<p><strong>When is it exact?</strong> Both inequalities in step 3 are equalities only when every pair of item true scores is perfectly correlated and every <span class="math inline">\(\sigma_i\)</span> is the same, that is, when the items’ true scores differ by at most a constant (<span class="math inline">\(T_i = T_j + c_{ij}\)</span>). This is <strong>essential tau-equivalence</strong>, the case the widget shows when the spread is 0. The proof leans on the errors being uncorrelated; if they are correlated (items that share a passage, say), alpha can overstate reliability, and the lower-bound guarantee is gone (<a href="https://doi.org/10.1207/S15328007SEM0702_6">Green &amp; Hershberger, 2000</a>).</p>
 </div>
 </div>
 </div>
@@ -2395,7 +2389,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="split-halves-and-the-spearmanbrown-formula" class="level3">
 <h3 class="anchored" data-anchor-id="split-halves-and-the-spearmanbrown-formula">Split halves and the Spearman–Brown formula</h3>
-<p>An older route to a single-administration estimate is to split the test into two halves, score each, and correlate them. The halves are only half as long as the test, though, and shorter tests are less reliable. The <strong>Spearman–Brown</strong> formula (<a href="https://doi.org/10.1111/j.2044-8295.1910.tb00206.x">Spearman, 1910</a>; <a href="https://doi.org/10.1111/j.2044-8295.1910.tb00207.x">Brown, 1910</a>) says how reliability changes when a test is lengthened (or shortened) by a factor <span class="math inline">\(m\)</span> with comparable items: <span class="math display">\[\rho_{m} = \frac{m\,\rho}{1 + (m-1)\rho}.\]</span> Setting <span class="math inline">\(m = 2\)</span> steps a half-test correlation up to full-test reliability. The same formula answers design questions: how long does a test need to be?</p>
+<p>An older route to a single-administration estimate is to split the test into two halves, score each, and correlate them. The halves are only half as long as the test, though, and shorter tests are less reliable. The <strong>Spearman–Brown</strong> formula (<a href="https://doi.org/10.1111/j.2044-8295.1910.tb00206.x">Spearman, 1910</a>; <a href="https://doi.org/10.1111/j.2044-8295.1910.tb00207.x">Brown, 1910</a>) predicts how reliability changes when a test is lengthened (or shortened) by a factor <span class="math inline">\(m\)</span> with comparable items: <span class="math display">\[\rho_{m} = \frac{m\,\rho}{1 + (m-1)\rho}.\]</span> Setting <span class="math inline">\(m = 2\)</span> steps a half-test correlation up to full-test reliability. The same formula answers design questions: how long does a test need to be?</p>
 <section id="try-it-lengthening-a-test" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-lengthening-a-test">Try it: lengthening a test</h4>
 <div class="cell">
@@ -2455,7 +2449,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Which split should you use? There are a great many ways to split a test in half, and they give different answers. Cronbach (1951) showed that alpha is the <em>average</em> split-half coefficient over all possible splits (for the Spearman–Brown version, strictly, when the halves have equal variances). We check this with real data below.</p>
+<p>Which split should you use? There are a great many ways to split a test in half, and they give different answers. Cronbach (1951) showed that alpha is the average split-half coefficient over all possible splits (for the Spearman–Brown version, strictly, when the halves have equal variances). We check this with real data below.</p>
 <p>So where a test has item scores, alpha has largely replaced the split half. The split half still earns its place when the score can’t be built up from item scores. A Stroop effect, for example, is the difference between mean response times on two kinds of trials (<a href="../lessons/trials.html">Trials as items</a>); it isn’t a sum over items, so there is nothing for alpha to work with. But the score can be computed separately on two halves of the trials (odd and even trials, say, or many random splits averaged), the two halves correlated, and the result stepped up with Spearman–Brown.</p>
 <div class="cell">
 <details class="code-fold hidden">
@@ -2485,22 +2479,22 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/irw-data.html">Item response data and the IRW</a>: IRW tables are <em>long</em>, one row per respondent–item response, so an item analysis starts by reshaping to one row per respondent; item means and sum scores are then column and row sums. Item means and item-rest correlations were two of that lesson’s four first descriptives.</p>
+<p><strong>Recall</strong> from <a href="../lessons/irw-data.html">Item response data and the IRW</a>: IRW tables are long, one row per respondent–item response, so an item analysis starts by reshaping to one row per respondent; item means and sum scores are then column and row sums. Item means and item-rest correlations were two of that lesson’s four first descriptives.</p>
 </div>
 </div>
 </div>
 <p>CTT gives those two first-look numbers their classical roles. For each item we compute:</p>
 <ul>
 <li>its <strong>mean</strong> (for 0/1 items, the proportion correct, often called the item’s <em>p</em>-value), a first indication of difficulty, where larger values mean easier items;</li>
-<li>its <strong>item-rest correlation</strong>: the correlation between the item and the sum of the <em>other</em> items. This tells us whether the item is hanging together with the rest. An item with a correlation near zero, or negative, is either measuring something else or is keyed backwards.</li>
+<li>its <strong>item-rest correlation</strong>: the correlation between the item and the sum of the other items. This tells us whether the item is hanging together with the rest. An item with a correlation near zero, or negative, is either measuring something else or is keyed backwards.</li>
 </ul>
-<p>That last point is subtler than it sounds. CTT assumes every item is coded so that a higher response means more of the construct. Many scales deliberately include items worded in the opposite direction, and those have to be <strong>reverse-keyed</strong> before any of this makes sense. How do we know which ones? We will see below that the data take us most of the way but not all of it, and that the last step is to read the items.</p>
+<p>That last point is subtler than it sounds. CTT assumes every item is coded so that a higher response means more of the construct. Many scales deliberately include items worded in the opposite direction, and those have to be <strong>reverse-keyed</strong> before item-rest correlations or alpha make sense. How do we know which items to reverse? We will see below that the data take us most of the way but not all of it, and that the last step is to read the items.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
 <h2 class="anchored" data-anchor-id="simulate">Simulate</h2>
 <p>Here is the lower-bound result from the proof above, on simulated data where we know the true scores. The code generates a six-item test from the classical model, then compares the true reliability, <span class="math inline">\(\text{cor}(X, T)^2\)</span>, with alpha. It is base R only, so it starts quickly.</p>
-<p>Run it as is: with equal loadings the two numbers agree up to sampling error (0.865 and 0.86 with the seed as written). Then swap in the line of unequal loadings and run it again. True reliability rises a little, to 0.879, because the steeper items carry more signal, while alpha falls to 0.829: the gap opens, and in the direction the proof says. Change <code>np</code> to 100000 and the sampling noise goes away but the gap doesn’t.</p>
+<p>Run it as is: with equal loadings the two numbers agree up to sampling error (0.865 and 0.86 with the seed as written). Then swap in the line of unequal loadings and run it again. True reliability rises a little, to 0.879, because the steeper items carry more signal, while alpha falls to 0.829: the gap opens, and in the direction the proof predicts. Change <code>np</code> to 100000 and the sampling noise goes away but the gap doesn’t.</p>
 <div class="cell">
 <div id="qwebr-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
@@ -2637,7 +2631,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>What does a typical item look like here? The median item-rest correlation is 0.49, and 24 of the 30 items are at 0.40 or above. One is not: <code>s_read_7_4</code> has an item-rest correlation of −0.01, essentially zero, although its proportion correct, 0.38, sits among the others in the plot. Whatever that item measures, the total score doesn’t share it. Since this test is the outcome in a randomized trial, that merits a look, at the item’s text and its key. The correlation alone doesn’t say that the item is a poor measure of the <em>treatment</em>. Internal consistency asks whether an item goes with the others; sensitivity to instruction asks whether teaching moves it. If the intervention taught a skill that only this item touched, the item could correlate weakly with the rest and still respond to the program. In the case that an item is dropped after seeing the data, the result may be best reported as a sensitivity analysis beside the planned outcome. Problem 3 asks what alpha does without it.</p>
+<p>What does a typical item look like here? The median item-rest correlation is 0.49, and 24 of the 30 items are at 0.40 or above. One is not: <code>s_read_7_4</code> has an item-rest correlation of −0.01, essentially zero, although its proportion correct, 0.38, sits among the others in the plot. Whatever that item measures, the total score doesn’t share it. Since this test is the outcome in a randomized trial, the item merits a look, at its text and its key. The correlation alone doesn’t show that the item is a poor measure of the treatment. Internal consistency asks whether an item goes with the others; sensitivity to instruction asks whether teaching moves it. If the intervention taught a skill that only this item touched, the item could correlate weakly with the rest and still respond to the program. In the case that an item is dropped after seeing the data, the result may be best reported as a sensitivity analysis beside the planned outcome. Problem 3 asks what alpha does without it.</p>
 </section>
 <section id="alpha-and-all-the-split-halves" class="level3">
 <h3 class="anchored" data-anchor-id="alpha-and-all-the-split-halves">Alpha, and all the split halves</h3>
@@ -2688,11 +2682,11 @@ share_below_alpha
             0.330 </code></pre>
 </div>
 </div>
-<p>The left-hand curve is the raw correlation between the two halves of each random split; the right-hand one steps each correlation up with Spearman–Brown. The adjusted estimates run from 0.875 to 0.911, and a third of them fall below alpha. But they average 0.899, against an alpha of 0.898 (the dashed line), as Cronbach’s result says; the last digit is the price of 1,000 random splits rather than all of them, and of halves whose variances aren’t quite equal. Any single split could have given a number a little above or below alpha.</p>
+<p>The left-hand curve is the raw correlation between the two halves of each random split; the right-hand one steps each correlation up with Spearman–Brown. The adjusted estimates run from 0.875 to 0.911, and a third of them fall below alpha. But they average 0.899, against an alpha of 0.898 (the dashed line), as Cronbach’s result predicts; the last digit is the price of 1,000 random splits rather than all of them, and of halves whose variances aren’t quite equal. Any single split could have given a number a little above or below alpha.</p>
 </section>
 <section id="reverse-keying-the-mach-iv" class="level3">
 <h3 class="anchored" data-anchor-id="reverse-keying-the-mach-iv">Reverse keying: the Mach IV</h3>
-<p>The Mach IV is answered on a six-point scale, from 0 (strongly disagree) to 5 (strongly agree). Half its items are worded so that agreeing is the Machiavellian answer; for the other half, agreeing is the <em>less</em> Machiavellian answer. The IRW table stores the responses as given, unkeyed.</p>
+<p>The Mach IV is answered on a six-point scale, from 0 (strongly disagree) to 5 (strongly agree). Half its items are worded so that agreeing is the Machiavellian answer; for the other half, agreeing is the less Machiavellian answer. The IRW table stores the responses as given, unkeyed.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2754,7 +2748,7 @@ share_below_alpha
 <pre><code>[1] 17</code></pre>
 </div>
 </div>
-<p>An alpha of 0.37 is well below the 0.90 of the reading test. Now look at the item-rest correlations. They are small (none above 0.29, against a median of 0.49 in the reading test), and 17 of the 20 are <em>positive</em>, including m04 (“Most people are basically good and kind”), which points the opposite way from m01 (“Never tell anyone the real reason you did something unless it is useful to do so”; both items from <a href="https://doi.org/10.1016/B978-0-12-174450-2.50007-5">Christie &amp; Geis, 1970, ch.&nbsp;2</a>, worded as in the item labels that come with the data). Item-rest correlations can’t tell us which items are reversed, because the total we correlate against is itself a mix of the two directions. The published key reverses ten of them:</p>
+<p>An alpha of 0.37 is well below the 0.90 of the reading test. Now look at the item-rest correlations. They are small (none above 0.29, against a median of 0.49 in the reading test), and 17 of the 20 are positive, including m04 (“Most people are basically good and kind”), which points the opposite way from m01 (“Never tell anyone the real reason you did something unless it is useful to do so”; both items from <a href="https://doi.org/10.1016/B978-0-12-174450-2.50007-5">Christie &amp; Geis, 1970, ch.&nbsp;2</a>, worded as in the item labels that come with the data). Item-rest correlations can’t tell us which items are reversed, because the total we correlate against is itself a mix of the two directions. The published key reverses ten of them:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2825,8 +2819,8 @@ share_below_alpha
 </section>
 <section id="limitations-worth-remembering" class="level3">
 <h3 class="anchored" data-anchor-id="limitations-worth-remembering">Limitations worth remembering</h3>
-<p>Many of these were known to Cronbach himself. Alpha is a lower bound only under uncorrelated errors, and there are tighter lower bounds, such as the greatest lower bound or “glb” (<a href="https://doi.org/10.1007/BF02295979">Jackson &amp; Agunwamba, 1977</a>; <a href="https://doi.org/10.1007/BF02289858">Ten Berge &amp; Sočan, 2004</a>), and model-based alternatives such as McDonald’s <strong>omega</strong> (<a href="https://doi.org/10.4324/9781410601087">McDonald, 1999</a>), which we meet in <a href="../lessons/fa-confirmatory.html">Factor analysis II</a>. Alpha is not a measure of unidimensionality (<a href="https://doi.org/10.1177/001316447703700403">Green, Lissitz &amp; Mulaik, 1977</a>). And reliability is a property of scores <em>in a population</em>: estimate it in a sample that is a poor proxy for the people you care about and the number may not mean much. For a clear example of that last point, see the IRW vignette on <a href="https://itemresponsewarehouse.org/vignettes/hf_reliability_paradox.html">the reliability paradox in cognitive-control tasks</a>, where tasks that produce robust experimental effects yield unreliable individual differences (<a href="https://doi.org/10.3758/s13428-017-0935-1">Hedge, Powell &amp; Sumner, 2018</a>).</p>
-<p>Finally, the limitation that motivates the rest of the course: CTT says nothing about individual item responses. It treats a test as a single score, and its one reliability doesn’t say how precision varies across the score range. (Classical approaches to conditional error exist, but they need assumptions beyond <span class="math inline">\(X = T + E\)</span>.) Item response theory starts from the items instead; <a href="../lessons/ctt-limits.html">Where CTT breaks</a> shows what it costs.</p>
+<p>Many of these limitations were known to Cronbach himself. Alpha is a lower bound only under uncorrelated errors, and there are tighter lower bounds, such as the greatest lower bound or “glb” (<a href="https://doi.org/10.1007/BF02295979">Jackson &amp; Agunwamba, 1977</a>; <a href="https://doi.org/10.1007/BF02289858">Ten Berge &amp; Sočan, 2004</a>), and model-based alternatives such as McDonald’s omega (<a href="https://doi.org/10.4324/9781410601087">McDonald, 1999</a>), which we meet in <a href="../lessons/fa-confirmatory.html">Factor analysis II</a>. Alpha is not a measure of unidimensionality (<a href="https://doi.org/10.1177/001316447703700403">Green, Lissitz &amp; Mulaik, 1977</a>). And reliability is a property of scores in a population: estimate it in a sample that is a poor proxy for the people you care about and the number may not mean much. For a clear example of that last point, see the IRW vignette on <a href="https://itemresponsewarehouse.org/vignettes/hf_reliability_paradox.html">the reliability paradox in cognitive-control tasks</a>, where tasks that produce robust experimental effects yield unreliable individual differences (<a href="https://doi.org/10.3758/s13428-017-0935-1">Hedge, Powell &amp; Sumner, 2018</a>).</p>
+<p>Finally, the limitation that motivates the rest of the course: CTT is silent on individual item responses. It treats a test as a single score, and its one reliability doesn’t show how precision varies across the score range. (Classical approaches to conditional error exist, but they need assumptions beyond <span class="math inline">\(X = T + E\)</span>.) Item response theory starts from the items instead; <a href="../lessons/ctt-limits.html">Where CTT breaks</a> shows what it costs.</p>
 </section>
 </section>
 <section id="problems" class="level2">
@@ -2835,7 +2829,7 @@ share_below_alpha
 <li><strong>Parallel forms.</strong> Suppose <span class="math inline">\(X = T + E\)</span> and <span class="math inline">\(X' = T + E'\)</span>, where <span class="math inline">\(E\)</span> and <span class="math inline">\(E'\)</span> are uncorrelated with each other and with <span class="math inline">\(T\)</span>, and have equal variances. Show that <span class="math inline">\(\text{cor}(X, X') = \sigma^2_T/\sigma^2_X\)</span>. Where exactly did you use each assumption?</li>
 <li><strong>Attenuation.</strong> Let <span class="math inline">\(Y\)</span> be a criterion (a gold-standard measure, say) with its own reliability <span class="math inline">\(\rho_{YY'}\)</span>. Show that <span class="math inline">\(\text{cor}(X, Y) = \text{cor}(T_X, T_Y)\sqrt{\rho_{XX'}\,\rho_{YY'}}\)</span> (<a href="https://doi.org/10.2307/1412159">Spearman, 1904</a>), and hence that a test’s correlation with anything is bounded by <span class="math inline">\(\sqrt{\rho_{XX'}}\)</span>. What does this imply for a new test whose validity is judged by its correlation with an established one? <a href="https://doi.org/10.1037/h0058543">Loevinger (1954)</a> describes the “attenuation paradox” this creates for test construction; read it after you’ve tried the problem.</li>
 <li><strong>The weak item.</strong> In <code>gilbert_meta_1</code>, drop <code>s_read_7_4</code> and recompute alpha. By how much does it change? Now use Spearman–Brown to predict the reliability of a 29-item test from the 30-item alpha. Why do the two answers differ, and in which direction?</li>
-<li><strong>Split halves.</strong> In the split-half figure, about a third of the adjusted split-half estimates fall below alpha. Why is alpha not below <em>all</em> of them, given that alpha is a lower bound on reliability? (Hint: what is each split-half estimate a bound on, and what does it assume?) <em>Challenge (open):</em> is there anything about the splits that fall below alpha that suggests they are “bad” splits, halves that are not parallel?</li>
+<li><strong>Split halves.</strong> In the split-half figure, about a third of the adjusted split-half estimates fall below alpha. Why is alpha not below all of them, given that alpha is a lower bound on reliability? (Hint: what is each split-half estimate a bound on, and what does it assume?) <em>Challenge (open):</em> is there anything about the splits that fall below alpha that suggests they are “bad” splits, halves that are not parallel?</li>
 <li><strong>Reading items.</strong> Look at the item-rest correlations for the keyed Mach IV. Choose the two weakest items and, from their content and the construct, argue whether each should be dropped, rewritten, or kept. For m19, does it matter which way it is keyed? Would your decisions change if the scale were used to screen job applicants rather than in research? Read <a href="https://doi.org/10.1037/0022-3514.43.6.1293">Hunter, Gerbing and Boster (1982)</a> alongside this problem.</li>
 <li><strong>Alpha at scale.</strong> Using the <code>alpha()</code> function from this lesson, compute alpha for five IRW tables of your choosing with 0/1 responses. Before you do, predict which will be highest. What features of a table (number of items, type of construct, sample) seem to go with high alpha? What would make you distrust a high value?</li>
 </ol>
@@ -2856,7 +2850,7 @@ share_below_alpha
 <li>Lord, F. M., &amp; Novick, M. R. (1968). <em>Statistical theories of mental test scores</em>. Addison-Wesley. The canonical treatment of the classical model, true scores and parallel measurements.</li>
 <li>Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. <em>Psychometrika</em>, 16(3), 297–334. <a href="https://doi.org/10.1007/BF02310555" class="uri">https://doi.org/10.1007/BF02310555</a>. Where alpha gets its name, and the split-half result.</li>
 <li>Novick, M. R., &amp; Lewis, C. (1967). Coefficient alpha and the reliability of composite measurements. <em>Psychometrika</em>, 32(1), 1–13. <a href="https://doi.org/10.1007/BF02289400" class="uri">https://doi.org/10.1007/BF02289400</a>. The lower-bound proof and the conditions for equality.</li>
-<li>Sijtsma, K. (2009). On the use, the misuse, and the very limited usefulness of Cronbach’s alpha. <em>Psychometrika</em>, 74(1), 107–120. <a href="https://doi.org/10.1007/s11336-008-9101-0" class="uri">https://doi.org/10.1007/s11336-008-9101-0</a>. Argues that alpha says little about a test’s internal structure and is a weaker lower bound than the glb, which it proposes instead.</li>
+<li>Sijtsma, K. (2009). On the use, the misuse, and the very limited usefulness of Cronbach’s alpha. <em>Psychometrika</em>, 74(1), 107–120. <a href="https://doi.org/10.1007/s11336-008-9101-0" class="uri">https://doi.org/10.1007/s11336-008-9101-0</a>. Argues that alpha reveals little about a test’s internal structure and is a weaker lower bound than the glb, which it proposes instead.</li>
 <li>Revelle, W., &amp; Zinbarg, R. E. (2009). Coefficients alpha, beta, omega, and the glb: Comments on Sijtsma. <em>Psychometrika</em>, 74(1), 145–154. <a href="https://doi.org/10.1007/s11336-008-9102-z" class="uri">https://doi.org/10.1007/s11336-008-9102-z</a>. The reply, which argues for omega.</li>
 <li>McNeish, D. (2018). Thanks coefficient alpha, we’ll take it from here. <em>Psychological Methods</em>, 23(3), 412–433. <a href="https://doi.org/10.1037/met0000144" class="uri">https://doi.org/10.1037/met0000144</a>. A readable survey of the alternatives.</li>
 <li>Green, S. B., &amp; Hershberger, S. L. (2000). Correlated errors in true score models and their effect on coefficient alpha. <em>Structural Equation Modeling</em>, 7(2), 251–270. <a href="https://doi.org/10.1207/S15328007SEM0702_6" class="uri">https://doi.org/10.1207/S15328007SEM0702_6</a>. When alpha overstates reliability.</li>
@@ -3005,8 +2999,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3015,69 +3008,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3091,7 +3023,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3254,54 +3185,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3399,9 +3320,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

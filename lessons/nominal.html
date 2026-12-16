@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Nominal response and multiple-choice models – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2142,7 +2136,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>Score a multiple-choice item 0/1 and two respondents who both got it wrong look the same, though one chose the answer a nearly-right reader would choose and the other the answer nobody who read the question would. <a href="../lessons/guessing-priors.html">Guessing and priors</a> asked what to do about the floor of an item’s curve; this lesson asks what the wrong answers say. It gives every option its own curve (Bock’s nominal response model), reads those curves, adds a “don’t know” state (Thissen and Steinberg’s multiple-choice model), and fits the models to the Reading the Mind in the Eyes Test and a medical residency exam. The short answers: the wrong answers add information about the respondents who miss items, and they point to the handful of items where the keyed answer behaves like a wrong one. Both findings depend on keeping the option chosen rather than only whether it was keyed.</p>
+<p>Score a multiple-choice item 0/1 and two respondents who both got it wrong look the same, though one chose the answer a nearly-right reader would choose and the other the answer nobody who read the question would. <a href="../lessons/guessing-priors.html">Guessing and priors</a> asked what to do about the floor of an item’s curve; this lesson asks what the wrong answers reveal. It gives every option its own curve (Bock’s nominal response model), reads those curves, adds a “don’t know” state (Thissen and Steinberg’s multiple-choice model), and fits the models to the Reading the Mind in the Eyes Test and a medical residency exam. The short answers: the wrong answers add information about the respondents who miss items, and they point to the handful of items where the keyed answer behaves like a wrong one. Both findings depend on keeping the option chosen rather than only whether it was keyed.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2298,7 +2292,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="82" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 81;"><span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>oc_peak <span class="op">=</span> k <span class="kw">=&gt;</span> oc_th<span class="op">.</span><span class="fu">reduce</span>((best<span class="op">,</span> t) <span class="kw">=&gt;</span> <span class="fu">nominalProbs</span>(t<span class="op">,</span> oc_a<span class="op">,</span> oc_g)[k] <span class="op">&gt;</span> <span class="fu">nominalProbs</span>(best<span class="op">,</span> oc_a<span class="op">,</span> oc_g)[k] <span class="op">?</span> t <span class="op">:</span> best<span class="op">,</span> oc_th[<span class="dv">0</span>])</span>
 <span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>oc_order <span class="op">=</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">.</span><span class="fu">sort</span>((u<span class="op">,</span> v) <span class="kw">=&gt;</span> oc_a[u] <span class="op">-</span> oc_a[v])<span class="op">.</span><span class="fu">map</span>(k <span class="kw">=&gt;</span> oc_names[k])</span>
 <span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>oc_ties <span class="op">=</span> [[<span class="dv">1</span><span class="op">,</span> <span class="dv">2</span>]<span class="op">,</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> [<span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]]<span class="op">.</span><span class="fu">filter</span>(([u<span class="op">,</span> v]) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(oc_a[u] <span class="op">-</span> oc_a[v]) <span class="op">&lt;</span> <span class="fl">1e-9</span>)<span class="op">.</span><span class="fu">map</span>(([u<span class="op">,</span> v]) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>oc_names[u]<span class="sc">}</span><span class="vs"> and </span><span class="sc">${</span>oc_names[v]<span class="sc">}</span><span class="vs">`</span>)</span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`From the bottom of the scale to the top, the slopes order the options **</span><span class="sc">${</span>oc_order<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs">**. </span><span class="sc">${</span>[<span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">.</span><span class="fu">map</span>(k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>oc_names[k]<span class="sc">}</span><span class="vs"> peaks at θ = </span><span class="sc">${</span><span class="fu">oc_peak</span>(k)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">"; "</span>)<span class="sc">}</span><span class="vs"> (−4 or 4 means it keeps falling or rising). </span><span class="sc">${</span>oc_ties<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>oc_ties<span class="op">.</span><span class="fu">join</span>(<span class="st">"; "</span>)<span class="sc">}</span><span class="vs"> have the same slope: their odds against each other don't change with θ, so which of them was chosen says nothing about θ.`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>oc_a<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">some</span>(v <span class="kw">=&gt;</span> v <span class="op">&gt;</span> <span class="dv">1</span>) <span class="op">?</span> <span class="st">"A distractor with a slope above the key's overtakes it at the top of the scale."</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`From the bottom of the scale to the top, the slopes order the options **</span><span class="sc">${</span>oc_order<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs">**. </span><span class="sc">${</span>[<span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">.</span><span class="fu">map</span>(k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>oc_names[k]<span class="sc">}</span><span class="vs"> peaks at θ = </span><span class="sc">${</span><span class="fu">oc_peak</span>(k)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">"; "</span>)<span class="sc">}</span><span class="vs"> (−4 or 4 means it keeps falling or rising). </span><span class="sc">${</span>oc_ties<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>oc_ties<span class="op">.</span><span class="fu">join</span>(<span class="st">"; "</span>)<span class="sc">}</span><span class="vs"> have the same slope: their odds against each other don't change with θ, so which of them was chosen carries no information about θ.`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>oc_a<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">some</span>(v <span class="kw">=&gt;</span> v <span class="op">&gt;</span> <span class="dv">1</span>) <span class="op">?</span> <span class="st">"A distractor with a slope above the key's overtakes it at the top of the scale."</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -2352,12 +2346,12 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="reading-option-curves" class="level3">
 <h3 class="anchored" data-anchor-id="reading-option-curves">Reading option curves</h3>
-<p>What do the curves say about an item? <a href="https://doi.org/10.1111/j.1745-3984.1989.tb00326.x">Thissen, Steinberg and Fitzpatrick (1989)</a> treat the distractors as part of the item and read their curves as evidence about it. Four shapes recur:</p>
+<p>What do the curves reveal about an item? <a href="https://doi.org/10.1111/j.1745-3984.1989.tb00326.x">Thissen, Steinberg and Fitzpatrick (1989)</a> treat the distractors as part of the item and read their curves as evidence about it. Four shapes recur:</p>
 <ul>
-<li>the <strong>key</strong> rises;</li>
-<li>a distractor that <strong>falls</strong> draws the respondents lowest on <span class="math inline">\(\theta\)</span>;</li>
-<li>a distractor that <strong>peaks in the middle</strong> draws respondents who know part of the answer;</li>
-<li>a distractor that <strong>rises at the top</strong> is chosen more by stronger respondents: a second defensible answer, or a sign that the key should be checked.</li>
+<li>the key rises;</li>
+<li>a distractor that falls draws the respondents lowest on <span class="math inline">\(\theta\)</span>;</li>
+<li>a distractor that peaks in the middle draws respondents who know part of the answer;</li>
+<li>a distractor that rises at the top is chosen more by stronger respondents: a second defensible answer, or a sign that the key should be checked.</li>
 </ul>
 <p>A distractor almost nobody chooses has a flat, low curve. <a href="https://doi.org/10.3102/0034654317726529">Gierl, Bulut, Guo and Zhang (2017)</a> review how distractors are written, analysed and used.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
@@ -2430,7 +2424,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <details class="code-fold hidden">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="140" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 139;"><span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`</span><span class="sc">${</span>wk_pick <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">"Pick an option to see the answer."</span> <span class="op">:</span></span>
-<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>  wk_pick <span class="op">===</span> <span class="st">"A"</span> <span class="op">?</span> <span class="st">"**Yes, A is keyed.** Nothing in the curves says so: A peaks near θ = −1 and then declines, while C rises across the whole range."</span> <span class="op">:</span></span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>  wk_pick <span class="op">===</span> <span class="st">"A"</span> <span class="op">?</span> <span class="st">"**Yes, A is keyed.** Nothing in the curves shows it: A peaks near θ = −1 and then declines, while C rises across the whole range."</span> <span class="op">:</span></span>
 <span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a>  wk_pick <span class="op">===</span> <span class="st">"C"</span> <span class="op">?</span> <span class="st">"**C is what the curves suggest, but the key is A.** C is the option stronger respondents choose; the keyed option, A, peaks near θ = −1 and declines."</span> <span class="op">:</span></span>
 <span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a>  <span class="vs">`**No, the key is A.** </span><span class="sc">${</span>wk_pick <span class="op">===</span> <span class="st">"D"</span> <span class="op">?</span> <span class="st">"D falls: it draws the weakest respondents."</span> <span class="op">:</span> <span class="st">"B stays low everywhere."</span><span class="sc">}</span><span class="vs"> A peaks near θ = −1; C, not the key, rises with θ.`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -2455,7 +2449,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>For the nominal model the formula gives something simple: an item’s information is the variance of its option slopes, weighted by how likely each option is at <span class="math inline">\(\theta\)</span>, <span class="math display">\[I(\theta) = \sum_k P_k(\theta)\,\big(a_k - \bar a(\theta)\big)^2, \qquad \bar a(\theta) = \sum_k P_k(\theta)\,a_k.\]</span> Scoring 0/1 merges the three distractors into one category. What does that cost? Split the variance into a part between “key” and “not key” and a part among the distractors: <span class="math display">\[I(\theta) = \underbrace{P(1 - P)\,(a_{\text{key}} - \bar a_D)^2}_{\text{scored 0/1}} \;+\; (1 - P)\,\text{Var}_D(a \mid \theta),\]</span> where <span class="math inline">\(P\)</span> is the key’s probability, and <span class="math inline">\(\bar a_D\)</span> and <span class="math inline">\(\text{Var}_D\)</span> are the mean and variance of the slopes among the distractors, weighted by how often each is chosen at <span class="math inline">\(\theta\)</span>. The first term is the information in the 0/1 score; the second is what the distractors add. It is weighted by <span class="math inline">\(1 - P\)</span>, the chance of choosing a distractor at all, so it matters below the item’s difficulty and fades above it. The Go deeper callout derives both lines.</p>
+<p>For the nominal model the formula gives something simple: an item’s information is the variance of its option slopes, weighted by how likely each option is at <span class="math inline">\(\theta\)</span>, <span class="math display">\[I(\theta) = \sum_k P_k(\theta)\,\big(a_k - \bar a(\theta)\big)^2, \qquad \bar a(\theta) = \sum_k P_k(\theta)\,a_k.\]</span> Scoring 0/1 merges the three distractors into one category. What does that cost? Split the variance into a part between “key” and “not key” and a part among the distractors: <span class="math display">\[I(\theta) = \underbrace{P(1 - P)\,(a_{\text{key}} - \bar a_D)^2}_{\text{scored 0/1}} \;+\; (1 - P)\,\text{Var}_D(a \mid \theta),\]</span> where <span class="math inline">\(P\)</span> is the key’s probability, and <span class="math inline">\(\bar a_D\)</span> and <span class="math inline">\(\text{Var}_D\)</span> are the mean and variance of the slopes among the distractors, weighted by how often each is chosen at <span class="math inline">\(\theta\)</span>. The first term is the information in the 0/1 score; the second is what the distractors add. The second term is weighted by <span class="math inline">\(1 - P\)</span>, the chance of choosing a distractor at all, so it matters below the item’s difficulty and fades above it. The Go deeper callout derives both lines.</p>
 <section id="try-it-information-with-and-without-distractors" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-information-with-and-without-distractors">Try it: information with and without distractors</h4>
 <p>The item from the option-curves widget: move its sliders and this plot follows.</p>
@@ -2532,7 +2526,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <p><strong>Nominal information.</strong> <span class="math inline">\(\log P_k = a_k\theta + \gamma_k - \log \sum_h \exp(a_h\theta + \gamma_h)\)</span>, so <span class="math inline">\(\partial \log P_k/\partial\theta = a_k - \bar a(\theta)\)</span>. Fisher information is the variance of this score over the options, <span class="math inline">\(I(\theta) = \sum_k P_k(a_k - \bar a)^2 = \text{Var}(a \mid \theta)\)</span>, as for the GPCM in <a href="../lessons/polytomous.html">Models for polytomous responses</a>, where the slopes are <span class="math inline">\(a \cdot k\)</span>.</p>
 <p><strong>The decomposition.</strong> Let <span class="math inline">\(D\)</span> be the set of distractors, with total probability <span class="math inline">\(1 - P\)</span>, mean slope <span class="math inline">\(\bar a_D = \sum_{k \in D} P_k a_k / (1 - P)\)</span> and variance <span class="math inline">\(\text{Var}_D = \sum_{k \in D} P_k (a_k - \bar a_D)^2/(1 - P)\)</span>. The law of total variance, conditioning on “key or not”, gives <span class="math display">\[\text{Var}(a \mid \theta) = P(1 - P)(a_{\text{key}} - \bar a_D)^2 + (1 - P)\,\text{Var}_D.\]</span></p>
 <p><strong>The first term is the 0/1 information.</strong> <span class="math inline">\(P' = P(a_{\text{key}} - \bar a)\)</span> and <span class="math inline">\(\bar a = P a_{\text{key}} + (1 - P)\bar a_D\)</span>, so <span class="math inline">\(P' = P(1 - P)(a_{\text{key}} - \bar a_D)\)</span>, and <span class="math inline">\((P')^2/\big(P(1 - P)\big) = P(1 - P)(a_{\text{key}} - \bar a_D)^2\)</span>: the information in the item scored 0/1, from the polytomous formula with two categories.</p>
-<p><strong>Where the second term lives.</strong> <span class="math inline">\(\text{Var}_D\)</span> is at most a quarter of the squared range of the distractors’ slopes, so <span class="math inline">\((1 - P)\text{Var}_D\)</span> goes to 0 as <span class="math inline">\(P \to 1\)</span>, above the item’s difficulty. Below it, <span class="math inline">\(1 - P\)</span> is near 1 and the distractors add their spread of slopes. The term is zero only when the distractors chosen at <span class="math inline">\(\theta\)</span> share one slope, the equality case of the merging argument in <a href="../lessons/polytomous.html">Models for polytomous responses</a>. On an easy test that puts the distractors’ information with the respondents the 0/1 scores measure least precisely.</p>
+<p><strong>Where the second term lives.</strong> <span class="math inline">\(\text{Var}_D\)</span> is at most a quarter of the squared range of the distractors’ slopes, so <span class="math inline">\((1 - P)\text{Var}_D\)</span> goes to 0 as <span class="math inline">\(P \to 1\)</span>, above the item’s difficulty. Below it, <span class="math inline">\(1 - P\)</span> is near 1 and the distractors add their spread of slopes. The term is zero only when the distractors chosen at <span class="math inline">\(\theta\)</span> share one slope, the equality case of the merging argument in <a href="../lessons/polytomous.html">Models for polytomous responses</a>. On an easy test the second term puts the distractors’ information with the respondents the 0/1 scores measure least precisely.</p>
 </div>
 </div>
 </div>
@@ -2550,7 +2544,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>What does the nominal model say about a respondent who knows nothing? As <span class="math inline">\(\theta\)</span> falls, the option with the smallest slope takes over, so the weakest respondents all choose one distractor rather than spreading over the options. <a href="https://doi.org/10.1007/bf02302588">Thissen and Steinberg (1984)</a> add a latent “don’t know” category, 0, with its own slope and intercept, and share its respondents among the options in proportions <span class="math inline">\(\delta_k\)</span> that sum to 1: <span class="math display">\[\Pr(x = k \mid \theta) = \frac{\exp(a_k\theta + \gamma_k) + \delta_k\exp(a_0\theta + \gamma_0)}{\sum_{h=0}^{K} \exp(a_h\theta + \gamma_h)}.\]</span> With <span class="math inline">\(a_0\)</span> the smallest slope, “don’t know” takes over at the bottom, and every option’s probability heads for its <span class="math inline">\(\delta_k\)</span>. The key’s floor is <span class="math inline">\(\delta_{\text{key}}\)</span>, estimated rather than assumed to be <span class="math inline">\(1/k\)</span>, and each distractor gets a floor too. Guessing here is a state a respondent is in, with its own account of which options guessers choose.</p>
+<p>What does the nominal model imply about a respondent who knows nothing? As <span class="math inline">\(\theta\)</span> falls, the option with the smallest slope takes over, so the weakest respondents all choose one distractor rather than spreading over the options. <a href="https://doi.org/10.1007/bf02302588">Thissen and Steinberg (1984)</a> add a latent “don’t know” category, 0, with its own slope and intercept, and share its respondents among the options in proportions <span class="math inline">\(\delta_k\)</span> that sum to 1: <span class="math display">\[\Pr(x = k \mid \theta) = \frac{\exp(a_k\theta + \gamma_k) + \delta_k\exp(a_0\theta + \gamma_0)}{\sum_{h=0}^{K} \exp(a_h\theta + \gamma_h)}.\]</span> With <span class="math inline">\(a_0\)</span> the smallest slope, “don’t know” takes over at the bottom, and every option’s probability heads for its <span class="math inline">\(\delta_k\)</span>. The key’s floor is <span class="math inline">\(\delta_{\text{key}}\)</span>, estimated rather than assumed to be <span class="math inline">\(1/k\)</span>, and each distractor gets a floor too. Guessing here is a state a respondent is in, with its own account of which options guessers choose.</p>
 <section id="try-it-a-dont-know-category" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-a-dont-know-category">Try it: a “don’t know” category</h4>
 <p>A four-option item under the multiple-choice model. Choose the share of “don’t know” respondents who pick the key, and how unevenly the rest spread over the three distractors.</p>
@@ -2695,7 +2689,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="nominal-and-ordinal-are-two-ends-of-one-range" class="level3">
 <h3 class="anchored" data-anchor-id="nominal-and-ordinal-are-two-ends-of-one-range">Nominal and ordinal are two ends of one range</h3>
-<p>Bock’s model assumes no order. Give option <span class="math inline">\(k\)</span> the slope <span class="math inline">\(a \cdot k\)</span> and it becomes the GPCM, with the categories ordered in advance (problem 1; <a href="https://doi.org/10.1007/BF02295596">Thissen &amp; Steinberg, 1986</a>). Between the two ends, the fitted slopes of a nominal model say how ordered the categories are: a Likert item whose slopes come out in the order of its categories behaves as ordinal, and one whose neighbouring categories share a slope is using fewer categories than it offers. <a href="https://doi.org/10.1177/00131644261440556">Nalbandyan, Gilbert, Franco and Domingue (2026)</a> use nominal fits this way to ask how ordered the categories of rating scales are. The order of categories, like the order of options, is something the data can check.</p>
+<p>Bock’s model assumes no order. Give option <span class="math inline">\(k\)</span> the slope <span class="math inline">\(a \cdot k\)</span> and it becomes the GPCM, with the categories ordered in advance (problem 1; <a href="https://doi.org/10.1007/BF02295596">Thissen &amp; Steinberg, 1986</a>). Between the two ends, the fitted slopes of a nominal model show how ordered the categories are: a Likert item whose slopes come out in the order of its categories behaves as ordinal, and one whose neighbouring categories share a slope is using fewer categories than it offers. <a href="https://doi.org/10.1177/00131644261440556">Nalbandyan, Gilbert, Franco and Domingue (2026)</a> use nominal fits this way to ask how ordered the categories of rating scales are. The order of categories, like the order of options, is something the data can check.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -2718,7 +2712,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>: the data say little about <span class="math inline">\(c\)</span> when few respondents sit near chance. On the RMET, 84 of 17,680 respondents (0.48%) answered 9 or fewer of the 36 items correctly, and the 3PL’s median lower asymptote was 0.01 although chance is 0.25.</p>
+<p><strong>Recall</strong> from <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>: the data carry little information about <span class="math inline">\(c\)</span> when few respondents sit near chance. On the RMET, 84 of 17,680 respondents (0.48%) answered 9 or fewer of the 36 items correctly, and the 3PL’s median lower asymptote was 0.01 although chance is 0.25.</p>
 </div>
 </div>
 </div>
@@ -3429,7 +3423,7 @@ slope     0 0.76 -1.74 0.37
 intercept 0 1.33 -3.09 1.42</code></pre>
 </div>
 </div>
-<p>Ten distractors rise by at least 0.2 from <span class="math inline">\(\theta = -3\)</span> to 3, and the four items with negative item-rest correlations (21, 32, 78 and 95) are all among them. Item 21 is the widget’s item. Its key, A, was marked by 841 applicants and C by 798; C’s curve climbs from 0.03 to 0.73 while A’s peaks and falls. The 0/1 analysis shows a slightly negative item-rest correlation; the option curves say which answer the strongest applicants chose instead. Whether C is a defensible second answer, or the key needs checking, is a question for the exam’s authors, who know the item; the data can raise it but not settle it. These are four items out of 100.</p>
+<p>Ten distractors rise by at least 0.2 from <span class="math inline">\(\theta = -3\)</span> to 3, and the four items with negative item-rest correlations (21, 32, 78 and 95) are all among them. Item 21 is the widget’s item. Its key, A, was marked by 841 applicants and C by 798; C’s curve climbs from 0.03 to 0.73 while A’s peaks and falls. The 0/1 analysis shows a slightly negative item-rest correlation; the option curves show which answer the strongest applicants chose instead. Whether C is a defensible second answer, or the key needs checking, is a question for the exam’s authors, who know the item; the data can raise it but not settle it. These are four items out of 100.</p>
 <p>What do the option curves add, then? On the RMET they show that wrong answers are seldom spread evenly over the distractors and add information where the 0/1 scores have least; on the residency exam they turn four items with low slopes into four questions about specific options. Which model to score with is a separate question. The gain from the distractors sits with the weakest respondents, and on the RMET the nested logit fits slightly worse by AIC than the nominal model. Whether the nominal model or the nested logit predicts held-out correctness better than a 2PL on the 0/1 scores is a comparison the IMV of <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a> can make on each test. The outcome has to be the same for all three: the probability of choosing the key from the option models, against the 2PL’s probability of a correct answer. A log score over four options can’t be set against one over two.</p>
 </section>
 </section>
@@ -3524,7 +3518,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgcGFsZXR0ZX0gZnJvbSBcIi4vd2lkZ2V0cy9pcnQuanNcIlxuaW1wb3J0IHtub21pbmFsUHJvYnMsIG5vbWluYWxJbmZvLCBrZXllZEluZm8sIG1jUHJvYnN9IGZyb20gXCIuL3dpZGdldHMvbm9taW5hbC5qc1wiXG5pbXBvcnQge3F1aXosIHByZWRpY3R9IGZyb20gXCIuL3dpZGdldHMvcXVpei5qc1wiXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygb2NfYUIgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAtMSwgc3RlcDogMC4xLCBsYWJlbDogXCJCOiBzbG9wZVwifSlcbnZpZXdvZiBvY19nQiA9IElucHV0cy5yYW5nZShbLTIsIDJdLCB7dmFsdWU6IC0wLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiQjogaW50ZXJjZXB0XCJ9KVxudmlld29mIG9jX2FDID0gSW5wdXRzLnJhbmdlKFstMiwgMl0sIHt2YWx1ZTogMCwgc3RlcDogMC4xLCBsYWJlbDogXCJDOiBzbG9wZVwifSlcbnZpZXdvZiBvY19nQyA9IElucHV0cy5yYW5nZShbLTIsIDJdLCB7dmFsdWU6IDAuNSwgc3RlcDogMC4xLCBsYWJlbDogXCJDOiBpbnRlcmNlcHRcIn0pXG52aWV3b2Ygb2NfYUQgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAtMC41LCBzdGVwOiAwLjEsIGxhYmVsOiBcIkQ6IHNsb3BlXCJ9KVxudmlld29mIG9jX2dEID0gSW5wdXRzLnJhbmdlKFstMiwgMl0sIHt2YWx1ZTogLTEsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiRDogaW50ZXJjZXB0XCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoib2NfbmFtZXMgPSBbXCJLZXlcIiwgXCJCXCIsIFwiQ1wiLCBcIkRcIl1cbm9jX2NvbHMgPSBbcGFsZXR0ZS5tYWluLCBwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLmluaywgcGFsZXR0ZS5ndWlkZV1cbm9jX2EgPSBbMSwgb2NfYUIsIG9jX2FDLCBvY19hRF1cbm9jX2cgPSBbMCwgb2NfZ0IsIG9jX2dDLCBvY19nRF1cbm9jX3RoID0gZ3JpZCgtNCwgNCwgMTYxKVxub2Nfcm93cyA9IG9jX3RoLmZsYXRNYXAodCA9PiBub21pbmFsUHJvYnModCwgb2NfYSwgb2NfZykubWFwKChwLCBrKSA9PiAoe3RoZXRhOiB0LCBwLCBvcHRpb246IG9jX25hbWVzW2tdfSkpKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsIHg6IHtsYWJlbDogXCLOuFwiLCBkb21haW46IFstNCwgNF19LCB5OiB7bGFiZWw6IFwiUChvcHRpb24gY2hvc2VuKVwiLCBkb21haW46IFswLCAxXX0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IG9jX25hbWVzLCByYW5nZTogb2NfY29sc30sXG4gIG1hcmtzOiBbUGxvdC5saW5lKG9jX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHk6IFwicFwiLCBzdHJva2U6IFwib3B0aW9uXCIsIHN0cm9rZVdpZHRoOiAyLjV9KV1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJvY19wZWFrID0gayA9PiBvY190aC5yZWR1Y2UoKGJlc3QsIHQpID0+IG5vbWluYWxQcm9icyh0LCBvY19hLCBvY19nKVtrXSA+IG5vbWluYWxQcm9icyhiZXN0LCBvY19hLCBvY19nKVtrXSA/IHQgOiBiZXN0LCBvY190aFswXSlcbm9jX29yZGVyID0gWzAsIDEsIDIsIDNdLnNvcnQoKHUsIHYpID0+IG9jX2FbdV0gLSBvY19hW3ZdKS5tYXAoayA9PiBvY19uYW1lc1trXSlcbm9jX3RpZXMgPSBbWzEsIDJdLCBbMSwgM10sIFsyLCAzXV0uZmlsdGVyKChbdSwgdl0pID0+IE1hdGguYWJzKG9jX2FbdV0gLSBvY19hW3ZdKSA8IDFlLTkpLm1hcCgoW3UsIHZdKSA9PiBgJHtvY19uYW1lc1t1XX0gYW5kICR7b2NfbmFtZXNbdl19YClcbm1kYEZyb20gdGhlIGJvdHRvbSBvZiB0aGUgc2NhbGUgdG8gdGhlIHRvcCwgdGhlIHNsb3BlcyBvcmRlciB0aGUgb3B0aW9ucyAqKiR7b2Nfb3JkZXIuam9pbihcIiwgXCIpfSoqLiAke1sxLCAyLCAzXS5tYXAoayA9PiBgJHtvY19uYW1lc1trXX0gcGVha3MgYXQgzrggPSAke29jX3BlYWsoaykudG9GaXhlZCgxKX1gKS5qb2luKFwiOyBcIil9ICjiiJI0IG9yIDQgbWVhbnMgaXQga2VlcHMgZmFsbGluZyBvciByaXNpbmcpLiAke29jX3RpZXMubGVuZ3RoID8gYCR7b2NfdGllcy5qb2luKFwiOyBcIil9IGhhdmUgdGhlIHNhbWUgc2xvcGU6IHRoZWlyIG9kZHMgYWdhaW5zdCBlYWNoIG90aGVyIGRvbid0IGNoYW5nZSB3aXRoIM64LCBzbyB3aGljaCBvZiB0aGVtIHdhcyBjaG9zZW4gc2F5cyBub3RoaW5nIGFib3V0IM64LmAgOiBcIlwifSAke29jX2Euc2xpY2UoMSkuc29tZSh2ID0+IHYgPiAxKSA/IFwiQSBkaXN0cmFjdG9yIHdpdGggYSBzbG9wZSBhYm92ZSB0aGUga2V5J3Mgb3ZlcnRha2VzIGl0IGF0IHRoZSB0b3Agb2YgdGhlIHNjYWxlLlwiIDogXCJcIn1gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJJbiBhIG5vbWluYWwgbW9kZWwsIG9wdGlvbiBDIGhhcyBzbG9wZSAkYV9DID0gMC40JCwgYmV0d2VlbiB0aGUga2V5J3MgJDEuMiQgYW5kIHRoZSBvdGhlciB0d28gZGlzdHJhY3RvcnMnICQtMC44JCBhbmQgJC0wLjUkLiBXaGljaCBzdGF0ZW1lbnQgbXVzdCBiZSB0cnVlP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiQyBpcyBub3QgdGhlIG1vc3QgbGlrZWx5IG9wdGlvbiBhdCB0aGUgdmVyeSB0b3Agb3IgdGhlIHZlcnkgYm90dG9tIG9mIHRoZSBzY2FsZVwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiQXQgdGhlIHRvcCB0aGUgbGFyZ2VzdCBzbG9wZSAodGhlIGtleSkgd2luczsgYXQgdGhlIGJvdHRvbSB0aGUgc21hbGxlc3QgKOKIkjAuOCkgd2lucy4gQyBjYW4gYmUgbW9zdCBsaWtlbHkgb25seSBpbiBiZXR3ZWVuLCBhbmQgb25seSBpZiBpdHMgaW50ZXJjZXB0IGlzIGxhcmdlIGVub3VnaC5cIn0sXG4gICAge3RleHQ6IFwiQyBpcyB0aGUgbW9zdCBsaWtlbHkgb3B0aW9uIHNvbWV3aGVyZSBpbiB0aGUgbWlkZGxlXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiT25seSBpZiBpdHMgaW50ZXJjZXB0IGlzIGxhcmdlIGVub3VnaC4gV2l0aCBhIHNtYWxsIGludGVyY2VwdCwgQyBzaXRzIHVuZGVyIHRoZSBvdGhlciBjdXJ2ZXMgZXZlcnl3aGVyZSAodHJ5IEMncyBpbnRlcmNlcHQgYXQg4oiSMiBpbiB0aGUgd2lkZ2V0KS5cIn0sXG4gICAge3RleHQ6IFwiQydzIGN1cnZlIHJpc2VzIHdpdGggzrgsIGJlY2F1c2UgaXRzIHNsb3BlIGlzIHBvc2l0aXZlXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiV2hhdCBtYXR0ZXJzIGlzIGhvdyBDJ3Mgc2xvcGUgY29tcGFyZXMgd2l0aCB0aGUgb3RoZXJzJy4gQXQgdGhlIHRvcCwgdGhlIGtleSdzIGxhcmdlciBzbG9wZSBkcml2ZXMgQydzIHByb2JhYmlsaXR5IGJhY2sgdG93YXJkIDAsIHNvIEMncyBjdXJ2ZSByaXNlcyBhbmQgdGhlbiBmYWxscy5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB3a19waWNrID0gSW5wdXRzLnJhZGlvKFtcIkFcIiwgXCJCXCIsIFwiQ1wiLCBcIkRcIl0sIHtsYWJlbDogXCJUaGUga2V5IGlzXCIsIHZhbHVlOiBudWxsfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IndrX2EgPSBbMC4zNywgMCwgMC43NiwgLTEuNzRdXG53a19nID0gWzEuNDIsIDAsIDEuMzMsIC0zLjA5XVxud2tfbmFtZXMgPSBbXCJBXCIsIFwiQlwiLCBcIkNcIiwgXCJEXCJdXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDMwMCwgeDoge2xhYmVsOiBcIs64XCIsIGRvbWFpbjogWy0zLCAzXX0sIHk6IHtsYWJlbDogXCJQKG9wdGlvbiBjaG9zZW4pXCIsIGRvbWFpbjogWzAsIDFdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogd2tfbmFtZXMsIHJhbmdlOiBbcGFsZXR0ZS5tYWluLCBwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLmluaywgcGFsZXR0ZS5ndWlkZV19LFxuICBtYXJrczogW1Bsb3QubGluZShncmlkKC0zLCAzLCAxMjEpLmZsYXRNYXAodCA9PiBub21pbmFsUHJvYnModCwgd2tfYSwgd2tfZykubWFwKChwLCBrKSA9PiAoe3RoZXRhOiB0LCBwLCBvcHRpb246IHdrX25hbWVzW2tdfSkpKSxcbiAgICB7eDogXCJ0aGV0YVwiLCB5OiBcInBcIiwgc3Ryb2tlOiBcIm9wdGlvblwiLCBzdHJva2VXaWR0aDogMi41fSldXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC04IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgJHt3a19waWNrID09PSBudWxsID8gXCJQaWNrIGFuIG9wdGlvbiB0byBzZWUgdGhlIGFuc3dlci5cIiA6XG4gIHdrX3BpY2sgPT09IFwiQVwiID8gXCIqKlllcywgQSBpcyBrZXllZC4qKiBOb3RoaW5nIGluIHRoZSBjdXJ2ZXMgc2F5cyBzbzogQSBwZWFrcyBuZWFyIM64ID0g4oiSMSBhbmQgdGhlbiBkZWNsaW5lcywgd2hpbGUgQyByaXNlcyBhY3Jvc3MgdGhlIHdob2xlIHJhbmdlLlwiIDpcbiAgd2tfcGljayA9PT0gXCJDXCIgPyBcIioqQyBpcyB3aGF0IHRoZSBjdXJ2ZXMgc3VnZ2VzdCwgYnV0IHRoZSBrZXkgaXMgQS4qKiBDIGlzIHRoZSBvcHRpb24gc3Ryb25nZXIgcmVzcG9uZGVudHMgY2hvb3NlOyB0aGUga2V5ZWQgb3B0aW9uLCBBLCBwZWFrcyBuZWFyIM64ID0g4oiSMSBhbmQgZGVjbGluZXMuXCIgOlxuICBgKipObywgdGhlIGtleSBpcyBBLioqICR7d2tfcGljayA9PT0gXCJEXCIgPyBcIkQgZmFsbHM6IGl0IGRyYXdzIHRoZSB3ZWFrZXN0IHJlc3BvbmRlbnRzLlwiIDogXCJCIHN0YXlzIGxvdyBldmVyeXdoZXJlLlwifSBBIHBlYWtzIG5lYXIgzrggPSDiiJIxOyBDLCBub3QgdGhlIGtleSwgcmlzZXMgd2l0aCDOuC5gfWBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImluX3RoID0gZ3JpZCgtNCwgNCwgMTYxKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAyODAsIHg6IHtsYWJlbDogXCLOuFwiLCBkb21haW46IFstNCwgNF19LCB5OiB7bGFiZWw6IFwiSXRlbSBpbmZvcm1hdGlvblwifSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiQWxsIGZvdXIgb3B0aW9ucyAobm9taW5hbClcIiwgXCJTY29yZWQgMC8xXCJdLCByYW5nZTogW3BhbGV0dGUubWFpbiwgcGFsZXR0ZS5jb250cmFzdF19LFxuICBtYXJrczogW1Bsb3QucnVsZVkoWzBdLCB7c3Ryb2tlOiBwYWxldHRlLnJ1bGV9KSxcbiAgICBQbG90LmxpbmUoaW5fdGguZmxhdE1hcCh0ID0+IFt7dGhldGE6IHQsIEk6IG5vbWluYWxJbmZvKHQsIG9jX2EsIG9jX2cpLCBzOiBcIkFsbCBmb3VyIG9wdGlvbnMgKG5vbWluYWwpXCJ9LFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHt0aGV0YTogdCwgSToga2V5ZWRJbmZvKHQsIG9jX2EsIG9jX2csIDApLCBzOiBcIlNjb3JlZCAwLzFcIn1dKSwge3g6IFwidGhldGFcIiwgeTogXCJJXCIsIHN0cm9rZTogXCJzXCIsIHN0cm9rZVdpZHRoOiAyLjV9KV1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgSW5mb3JtYXRpb24gYXQgzrggPSDiiJIyLCAwIGFuZCAyOiBhbGwgZm91ciBvcHRpb25zICoqJHtbLTIsIDAsIDJdLm1hcCh0ID0+IG5vbWluYWxJbmZvKHQsIG9jX2EsIG9jX2cpLnRvRml4ZWQoMikpLmpvaW4oXCIsIFwiKX0qKjsgc2NvcmVkIDAvMSwgKioke1stMiwgMCwgMl0ubWFwKHQgPT4ga2V5ZWRJbmZvKHQsIG9jX2EsIG9jX2csIDApLnRvRml4ZWQoMikpLmpvaW4oXCIsIFwiKX0qKi4gVGhlIGtleSBpcyBjaG9zZW4gd2l0aCBwcm9iYWJpbGl0eSAke1stMiwgMCwgMl0ubWFwKHQgPT4gbm9taW5hbFByb2JzKHQsIG9jX2EsIG9jX2cpWzBdLnRvRml4ZWQoMikpLmpvaW4oXCIsIFwiKX0uYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkFuIGVhc3kgaXRlbTogOTAlIG9mIHJlc3BvbmRlbnRzIGNob29zZSB0aGUga2V5LiBJdHMgZGlzdHJhY3RvcnMgaGF2ZSB2ZXJ5IGRpZmZlcmVudCBzbG9wZXMuIFdoZXJlIGRvZXMga2VlcGluZyB0aGUgb3B0aW9ucyBhZGQgbW9zdCBpbmZvcm1hdGlvbj9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIkFtb25nIHJlc3BvbmRlbnRzIHdlbGwgYmVsb3cgdGhlIGl0ZW0ncyBkaWZmaWN1bHR5XCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJUaGUgZGlzdHJhY3RvcnMnIHRlcm0gaXMgd2VpZ2h0ZWQgYnkgJDEgLSBQJCwgdGhlIGNoYW5jZSBvZiBjaG9vc2luZyBhIGRpc3RyYWN0b3IuIE9uIGFuIGVhc3kgaXRlbSB0aGF0IGlzIGxhcmdlIG9ubHkgZm9yIHRoZSB3ZWFrZXN0IHJlc3BvbmRlbnRzLlwifSxcbiAgICB7dGV4dDogXCJBbW9uZyB0aGUgc3Ryb25nZXN0IHJlc3BvbmRlbnRzLCBzaW5jZSB0aGV5IGFyZSB0aGUgbWFqb3JpdHlcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJOZWFybHkgYWxsIG9mIHRoZW0gY2hvb3NlIHRoZSBrZXksIHNvIHdoaWNoIGRpc3RyYWN0b3IgdGhleSB3b3VsZCBoYXZlIGNob3NlbiBoYXJkbHkgZXZlciBzaG93cy4gVGhlIGV4dHJhIHRlcm0gaXMgd2VpZ2h0ZWQgYnkgJDEgLSBQJCwgbmVhciAwIGZvciB0aGVtLlwifSxcbiAgICB7dGV4dDogXCJFdmVubHkgYWNyb3NzIHRoZSBzY2FsZVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIkluZm9ybWF0aW9uIGlzIGEgY3VydmUuIFRoZSBkaXN0cmFjdG9ycycgc2hhcmUgb2YgaXQgdHJhY2tzIGhvdyBvZnRlbiBkaXN0cmFjdG9ycyBhcmUgY2hvc2VuLCB3aGljaCBjaGFuZ2VzIHdpdGggzrguXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEyIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIG1jX2RrID0gSW5wdXRzLnJhbmdlKFswLCAwLjZdLCB7dmFsdWU6IDAuMjUsIHN0ZXA6IDAuMDEsIGxhYmVsOiBcIlNoYXJlIG9mIGRvbid0LWtub3dzIGNob29zaW5nIHRoZSBrZXlcIn0pXG52aWV3b2YgbWNfc2tldyA9IElucHV0cy5yYW5nZShbMCwgMV0sIHt2YWx1ZTogMCwgc3RlcDogMC4wNSwgbGFiZWw6IFwiVW5ldmVubmVzcyBhbW9uZyBkaXN0cmFjdG9ycyAoMCA9IGV2ZW4pXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1jX2EgPSBbMS41LCAtMC41LCAwLCAwLjVdXG5tY19nID0gWzAuNSwgMCwgMCwgLTAuNV1cbm1jX3Jlc3QgPSAxIC0gbWNfZGtcbm1jX2QgPSBbbWNfZGssIG1jX3Jlc3QgKiAoMSAvIDMgKyAoMiAvIDMpICogbWNfc2tldyksIG1jX3Jlc3QgKiAoMSAvIDMpICogKDEgLSBtY19za2V3KSwgbWNfcmVzdCAqICgxIC8gMykgKiAoMSAtIG1jX3NrZXcpXVxubWNfbmFtZXMgPSBbXCJLZXlcIiwgXCJCXCIsIFwiQ1wiLCBcIkRcIl1cbm1jX3RoID0gZ3JpZCgtNCwgMywgMTQxKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsIHg6IHtsYWJlbDogXCLOuFwiLCBkb21haW46IFstNCwgM119LCB5OiB7bGFiZWw6IFwiUChvcHRpb24gY2hvc2VuKVwiLCBkb21haW46IFswLCAxXX0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IG1jX25hbWVzLCByYW5nZTogW3BhbGV0dGUubWFpbiwgcGFsZXR0ZS5jb250cmFzdCwgcGFsZXR0ZS5pbmssIHBhbGV0dGUuZ3VpZGVdfSxcbiAgbWFya3M6IFtQbG90LnJ1bGVZKFswLjI1XSwge3N0cm9rZTogcGFsZXR0ZS5ndWlkZSwgc3Ryb2tlRGFzaGFycmF5OiBcIjQsM1wifSksXG4gICAgUGxvdC5saW5lKG1jX3RoLmZsYXRNYXAodCA9PiBtY1Byb2JzKHQsIG1jX2EsIG1jX2csIC0yLjUsIC0xLCBtY19kKS5tYXAoKHAsIGspID0+ICh7dGhldGE6IHQsIHAsIG9wdGlvbjogbWNfbmFtZXNba119KSkpLFxuICAgICAge3g6IFwidGhldGFcIiwgeTogXCJwXCIsIHN0cm9rZTogXCJvcHRpb25cIiwgc3Ryb2tlV2lkdGg6IDIuNX0pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtY19rZXkgPSBtY190aC5tYXAodCA9PiBtY1Byb2JzKHQsIG1jX2EsIG1jX2csIC0yLjUsIC0xLCBtY19kKVswXSlcbm1jX21pbiA9IE1hdGgubWluKC4uLm1jX2tleSlcbm1kYEF0IM64ID0g4oiSNCB0aGUgb3B0aW9ucyBhcmUgY2hvc2VuIHdpdGggcHJvYmFiaWxpdGllcyAqKiR7bWNQcm9icygtNCwgbWNfYSwgbWNfZywgLTIuNSwgLTEsIG1jX2QpLm1hcChwID0+IHAudG9GaXhlZCgyKSkuam9pbihcIiwgXCIpfSoqIChrZXksIEIsIEMsIEQpLCBjbG9zZSB0byB0aGUgZG9uJ3Qta25vdyBzaGFyZXMuIFRoZSBrZXkncyBjdXJ2ZSByZWFjaGVzIGl0cyBsb3dlc3QgcG9pbnQsICR7bWNfbWluLnRvRml4ZWQoMil9LCBhdCDOuCA9ICR7bWNfdGhbbWNfa2V5LmluZGV4T2YobWNfbWluKV0udG9GaXhlZCgxKX0uIFRoZSBkYXNoZWQgbGluZSBpcyAxLzQsIHdoZXJlIGEgM1BMIHdpdGggYyBmaXhlZCBhdCBjaGFuY2Ugd291bGQgcHV0IHRoZSBrZXkncyBmbG9vci5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiVW5kZXIgVGhpc3NlbiBhbmQgU3RlaW5iZXJnJ3MgbXVsdGlwbGUtY2hvaWNlIG1vZGVsLCB3aGF0IGlzIHRoZSBwcm9iYWJpbGl0eSBvZiBjaG9vc2luZyB0aGUga2V5IGZvciBhIHJlc3BvbmRlbnQgZmFyIGJlbG93IGV2ZXJ5IGl0ZW0/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCIkXFxcXGRlbHRhX3tcXFxcdGV4dHtrZXl9fSQsIHRoZSBzaGFyZSBvZiBkb24ndC1rbm93cyB3aG8gY2hvb3NlIGl0LCB3aGljaCBpcyBlc3RpbWF0ZWRcIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIkF0IHRoZSBib3R0b20gdGhlIGRvbid0LWtub3cgY2F0ZWdvcnkgdGFrZXMgb3ZlciwgYW5kIGl0cyByZXNwb25kZW50cyBhcmUgc3ByZWFkIG92ZXIgdGhlIG9wdGlvbnMgaW4gcHJvcG9ydGlvbnMgJFxcXFxkZWx0YV9rJC4gTm90aGluZyBmb3JjZXMgJFxcXFxkZWx0YV97XFxcXHRleHR7a2V5fX0gPSAxLzQkLlwifSxcbiAgICB7dGV4dDogXCIkMS80JCBvbiBhIGZvdXItb3B0aW9uIGl0ZW1cIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJUaGF0IGlzIHRoZSBhc3N1bXB0aW9uIGJlaGluZCBhIGZsb29yIGZpeGVkIGF0IGNoYW5jZS4gVGhlIG11bHRpcGxlLWNob2ljZSBtb2RlbCBlc3RpbWF0ZXMgdGhlIHNoYXJlLCBhbmQgaXQgY2FuIGJlIGFib3ZlIG9yIGJlbG93IDEvNC5cIn0sXG4gICAge3RleHQ6IFwiMCwgYmVjYXVzZSB0aGUgb3B0aW9uIHdpdGggdGhlIHNtYWxsZXN0IHNsb3BlIHRha2VzIG92ZXJcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJUaGF0IGlzIEJvY2sncyBub21pbmFsIG1vZGVsLiBUaGUgZG9uJ3Qta25vdyBjYXRlZ29yeSBpcyB3aGF0IHRoZSBtdWx0aXBsZS1jaG9pY2UgbW9kZWwgYWRkcyB0byBjaGFuZ2UgdGhpcy5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwcmVkaWN0KHtcbiAgcTogXCJUaGUgbm9taW5hbCBtb2RlbCBrbm93cyB3aGljaCB3cm9uZyB3b3JkIGVhY2ggcmVzcG9uZGVudCBjaG9zZTsgdGhlIDJQTCBrbm93cyBvbmx5IHJpZ2h0IG9yIHdyb25nLiBGb3Igd2hvbSB3aWxsIHRoZSBub21pbmFsIG1vZGVsJ3MgdGVzdCBpbmZvcm1hdGlvbiBiZSBoaWdoZXI/XCIsXG4gIGNob2ljZXM6IFtcIlJlc3BvbmRlbnRzIGFib3ZlIGF2ZXJhZ2UgKM64ID4gMClcIiwgXCJSZXNwb25kZW50cyBiZWxvdyBhdmVyYWdlICjOuCA8IDApXCIsIFwiRXZlcnlvbmUsIGJ5IGFib3V0IHRoZSBzYW1lIGFtb3VudFwiXSxcbiAgYW5zd2VyOiBcIlJlc3BvbmRlbnRzIGJlbG93IGF2ZXJhZ2UgKM64IDwgMClcIixcbiAgcmV2ZWFsOiBcIkF0IM64ID0g4oiSMiB0aGUgbm9taW5hbCBtb2RlbCBnaXZlcyA3LjIgYW5kIHRoZSAyUEwgNC4xOyBhdCDOuCA9IDAsIDMuNSBhZ2FpbnN0IDMuMzsgYWJvdmUgdGhhdCB0aGUgdHdvIGFyZSB3aXRoaW4gMC4xLiBUaGUgd3Jvbmcgd29yZHMgYXJlIGluZm9ybWF0aXZlIGFib3V0IHRoZSByZXNwb25kZW50cyB3aG8gY2hvb3NlIHRoZW0uIENoZWNrIHRoZSBvdXRwdXQgYmVsb3cuXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ29jX2FCJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ29jX2dCJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ29jX2FDJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ29jX2dDJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ29jX2FEJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ29jX2dEJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3drX3BpY2snKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWNfZGsnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWNfc2tldycpIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgcGFsZXR0ZX0gZnJvbSBcIi4vd2lkZ2V0cy9pcnQuanNcIlxuaW1wb3J0IHtub21pbmFsUHJvYnMsIG5vbWluYWxJbmZvLCBrZXllZEluZm8sIG1jUHJvYnN9IGZyb20gXCIuL3dpZGdldHMvbm9taW5hbC5qc1wiXG5pbXBvcnQge3F1aXosIHByZWRpY3R9IGZyb20gXCIuL3dpZGdldHMvcXVpei5qc1wiXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygb2NfYUIgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAtMSwgc3RlcDogMC4xLCBsYWJlbDogXCJCOiBzbG9wZVwifSlcbnZpZXdvZiBvY19nQiA9IElucHV0cy5yYW5nZShbLTIsIDJdLCB7dmFsdWU6IC0wLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiQjogaW50ZXJjZXB0XCJ9KVxudmlld29mIG9jX2FDID0gSW5wdXRzLnJhbmdlKFstMiwgMl0sIHt2YWx1ZTogMCwgc3RlcDogMC4xLCBsYWJlbDogXCJDOiBzbG9wZVwifSlcbnZpZXdvZiBvY19nQyA9IElucHV0cy5yYW5nZShbLTIsIDJdLCB7dmFsdWU6IDAuNSwgc3RlcDogMC4xLCBsYWJlbDogXCJDOiBpbnRlcmNlcHRcIn0pXG52aWV3b2Ygb2NfYUQgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAtMC41LCBzdGVwOiAwLjEsIGxhYmVsOiBcIkQ6IHNsb3BlXCJ9KVxudmlld29mIG9jX2dEID0gSW5wdXRzLnJhbmdlKFstMiwgMl0sIHt2YWx1ZTogLTEsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiRDogaW50ZXJjZXB0XCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoib2NfbmFtZXMgPSBbXCJLZXlcIiwgXCJCXCIsIFwiQ1wiLCBcIkRcIl1cbm9jX2NvbHMgPSBbcGFsZXR0ZS5tYWluLCBwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLmluaywgcGFsZXR0ZS5ndWlkZV1cbm9jX2EgPSBbMSwgb2NfYUIsIG9jX2FDLCBvY19hRF1cbm9jX2cgPSBbMCwgb2NfZ0IsIG9jX2dDLCBvY19nRF1cbm9jX3RoID0gZ3JpZCgtNCwgNCwgMTYxKVxub2Nfcm93cyA9IG9jX3RoLmZsYXRNYXAodCA9PiBub21pbmFsUHJvYnModCwgb2NfYSwgb2NfZykubWFwKChwLCBrKSA9PiAoe3RoZXRhOiB0LCBwLCBvcHRpb246IG9jX25hbWVzW2tdfSkpKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsIHg6IHtsYWJlbDogXCLOuFwiLCBkb21haW46IFstNCwgNF19LCB5OiB7bGFiZWw6IFwiUChvcHRpb24gY2hvc2VuKVwiLCBkb21haW46IFswLCAxXX0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IG9jX25hbWVzLCByYW5nZTogb2NfY29sc30sXG4gIG1hcmtzOiBbUGxvdC5saW5lKG9jX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHk6IFwicFwiLCBzdHJva2U6IFwib3B0aW9uXCIsIHN0cm9rZVdpZHRoOiAyLjV9KV1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJvY19wZWFrID0gayA9PiBvY190aC5yZWR1Y2UoKGJlc3QsIHQpID0+IG5vbWluYWxQcm9icyh0LCBvY19hLCBvY19nKVtrXSA+IG5vbWluYWxQcm9icyhiZXN0LCBvY19hLCBvY19nKVtrXSA/IHQgOiBiZXN0LCBvY190aFswXSlcbm9jX29yZGVyID0gWzAsIDEsIDIsIDNdLnNvcnQoKHUsIHYpID0+IG9jX2FbdV0gLSBvY19hW3ZdKS5tYXAoayA9PiBvY19uYW1lc1trXSlcbm9jX3RpZXMgPSBbWzEsIDJdLCBbMSwgM10sIFsyLCAzXV0uZmlsdGVyKChbdSwgdl0pID0+IE1hdGguYWJzKG9jX2FbdV0gLSBvY19hW3ZdKSA8IDFlLTkpLm1hcCgoW3UsIHZdKSA9PiBgJHtvY19uYW1lc1t1XX0gYW5kICR7b2NfbmFtZXNbdl19YClcbm1kYEZyb20gdGhlIGJvdHRvbSBvZiB0aGUgc2NhbGUgdG8gdGhlIHRvcCwgdGhlIHNsb3BlcyBvcmRlciB0aGUgb3B0aW9ucyAqKiR7b2Nfb3JkZXIuam9pbihcIiwgXCIpfSoqLiAke1sxLCAyLCAzXS5tYXAoayA9PiBgJHtvY19uYW1lc1trXX0gcGVha3MgYXQgzrggPSAke29jX3BlYWsoaykudG9GaXhlZCgxKX1gKS5qb2luKFwiOyBcIil9ICjiiJI0IG9yIDQgbWVhbnMgaXQga2VlcHMgZmFsbGluZyBvciByaXNpbmcpLiAke29jX3RpZXMubGVuZ3RoID8gYCR7b2NfdGllcy5qb2luKFwiOyBcIil9IGhhdmUgdGhlIHNhbWUgc2xvcGU6IHRoZWlyIG9kZHMgYWdhaW5zdCBlYWNoIG90aGVyIGRvbid0IGNoYW5nZSB3aXRoIM64LCBzbyB3aGljaCBvZiB0aGVtIHdhcyBjaG9zZW4gY2FycmllcyBubyBpbmZvcm1hdGlvbiBhYm91dCDOuC5gIDogXCJcIn0gJHtvY19hLnNsaWNlKDEpLnNvbWUodiA9PiB2ID4gMSkgPyBcIkEgZGlzdHJhY3RvciB3aXRoIGEgc2xvcGUgYWJvdmUgdGhlIGtleSdzIG92ZXJ0YWtlcyBpdCBhdCB0aGUgdG9wIG9mIHRoZSBzY2FsZS5cIiA6IFwiXCJ9YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiSW4gYSBub21pbmFsIG1vZGVsLCBvcHRpb24gQyBoYXMgc2xvcGUgJGFfQyA9IDAuNCQsIGJldHdlZW4gdGhlIGtleSdzICQxLjIkIGFuZCB0aGUgb3RoZXIgdHdvIGRpc3RyYWN0b3JzJyAkLTAuOCQgYW5kICQtMC41JC4gV2hpY2ggc3RhdGVtZW50IG11c3QgYmUgdHJ1ZT9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIkMgaXMgbm90IHRoZSBtb3N0IGxpa2VseSBvcHRpb24gYXQgdGhlIHZlcnkgdG9wIG9yIHRoZSB2ZXJ5IGJvdHRvbSBvZiB0aGUgc2NhbGVcIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIkF0IHRoZSB0b3AgdGhlIGxhcmdlc3Qgc2xvcGUgKHRoZSBrZXkpIHdpbnM7IGF0IHRoZSBib3R0b20gdGhlIHNtYWxsZXN0ICjiiJIwLjgpIHdpbnMuIEMgY2FuIGJlIG1vc3QgbGlrZWx5IG9ubHkgaW4gYmV0d2VlbiwgYW5kIG9ubHkgaWYgaXRzIGludGVyY2VwdCBpcyBsYXJnZSBlbm91Z2guXCJ9LFxuICAgIHt0ZXh0OiBcIkMgaXMgdGhlIG1vc3QgbGlrZWx5IG9wdGlvbiBzb21ld2hlcmUgaW4gdGhlIG1pZGRsZVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIk9ubHkgaWYgaXRzIGludGVyY2VwdCBpcyBsYXJnZSBlbm91Z2guIFdpdGggYSBzbWFsbCBpbnRlcmNlcHQsIEMgc2l0cyB1bmRlciB0aGUgb3RoZXIgY3VydmVzIGV2ZXJ5d2hlcmUgKHRyeSBDJ3MgaW50ZXJjZXB0IGF0IOKIkjIgaW4gdGhlIHdpZGdldCkuXCJ9LFxuICAgIHt0ZXh0OiBcIkMncyBjdXJ2ZSByaXNlcyB3aXRoIM64LCBiZWNhdXNlIGl0cyBzbG9wZSBpcyBwb3NpdGl2ZVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIldoYXQgbWF0dGVycyBpcyBob3cgQydzIHNsb3BlIGNvbXBhcmVzIHdpdGggdGhlIG90aGVycycuIEF0IHRoZSB0b3AsIHRoZSBrZXkncyBsYXJnZXIgc2xvcGUgZHJpdmVzIEMncyBwcm9iYWJpbGl0eSBiYWNrIHRvd2FyZCAwLCBzbyBDJ3MgY3VydmUgcmlzZXMgYW5kIHRoZW4gZmFsbHMuXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygd2tfcGljayA9IElucHV0cy5yYWRpbyhbXCJBXCIsIFwiQlwiLCBcIkNcIiwgXCJEXCJdLCB7bGFiZWw6IFwiVGhlIGtleSBpc1wiLCB2YWx1ZTogbnVsbH0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ3a19hID0gWzAuMzcsIDAsIDAuNzYsIC0xLjc0XVxud2tfZyA9IFsxLjQyLCAwLCAxLjMzLCAtMy4wOV1cbndrX25hbWVzID0gW1wiQVwiLCBcIkJcIiwgXCJDXCIsIFwiRFwiXVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsIHg6IHtsYWJlbDogXCLOuFwiLCBkb21haW46IFstMywgM119LCB5OiB7bGFiZWw6IFwiUChvcHRpb24gY2hvc2VuKVwiLCBkb21haW46IFswLCAxXX0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IHdrX25hbWVzLCByYW5nZTogW3BhbGV0dGUubWFpbiwgcGFsZXR0ZS5jb250cmFzdCwgcGFsZXR0ZS5pbmssIHBhbGV0dGUuZ3VpZGVdfSxcbiAgbWFya3M6IFtQbG90LmxpbmUoZ3JpZCgtMywgMywgMTIxKS5mbGF0TWFwKHQgPT4gbm9taW5hbFByb2JzKHQsIHdrX2EsIHdrX2cpLm1hcCgocCwgaykgPT4gKHt0aGV0YTogdCwgcCwgb3B0aW9uOiB3a19uYW1lc1trXX0pKSksXG4gICAge3g6IFwidGhldGFcIiwgeTogXCJwXCIsIHN0cm9rZTogXCJvcHRpb25cIiwgc3Ryb2tlV2lkdGg6IDIuNX0pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYCR7d2tfcGljayA9PT0gbnVsbCA/IFwiUGljayBhbiBvcHRpb24gdG8gc2VlIHRoZSBhbnN3ZXIuXCIgOlxuICB3a19waWNrID09PSBcIkFcIiA/IFwiKipZZXMsIEEgaXMga2V5ZWQuKiogTm90aGluZyBpbiB0aGUgY3VydmVzIHNob3dzIGl0OiBBIHBlYWtzIG5lYXIgzrggPSDiiJIxIGFuZCB0aGVuIGRlY2xpbmVzLCB3aGlsZSBDIHJpc2VzIGFjcm9zcyB0aGUgd2hvbGUgcmFuZ2UuXCIgOlxuICB3a19waWNrID09PSBcIkNcIiA/IFwiKipDIGlzIHdoYXQgdGhlIGN1cnZlcyBzdWdnZXN0LCBidXQgdGhlIGtleSBpcyBBLioqIEMgaXMgdGhlIG9wdGlvbiBzdHJvbmdlciByZXNwb25kZW50cyBjaG9vc2U7IHRoZSBrZXllZCBvcHRpb24sIEEsIHBlYWtzIG5lYXIgzrggPSDiiJIxIGFuZCBkZWNsaW5lcy5cIiA6XG4gIGAqKk5vLCB0aGUga2V5IGlzIEEuKiogJHt3a19waWNrID09PSBcIkRcIiA/IFwiRCBmYWxsczogaXQgZHJhd3MgdGhlIHdlYWtlc3QgcmVzcG9uZGVudHMuXCIgOiBcIkIgc3RheXMgbG93IGV2ZXJ5d2hlcmUuXCJ9IEEgcGVha3MgbmVhciDOuCA9IOKIkjE7IEMsIG5vdCB0aGUga2V5LCByaXNlcyB3aXRoIM64LmB9YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaW5fdGggPSBncmlkKC00LCA0LCAxNjEpXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDI4MCwgeDoge2xhYmVsOiBcIs64XCIsIGRvbWFpbjogWy00LCA0XX0sIHk6IHtsYWJlbDogXCJJdGVtIGluZm9ybWF0aW9uXCJ9LFxuICBjb2xvcjoge2xlZ2VuZDogdHJ1ZSwgZG9tYWluOiBbXCJBbGwgZm91ciBvcHRpb25zIChub21pbmFsKVwiLCBcIlNjb3JlZCAwLzFcIl0sIHJhbmdlOiBbcGFsZXR0ZS5tYWluLCBwYWxldHRlLmNvbnRyYXN0XX0sXG4gIG1hcmtzOiBbUGxvdC5ydWxlWShbMF0sIHtzdHJva2U6IHBhbGV0dGUucnVsZX0pLFxuICAgIFBsb3QubGluZShpbl90aC5mbGF0TWFwKHQgPT4gW3t0aGV0YTogdCwgSTogbm9taW5hbEluZm8odCwgb2NfYSwgb2NfZyksIHM6IFwiQWxsIGZvdXIgb3B0aW9ucyAobm9taW5hbClcIn0sXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAge3RoZXRhOiB0LCBJOiBrZXllZEluZm8odCwgb2NfYSwgb2NfZywgMCksIHM6IFwiU2NvcmVkIDAvMVwifV0pLCB7eDogXCJ0aGV0YVwiLCB5OiBcIklcIiwgc3Ryb2tlOiBcInNcIiwgc3Ryb2tlV2lkdGg6IDIuNX0pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtZGBJbmZvcm1hdGlvbiBhdCDOuCA9IOKIkjIsIDAgYW5kIDI6IGFsbCBmb3VyIG9wdGlvbnMgKioke1stMiwgMCwgMl0ubWFwKHQgPT4gbm9taW5hbEluZm8odCwgb2NfYSwgb2NfZykudG9GaXhlZCgyKSkuam9pbihcIiwgXCIpfSoqOyBzY29yZWQgMC8xLCAqKiR7Wy0yLCAwLCAyXS5tYXAodCA9PiBrZXllZEluZm8odCwgb2NfYSwgb2NfZywgMCkudG9GaXhlZCgyKSkuam9pbihcIiwgXCIpfSoqLiBUaGUga2V5IGlzIGNob3NlbiB3aXRoIHByb2JhYmlsaXR5ICR7Wy0yLCAwLCAyXS5tYXAodCA9PiBub21pbmFsUHJvYnModCwgb2NfYSwgb2NfZylbMF0udG9GaXhlZCgyKSkuam9pbihcIiwgXCIpfS5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiQW4gZWFzeSBpdGVtOiA5MCUgb2YgcmVzcG9uZGVudHMgY2hvb3NlIHRoZSBrZXkuIEl0cyBkaXN0cmFjdG9ycyBoYXZlIHZlcnkgZGlmZmVyZW50IHNsb3Blcy4gV2hlcmUgZG9lcyBrZWVwaW5nIHRoZSBvcHRpb25zIGFkZCBtb3N0IGluZm9ybWF0aW9uP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiQW1vbmcgcmVzcG9uZGVudHMgd2VsbCBiZWxvdyB0aGUgaXRlbSdzIGRpZmZpY3VsdHlcIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIlRoZSBkaXN0cmFjdG9ycycgdGVybSBpcyB3ZWlnaHRlZCBieSAkMSAtIFAkLCB0aGUgY2hhbmNlIG9mIGNob29zaW5nIGEgZGlzdHJhY3Rvci4gT24gYW4gZWFzeSBpdGVtIHRoYXQgaXMgbGFyZ2Ugb25seSBmb3IgdGhlIHdlYWtlc3QgcmVzcG9uZGVudHMuXCJ9LFxuICAgIHt0ZXh0OiBcIkFtb25nIHRoZSBzdHJvbmdlc3QgcmVzcG9uZGVudHMsIHNpbmNlIHRoZXkgYXJlIHRoZSBtYWpvcml0eVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIk5lYXJseSBhbGwgb2YgdGhlbSBjaG9vc2UgdGhlIGtleSwgc28gd2hpY2ggZGlzdHJhY3RvciB0aGV5IHdvdWxkIGhhdmUgY2hvc2VuIGhhcmRseSBldmVyIHNob3dzLiBUaGUgZXh0cmEgdGVybSBpcyB3ZWlnaHRlZCBieSAkMSAtIFAkLCBuZWFyIDAgZm9yIHRoZW0uXCJ9LFxuICAgIHt0ZXh0OiBcIkV2ZW5seSBhY3Jvc3MgdGhlIHNjYWxlXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiSW5mb3JtYXRpb24gaXMgYSBjdXJ2ZS4gVGhlIGRpc3RyYWN0b3JzJyBzaGFyZSBvZiBpdCB0cmFja3MgaG93IG9mdGVuIGRpc3RyYWN0b3JzIGFyZSBjaG9zZW4sIHdoaWNoIGNoYW5nZXMgd2l0aCDOuC5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgbWNfZGsgPSBJbnB1dHMucmFuZ2UoWzAsIDAuNl0sIHt2YWx1ZTogMC4yNSwgc3RlcDogMC4wMSwgbGFiZWw6IFwiU2hhcmUgb2YgZG9uJ3Qta25vd3MgY2hvb3NpbmcgdGhlIGtleVwifSlcbnZpZXdvZiBtY19za2V3ID0gSW5wdXRzLnJhbmdlKFswLCAxXSwge3ZhbHVlOiAwLCBzdGVwOiAwLjA1LCBsYWJlbDogXCJVbmV2ZW5uZXNzIGFtb25nIGRpc3RyYWN0b3JzICgwID0gZXZlbilcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEzIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWNfYSA9IFsxLjUsIC0wLjUsIDAsIDAuNV1cbm1jX2cgPSBbMC41LCAwLCAwLCAtMC41XVxubWNfcmVzdCA9IDEgLSBtY19ka1xubWNfZCA9IFttY19kaywgbWNfcmVzdCAqICgxIC8gMyArICgyIC8gMykgKiBtY19za2V3KSwgbWNfcmVzdCAqICgxIC8gMykgKiAoMSAtIG1jX3NrZXcpLCBtY19yZXN0ICogKDEgLyAzKSAqICgxIC0gbWNfc2tldyldXG5tY19uYW1lcyA9IFtcIktleVwiLCBcIkJcIiwgXCJDXCIsIFwiRFwiXVxubWNfdGggPSBncmlkKC00LCAzLCAxNDEpXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDMwMCwgeDoge2xhYmVsOiBcIs64XCIsIGRvbWFpbjogWy00LCAzXX0sIHk6IHtsYWJlbDogXCJQKG9wdGlvbiBjaG9zZW4pXCIsIGRvbWFpbjogWzAsIDFdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogbWNfbmFtZXMsIHJhbmdlOiBbcGFsZXR0ZS5tYWluLCBwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLmluaywgcGFsZXR0ZS5ndWlkZV19LFxuICBtYXJrczogW1Bsb3QucnVsZVkoWzAuMjVdLCB7c3Ryb2tlOiBwYWxldHRlLmd1aWRlLCBzdHJva2VEYXNoYXJyYXk6IFwiNCwzXCJ9KSxcbiAgICBQbG90LmxpbmUobWNfdGguZmxhdE1hcCh0ID0+IG1jUHJvYnModCwgbWNfYSwgbWNfZywgLTIuNSwgLTEsIG1jX2QpLm1hcCgocCwgaykgPT4gKHt0aGV0YTogdCwgcCwgb3B0aW9uOiBtY19uYW1lc1trXX0pKSksXG4gICAgICB7eDogXCJ0aGV0YVwiLCB5OiBcInBcIiwgc3Ryb2tlOiBcIm9wdGlvblwiLCBzdHJva2VXaWR0aDogMi41fSldXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1jX2tleSA9IG1jX3RoLm1hcCh0ID0+IG1jUHJvYnModCwgbWNfYSwgbWNfZywgLTIuNSwgLTEsIG1jX2QpWzBdKVxubWNfbWluID0gTWF0aC5taW4oLi4ubWNfa2V5KVxubWRgQXQgzrggPSDiiJI0IHRoZSBvcHRpb25zIGFyZSBjaG9zZW4gd2l0aCBwcm9iYWJpbGl0aWVzICoqJHttY1Byb2JzKC00LCBtY19hLCBtY19nLCAtMi41LCAtMSwgbWNfZCkubWFwKHAgPT4gcC50b0ZpeGVkKDIpKS5qb2luKFwiLCBcIil9KiogKGtleSwgQiwgQywgRCksIGNsb3NlIHRvIHRoZSBkb24ndC1rbm93IHNoYXJlcy4gVGhlIGtleSdzIGN1cnZlIHJlYWNoZXMgaXRzIGxvd2VzdCBwb2ludCwgJHttY19taW4udG9GaXhlZCgyKX0sIGF0IM64ID0gJHttY190aFttY19rZXkuaW5kZXhPZihtY19taW4pXS50b0ZpeGVkKDEpfS4gVGhlIGRhc2hlZCBsaW5lIGlzIDEvNCwgd2hlcmUgYSAzUEwgd2l0aCBjIGZpeGVkIGF0IGNoYW5jZSB3b3VsZCBwdXQgdGhlIGtleSdzIGZsb29yLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJVbmRlciBUaGlzc2VuIGFuZCBTdGVpbmJlcmcncyBtdWx0aXBsZS1jaG9pY2UgbW9kZWwsIHdoYXQgaXMgdGhlIHByb2JhYmlsaXR5IG9mIGNob29zaW5nIHRoZSBrZXkgZm9yIGEgcmVzcG9uZGVudCBmYXIgYmVsb3cgZXZlcnkgaXRlbT9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIiRcXFxcZGVsdGFfe1xcXFx0ZXh0e2tleX19JCwgdGhlIHNoYXJlIG9mIGRvbid0LWtub3dzIHdobyBjaG9vc2UgaXQsIHdoaWNoIGlzIGVzdGltYXRlZFwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiQXQgdGhlIGJvdHRvbSB0aGUgZG9uJ3Qta25vdyBjYXRlZ29yeSB0YWtlcyBvdmVyLCBhbmQgaXRzIHJlc3BvbmRlbnRzIGFyZSBzcHJlYWQgb3ZlciB0aGUgb3B0aW9ucyBpbiBwcm9wb3J0aW9ucyAkXFxcXGRlbHRhX2skLiBOb3RoaW5nIGZvcmNlcyAkXFxcXGRlbHRhX3tcXFxcdGV4dHtrZXl9fSA9IDEvNCQuXCJ9LFxuICAgIHt0ZXh0OiBcIiQxLzQkIG9uIGEgZm91ci1vcHRpb24gaXRlbVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoYXQgaXMgdGhlIGFzc3VtcHRpb24gYmVoaW5kIGEgZmxvb3IgZml4ZWQgYXQgY2hhbmNlLiBUaGUgbXVsdGlwbGUtY2hvaWNlIG1vZGVsIGVzdGltYXRlcyB0aGUgc2hhcmUsIGFuZCBpdCBjYW4gYmUgYWJvdmUgb3IgYmVsb3cgMS80LlwifSxcbiAgICB7dGV4dDogXCIwLCBiZWNhdXNlIHRoZSBvcHRpb24gd2l0aCB0aGUgc21hbGxlc3Qgc2xvcGUgdGFrZXMgb3ZlclwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoYXQgaXMgQm9jaydzIG5vbWluYWwgbW9kZWwuIFRoZSBkb24ndC1rbm93IGNhdGVnb3J5IGlzIHdoYXQgdGhlIG11bHRpcGxlLWNob2ljZSBtb2RlbCBhZGRzIHRvIGNoYW5nZSB0aGlzLlwifVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByZWRpY3Qoe1xuICBxOiBcIlRoZSBub21pbmFsIG1vZGVsIGtub3dzIHdoaWNoIHdyb25nIHdvcmQgZWFjaCByZXNwb25kZW50IGNob3NlOyB0aGUgMlBMIGtub3dzIG9ubHkgcmlnaHQgb3Igd3JvbmcuIEZvciB3aG9tIHdpbGwgdGhlIG5vbWluYWwgbW9kZWwncyB0ZXN0IGluZm9ybWF0aW9uIGJlIGhpZ2hlcj9cIixcbiAgY2hvaWNlczogW1wiUmVzcG9uZGVudHMgYWJvdmUgYXZlcmFnZSAozrggPiAwKVwiLCBcIlJlc3BvbmRlbnRzIGJlbG93IGF2ZXJhZ2UgKM64IDwgMClcIiwgXCJFdmVyeW9uZSwgYnkgYWJvdXQgdGhlIHNhbWUgYW1vdW50XCJdLFxuICBhbnN3ZXI6IFwiUmVzcG9uZGVudHMgYmVsb3cgYXZlcmFnZSAozrggPCAwKVwiLFxuICByZXZlYWw6IFwiQXQgzrggPSDiiJIyIHRoZSBub21pbmFsIG1vZGVsIGdpdmVzIDcuMiBhbmQgdGhlIDJQTCA0LjE7IGF0IM64ID0gMCwgMy41IGFnYWluc3QgMy4zOyBhYm92ZSB0aGF0IHRoZSB0d28gYXJlIHdpdGhpbiAwLjEuIFRoZSB3cm9uZyB3b3JkcyBhcmUgaW5mb3JtYXRpdmUgYWJvdXQgdGhlIHJlc3BvbmRlbnRzIHdobyBjaG9vc2UgdGhlbS4gQ2hlY2sgdGhlIG91dHB1dCBiZWxvdy5cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnb2NfYUInKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnb2NfZ0InKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnb2NfYUMnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnb2NfZ0MnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnb2NfYUQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnb2NfZ0QnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnd2tfcGljaycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtY19kaycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtY19za2V3JykifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -3612,8 +3606,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3622,69 +3615,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3698,7 +3630,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3861,54 +3792,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -4006,9 +3927,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

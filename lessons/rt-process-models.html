@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Process models for response time: drift diffusion and race models – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2138,7 +2132,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p><a href="../lessons/response-time.html">Response time and the speed-accuracy tradeoff</a> modelled time and accuracy separately, joined by a correlation, and then found in four tables that a response’s time said something about whether it was right. Where does that dependence come from? A process model answers by describing the decision itself: evidence builds up, noisily, until there is enough to act on, and that one process produces both the choice and the time. This lesson builds the <strong>diffusion model</strong> from a random walk, finds the 2PL inside it, and fits it to three IRW tables: a lexical decision task where its simple form roughly holds, a motion task whose errors are slower than it allows, and a licensure exam whose items it wasn’t built for.</p>
+<p><a href="../lessons/response-time.html">Response time and the speed-accuracy tradeoff</a> modelled time and accuracy separately, joined by a correlation, and then found in four tables that a response’s time carried information about whether it was right. Where does that dependence come from? A process model answers by describing the decision itself: evidence builds up, noisily, until there is enough to act on, and that one process produces both the choice and the time. This lesson builds the <strong>diffusion model</strong> from a random walk, finds the 2PL inside it, and fits it to three IRW tables: a lexical decision task where its simple form roughly holds, a motion task whose errors are slower than it allows, and a licensure exam whose items it wasn’t built for.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2161,7 +2155,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/response-time.html">Response time and the speed-accuracy tradeoff</a>: the hierarchical model assumes <strong>conditional independence</strong>. Given ability, speed and the item parameters, a response’s time says nothing more about whether it was right. In all four tables the conditional accuracy function said otherwise, in a different shape each time.</p>
+<p><strong>Recall</strong> from <a href="../lessons/response-time.html">Response time and the speed-accuracy tradeoff</a>: the hierarchical model assumes conditional independence. Given ability, speed and the item parameters, a response’s time carries no further information about whether it was right. In all four tables the conditional accuracy function showed otherwise, in a different shape each time.</p>
 </div>
 </div>
 </div>
@@ -2170,7 +2164,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <li>the <strong>drift</strong> <span class="math inline">\(v\)</span>: the quality of the evidence, how fast the total moves toward the correct boundary;</li>
 <li>the <strong>boundary separation</strong> <span class="math inline">\(\alpha\)</span>: how much evidence the respondent requires, their caution;</li>
 <li>the <strong>starting point</strong> <span class="math inline">\(z\)</span>: a bias toward one response (<span class="math inline">\(z = \alpha/2\)</span> is unbiased);</li>
-<li>the <strong>non-decision time</strong> <span class="math inline">\(T_{er}\)</span>.</li>
+<li>the non-decision time <span class="math inline">\(T_{er}\)</span>.</li>
 </ul>
 <p>The noise <span class="math inline">\(s\)</span> only sets the scale (<a href="https://doi.org/10.1162/neco.2008.12-06-420">Ratcliff &amp; McKoon, 2008</a>). We fix <span class="math inline">\(s = 1\)</span>; the documentation of the R package <code>rtdists</code> (<a href="https://doi.org/10.32614/CRAN.package.rtdists">Singmann et al., 2014</a>) notes that Ratcliff and others often use <span class="math inline">\(s = 0.1\)</span>, which makes <span class="math inline">\(v\)</span> and <span class="math inline">\(\alpha\)</span> ten times smaller. The diffusion literature calls the boundary <span class="math inline">\(a\)</span>; we write <span class="math inline">\(\alpha\)</span> to keep <span class="math inline">\(a\)</span> for the item slope, though the two turn out to be the same thing.</p>
 <section id="try-it-the-random-walk" class="level4">
@@ -2303,7 +2297,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="what-the-parameters-mean-and-ez-diffusion" class="level3">
 <h3 class="anchored" data-anchor-id="what-the-parameters-mean-and-ez-diffusion">What the parameters mean, and EZ-diffusion</h3>
-<p>With an unbiased start and <span class="math inline">\(s = 1\)</span> the model gives two closed forms: <span class="math display">\[\Pr(\text{correct}) = \frac{1}{1 + e^{-\alpha v}}, \qquad \text{mean decision time} = \frac{\alpha}{2v}\,\tanh\!\left(\frac{\alpha v}{2}\right).\]</span> A harder stimulus lowers the drift, so the respondent is less accurate <em>and</em> slower. An instruction to hurry lowers the boundary, so they are faster but less accurate. The response-time lesson’s speed–accuracy tradeoff becomes one parameter, <span class="math inline">\(\alpha\)</span>, and moving along it leaves the drift alone. <a href="https://doi.org/10.1162/neco.2008.12-06-420">Ratcliff and McKoon (2008)</a> review experiments in which stimulus difficulty moved the drift and speed or accuracy instructions moved the boundaries.</p>
+<p>With an unbiased start and <span class="math inline">\(s = 1\)</span> the model gives two closed forms: <span class="math display">\[\Pr(\text{correct}) = \frac{1}{1 + e^{-\alpha v}}, \qquad \text{mean decision time} = \frac{\alpha}{2v}\,\tanh\!\left(\frac{\alpha v}{2}\right).\]</span> A harder stimulus lowers the drift, so the respondent is less accurate and slower. An instruction to hurry lowers the boundary, so they are faster but less accurate. The response-time lesson’s speed–accuracy tradeoff becomes one parameter, <span class="math inline">\(\alpha\)</span>, and moving along it leaves the drift alone. <a href="https://doi.org/10.1162/neco.2008.12-06-420">Ratcliff and McKoon (2008)</a> review experiments in which stimulus difficulty moved the drift and speed or accuracy instructions moved the boundaries.</p>
 <section id="try-it-drift-or-boundary" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-drift-or-boundary">Try it: drift or boundary?</h4>
 <p>Accuracy against mean response time (<span class="math inline">\(T_{er}\)</span> = 0.3 s) as the boundary changes (blue) or the drift changes (orange); the dot is the current setting.</p>
@@ -2365,7 +2359,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Lower α and the dot slides down the blue curve, toward faster and less accurate responses. Lower the drift and it slides down the orange curve, toward slower <em>and</em> less accurate ones. The two leave different marks on time and accuracy together, which is how a model tells them apart.</p>
+<p>Lower α and the dot slides down the blue curve, toward faster and less accurate responses. Lower the drift and it slides down the orange curve, toward slower and less accurate ones. The boundary and the drift leave different marks on time and accuracy together, which is how a model tells them apart.</p>
 <p>The closed forms can be run backwards. <strong>EZ-diffusion</strong> (<a href="https://doi.org/10.3758/BF03194023">Wagenmakers, van der Maas &amp; Grasman, 2007</a>) takes three numbers from a set of trials (the proportion correct and the mean and variance of the correct response times) and returns <span class="math inline">\(v\)</span>, <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(T_{er}\)</span> in closed form. It assumes the simple model (an unbiased start, no variability across trials) and ignores the error times. <a href="https://doi.org/10.3758/PBR.15.6.1218">Ratcliff (2008)</a> shows that it is sensitive to outlying times and can mislead when its assumptions don’t hold, and suggests it for exploration rather than final estimates. Where the simple model roughly holds and there are many respondents with many trials each, EZ gives a first look in a few lines of base R; full fits are in <em>Going further</em>.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -2413,7 +2407,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>: the 2PL is <span class="math inline">\(\Pr(x_{ij} = 1) = \text{logit}^{-1}\big(a_i(\theta_j - b_i)\big)\)</span>, where the slope or discrimination <span class="math inline">\(a_i\)</span> says how quickly the probability rises as <span class="math inline">\(\theta\)</span> passes <span class="math inline">\(b_i\)</span>.</p>
+<p><strong>Recall</strong> from <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>: the 2PL is <span class="math inline">\(\Pr(x_{ij} = 1) = \text{logit}^{-1}\big(a_i(\theta_j - b_i)\big)\)</span>, where the slope or discrimination <span class="math inline">\(a_i\)</span> sets how quickly the probability rises as <span class="math inline">\(\theta\)</span> passes <span class="math inline">\(b_i\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2540,8 +2534,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The simple model predicts no gap within a condition, as the first widget showed. Data can have one (the motion task below does), and <a href="https://doi.org/10.1111/1467-9280.00067">Ratcliff and Rouder (1998)</a> account for it with variability <em>across</em> trials. If the drift varies from trial to trial (SD <span class="math inline">\(\eta\)</span>), errors come mostly from trials whose drift happened to be low, and those trials are slow however they end: errors are slower. If the starting point varies, errors come mostly from trials that began near the wrong boundary, and those end quickly: errors are faster (<a href="https://doi.org/10.1162/neco.2008.12-06-420">Ratcliff &amp; McKoon, 2008</a>).</p>
-<p>The pooled <code>rr98_accuracy</code> gap is the same mechanism one level up, with conditions of different difficulty playing the part of trials with different drift. So slow errors say something about drift variability only once error and correct times are compared <em>within</em> a condition, and within a respondent.</p>
+<p>The simple model predicts no gap within a condition, as the first widget showed. Data can have a gap (the motion task below does), and <a href="https://doi.org/10.1111/1467-9280.00067">Ratcliff and Rouder (1998)</a> account for it with variability across trials. If the drift varies from trial to trial (SD <span class="math inline">\(\eta\)</span>), errors come mostly from trials whose drift happened to be low, and those trials are slow however they end: errors are slower. If the starting point varies, errors come mostly from trials that began near the wrong boundary, and those end quickly: errors are faster (<a href="https://doi.org/10.1162/neco.2008.12-06-420">Ratcliff &amp; McKoon, 2008</a>).</p>
+<p>The pooled <code>rr98_accuracy</code> gap is the same mechanism one level up, with conditions of different difficulty playing the part of trials with different drift. So slow errors are evidence about drift variability only once error and correct times are compared within a condition, and within a respondent.</p>
 <section id="try-it-variability-across-trials" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-variability-across-trials">Try it: variability across trials</h4>
 <p>3,000 trials with drift 1.5 and boundary 2 on average.</p>
@@ -2619,12 +2613,12 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>With both sliders at 0 the dashed medians nearly coincide (a gap of 0.03 s). Raise η to 1 and errors become slower by about a quarter of a second, and accuracy falls. Put η back to 0 and raise the start’s range to 0.8: now errors are <em>faster</em>, by about as much.</p>
+<p>With both sliders at 0 the dashed medians nearly coincide (a gap of 0.03 s). Raise η to 1 and errors become slower by about a quarter of a second, and accuracy falls. Put η back to 0 and raise the start’s range to 0.8: now errors are faster, by about as much.</p>
 </section>
 </section>
 <section id="race-models-for-more-than-two-options" class="level3">
 <h3 class="anchored" data-anchor-id="race-models-for-more-than-two-options">Race models for more than two options</h3>
-<p>One accumulator with two boundaries suits two responses. With three or more (the ink colours in a Stroop task, the options of a multiple-choice item) the natural extension is a <strong>race</strong>: each option has its own accumulator, and the first to reach its threshold gives the response and the time (<a href="https://doi.org/10.1177/09637214221095852">Heathcote &amp; Matzke, 2022</a>). <a href="https://doi.org/10.1007/s11336-000-0810-3">Tuerlinckx and De Boeck (2005)</a> derive the 2PL from a race model too. The <strong>linear ballistic accumulator</strong> (<a href="https://doi.org/10.1016/j.cogpsych.2007.12.002">Brown &amp; Heathcote, 2008</a>) is the tractable case: independent accumulators rise in straight lines, without noise within a trial, toward a common threshold, which gives closed-form solutions for any number of options. Problem 6 sketches one.</p>
+<p>One accumulator with two boundaries suits two responses. With three or more (the ink colours in a Stroop task, the options of a multiple-choice item) the natural extension is a <strong>race</strong>: each option has its own accumulator, and the first to reach its threshold gives the response and the time (<a href="https://doi.org/10.1177/09637214221095852">Heathcote &amp; Matzke, 2022</a>). <a href="https://doi.org/10.1007/s11336-000-0810-3">Tuerlinckx and De Boeck (2005)</a> derive the 2PL from a race model too. The <strong>linear ballistic accumulator</strong> (<a href="https://doi.org/10.1016/j.cogpsych.2007.12.002">Brown &amp; Heathcote, 2008</a>) is the tractable case: independent accumulators rise in straight lines, without noise within a trial, toward a common threshold, which gives closed-form solutions for any number of options. Problem 6 sketches a race model.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -2967,7 +2961,7 @@ cells        106.00 99.00 61.00 44.00 64.00</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>No.&nbsp;Within a child and a coherence level, errors are slower by 0.13 to 0.34 s, in 64% to 79% of cells. These are slow errors that one drift per condition can’t produce and across-trial variability in drift can; O’Brien and Yeatman’s own fits included it. EZ leaves it out, so by the Simulate section’s result its drifts here are probably too low, though their order should hold.</p>
+<p>No.&nbsp;Within a child and a coherence level, errors are slower by 0.13 to 0.34 s, in 64% to 79% of cells. These are slow errors that one drift per condition can’t produce and across-trial variability in drift can; O’Brien and Yeatman’s own fits included it. EZ leaves that variability out, so by the Simulate section’s result its drifts here are probably too low, though their order should hold.</p>
 </section>
 <section id="a-licensure-exam-where-the-reading-runs-out" class="level3">
 <h3 class="anchored" data-anchor-id="a-licensure-exam-where-the-reading-runs-out">A licensure exam: where the reading runs out</h3>
@@ -3027,18 +3021,18 @@ cells        106.00 99.00 61.00 44.00 64.00</code></pre>
 </div>
 </div>
 <p>The numbers come out, but not with the model’s meaning. The median non-decision time is 12.8 s, and it is negative, which is impossible, for 6.7% of respondents; five respondents at exactly half right get no estimate at all. On 95% of items errors are slower than correct responses, by a median 19 s. A 54-second item is not one accumulation of evidence toward two boundaries but reading, working and choosing among several options. The failure is in the model’s assumptions for these items, not in the data.</p>
-<p>What does the diffusion model need, then? It assumes each response is a single fast decision between two options, and EZ that each respondent gives many trials, as in lexical decision, motion and brightness judgements. Where that holds it separates what accuracy alone mixes, ability and caution, and in the lexical data the mixing is substantial (ability and boundary correlate 0.50). On items that take most of a minute the assumption fails, and the licensure exam gives parameters with no process to belong to. A model of the decision needs data made of decisions.</p>
+<p>What does the diffusion model need, then? It assumes each response is a single fast decision between two options, and EZ that each respondent gives many trials, as in lexical decision, motion and brightness judgements. Where those assumptions hold, the model separates what accuracy alone mixes, ability and caution, and in the lexical data the mixing is substantial (ability and boundary correlate 0.50). On items that take most of a minute the assumption fails, and the licensure exam gives parameters with no process to belong to. A model of the decision needs data made of decisions.</p>
 </section>
 </section>
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">Problems</h2>
 <ol type="1">
 <li><strong>Discrimination as a boundary.</strong> From the absorption probability in the second <em>Go deeper</em> callout, show that with <span class="math inline">\(z = \alpha/2\)</span>, <span class="math inline">\(\Pr(\text{correct}) = 1/(1 + e^{-\alpha v/s^2})\)</span>. With <span class="math inline">\(v = \theta - b\)</span>, read off the 2PL’s discrimination. What is it for a paper that reports <span class="math inline">\(\alpha = 0.12\)</span> with <span class="math inline">\(s = 0.1\)</span>? Why does the non-decision time not enter?</li>
-<li><strong>Words and nonwords.</strong> The IRW table doesn’t say which strings are words; the original deposit does: <code>Experiment1.data</code> at <a href="https://osf.io/za9y8/">osf.io/za9y8</a> (<a href="https://doi.org/10.3758/s13428-021-01573-x">Ratcliff &amp; Hendrickson, 2021</a>; CC BY 4.0) has <code>column_7_value</code> (1 = word, 2 = nonword) for each <code>test_word_string</code>, which is the IRW’s <code>item</code>, and <code>column_8_value</code> (the frequency pool). Run EZ separately on words and nonwords for each respondent. Which parameter differs, and is that what the model says should change? Repeat for high- and low-frequency words.</li>
+<li><strong>Words and nonwords.</strong> The IRW table doesn’t record which strings are words; the original deposit does: <code>Experiment1.data</code> at <a href="https://osf.io/za9y8/">osf.io/za9y8</a> (<a href="https://doi.org/10.3758/s13428-021-01573-x">Ratcliff &amp; Hendrickson, 2021</a>; CC BY 4.0) has <code>column_7_value</code> (1 = word, 2 = nonword) for each <code>test_word_string</code>, which is the IRW’s <code>item</code>, and <code>column_8_value</code> (the frequency pool). Run EZ separately on words and nonwords for each respondent. Which parameter differs, and is that what the model predicts should change? Repeat for high- and low-frequency words.</li>
 <li><strong>Slow errors in the motion task.</strong> Errors are slower within a child and a coherence level. Which extension of the diffusion model produces that, and what else does it predict about accuracy and about the error distribution? Check one prediction in the data. Why might the gap be largest at 100% coherence?</li>
 <li><strong>A non-decision time per respondent?</strong> A colleague wants to report each respondent’s <span class="math inline">\(T_{er}\)</span> from a 12-item untimed reasoning test, as a measure of processing speed. Advise them, using what EZ did on the licensure exam and what the diffusion model assumes a response is.</li>
 <li><strong>Separating drift from caution.</strong> For a two-choice screening task in schools, what would you vary within respondents so that each child’s drift and boundary are separately identified? How many trials per condition would you want, and how would you check by simulation that EZ recovers individual differences well enough?</li>
-<li><strong>Challenge (open).</strong> Sketch a race model for a Stroop task (<a href="https://doi.org/10.1037/h0054651">Stroop, 1935</a>) with three or more ink colours. What would the word’s meaning do to the accumulators? How would an item’s difficulty and a respondent’s ability enter, and what item response model for the <em>choice</em> among colours falls out? I don’t know of a derivation that gives a standard polytomous model exactly.</li>
+<li><strong>Challenge (open).</strong> Sketch a race model for a Stroop task (<a href="https://doi.org/10.1037/h0054651">Stroop, 1935</a>) with three or more ink colours. What would the word’s meaning do to the accumulators? How would an item’s difficulty and a respondent’s ability enter, and what item response model for the choice among colours falls out? I don’t know of a derivation that gives a standard polytomous model exactly.</li>
 </ol>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
@@ -3213,8 +3207,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3223,69 +3216,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3299,7 +3231,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3462,54 +3393,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3607,9 +3528,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

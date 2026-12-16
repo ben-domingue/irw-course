@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Item response data and the IRW – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2138,7 +2132,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>Every analysis in this course starts from a record of which respondent gave which response to which item. Before fitting a model, we should know how it is stored, what is missing, what rides along, and what a few simple numbers say. Item response data have their surprises (an item scored the opposite way from its neighbours, a respondent who appears hundreds of times, a missing response that was never asked for), and they are far cheaper to find now than after a model has been fit. This lesson introduces the data, the Item Response Warehouse (IRW) that supplies them, and a first look at three IRW tables: yes/no answers on verbal aggression, a five-point Big Five inventory, and thousands of timed perceptual judgements.</p>
+<p>Every analysis in this course starts from a record of which respondent gave which response to which item. Before fitting a model, we should know how it is stored, what is missing, what rides along, and what a few simple numbers show. Item response data have their surprises (an item scored the opposite way from its neighbours, a respondent who appears hundreds of times, a missing response that was never asked for), and they are far cheaper to find now than after a model has been fit. This lesson introduces the data, the Item Response Warehouse (IRW) that supplies them, and a first look at three IRW tables: yes/no answers on verbal aggression, a five-point Big Five inventory, and thousands of timed perceptual judgements.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2162,11 +2156,11 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>If you’ve done</strong> <a href="../lessons/measurement.html">What is measurement?</a>: psychological measurement works through standardized <em>probes</em> (items, stimuli, tasks) that draw out responses. From here on every probe is an <strong>item</strong>, whatever its form, and we take the items as given.</p>
+<p><strong>If you’ve done</strong> <a href="../lessons/measurement.html">What is measurement?</a>: psychological measurement works through standardized probes (items, stimuli, tasks) that draw out responses. From here on every probe is an item, whatever its form, and we take the items as given.</p>
 </div>
 </div>
 </div>
-<p>Respondents (usually people) meet items, and each meeting produces a response: a right or wrong answer, a rating from 1 to 5, a key pressed on seeing a patch of pixels. Judging whether items are well written or constructs well defined is a separate job, but a measure’s quality rests on it; <a href="../lessons/constructs.html">Constructs and construct maps</a> and the Validity module take them up.</p>
+<p>Respondents (usually people) meet items, and each meeting produces a response: a right or wrong answer, a rating from 1 to 5, a key pressed on seeing a patch of pixels. Judging whether items are well written or constructs well defined is a separate job, but a measure’s quality rests on it; <a href="../lessons/constructs.html">Constructs and construct maps</a> and the Validity module take up that judgement.</p>
 <p>The <strong>Item Response Warehouse</strong> (<a href="https://doi.org/10.3758/s13428-025-02796-y">Domingue et al., 2025</a>) collects such data. (I lead the team that builds it.) The data are open: each table’s licence permits reuse, and the code that converted the original files is public (<a href="https://github.com/ben-domingue/irw">ben-domingue/irw</a>). They are harmonized: tables of the same kind follow one standard, so code written for one runs on the others. The main collection, the <strong>core</strong> tables, has more than 10,000 tables as of December 2026 (<a href="https://itemresponsewarehouse.org/tables/">index</a>), most with metadata and many with item text; <a href="https://doi.org/10.59863/CIJG4549">Nadela et al.&nbsp;(2026)</a> describe how to use it. This course cites each table’s original study in the text and in each lesson’s Data sources block.</p>
 <p>The core tables are one of six <em>families</em>, each with its own standard because its data have a different shape:</p>
 <ul>
@@ -2193,7 +2187,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <section id="the-data-standard" class="level3">
 <h3 class="anchored" data-anchor-id="the-data-standard">The data standard</h3>
 <p>What does a core IRW table look like? It has three essential columns (<a href="https://itemresponsewarehouse.org/standard.html">the IRW data standard</a>): <code>id</code>, the thing being measured (usually a respondent, sometimes, say, a word); <code>item</code>; and <code>resp</code>, the response, always a number.</p>
-<p>Within an item, responses are ordinal: higher means more of something (more correct, more agreement). <strong>Dichotomous</strong> responses are 0 or 1; <strong>polytomous</strong> ones have more categories, such as a 1–5 Likert scale. The standard does <em>not</em> promise that higher means the same thing on every item: a reverse-worded item, where agreeing means <em>less</em> of the trait, may be stored as answered (see <em>A first look</em>).</p>
+<p>Within an item, responses are ordinal: higher means more of something (more correct, more agreement). <strong>Dichotomous</strong> responses are 0 or 1; <strong>polytomous</strong> ones have more categories, such as a 1–5 Likert scale. The standard does not promise that higher means the same thing on every item: a reverse-worded item, where agreeing means less of the trait, may be stored as answered (see <em>A first look</em>).</p>
 <p>Tables are stored <strong>long</strong>: one row per respondent–item response, so 24 answers occupy 24 rows. Why not the familiar spreadsheet, one row per respondent (<strong>wide</strong>)? Because a response can carry information of its own (how long it took, when, which attempt), and in long format each is one more column beside <code>resp</code>, while in wide format each would need a second grid. This is what <a href="https://doi.org/10.18637/jss.v059.i10">Wickham (2014)</a> calls <em>tidy</em> data, each observation a row; here the observation is the response.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -2285,7 +2279,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="127" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 126;"><span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="fu">quiz</span>({</span>
 <span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"An IRW table has 12,205 rows, 30 distinct values of `id` and 33 of `item`. What must be true?"</span><span class="op">,</span></span>
 <span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>  <span class="dt">options</span><span class="op">:</span> [</span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Some respondents answered some items more than once"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"There are only $30 </span><span class="sc">\\</span><span class="st">times 33 = 990$ respondent–item pairs, so some pairs have many rows. That is a design with repeated trials, and a column such as `block` or `trialnum` should say which attempt each row is."</span>}<span class="op">,</span></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Some respondents answered some items more than once"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"There are only $30 </span><span class="sc">\\</span><span class="st">times 33 = 990$ respondent–item pairs, so some pairs have many rows. That is a design with repeated trials, and a column such as `block` or `trialnum` should record which attempt each row is."</span>}<span class="op">,</span></span>
 <span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Many responses are missing"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"Missing responses make a long table *shorter* than the number of pairs, not longer."</span>}<span class="op">,</span></span>
 <span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"The table is stored wide"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"A wide table with 30 respondents would have 30 rows. IRW tables are always long."</span>}</span>
 <span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>  ]</span>
@@ -2305,7 +2299,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <ol type="1">
 <li><strong>Missing rows become empty cells</strong>, which need a decision: leave out, score as wrong, or model. Skipping an item differs from never being shown it; when the design decides what is missing, the gaps can often be set aside (<a href="https://doi.org/10.1093/biomet/63.3.581">Rubin, 1976</a>, gives the conditions), as <a href="../lessons/equating.html">Linking and equating</a> and <a href="../lessons/item-banks-cat.html">Item banks and adaptive testing</a> do.</li>
 <li><strong>Respondents with no responses carry no information.</strong> A respondent whose every <code>resp</code> is empty becomes a row of NAs; every lesson drops them.</li>
-<li><strong>Repeated responses need a rule.</strong> If a respondent met an item a dozen times, the reshape must keep one attempt, average them, or redefine the respondent or item. None is neutral; <a href="../lessons/trials.html">Trials as items</a> takes this up. The <code>long2wide()</code> function in this lesson’s code stops with an error when it finds repeats, so that the choice is made on purpose.</li>
+<li><strong>Repeated responses need a rule.</strong> If a respondent met an item a dozen times, the reshape must keep one attempt, average them, or redefine the respondent or item. None is neutral; <a href="../lessons/trials.html">Trials as items</a> takes up the choice. The <code>long2wide()</code> function in this lesson’s code stops with an error when it finds repeats, so that the choice is made on purpose.</li>
 </ol>
 <section id="try-it-patterns-of-missingness" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-patterns-of-missingness">Try it: patterns of missingness</h4>
@@ -2395,7 +2389,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Random skips scatter the gaps, and every pair of items is still answered together by someone. Two booklets leave a third of the cells empty, and 16 pairs of items are never seen together, so the data say nothing directly about how they relate; linking designs are built this way. Stopping early piles the gaps at the right, on the last items, for a reason that has to do with the respondent. Real tables show these patterns (checked below). In <a href="https://itemresponsewarehouse.org/tables/cdm_timss11/"><code>cdm_timss11</code></a>, each student took one of 14 booklets and each item sits in two, so 11,886 of the 15,051 pairs of items are never answered by the same student. In <a href="https://itemresponsewarehouse.org/tables/pirlsmissing_sirt/"><code>pirlsmissing_sirt</code></a>, one PIRLS booklet, skips are far from random: items are left blank by anywhere from 1% to 25% of students. And for 134 of its students the blanks in the second passage run to its last item, which looks like stopping early. I found no IRW table I could verify as an adaptive test.</p>
+<p>Random skips scatter the gaps, and every pair of items is still answered together by someone. Two booklets leave a third of the cells empty, and 16 pairs of items are never seen together, so the data carry no direct information about how they relate; linking designs are built this way. Stopping early piles the gaps at the right, on the last items, for a reason that has to do with the respondent. Real tables show these patterns (checked below). In <a href="https://itemresponsewarehouse.org/tables/cdm_timss11/"><code>cdm_timss11</code></a>, each student took one of 14 booklets and each item sits in two, so 11,886 of the 15,051 pairs of items are never answered by the same student. In <a href="https://itemresponsewarehouse.org/tables/pirlsmissing_sirt/"><code>pirlsmissing_sirt</code></a>, one PIRLS booklet, skips are far from random: items are left blank by anywhere from 1% to 25% of students. And for 134 of its students the blanks in the second passage run to its last item, which looks like stopping early. I found no IRW table I could verify as an adaptive test.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2461,7 +2455,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb16" data-startfrom="210" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 209;"><span id="cb16-210"><a href="#cb16-210" aria-hidden="true" tabindex="-1"></a><span class="fu">quiz</span>({</span>
 <span id="cb16-211"><a href="#cb16-211" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"In a long table, respondent 17 has no row for item 5. After reshaping to wide, what is in that cell, and what does it mean?"</span><span class="op">,</span></span>
 <span id="cb16-212"><a href="#cb16-212" aria-hidden="true" tabindex="-1"></a>  <span class="dt">options</span><span class="op">:</span> [</span>
-<span id="cb16-213"><a href="#cb16-213" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"NA; the table alone doesn't say whether item 5 was skipped or never shown"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The long table records only the responses that exist. Why one is absent (a skip, a booklet design, running out of time) has to come from the documentation or the pattern of gaps."</span>}<span class="op">,</span></span>
+<span id="cb16-213"><a href="#cb16-213" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"NA; the table alone doesn't show whether item 5 was skipped or never shown"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The long table records only the responses that exist. Why one is absent (a skip, a booklet design, running out of time) has to come from the documentation or the pattern of gaps."</span>}<span class="op">,</span></span>
 <span id="cb16-214"><a href="#cb16-214" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"0, because no response counts as wrong"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"Scoring an omission as wrong is a decision an analyst may make, but the reshape itself doesn't make it, and for an item that was never shown it would misstate what happened."</span>}<span class="op">,</span></span>
 <span id="cb16-215"><a href="#cb16-215" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"The reshape fails, because the matrix is incomplete"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"Wide layouts allow empty cells, and most real datasets have some."</span>}</span>
 <span id="cb16-216"><a href="#cb16-216" aria-hidden="true" tabindex="-1"></a>  ]</span>
@@ -2479,10 +2473,10 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <h3 class="anchored" data-anchor-id="a-first-look">A first look</h3>
 <p>With the data wide, one row per respondent, four descriptives give a first look at any table (item means are column means; sum scores are row sums):</p>
 <ol type="1">
-<li><strong>Missingness and categories, by item.</strong> An item everyone answered alike says nothing about differences between respondents; an unused category can trouble polytomous models (<a href="../lessons/polytomous.html">Polytomous items</a>).</li>
+<li><strong>Missingness and categories, by item.</strong> An item everyone answered alike carries no information about differences between respondents; an unused category can trouble polytomous models (<a href="../lessons/polytomous.html">Polytomous items</a>).</li>
 <li><strong>Item means.</strong> For 0/1 items, the proportion of 1s; on a test, a first measure of how easy an item is (the <em>p</em>-value of <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>, which <a href="../lessons/rasch.html">The Rasch model</a> replaces with a difficulty). A Likert mean is on the response scale, not a proportion.</li>
 <li><strong>The sum-score distribution.</strong> The simplest score: classical test theory is built on it, and the Rasch model needs nothing more. Its distribution shows any pile-up at floor or ceiling.</li>
-<li><strong>Item-rest correlations</strong>: each item against the sum of the <em>other</em> items, positive if the items share something. Including the item itself would inflate the correlation, more so on short tests (problem 1).</li>
+<li><strong>Item-rest correlations</strong>: each item against the sum of the other items, positive if the items share something. Including the item itself would inflate the correlation, more so on short tests (problem 1).</li>
 </ol>
 <p>All four assume the items run the same way. Each lesson states its keying once: higher means more of the construct. Reverse-worded items must be flipped (on a 1–5 scale, <span class="math inline">\(x \to 6 - x\)</span>) before sums or item-rest correlations mean anything.</p>
 <section id="try-it-keying" class="level4">
@@ -2531,7 +2525,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <span id="cb19-263"><a href="#cb19-263" aria-hidden="true" tabindex="-1"></a>  <span class="dt">options</span><span class="op">:</span> [</span>
 <span id="cb19-264"><a href="#cb19-264" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Most respondents chose 4 or 5"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"A mean of 4.5 on a 1–5 scale is possible only if responses pile up at the top: at least half must be 5s, and at least three in four must be 4s or 5s."</span>}<span class="op">,</span></span>
 <span id="cb19-265"><a href="#cb19-265" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"90% of respondents agreed"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The mean of a Likert item is on the response scale, not a proportion. It is a proportion only for 0/1 items."</span>}<span class="op">,</span></span>
-<span id="cb19-266"><a href="#cb19-266" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"The item measures the construct well"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The mean says how the item is answered, not whether it measures the construct. An item nearly everyone agrees with may tell us little about differences between respondents."</span>}</span>
+<span id="cb19-266"><a href="#cb19-266" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"The item measures the construct well"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The mean shows how the item is answered, not whether it measures the construct. An item nearly everyone agrees with may tell us little about differences between respondents."</span>}</span>
 <span id="cb19-267"><a href="#cb19-267" aria-hidden="true" tabindex="-1"></a>  ]</span>
 <span id="cb19-268"><a href="#cb19-268" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -2545,7 +2539,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="more-than-responses" class="level3">
 <h3 class="anchored" data-anchor-id="more-than-responses">More than responses</h3>
-<p>Many tables record more than <code>resp</code>. <strong>Response time</strong> is one: how long someone took is data too (<a href="../lessons/response-time.html">Response times</a>). Design columns (<code>treat</code>, <code>wave</code>, sometimes <code>cluster_id</code> for a school) say how data were collected (<a href="../lessons/invariance-experience.html">Invariance and experience</a>). Covariates (<code>cov_</code>) let us compare groups item by item (<a href="../lessons/dif.html">Differential item functioning</a>) or explain responses (<a href="../lessons/explanatory-irt.html">Explanatory item response models</a>). And many tables have <a href="https://itemresponsewarehouse.org/itemtext.html">item text</a>.</p>
+<p>Many tables record more than <code>resp</code>. Response time is one: how long someone took is data too (<a href="../lessons/response-time.html">Response times</a>). Design columns (<code>treat</code>, <code>wave</code>, sometimes <code>cluster_id</code> for a school) record how data were collected (<a href="../lessons/invariance-experience.html">Invariance and experience</a>). Covariates (<code>cov_</code>) let us compare groups item by item (<a href="../lessons/dif.html">Differential item functioning</a>) or explain responses (<a href="../lessons/explanatory-irt.html">Explanatory item response models</a>). And many tables have <a href="https://itemresponsewarehouse.org/itemtext.html">item text</a>.</p>
 <p>Nor are items always questions. In a perception experiment an item can be a stimulus of a given strength, shown to each respondent many times; each showing is a trial (<a href="https://doi.org/10.1111/1467-9280.00067">Ratcliff &amp; Rouder, 1998</a>). The brightness experiment below is of that kind.</p>
 </section>
 </section>
@@ -2602,7 +2596,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">irw_csv_url</span>(<span class="st">"verbagg"</span>)        <span class="co"># the version-pinned link on the landing page</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v84_0.verbagg/rows?format=csv"</code></pre>
+<pre><code>[1] "https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v85_0.verbagg/rows?format=csv"</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2664,7 +2658,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>One row per response: 316 × 24 = 7,584. Two gentle notes. Respondents answered no, perhaps or yes, and the IRW stores lme4’s two-category version, with “perhaps” and “yes” both 1 (<a href="https://github.com/ben-domingue/irw/blob/main/data/verbagg.R">processing script</a>); lme4’s covariates (trait anger, gender) aren’t carried over. And one item is spelled <code>S4wantCurse</code>, so match item names ignoring case.</p>
-<p>The first note affects how we read everything below. A 1 means “perhaps or yes”, so an item mean is the proportion who didn’t say no, and a sum score counts such answers. Had “perhaps” been grouped with “no”, every item mean would be the same or lower, and the items might be ordered differently. Nothing in the table itself says which grouping was used; that takes the processing script.</p>
+<p>The first note affects how we read everything below. A 1 means “perhaps or yes”, so an item mean is the proportion who didn’t say no, and a sum score counts such answers. Had “perhaps” been grouped with “no”, every item mean would be the same or lower, and the items might be ordered differently. Nothing in the table itself shows which grouping was used; that takes the processing script.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2954,7 +2948,7 @@ IPIP_06R  IPIP_04 IPIP_18R  IPIP_01  IPIP_11  IPIP_05  IPIP_13 IPIP_20R
 </div>
 </div>
 <p>Nothing is missing (386 × 20 = 7,720). Item means run from 3.0 to 4.5, the highest for <code>IPIP_17R</code>, “Am not really interested in others” (<a href="https://doi.org/10.1037/1040-3590.18.2.192">Donnellan et al., 2006</a>; wording checked against the <a href="https://ipip.ori.org/MiniIPIPKey.htm">IPIP scoring key</a>). Taken at face value, most respondents strongly agree that they aren’t interested in other people.</p>
-<p>The ten items ending in <code>R</code> are worded in reverse. Stored as answered, or already reversed? The deposit’s SPSS file labels every item, <code>R</code> items included, 1 = strongly disagree to 5 = strongly agree, suggesting the former. If so, each <code>R</code> item would correlate <em>negatively</em> with its trait’s forward items.</p>
+<p>The ten items ending in <code>R</code> are worded in reverse. Stored as answered, or already reversed? The deposit’s SPSS file labels every item, <code>R</code> items included, 1 = strongly disagree to 5 = strongly agree, suggesting they are stored as answered. If so, each <code>R</code> item would correlate negatively with its trait’s forward items.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3004,8 +2998,8 @@ IPIP_06R  IPIP_04 IPIP_18R  IPIP_01  IPIP_11  IPIP_05  IPIP_13 IPIP_20R
                       0.38                       0.48 </code></pre>
 </div>
 </div>
-<p>Every within-trait correlation is positive (0.18 to 0.59), as is every within-trait item-rest correlation. The ten <code>R</code> items arrive <strong>already reverse-scored</strong>: higher means more of the trait on all 20, and <code>IPIP_17R</code>’s 4.5 means most respondents <em>disagreed</em>. (The IRW’s <a href="https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_342/notes.csv">item-text notes</a> agree, and record that respondents answered a Greek translation.) Keying: higher means more Extraversion, Agreeableness, Conscientiousness, Neuroticism (not emotional stability) or Intellect.</p>
-<p>How should an analyst decide which way items run? One route trusts the documentation, the scoring key and codebook; the other reads the direction off the data, from signs like these. The documentation says which way each item was meant to run; the data say which way it runs as stored, and the two can disagree. Here the codebook would have had us reverse ten items twice; <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a> meets an item the data can’t settle.</p>
+<p>Every within-trait correlation is positive (0.18 to 0.59), as is every within-trait item-rest correlation. The ten <code>R</code> items arrive already reverse-scored: higher means more of the trait on all 20, and <code>IPIP_17R</code>’s 4.5 means most respondents disagreed. (The IRW’s <a href="https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_342/notes.csv">item-text notes</a> agree, and record that respondents answered a Greek translation.) Keying: higher means more Extraversion, Agreeableness, Conscientiousness, Neuroticism (not emotional stability) or Intellect.</p>
+<p>How should an analyst decide which way items run? One route trusts the documentation, the scoring key and codebook; the other reads the direction off the data, from signs like these. The documentation states which way each item was meant to run; the data show which way it runs as stored, and the two can disagree. Here the codebook would have had us reverse ten items twice; <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a> meets an item the data can’t settle.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3214,7 +3208,7 @@ jf kr nh
    0.65    0.56 </code></pre>
 </div>
 </div>
-<p>Response times have a long right tail (median 0.58 s, maximum 14 s). Ratcliff and Rouder set aside responses outside 0.2–2.5 s (<a href="https://search.r-project.org/CRAN/refmans/rtdists/html/rr98.html">rtdists documentation</a>); the IRW keeps them (3.3% of rows), so we compare medians. <strong>Errors are slower than correct responses</strong>: 0.65 s against 0.56 s.</p>
+<p>Response times have a long right tail (median 0.58 s, maximum 14 s). Ratcliff and Rouder set aside responses outside 0.2–2.5 s (<a href="https://search.r-project.org/CRAN/refmans/rtdists/html/rr98.html">rtdists documentation</a>); the IRW keeps them (3.3% of rows), so we compare medians. Errors are slower than correct responses: 0.65 s against 0.56 s.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3353,7 +3347,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cm5nLCBwYWxldHRlfSBmcm9tIFwiLi93aWRnZXRzL2lydC5qc1wiXG5pbXBvcnQge2l0ZW1SZXN0fSBmcm9tIFwiLi93aWRnZXRzL2lydy1kYXRhLmpzXCJcbmltcG9ydCB7cXVpeiwgcHJlZGljdH0gZnJvbSBcIi4vd2lkZ2V0cy9xdWl6LmpzXCJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imx3X2xvbmcgPSBbXG4gIHtpZDogMSwgaXRlbTogXCJBXCIsIHJlc3A6IDEsIHJ0OiA0LjJ9LCB7aWQ6IDEsIGl0ZW06IFwiQlwiLCByZXNwOiAwLCBydDogOS4xfSwge2lkOiAxLCBpdGVtOiBcIkNcIiwgcmVzcDogMSwgcnQ6IFwiNS4wXCJ9LFxuICB7aWQ6IDIsIGl0ZW06IFwiQVwiLCByZXNwOiAwLCBydDogNy43fSwge2lkOiAyLCBpdGVtOiBcIkJcIiwgcmVzcDogMCwgcnQ6IDEyLjN9LCB7aWQ6IDIsIGl0ZW06IFwiQ1wiLCByZXNwOiAxLCBydDogNi4xfSxcbiAge2lkOiAzLCBpdGVtOiBcIkFcIiwgcmVzcDogMSwgcnQ6IDMuOH0sIHtpZDogMywgaXRlbTogXCJCXCIsIHJlc3A6IDEsIHJ0OiA4LjR9LCB7aWQ6IDMsIGl0ZW06IFwiQ1wiLCByZXNwOiAxLCBydDogNC45fVxuXVxudmlld29mIGx3X3BpY2sgPSBJbnB1dHMucmFuZ2UoWzEsIDldLCB7dmFsdWU6IDUsIHN0ZXA6IDEsIGxhYmVsOiBcIlJvdyBvZiB0aGUgbG9uZyB0YWJsZVwifSlcbnZpZXdvZiBsd19kcm9wID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiRGVsZXRlIHRoYXQgcm93IChhIG1pc3NpbmcgcmVzcG9uc2UpXCIsIHZhbHVlOiBmYWxzZX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHNlbCA9IGx3X2xvbmdbbHdfcGljayAtIDFdO1xuICBjb25zdCBrZXB0ID0gbHdfbG9uZy5maWx0ZXIoKGQsIGkpID0+ICEobHdfZHJvcCAmJiBpID09PSBsd19waWNrIC0gMSkpO1xuICBjb25zdCB0ZCA9ICh4LCBvbikgPT4gYDx0ZCBzdHlsZT1cInBhZGRpbmc6MnB4IDEycHg7dGV4dC1hbGlnbjpjZW50ZXI7JHtvbiA/IGBiYWNrZ3JvdW5kOiR7cGFsZXR0ZS5saWdodH07Zm9udC13ZWlnaHQ6NjAwYCA6IFwiXCJ9XCI+JHt4fTwvdGQ+YDtcbiAgY29uc3QgdGggPSBjb2xzID0+IGA8dHI+JHtjb2xzLm1hcChjID0+IGA8dGggc3R5bGU9XCJwYWRkaW5nOjJweCAxMnB4O3RleHQtYWxpZ246Y2VudGVyXCI+JHtjfTwvdGg+YCkuam9pbihcIlwiKX08L3RyPmA7XG4gIGNvbnN0IGxvbmdSb3dzID0gbHdfbG9uZy5tYXAoKGQsIGkpID0+IHtcbiAgICBjb25zdCBvbiA9IGkgPT09IGx3X3BpY2sgLSAxO1xuICAgIGlmIChvbiAmJiBsd19kcm9wKSByZXR1cm4gYDx0cj48dGQgY29sc3Bhbj1cIjVcIiBzdHlsZT1cInBhZGRpbmc6MnB4IDEycHg7dGV4dC1hbGlnbjpjZW50ZXI7Y29sb3I6JHtwYWxldHRlLmd1aWRlfVwiPihyb3cgJHtpICsgMX0gZGVsZXRlZCk8L3RkPjwvdHI+YDtcbiAgICByZXR1cm4gYDx0cj4ke3RkKGkgKyAxLCBvbil9JHt0ZChkLmlkLCBvbil9JHt0ZChkLml0ZW0sIG9uKX0ke3RkKGQucmVzcCwgb24pfSR7dGQoZC5ydCwgb24pfTwvdHI+YDtcbiAgfSkuam9pbihcIlwiKTtcbiAgY29uc3Qgd2lkZVJvd3MgPSBbMSwgMiwgM10ubWFwKGlkID0+IGA8dHI+JHt0ZChpZCwgZmFsc2UpfSR7W1wiQVwiLCBcIkJcIiwgXCJDXCJdLm1hcChpdCA9PiB7XG4gICAgY29uc3QgciA9IGtlcHQuZmluZChkID0+IGQuaWQgPT09IGlkICYmIGQuaXRlbSA9PT0gaXQpO1xuICAgIHJldHVybiB0ZChyID8gci5yZXNwIDogXCJOQVwiLCBpZCA9PT0gc2VsLmlkICYmIGl0ID09PSBzZWwuaXRlbSk7XG4gIH0pLmpvaW4oXCJcIil9PC90cj5gKS5qb2luKFwiXCIpO1xuICBjb25zdCBkaXYgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpO1xuICBkaXYuaW5uZXJIVE1MID0gYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmZsZXg7Z2FwOjNyZW07ZmxleC13cmFwOndyYXA7YWxpZ24taXRlbXM6ZmxleC1zdGFydFwiPlxuICAgIDxkaXY+PHN0cm9uZz5Mb25nPC9zdHJvbmc+OiAke2tlcHQubGVuZ3RofSByb3dzPHRhYmxlPiR7dGgoW1wicm93XCIsIFwiaWRcIiwgXCJpdGVtXCIsIFwicmVzcFwiLCBcInJ0XCJdKX0ke2xvbmdSb3dzfTwvdGFibGU+PC9kaXY+XG4gICAgPGRpdj48c3Ryb25nPldpZGU8L3N0cm9uZz46IDMgcm93cywgb25lIHBlciByZXNwb25kZW50PHRhYmxlPiR7dGgoW1wiaWRcIiwgXCJBXCIsIFwiQlwiLCBcIkNcIl0pfSR7d2lkZVJvd3N9PC90YWJsZT5cbiAgICA8cCBzdHlsZT1cIm1heC13aWR0aDoyMnJlbTtmb250LXNpemU6MC45ZW1cIj5UaGUgcmVzcG9uc2UgdGltZXMgaGF2ZSBubyBwbGFjZSBpbiB0aGlzIGdyaWQ7IGtlZXBpbmcgdGhlbSB3b3VsZCB0YWtlIGEgc2Vjb25kIDMgw5cgMyB0YWJsZS48L3A+PC9kaXY+PC9kaXY+YDtcbiAgcmV0dXJuIGRpdjtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkFuIElSVyB0YWJsZSBoYXMgMTIsMjA1IHJvd3MsIDMwIGRpc3RpbmN0IHZhbHVlcyBvZiBgaWRgIGFuZCAzMyBvZiBgaXRlbWAuIFdoYXQgbXVzdCBiZSB0cnVlP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiU29tZSByZXNwb25kZW50cyBhbnN3ZXJlZCBzb21lIGl0ZW1zIG1vcmUgdGhhbiBvbmNlXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJUaGVyZSBhcmUgb25seSAkMzAgXFxcXHRpbWVzIDMzID0gOTkwJCByZXNwb25kZW504oCTaXRlbSBwYWlycywgc28gc29tZSBwYWlycyBoYXZlIG1hbnkgcm93cy4gVGhhdCBpcyBhIGRlc2lnbiB3aXRoIHJlcGVhdGVkIHRyaWFscywgYW5kIGEgY29sdW1uIHN1Y2ggYXMgYGJsb2NrYCBvciBgdHJpYWxudW1gIHNob3VsZCBzYXkgd2hpY2ggYXR0ZW1wdCBlYWNoIHJvdyBpcy5cIn0sXG4gICAge3RleHQ6IFwiTWFueSByZXNwb25zZXMgYXJlIG1pc3NpbmdcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJNaXNzaW5nIHJlc3BvbnNlcyBtYWtlIGEgbG9uZyB0YWJsZSAqc2hvcnRlciogdGhhbiB0aGUgbnVtYmVyIG9mIHBhaXJzLCBub3QgbG9uZ2VyLlwifSxcbiAgICB7dGV4dDogXCJUaGUgdGFibGUgaXMgc3RvcmVkIHdpZGVcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJBIHdpZGUgdGFibGUgd2l0aCAzMCByZXNwb25kZW50cyB3b3VsZCBoYXZlIDMwIHJvd3MuIElSVyB0YWJsZXMgYXJlIGFsd2F5cyBsb25nLlwifVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIG1zX2tpbmQgPSBJbnB1dHMucmFkaW8oW1wiTm9uZVwiLCBcIlNraXBwZWQgYXQgcmFuZG9tXCIsIFwiVHdvIGJvb2tsZXRzIChieSBkZXNpZ24pXCIsIFwiU3RvcHBlZCBlYXJseVwiXSwge3ZhbHVlOiBcIlNraXBwZWQgYXQgcmFuZG9tXCIsIGxhYmVsOiBcIkhvdyByZXNwb25zZXMgZ28gbWlzc2luZ1wifSlcbnZpZXdvZiBtc19zaGFyZSA9IElucHV0cy5yYW5nZShbMCwgMC41XSwge3ZhbHVlOiAwLjIsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcIlNoYXJlIG1pc3NpbmcgKHJhbmRvbSBvciBzdG9wcGluZylcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtc19jZWxscyA9IHtcbiAgY29uc3QgciA9IHJuZygyOCksIG91dCA9IFtdO1xuICBjb25zdCBzdG9wID0gQXJyYXkuZnJvbSh7bGVuZ3RoOiAzMH0sICgpID0+IHIudW5pZigpKTsgICAvLyBlYWNoIHJlc3BvbmRlbnQncyBzdG9wcGluZyBwcm9wZW5zaXR5XG4gIGZvciAobGV0IGogPSAxOyBqIDw9IDMwOyBqKyspIGZvciAobGV0IGkgPSAxOyBpIDw9IDEyOyBpKyspIHtcbiAgICBsZXQgc2VlbiA9IHRydWU7XG4gICAgaWYgKG1zX2tpbmQgPT09IFwiU2tpcHBlZCBhdCByYW5kb21cIikgc2VlbiA9IHIudW5pZigpID49IG1zX3NoYXJlO1xuICAgIGlmIChtc19raW5kID09PSBcIlR3byBib29rbGV0cyAoYnkgZGVzaWduKVwiKSBzZWVuID0gaSA8PSA0IHx8IChqIDw9IDE1ID8gaSA8PSA4IDogaSA+IDgpO1xuICAgIGlmIChtc19raW5kID09PSBcIlN0b3BwZWQgZWFybHlcIikgc2VlbiA9IGkgPD0gMTIgLSBNYXRoLmZsb29yKHN0b3BbaiAtIDFdICogbXNfc2hhcmUgKiAyICogMTIpO1xuICAgIG91dC5wdXNoKHtyZXNwb25kZW50OiBqLCBpdGVtOiBpLCBzZWVufSk7XG4gIH1cbiAgcmV0dXJuIG91dDtcbn1cbm1zX25ldmVyVG9nZXRoZXIgPSB7XG4gIGNvbnN0IHNlZW4gPSAoaiwgaSkgPT4gbXNfY2VsbHNbKGogLSAxKSAqIDEyICsgKGkgLSAxKV0uc2VlbjtcbiAgbGV0IG4gPSAwO1xuICBmb3IgKGxldCBhID0gMTsgYSA8PSAxMjsgYSsrKSBmb3IgKGxldCBiID0gYSArIDE7IGIgPD0gMTI7IGIrKykge1xuICAgIGxldCBib3RoID0gZmFsc2U7XG4gICAgZm9yIChsZXQgaiA9IDE7IGogPD0gMzA7IGorKykgaWYgKHNlZW4oaiwgYSkgJiYgc2VlbihqLCBiKSkgYm90aCA9IHRydWU7XG4gICAgaWYgKCFib3RoKSBuKys7XG4gIH1cbiAgcmV0dXJuIG47XG59XG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNDYwLCBoZWlnaHQ6IDQ4MCwgcGFkZGluZzogMC4wNSxcbiAgeDoge2xhYmVsOiBcIkl0ZW1cIiwgYXhpczogXCJ0b3BcIn0sIHk6IHtsYWJlbDogXCJSZXNwb25kZW50XCIsIHRpY2tGb3JtYXQ6IGQgPT4gKGQgJSA1ID09PSAwID8gZCA6IFwiXCIpfSxcbiAgbWFya3M6IFtQbG90LmNlbGwobXNfY2VsbHMsIHt4OiBcIml0ZW1cIiwgeTogXCJyZXNwb25kZW50XCIsIGZpbGw6IGQgPT4gKGQuc2VlbiA/IHBhbGV0dGUubWFpbiA6IHBhbGV0dGUubGlnaHQpLCBpbnNldDogMC41fSldXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgTWlzc2luZzogKiokeygxMDAgKiBtc19jZWxscy5maWx0ZXIoZCA9PiAhZC5zZWVuKS5sZW5ndGggLyBtc19jZWxscy5sZW5ndGgpLnRvRml4ZWQoMCl9JSoqIG9mIGNlbGxzLiBUaGUgbG9uZyB0YWJsZSB3b3VsZCBoYXZlICoqJHttc19jZWxscy5maWx0ZXIoZCA9PiBkLnNlZW4pLmxlbmd0aH0qKiByb3dzIGluc3RlYWQgb2YgMzYwLiBQYWlycyBvZiBpdGVtcyB0aGF0IG5vIHJlc3BvbmRlbnQgYW5zd2VyZWQgdG9nZXRoZXI6ICoqJHttc19uZXZlclRvZ2V0aGVyfSoqIG9mIDY2LmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkluIGEgbG9uZyB0YWJsZSwgcmVzcG9uZGVudCAxNyBoYXMgbm8gcm93IGZvciBpdGVtIDUuIEFmdGVyIHJlc2hhcGluZyB0byB3aWRlLCB3aGF0IGlzIGluIHRoYXQgY2VsbCwgYW5kIHdoYXQgZG9lcyBpdCBtZWFuP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiTkE7IHRoZSB0YWJsZSBhbG9uZSBkb2Vzbid0IHNheSB3aGV0aGVyIGl0ZW0gNSB3YXMgc2tpcHBlZCBvciBuZXZlciBzaG93blwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiVGhlIGxvbmcgdGFibGUgcmVjb3JkcyBvbmx5IHRoZSByZXNwb25zZXMgdGhhdCBleGlzdC4gV2h5IG9uZSBpcyBhYnNlbnQgKGEgc2tpcCwgYSBib29rbGV0IGRlc2lnbiwgcnVubmluZyBvdXQgb2YgdGltZSkgaGFzIHRvIGNvbWUgZnJvbSB0aGUgZG9jdW1lbnRhdGlvbiBvciB0aGUgcGF0dGVybiBvZiBnYXBzLlwifSxcbiAgICB7dGV4dDogXCIwLCBiZWNhdXNlIG5vIHJlc3BvbnNlIGNvdW50cyBhcyB3cm9uZ1wiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlNjb3JpbmcgYW4gb21pc3Npb24gYXMgd3JvbmcgaXMgYSBkZWNpc2lvbiBhbiBhbmFseXN0IG1heSBtYWtlLCBidXQgdGhlIHJlc2hhcGUgaXRzZWxmIGRvZXNuJ3QgbWFrZSBpdCwgYW5kIGZvciBhbiBpdGVtIHRoYXQgd2FzIG5ldmVyIHNob3duIGl0IHdvdWxkIG1pc3N0YXRlIHdoYXQgaGFwcGVuZWQuXCJ9LFxuICAgIHt0ZXh0OiBcIlRoZSByZXNoYXBlIGZhaWxzLCBiZWNhdXNlIHRoZSBtYXRyaXggaXMgaW5jb21wbGV0ZVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIldpZGUgbGF5b3V0cyBhbGxvdyBlbXB0eSBjZWxscywgYW5kIG1vc3QgcmVhbCBkYXRhc2V0cyBoYXZlIHNvbWUuXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTkiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Yga3lfa2V5ID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiS2V5IHRoZSByZXZlcnNlZCBpdGVtcyAoNiDiiJIgeClcIiwgdmFsdWU6IGZhbHNlfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IGl0ZW1zID0gW1wiTGlmZSBvZiB0aGUgcGFydHlcIiwgXCJEb24ndCB0YWxrIGEgbG90IChSKVwiLCBcIlRhbGsgdG8gbWFueSBhdCBwYXJ0aWVzXCIsIFwiS2VlcCBpbiB0aGUgYmFja2dyb3VuZCAoUilcIl07XG4gIGNvbnN0IHJhdyA9IFtbNSwgMSwgNCwgMl0sIFs0LCAyLCA1LCAzXSwgWzQsIDMsIDMsIDJdLCBbMywgMiwgMywgNF0sIFsyLCA0LCAzLCA0XSwgWzIsIDUsIDEsIDRdXTtcbiAgY29uc3QgWCA9IHJhdy5tYXAociA9PiByLm1hcCgoeCwgaikgPT4gKGt5X2tleSAmJiBqICUgMiA/IDYgLSB4IDogeCkpKTtcbiAgY29uc3QgaXIgPSBpdGVtUmVzdChYKTtcbiAgY29uc3QgY2VsbCA9ICh4LCBvbiwgYm9sZCkgPT4gYDx0ZCBzdHlsZT1cInBhZGRpbmc6M3B4IDEycHg7dGV4dC1hbGlnbjpjZW50ZXI7JHtvbiA/IGBiYWNrZ3JvdW5kOiR7cGFsZXR0ZS5saWdodH07YCA6IFwiXCJ9JHtib2xkID8gXCJmb250LXdlaWdodDo2MDA7XCIgOiBcIlwifVwiPiR7eH08L3RkPmA7XG4gIGNvbnN0IGhlYWQgPSBgPHRyPjx0aCBzdHlsZT1cInBhZGRpbmc6M3B4IDEycHhcIj5SZXNwb25kZW50PC90aD4ke2l0ZW1zLm1hcCh0ID0+IGA8dGggc3R5bGU9XCJwYWRkaW5nOjNweCAxMnB4O3RleHQtYWxpZ246Y2VudGVyXCI+JHt0fTwvdGg+YCkuam9pbihcIlwiKX08dGggc3R5bGU9XCJwYWRkaW5nOjNweCAxMnB4XCI+U3VtPC90aD48L3RyPmA7XG4gIGNvbnN0IHJvd3MgPSBYLm1hcCgociwgaSkgPT4gYDx0cj4ke2NlbGwoaSArIDEpfSR7ci5tYXAoKHgsIGopID0+IGNlbGwoeCwga3lfa2V5ICYmIGogJSAyKSkuam9pbihcIlwiKX0ke2NlbGwoci5yZWR1Y2UoKGEsIGIpID0+IGEgKyBiLCAwKSwgZmFsc2UsIHRydWUpfTwvdHI+YCkuam9pbihcIlwiKTtcbiAgY29uc3QgaXJSb3cgPSBgPHRyPjx0ZCBzdHlsZT1cInBhZGRpbmc6M3B4IDEycHhcIj48ZW0+SXRlbS1yZXN0IHI8L2VtPjwvdGQ+JHtpci5tYXAodiA9PiBgPHRkIHN0eWxlPVwicGFkZGluZzozcHggMTJweDt0ZXh0LWFsaWduOmNlbnRlcjtmb250LXdlaWdodDo2MDA7Y29sb3I6JHt2IDwgMCA/IHBhbGV0dGUuY29udHJhc3QgOiBwYWxldHRlLm1haW59XCI+JHt2LnRvRml4ZWQoMil9PC90ZD5gKS5qb2luKFwiXCIpfTx0ZD48L3RkPjwvdHI+YDtcbiAgY29uc3QgZGl2ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcImRpdlwiKTtcbiAgZGl2LmlubmVySFRNTCA9IGA8dGFibGU+JHtoZWFkfSR7cm93c30ke2lyUm93fTwvdGFibGU+YDtcbiAgcmV0dXJuIGRpdjtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTEiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJBIDHigJM1IExpa2VydCBpdGVtIGhhcyBtZWFuIDQuNS4gV2hhdCBjYW4geW91IGNvbmNsdWRlP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiTW9zdCByZXNwb25kZW50cyBjaG9zZSA0IG9yIDVcIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIkEgbWVhbiBvZiA0LjUgb24gYSAx4oCTNSBzY2FsZSBpcyBwb3NzaWJsZSBvbmx5IGlmIHJlc3BvbnNlcyBwaWxlIHVwIGF0IHRoZSB0b3A6IGF0IGxlYXN0IGhhbGYgbXVzdCBiZSA1cywgYW5kIGF0IGxlYXN0IHRocmVlIGluIGZvdXIgbXVzdCBiZSA0cyBvciA1cy5cIn0sXG4gICAge3RleHQ6IFwiOTAlIG9mIHJlc3BvbmRlbnRzIGFncmVlZFwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoZSBtZWFuIG9mIGEgTGlrZXJ0IGl0ZW0gaXMgb24gdGhlIHJlc3BvbnNlIHNjYWxlLCBub3QgYSBwcm9wb3J0aW9uLiBJdCBpcyBhIHByb3BvcnRpb24gb25seSBmb3IgMC8xIGl0ZW1zLlwifSxcbiAgICB7dGV4dDogXCJUaGUgaXRlbSBtZWFzdXJlcyB0aGUgY29uc3RydWN0IHdlbGxcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJUaGUgbWVhbiBzYXlzIGhvdyB0aGUgaXRlbSBpcyBhbnN3ZXJlZCwgbm90IHdoZXRoZXIgaXQgbWVhc3VyZXMgdGhlIGNvbnN0cnVjdC4gQW4gaXRlbSBuZWFybHkgZXZlcnlvbmUgYWdyZWVzIHdpdGggbWF5IHRlbGwgdXMgbGl0dGxlIGFib3V0IGRpZmZlcmVuY2VzIGJldHdlZW4gcmVzcG9uZGVudHMuXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEyIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicHJlZGljdCh7XG4gIHE6IFwiQWNyb3NzIHRoZSAyNCBpdGVtcywgd2hpY2ggZG8gcmVzcG9uZGVudHMgcmVwb3J0IG1vcmUgb2Z0ZW46ICp3YW50aW5nKiB0byByZWFjdCBhZ2dyZXNzaXZlbHksIG9yIGFjdHVhbGx5ICpkb2luZyogc28/IEFuZCB3aGljaCBvZiB0aGUgdGhyZWUgYmVoYXZpb3VycyAoY3Vyc2UsIHNjb2xkLCBzaG91dCkgaXMgcmVwb3J0ZWQgbGVhc3Q/XCIsXG4gIGNob2ljZXM6IFtcIldhbnQgbW9yZTsgc2hvdXQgbGVhc3RcIiwgXCJXYW50IG1vcmU7IGN1cnNlIGxlYXN0XCIsIFwiRG8gbW9yZTsgc2hvdXQgbGVhc3RcIiwgXCJEbyBtb3JlOyBjdXJzZSBsZWFzdFwiXSxcbiAgYW5zd2VyOiBcIldhbnQgbW9yZTsgc2hvdXQgbGVhc3RcIixcbiAgcmV2ZWFsOiBcIldhbnRpbmcgaXMgcmVwb3J0ZWQgbW9yZSB0aGFuIGRvaW5nIChpdGVtIG1lYW5zIDAuNTMgYWdhaW5zdCAwLjQyKSwgYW5kIHNob3V0aW5nIGxlYXN0ICgwLjMwLCBhZ2FpbnN0IDAuNDcgZm9yIHNjb2xkaW5nIGFuZCAwLjY1IGZvciBjdXJzaW5nKS4gVGhlIGdhcCBiZXR3ZWVuIHdhbnQgYW5kIGRvIGlzIGxhcmdlc3QgZm9yIHNob3V0aW5nLCBhcyB0aGUgdGFibGUgYmVsb3cgc2hvd3MuXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2x3X3BpY2snKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbHdfZHJvcCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtc19raW5kJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21zX3NoYXJlJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2t5X2tleScpIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cm5nLCBwYWxldHRlfSBmcm9tIFwiLi93aWRnZXRzL2lydC5qc1wiXG5pbXBvcnQge2l0ZW1SZXN0fSBmcm9tIFwiLi93aWRnZXRzL2lydy1kYXRhLmpzXCJcbmltcG9ydCB7cXVpeiwgcHJlZGljdH0gZnJvbSBcIi4vd2lkZ2V0cy9xdWl6LmpzXCJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imx3X2xvbmcgPSBbXG4gIHtpZDogMSwgaXRlbTogXCJBXCIsIHJlc3A6IDEsIHJ0OiA0LjJ9LCB7aWQ6IDEsIGl0ZW06IFwiQlwiLCByZXNwOiAwLCBydDogOS4xfSwge2lkOiAxLCBpdGVtOiBcIkNcIiwgcmVzcDogMSwgcnQ6IFwiNS4wXCJ9LFxuICB7aWQ6IDIsIGl0ZW06IFwiQVwiLCByZXNwOiAwLCBydDogNy43fSwge2lkOiAyLCBpdGVtOiBcIkJcIiwgcmVzcDogMCwgcnQ6IDEyLjN9LCB7aWQ6IDIsIGl0ZW06IFwiQ1wiLCByZXNwOiAxLCBydDogNi4xfSxcbiAge2lkOiAzLCBpdGVtOiBcIkFcIiwgcmVzcDogMSwgcnQ6IDMuOH0sIHtpZDogMywgaXRlbTogXCJCXCIsIHJlc3A6IDEsIHJ0OiA4LjR9LCB7aWQ6IDMsIGl0ZW06IFwiQ1wiLCByZXNwOiAxLCBydDogNC45fVxuXVxudmlld29mIGx3X3BpY2sgPSBJbnB1dHMucmFuZ2UoWzEsIDldLCB7dmFsdWU6IDUsIHN0ZXA6IDEsIGxhYmVsOiBcIlJvdyBvZiB0aGUgbG9uZyB0YWJsZVwifSlcbnZpZXdvZiBsd19kcm9wID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiRGVsZXRlIHRoYXQgcm93IChhIG1pc3NpbmcgcmVzcG9uc2UpXCIsIHZhbHVlOiBmYWxzZX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHNlbCA9IGx3X2xvbmdbbHdfcGljayAtIDFdO1xuICBjb25zdCBrZXB0ID0gbHdfbG9uZy5maWx0ZXIoKGQsIGkpID0+ICEobHdfZHJvcCAmJiBpID09PSBsd19waWNrIC0gMSkpO1xuICBjb25zdCB0ZCA9ICh4LCBvbikgPT4gYDx0ZCBzdHlsZT1cInBhZGRpbmc6MnB4IDEycHg7dGV4dC1hbGlnbjpjZW50ZXI7JHtvbiA/IGBiYWNrZ3JvdW5kOiR7cGFsZXR0ZS5saWdodH07Zm9udC13ZWlnaHQ6NjAwYCA6IFwiXCJ9XCI+JHt4fTwvdGQ+YDtcbiAgY29uc3QgdGggPSBjb2xzID0+IGA8dHI+JHtjb2xzLm1hcChjID0+IGA8dGggc3R5bGU9XCJwYWRkaW5nOjJweCAxMnB4O3RleHQtYWxpZ246Y2VudGVyXCI+JHtjfTwvdGg+YCkuam9pbihcIlwiKX08L3RyPmA7XG4gIGNvbnN0IGxvbmdSb3dzID0gbHdfbG9uZy5tYXAoKGQsIGkpID0+IHtcbiAgICBjb25zdCBvbiA9IGkgPT09IGx3X3BpY2sgLSAxO1xuICAgIGlmIChvbiAmJiBsd19kcm9wKSByZXR1cm4gYDx0cj48dGQgY29sc3Bhbj1cIjVcIiBzdHlsZT1cInBhZGRpbmc6MnB4IDEycHg7dGV4dC1hbGlnbjpjZW50ZXI7Y29sb3I6JHtwYWxldHRlLmd1aWRlfVwiPihyb3cgJHtpICsgMX0gZGVsZXRlZCk8L3RkPjwvdHI+YDtcbiAgICByZXR1cm4gYDx0cj4ke3RkKGkgKyAxLCBvbil9JHt0ZChkLmlkLCBvbil9JHt0ZChkLml0ZW0sIG9uKX0ke3RkKGQucmVzcCwgb24pfSR7dGQoZC5ydCwgb24pfTwvdHI+YDtcbiAgfSkuam9pbihcIlwiKTtcbiAgY29uc3Qgd2lkZVJvd3MgPSBbMSwgMiwgM10ubWFwKGlkID0+IGA8dHI+JHt0ZChpZCwgZmFsc2UpfSR7W1wiQVwiLCBcIkJcIiwgXCJDXCJdLm1hcChpdCA9PiB7XG4gICAgY29uc3QgciA9IGtlcHQuZmluZChkID0+IGQuaWQgPT09IGlkICYmIGQuaXRlbSA9PT0gaXQpO1xuICAgIHJldHVybiB0ZChyID8gci5yZXNwIDogXCJOQVwiLCBpZCA9PT0gc2VsLmlkICYmIGl0ID09PSBzZWwuaXRlbSk7XG4gIH0pLmpvaW4oXCJcIil9PC90cj5gKS5qb2luKFwiXCIpO1xuICBjb25zdCBkaXYgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpO1xuICBkaXYuaW5uZXJIVE1MID0gYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmZsZXg7Z2FwOjNyZW07ZmxleC13cmFwOndyYXA7YWxpZ24taXRlbXM6ZmxleC1zdGFydFwiPlxuICAgIDxkaXY+PHN0cm9uZz5Mb25nPC9zdHJvbmc+OiAke2tlcHQubGVuZ3RofSByb3dzPHRhYmxlPiR7dGgoW1wicm93XCIsIFwiaWRcIiwgXCJpdGVtXCIsIFwicmVzcFwiLCBcInJ0XCJdKX0ke2xvbmdSb3dzfTwvdGFibGU+PC9kaXY+XG4gICAgPGRpdj48c3Ryb25nPldpZGU8L3N0cm9uZz46IDMgcm93cywgb25lIHBlciByZXNwb25kZW50PHRhYmxlPiR7dGgoW1wiaWRcIiwgXCJBXCIsIFwiQlwiLCBcIkNcIl0pfSR7d2lkZVJvd3N9PC90YWJsZT5cbiAgICA8cCBzdHlsZT1cIm1heC13aWR0aDoyMnJlbTtmb250LXNpemU6MC45ZW1cIj5UaGUgcmVzcG9uc2UgdGltZXMgaGF2ZSBubyBwbGFjZSBpbiB0aGlzIGdyaWQ7IGtlZXBpbmcgdGhlbSB3b3VsZCB0YWtlIGEgc2Vjb25kIDMgw5cgMyB0YWJsZS48L3A+PC9kaXY+PC9kaXY+YDtcbiAgcmV0dXJuIGRpdjtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkFuIElSVyB0YWJsZSBoYXMgMTIsMjA1IHJvd3MsIDMwIGRpc3RpbmN0IHZhbHVlcyBvZiBgaWRgIGFuZCAzMyBvZiBgaXRlbWAuIFdoYXQgbXVzdCBiZSB0cnVlP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiU29tZSByZXNwb25kZW50cyBhbnN3ZXJlZCBzb21lIGl0ZW1zIG1vcmUgdGhhbiBvbmNlXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJUaGVyZSBhcmUgb25seSAkMzAgXFxcXHRpbWVzIDMzID0gOTkwJCByZXNwb25kZW504oCTaXRlbSBwYWlycywgc28gc29tZSBwYWlycyBoYXZlIG1hbnkgcm93cy4gVGhhdCBpcyBhIGRlc2lnbiB3aXRoIHJlcGVhdGVkIHRyaWFscywgYW5kIGEgY29sdW1uIHN1Y2ggYXMgYGJsb2NrYCBvciBgdHJpYWxudW1gIHNob3VsZCByZWNvcmQgd2hpY2ggYXR0ZW1wdCBlYWNoIHJvdyBpcy5cIn0sXG4gICAge3RleHQ6IFwiTWFueSByZXNwb25zZXMgYXJlIG1pc3NpbmdcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJNaXNzaW5nIHJlc3BvbnNlcyBtYWtlIGEgbG9uZyB0YWJsZSAqc2hvcnRlciogdGhhbiB0aGUgbnVtYmVyIG9mIHBhaXJzLCBub3QgbG9uZ2VyLlwifSxcbiAgICB7dGV4dDogXCJUaGUgdGFibGUgaXMgc3RvcmVkIHdpZGVcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJBIHdpZGUgdGFibGUgd2l0aCAzMCByZXNwb25kZW50cyB3b3VsZCBoYXZlIDMwIHJvd3MuIElSVyB0YWJsZXMgYXJlIGFsd2F5cyBsb25nLlwifVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIG1zX2tpbmQgPSBJbnB1dHMucmFkaW8oW1wiTm9uZVwiLCBcIlNraXBwZWQgYXQgcmFuZG9tXCIsIFwiVHdvIGJvb2tsZXRzIChieSBkZXNpZ24pXCIsIFwiU3RvcHBlZCBlYXJseVwiXSwge3ZhbHVlOiBcIlNraXBwZWQgYXQgcmFuZG9tXCIsIGxhYmVsOiBcIkhvdyByZXNwb25zZXMgZ28gbWlzc2luZ1wifSlcbnZpZXdvZiBtc19zaGFyZSA9IElucHV0cy5yYW5nZShbMCwgMC41XSwge3ZhbHVlOiAwLjIsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcIlNoYXJlIG1pc3NpbmcgKHJhbmRvbSBvciBzdG9wcGluZylcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtc19jZWxscyA9IHtcbiAgY29uc3QgciA9IHJuZygyOCksIG91dCA9IFtdO1xuICBjb25zdCBzdG9wID0gQXJyYXkuZnJvbSh7bGVuZ3RoOiAzMH0sICgpID0+IHIudW5pZigpKTsgICAvLyBlYWNoIHJlc3BvbmRlbnQncyBzdG9wcGluZyBwcm9wZW5zaXR5XG4gIGZvciAobGV0IGogPSAxOyBqIDw9IDMwOyBqKyspIGZvciAobGV0IGkgPSAxOyBpIDw9IDEyOyBpKyspIHtcbiAgICBsZXQgc2VlbiA9IHRydWU7XG4gICAgaWYgKG1zX2tpbmQgPT09IFwiU2tpcHBlZCBhdCByYW5kb21cIikgc2VlbiA9IHIudW5pZigpID49IG1zX3NoYXJlO1xuICAgIGlmIChtc19raW5kID09PSBcIlR3byBib29rbGV0cyAoYnkgZGVzaWduKVwiKSBzZWVuID0gaSA8PSA0IHx8IChqIDw9IDE1ID8gaSA8PSA4IDogaSA+IDgpO1xuICAgIGlmIChtc19raW5kID09PSBcIlN0b3BwZWQgZWFybHlcIikgc2VlbiA9IGkgPD0gMTIgLSBNYXRoLmZsb29yKHN0b3BbaiAtIDFdICogbXNfc2hhcmUgKiAyICogMTIpO1xuICAgIG91dC5wdXNoKHtyZXNwb25kZW50OiBqLCBpdGVtOiBpLCBzZWVufSk7XG4gIH1cbiAgcmV0dXJuIG91dDtcbn1cbm1zX25ldmVyVG9nZXRoZXIgPSB7XG4gIGNvbnN0IHNlZW4gPSAoaiwgaSkgPT4gbXNfY2VsbHNbKGogLSAxKSAqIDEyICsgKGkgLSAxKV0uc2VlbjtcbiAgbGV0IG4gPSAwO1xuICBmb3IgKGxldCBhID0gMTsgYSA8PSAxMjsgYSsrKSBmb3IgKGxldCBiID0gYSArIDE7IGIgPD0gMTI7IGIrKykge1xuICAgIGxldCBib3RoID0gZmFsc2U7XG4gICAgZm9yIChsZXQgaiA9IDE7IGogPD0gMzA7IGorKykgaWYgKHNlZW4oaiwgYSkgJiYgc2VlbihqLCBiKSkgYm90aCA9IHRydWU7XG4gICAgaWYgKCFib3RoKSBuKys7XG4gIH1cbiAgcmV0dXJuIG47XG59XG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNDYwLCBoZWlnaHQ6IDQ4MCwgcGFkZGluZzogMC4wNSxcbiAgeDoge2xhYmVsOiBcIkl0ZW1cIiwgYXhpczogXCJ0b3BcIn0sIHk6IHtsYWJlbDogXCJSZXNwb25kZW50XCIsIHRpY2tGb3JtYXQ6IGQgPT4gKGQgJSA1ID09PSAwID8gZCA6IFwiXCIpfSxcbiAgbWFya3M6IFtQbG90LmNlbGwobXNfY2VsbHMsIHt4OiBcIml0ZW1cIiwgeTogXCJyZXNwb25kZW50XCIsIGZpbGw6IGQgPT4gKGQuc2VlbiA/IHBhbGV0dGUubWFpbiA6IHBhbGV0dGUubGlnaHQpLCBpbnNldDogMC41fSldXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgTWlzc2luZzogKiokeygxMDAgKiBtc19jZWxscy5maWx0ZXIoZCA9PiAhZC5zZWVuKS5sZW5ndGggLyBtc19jZWxscy5sZW5ndGgpLnRvRml4ZWQoMCl9JSoqIG9mIGNlbGxzLiBUaGUgbG9uZyB0YWJsZSB3b3VsZCBoYXZlICoqJHttc19jZWxscy5maWx0ZXIoZCA9PiBkLnNlZW4pLmxlbmd0aH0qKiByb3dzIGluc3RlYWQgb2YgMzYwLiBQYWlycyBvZiBpdGVtcyB0aGF0IG5vIHJlc3BvbmRlbnQgYW5zd2VyZWQgdG9nZXRoZXI6ICoqJHttc19uZXZlclRvZ2V0aGVyfSoqIG9mIDY2LmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkluIGEgbG9uZyB0YWJsZSwgcmVzcG9uZGVudCAxNyBoYXMgbm8gcm93IGZvciBpdGVtIDUuIEFmdGVyIHJlc2hhcGluZyB0byB3aWRlLCB3aGF0IGlzIGluIHRoYXQgY2VsbCwgYW5kIHdoYXQgZG9lcyBpdCBtZWFuP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiTkE7IHRoZSB0YWJsZSBhbG9uZSBkb2Vzbid0IHNob3cgd2hldGhlciBpdGVtIDUgd2FzIHNraXBwZWQgb3IgbmV2ZXIgc2hvd25cIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIlRoZSBsb25nIHRhYmxlIHJlY29yZHMgb25seSB0aGUgcmVzcG9uc2VzIHRoYXQgZXhpc3QuIFdoeSBvbmUgaXMgYWJzZW50IChhIHNraXAsIGEgYm9va2xldCBkZXNpZ24sIHJ1bm5pbmcgb3V0IG9mIHRpbWUpIGhhcyB0byBjb21lIGZyb20gdGhlIGRvY3VtZW50YXRpb24gb3IgdGhlIHBhdHRlcm4gb2YgZ2Fwcy5cIn0sXG4gICAge3RleHQ6IFwiMCwgYmVjYXVzZSBubyByZXNwb25zZSBjb3VudHMgYXMgd3JvbmdcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJTY29yaW5nIGFuIG9taXNzaW9uIGFzIHdyb25nIGlzIGEgZGVjaXNpb24gYW4gYW5hbHlzdCBtYXkgbWFrZSwgYnV0IHRoZSByZXNoYXBlIGl0c2VsZiBkb2Vzbid0IG1ha2UgaXQsIGFuZCBmb3IgYW4gaXRlbSB0aGF0IHdhcyBuZXZlciBzaG93biBpdCB3b3VsZCBtaXNzdGF0ZSB3aGF0IGhhcHBlbmVkLlwifSxcbiAgICB7dGV4dDogXCJUaGUgcmVzaGFwZSBmYWlscywgYmVjYXVzZSB0aGUgbWF0cml4IGlzIGluY29tcGxldGVcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJXaWRlIGxheW91dHMgYWxsb3cgZW1wdHkgY2VsbHMsIGFuZCBtb3N0IHJlYWwgZGF0YXNldHMgaGF2ZSBzb21lLlwifVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGt5X2tleSA9IElucHV0cy50b2dnbGUoe2xhYmVsOiBcIktleSB0aGUgcmV2ZXJzZWQgaXRlbXMgKDYg4oiSIHgpXCIsIHZhbHVlOiBmYWxzZX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBpdGVtcyA9IFtcIkxpZmUgb2YgdGhlIHBhcnR5XCIsIFwiRG9uJ3QgdGFsayBhIGxvdCAoUilcIiwgXCJUYWxrIHRvIG1hbnkgYXQgcGFydGllc1wiLCBcIktlZXAgaW4gdGhlIGJhY2tncm91bmQgKFIpXCJdO1xuICBjb25zdCByYXcgPSBbWzUsIDEsIDQsIDJdLCBbNCwgMiwgNSwgM10sIFs0LCAzLCAzLCAyXSwgWzMsIDIsIDMsIDRdLCBbMiwgNCwgMywgNF0sIFsyLCA1LCAxLCA0XV07XG4gIGNvbnN0IFggPSByYXcubWFwKHIgPT4gci5tYXAoKHgsIGopID0+IChreV9rZXkgJiYgaiAlIDIgPyA2IC0geCA6IHgpKSk7XG4gIGNvbnN0IGlyID0gaXRlbVJlc3QoWCk7XG4gIGNvbnN0IGNlbGwgPSAoeCwgb24sIGJvbGQpID0+IGA8dGQgc3R5bGU9XCJwYWRkaW5nOjNweCAxMnB4O3RleHQtYWxpZ246Y2VudGVyOyR7b24gPyBgYmFja2dyb3VuZDoke3BhbGV0dGUubGlnaHR9O2AgOiBcIlwifSR7Ym9sZCA/IFwiZm9udC13ZWlnaHQ6NjAwO1wiIDogXCJcIn1cIj4ke3h9PC90ZD5gO1xuICBjb25zdCBoZWFkID0gYDx0cj48dGggc3R5bGU9XCJwYWRkaW5nOjNweCAxMnB4XCI+UmVzcG9uZGVudDwvdGg+JHtpdGVtcy5tYXAodCA9PiBgPHRoIHN0eWxlPVwicGFkZGluZzozcHggMTJweDt0ZXh0LWFsaWduOmNlbnRlclwiPiR7dH08L3RoPmApLmpvaW4oXCJcIil9PHRoIHN0eWxlPVwicGFkZGluZzozcHggMTJweFwiPlN1bTwvdGg+PC90cj5gO1xuICBjb25zdCByb3dzID0gWC5tYXAoKHIsIGkpID0+IGA8dHI+JHtjZWxsKGkgKyAxKX0ke3IubWFwKCh4LCBqKSA9PiBjZWxsKHgsIGt5X2tleSAmJiBqICUgMikpLmpvaW4oXCJcIil9JHtjZWxsKHIucmVkdWNlKChhLCBiKSA9PiBhICsgYiwgMCksIGZhbHNlLCB0cnVlKX08L3RyPmApLmpvaW4oXCJcIik7XG4gIGNvbnN0IGlyUm93ID0gYDx0cj48dGQgc3R5bGU9XCJwYWRkaW5nOjNweCAxMnB4XCI+PGVtPkl0ZW0tcmVzdCByPC9lbT48L3RkPiR7aXIubWFwKHYgPT4gYDx0ZCBzdHlsZT1cInBhZGRpbmc6M3B4IDEycHg7dGV4dC1hbGlnbjpjZW50ZXI7Zm9udC13ZWlnaHQ6NjAwO2NvbG9yOiR7diA8IDAgPyBwYWxldHRlLmNvbnRyYXN0IDogcGFsZXR0ZS5tYWlufVwiPiR7di50b0ZpeGVkKDIpfTwvdGQ+YCkuam9pbihcIlwiKX08dGQ+PC90ZD48L3RyPmA7XG4gIGNvbnN0IGRpdiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIik7XG4gIGRpdi5pbm5lckhUTUwgPSBgPHRhYmxlPiR7aGVhZH0ke3Jvd3N9JHtpclJvd308L3RhYmxlPmA7XG4gIHJldHVybiBkaXY7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiQSAx4oCTNSBMaWtlcnQgaXRlbSBoYXMgbWVhbiA0LjUuIFdoYXQgY2FuIHlvdSBjb25jbHVkZT9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIk1vc3QgcmVzcG9uZGVudHMgY2hvc2UgNCBvciA1XCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJBIG1lYW4gb2YgNC41IG9uIGEgMeKAkzUgc2NhbGUgaXMgcG9zc2libGUgb25seSBpZiByZXNwb25zZXMgcGlsZSB1cCBhdCB0aGUgdG9wOiBhdCBsZWFzdCBoYWxmIG11c3QgYmUgNXMsIGFuZCBhdCBsZWFzdCB0aHJlZSBpbiBmb3VyIG11c3QgYmUgNHMgb3IgNXMuXCJ9LFxuICAgIHt0ZXh0OiBcIjkwJSBvZiByZXNwb25kZW50cyBhZ3JlZWRcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJUaGUgbWVhbiBvZiBhIExpa2VydCBpdGVtIGlzIG9uIHRoZSByZXNwb25zZSBzY2FsZSwgbm90IGEgcHJvcG9ydGlvbi4gSXQgaXMgYSBwcm9wb3J0aW9uIG9ubHkgZm9yIDAvMSBpdGVtcy5cIn0sXG4gICAge3RleHQ6IFwiVGhlIGl0ZW0gbWVhc3VyZXMgdGhlIGNvbnN0cnVjdCB3ZWxsXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhlIG1lYW4gc2hvd3MgaG93IHRoZSBpdGVtIGlzIGFuc3dlcmVkLCBub3Qgd2hldGhlciBpdCBtZWFzdXJlcyB0aGUgY29uc3RydWN0LiBBbiBpdGVtIG5lYXJseSBldmVyeW9uZSBhZ3JlZXMgd2l0aCBtYXkgdGVsbCB1cyBsaXR0bGUgYWJvdXQgZGlmZmVyZW5jZXMgYmV0d2VlbiByZXNwb25kZW50cy5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwcmVkaWN0KHtcbiAgcTogXCJBY3Jvc3MgdGhlIDI0IGl0ZW1zLCB3aGljaCBkbyByZXNwb25kZW50cyByZXBvcnQgbW9yZSBvZnRlbjogKndhbnRpbmcqIHRvIHJlYWN0IGFnZ3Jlc3NpdmVseSwgb3IgYWN0dWFsbHkgKmRvaW5nKiBzbz8gQW5kIHdoaWNoIG9mIHRoZSB0aHJlZSBiZWhhdmlvdXJzIChjdXJzZSwgc2NvbGQsIHNob3V0KSBpcyByZXBvcnRlZCBsZWFzdD9cIixcbiAgY2hvaWNlczogW1wiV2FudCBtb3JlOyBzaG91dCBsZWFzdFwiLCBcIldhbnQgbW9yZTsgY3Vyc2UgbGVhc3RcIiwgXCJEbyBtb3JlOyBzaG91dCBsZWFzdFwiLCBcIkRvIG1vcmU7IGN1cnNlIGxlYXN0XCJdLFxuICBhbnN3ZXI6IFwiV2FudCBtb3JlOyBzaG91dCBsZWFzdFwiLFxuICByZXZlYWw6IFwiV2FudGluZyBpcyByZXBvcnRlZCBtb3JlIHRoYW4gZG9pbmcgKGl0ZW0gbWVhbnMgMC41MyBhZ2FpbnN0IDAuNDIpLCBhbmQgc2hvdXRpbmcgbGVhc3QgKDAuMzAsIGFnYWluc3QgMC40NyBmb3Igc2NvbGRpbmcgYW5kIDAuNjUgZm9yIGN1cnNpbmcpLiBUaGUgZ2FwIGJldHdlZW4gd2FudCBhbmQgZG8gaXMgbGFyZ2VzdCBmb3Igc2hvdXRpbmcsIGFzIHRoZSB0YWJsZSBiZWxvdyBzaG93cy5cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbHdfcGljaycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdsd19kcm9wJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21zX2tpbmQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbXNfc2hhcmUnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgna3lfa2V5JykifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -3441,8 +3435,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3451,69 +3444,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3527,7 +3459,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3690,54 +3621,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3835,9 +3756,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

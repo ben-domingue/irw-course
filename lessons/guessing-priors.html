@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Guessing and priors – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2144,7 +2138,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>On the Reading the Mind in the Eyes Test, where chance is one in four, the 3PL’s median lower asymptote was 0.01. Yet respondents do guess. What to do about it turns on what we assume about who guesses and how: estimate <span class="math inline">\(c\)</span> for each item, fix it at the chance rate, leave it out, or give guessing to respondents. Each is an assumption, and held-out responses can compare them. This lesson does so on a two-button reading task and a vocabulary test.</p>
+<p>On the Reading the Mind in the Eyes Test, where chance is one in four, the 3PL’s median lower asymptote was 0.01. Yet respondents do guess. What to do about it turns on what we assume about who guesses and how: estimate <span class="math inline">\(c\)</span> for each item, fix it at the chance rate, leave it out, or give guessing to respondents. Each is an assumption, and held-out responses can compare them. This lesson makes that comparison on a two-button reading task and a vocabulary test.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2261,7 +2255,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The opening setting, 1.5, is an easy test like the RMET: almost nobody is near the floor, and with 1,000 respondents the standard error of <span class="math inline">\(\hat c\)</span> is 0.27. At −1 the test is hard for its takers, like the two hardest ENEM forms in the IRW’s <a href="https://itemresponsewarehouse.org/vignettes/guessing.html">guessing vignette</a>, where about two-fifths of the items are answered correctly less often than chance; a fifth of the respondents are near the floor and the standard error falls to 0.05. Back at 1.5, even 20,000 respondents leave it at 0.06.</p>
+<p>The opening setting, 1.5, is an easy test like the RMET: almost nobody is near the floor, and with 1,000 respondents the standard error of <span class="math inline">\(\hat c\)</span> is 0.27. At −1 the test is hard for its takers, like the two hardest ENEM forms in the IRW’s <a href="https://itemresponsewarehouse.org/vignettes/guessing.html">guessing vignette</a>, where about two-fifths of the items are answered correctly less often than chance; a fifth of the respondents are near the floor and the standard error falls to 0.05. Back at 1.5, even 20,000 respondents leave the standard error at 0.06.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2272,7 +2266,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p><a href="https://doi.org/10.1007/s11336-024-09977-2">Domingue et al.&nbsp;(2024, §3)</a> asked the question by simulation. With data generated from a 3PL whose lower asymptotes ran up to 0.3, the average IMV of the 3PL over the 2PL on held-out responses never exceeded 0.001, while the 2PL gained 0.01 or more over the 1PL when slopes varied substantially. They relate this to difficulties in identifying the 3PL (<a href="https://doi.org/10.1080/15366360903070385">Maris &amp; Bechger, 2009</a>; <a href="https://doi.org/10.1002/j.2333-8504.2005.tb02001.x">Haberman, 2005</a>; <a href="https://doi.org/10.1080/15366360903117079">von Davier, 2009</a>). The widget suggests why: a curve that differs from a 2PL only where few respondents are changes few predictions. Where many respondents sit near chance, or calibration samples are large, the data have more to say about <span class="math inline">\(c\)</span>, and the same comparison can come out differently.</p>
+<p><a href="https://doi.org/10.1007/s11336-024-09977-2">Domingue et al.&nbsp;(2024, §3)</a> asked the question by simulation. With data generated from a 3PL whose lower asymptotes ran up to 0.3, the average IMV of the 3PL over the 2PL on held-out responses never exceeded 0.001, while the 2PL gained 0.01 or more over the 1PL when slopes varied substantially. They relate the small gain to difficulties in identifying the 3PL (<a href="https://doi.org/10.1080/15366360903070385">Maris &amp; Bechger, 2009</a>; <a href="https://doi.org/10.1002/j.2333-8504.2005.tb02001.x">Haberman, 2005</a>; <a href="https://doi.org/10.1080/15366360903117079">von Davier, 2009</a>). The widget suggests why: a curve that differs from a 2PL only where few respondents are changes few predictions. Where many respondents sit near chance, or calibration samples are large, the data carry more information about <span class="math inline">\(c\)</span>, and the same comparison can come out differently.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2371,7 +2365,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>With two options and a gap of 3, one correct answer favours the higher ability by a factor of 10.5 under the Rasch model and by 1.43 with the floor at 0.5. With a floor of 0.25 its worth falls less (a factor of 2.2). Wrong answers lose nothing: the floor multiplies their probability by the same <span class="math inline">\(1 - c\)</span> at every ability (problem 1).</p>
+<p>With two options and a gap of 3, one correct answer favours the higher ability by a factor of 10.5 under the Rasch model and by 1.43 with the floor at 0.5. With a floor of 0.25 a correct answer’s worth falls less (a factor of 2.2). Wrong answers lose nothing: the floor multiplies their probability by the same <span class="math inline">\(1 - c\)</span> at every ability (problem 1).</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2524,7 +2518,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The curves part company at the two ends. At the bottom, the fixed floor lifts every respondent to <span class="math inline">\(c\)</span>, while the mixture lifts them only to <span class="math inline">\((1 - \pi)c\)</span>, 0.04 at the defaults, because only the guessing class guesses. At the top, the mixture never reaches 1: a guesser misses easy items too, so its ceiling is <span class="math inline">\(\pi + (1 - \pi)c\)</span>, 0.89 at the defaults. The 1PL-AG has no fixed floor at all: guessing fades for weak respondents and helps strong ones. Set <span class="math inline">\(\alpha\)</span> to 0 and it becomes the fixed floor; set <span class="math inline">\(\pi\)</span> to 1 and the mixture becomes the Rasch model.</p>
+<p>The curves part company at the two ends. At the bottom, the fixed floor lifts every respondent to <span class="math inline">\(c\)</span>, while the mixture lifts them only to <span class="math inline">\((1 - \pi)c\)</span>, 0.04 at the defaults, because only the guessing class guesses. At the top, the mixture never reaches 1: a guesser misses easy items too, so the mixture’s ceiling is <span class="math inline">\(\pi + (1 - \pi)c\)</span>, 0.89 at the defaults. The 1PL-AG has no fixed floor at all: guessing fades for weak respondents and helps strong ones. Set <span class="math inline">\(\alpha\)</span> to 0 and it becomes the fixed floor; set <span class="math inline">\(\pi\)</span> to 1 and the mixture becomes the Rasch model.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2557,7 +2551,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Nothing in that argument needs <span class="math inline">\(\theta\)</span> to be an ability. An item parameter can have a prior too, and its posterior is again likelihood times prior (<a href="https://doi.org/10.1007/bf02293979">Mislevy, 1986</a>; <a href="https://doi.org/10.1007/BF02295598">Swaminathan &amp; Gifford, 1986</a>; <a href="https://doi.org/10.1177/014662169101500409">Harwell &amp; Baker, 1991</a>). A slope is positive, so <span class="math inline">\(\log a\)</span> gets a normal prior (a <strong>lognormal</strong> on <span class="math inline">\(a\)</span>); a lower asymptote lies between 0 and 1, so it gets a <strong>beta</strong> prior; beta(<span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span>) has mean <span class="math inline">\(\alpha/(\alpha + \beta)\)</span>, mode <span class="math inline">\((\alpha - 1)/(\alpha + \beta - 2)\)</span>, and counts for roughly <span class="math inline">\(\alpha + \beta\)</span> responses, so beta(2, 18) says “about 0.1, worth about 20 responses”. Since <code>mirt</code> finds the posterior mode, a lower asymptote the data say little about settles near the prior’s mode, 0.056 for beta(2, 18). Where data are thin, which for <span class="math inline">\(c\)</span> is nearly always, the estimate sits near the prior; priors do the most when a sample is small for the number of item parameters, and where a prior sits is itself an assumption. A full Bayesian treatment is in <a href="https://doi.org/10.1201/b19166-13">Johnson and Sinharay (2017)</a>.</p>
+<p>Nothing in that argument needs <span class="math inline">\(\theta\)</span> to be an ability. An item parameter can have a prior too, and its posterior is again likelihood times prior (<a href="https://doi.org/10.1007/bf02293979">Mislevy, 1986</a>; <a href="https://doi.org/10.1007/BF02295598">Swaminathan &amp; Gifford, 1986</a>; <a href="https://doi.org/10.1177/014662169101500409">Harwell &amp; Baker, 1991</a>). A slope is positive, so <span class="math inline">\(\log a\)</span> gets a normal prior (a <strong>lognormal</strong> on <span class="math inline">\(a\)</span>); a lower asymptote lies between 0 and 1, so it gets a <strong>beta</strong> prior; beta(<span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span>) has mean <span class="math inline">\(\alpha/(\alpha + \beta)\)</span>, mode <span class="math inline">\((\alpha - 1)/(\alpha + \beta - 2)\)</span>, and counts for roughly <span class="math inline">\(\alpha + \beta\)</span> responses, so beta(2, 18) means “about 0.1, worth about 20 responses”. Since <code>mirt</code> finds the posterior mode, a lower asymptote the data barely inform settles near the prior’s mode, 0.056 for beta(2, 18). Where data are thin, which for <span class="math inline">\(c\)</span> is nearly always, the estimate sits near the prior; priors do the most when a sample is small for the number of item parameters, and where a prior sits is itself an assumption. A full Bayesian treatment is in <a href="https://doi.org/10.1201/b19166-13">Johnson and Sinharay (2017)</a>.</p>
 <section id="try-it-prior-likelihood-posterior-for-a-slope" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-prior-likelihood-posterior-for-a-slope">Try it: prior × likelihood = posterior for a slope</h4>
 <p>One item (<span class="math inline">\(b = 0\)</span>, no floor), answered by <span class="math inline">\(n\)</span> respondents with known abilities, from a fixed sample of 2,000. Twenty respondents is a small pilot; 300 is the size of the vocabulary subsamples below. The prior on <span class="math inline">\(\log a\)</span> is normal with mean 0 and the SD you choose.</p>
@@ -3019,7 +3013,7 @@ pseudo   real
 <pre><code>[1] -0.66</code></pre>
 </div>
 </div>
-<p>The response times say who those respondents are. Of all responses, 3.1% came in under 0.3 seconds, at an accuracy of 0.51 against 0.81 for the rest. Eleven of the 123 respondents gave more than 10% of their responses that fast; the four with the most gave 40–47%, at overall accuracies of 0.50 to 0.55. On this task, guessing looks more like something a handful of respondents did than something every item invites.</p>
+<p>The response times show who those respondents are. Of all responses, 3.1% came in under 0.3 seconds, at an accuracy of 0.51 against 0.81 for the rest. Eleven of the 123 respondents gave more than 10% of their responses that fast; the four with the most gave 40–47%, at overall accuracies of 0.50 to 0.55. On this task, guessing looks more like something a handful of respondents did than something every item invites.</p>
 <p>Can the responses alone find those respondents? <a href="https://doi.org/10.31234/osf.io/7gtwd_v1">Xiao, Ulitzsch, Zhang, Frank and Domingue (2026)</a> study the two-class mixture of <em>Guessing may belong to respondents</em>. As <span class="math inline">\(\hat\pi\)</span> approaches 1 it becomes the Rasch model, the “safety valve” of their title. They leave two-option tasks out of scope, since at a chance rate of 0.5 a guessing class is hard to tell from engaged respondents on hard items. The code below fits it anyway, from responses alone.</p>
 <div class="cell">
 <details class="code-fold">
@@ -3110,11 +3104,11 @@ over_10pct_rapid FALSE TRUE
 </div>
 </div>
 <p>On <code>roar_lexical</code> the classes separate: <span class="math inline">\(\hat\pi\)</span> is 0.87, 9 of the 11 heavy rapid responders land in the guessing class, and the 16 respondents there have accuracies of 0.49 to 0.63. The mixture’s log likelihood is 298 above the Rasch model’s, against 199 for the fixed floor, for one extra parameter. That is in-sample; the wide spread of difficulties here may be what lets the classes come apart.</p>
-<p>On this test, then, with a known chance rate, the fixed floor costs no parameters and predicts held-out responses better than the Rasch model, almost all of the gain coming from the least accurate quarter of respondents. The response times and the mixture both suggest it describes a few respondents rather than every item. Problem 6 asks whether the mixture holds up on held-out responses too.</p>
+<p>On this test, then, with a known chance rate, the fixed floor costs no parameters and predicts held-out responses better than the Rasch model, almost all of the gain coming from the least accurate quarter of respondents. The response times and the mixture both suggest that guessing describes a few respondents rather than every item. Problem 6 asks whether the mixture holds up on held-out responses too.</p>
 </section>
 <section id="priors-when-the-sample-is-small" class="level3">
 <h3 class="anchored" data-anchor-id="priors-when-the-sample-is-small">Priors when the sample is small</h3>
-<p>Our contrast table is <a href="https://itemresponsewarehouse.org/tables/vocabulary_iq/">vocabulary_iq</a>, the Vocabulary IQ Test from Open Psychometrics (<a href="http://openpsychometrics.org/_rawdata/">Open Psychometrics, 2018</a>). Each of its 45 items lists five words, and the respondent picks the two with the same meaning, so a random pair is right one time in ten. Its codebook says respondents were told not to guess, that a wrong answer cost 0.35 points, and that they could answer “don’t know”. Its job is to show what priors do for a 3PL fitted to a small sample. We drop items 46–75, a personality survey, and keep the respondents who never chose “don’t know” (missing in the table).</p>
+<p>Our contrast table is <a href="https://itemresponsewarehouse.org/tables/vocabulary_iq/">vocabulary_iq</a>, the Vocabulary IQ Test from Open Psychometrics (<a href="http://openpsychometrics.org/_rawdata/">Open Psychometrics, 2018</a>). Each of its 45 items lists five words, and the respondent picks the two with the same meaning, so a random pair is right one time in ten. Its codebook states that respondents were told not to guess, that a wrong answer cost 0.35 points, and that they could answer “don’t know”. Its job is to show what priors do for a 3PL fitted to a small sample. We drop items 46–75, a personality survey, and keep the respondents who never chose “don’t know” (missing in the table).</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3248,7 +3242,7 @@ a_no_prior         0.278 1.849 4.164</code></pre>
 0.501 0.508 0.514 </code></pre>
 </div>
 </div>
-<p>A warning about syntax: <code>mirt</code> estimates <span class="math inline">\(c\)</span> on the logit scale, and <code>expbeta</code> applies the beta prior to the probability. A plain <code>beta</code> applies it to the logit, which it then confines between 0 and 1, so every <span class="math inline">\(c\)</span> is pushed to at least 0.5: here, 0.50 to 0.51.</p>
+<p>A warning about syntax: <code>mirt</code> estimates <span class="math inline">\(c\)</span> on the logit scale, and <code>expbeta</code> applies the beta prior to the probability. A plain <code>beta</code> applies the prior to the logit, which the prior then confines between 0 and 1, so every <span class="math inline">\(c\)</span> is pushed to at least 0.5: here, 0.50 to 0.51.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3501,8 +3495,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3511,69 +3504,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3587,7 +3519,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3750,54 +3681,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3895,9 +3816,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

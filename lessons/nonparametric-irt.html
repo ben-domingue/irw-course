@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Nonparametric IRT: Mokken scaling – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2142,7 +2136,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>The Rasch model says three things about each item: one latent variable drives it, responses are independent given that variable, and its curve is a logistic with slope 1. If the job is only to order respondents by their sum score, how much of that do we need? Rather little. Drop the formula, keep only that the curve never falls, and the sum score still orders respondents on <span class="math inline">\(\theta\)</span>. This is the <strong>monotone homogeneity model</strong> at the core of Mokken scaling (<a href="https://doi.org/10.1515/9783110813203">Mokken, 1971</a>), and its checks need no fitted curve. This lesson is about those checks and what they can’t see: a clinical inventory whose items all rise but whose curves cross, and balance-scale problems on which children who do better on the rest of the test do <em>worse</em>.</p>
+<p>The Rasch model assumes three things about each item: one latent variable drives it, responses are independent given that variable, and its curve is a logistic with slope 1. If the job is only to order respondents by their sum score, how much of the model do we need? Rather little. Drop the formula, keep only that the curve never falls, and the sum score still orders respondents on <span class="math inline">\(\theta\)</span>. This is the monotone homogeneity model at the core of Mokken scaling (<a href="https://doi.org/10.1515/9783110813203">Mokken, 1971</a>), and its checks need no fitted curve. This lesson is about those checks and what they can’t see: a clinical inventory whose items all rise but whose curves cross, and balance-scale problems on which children who do better on the rest of the test do worse.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2196,7 +2190,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div class="callout-body-container callout-body">
 <p><strong>Assumptions:</strong> dichotomous items; one latent variable <span class="math inline">\(\theta\)</span> with any distribution; local independence given <span class="math inline">\(\theta\)</span>; every <span class="math inline">\(P_i(\theta)\)</span> nondecreasing.</p>
 <p><strong>Covariances.</strong> For two items, local independence gives <span class="math inline">\(E(x_i x_j) = E[P_i(\theta)P_j(\theta)]\)</span>, so <span class="math display">\[\operatorname{cov}(x_i, x_j) = \operatorname{cov}\big(P_i(\theta), P_j(\theta)\big).\]</span> Two nondecreasing functions of the same random variable have a non-negative covariance. Take an independent copy <span class="math inline">\(\theta'\)</span> of <span class="math inline">\(\theta\)</span>: the product <span class="math inline">\([P_i(\theta) - P_i(\theta')][P_j(\theta) - P_j(\theta')]\)</span> is never negative, since both brackets have the sign of <span class="math inline">\(\theta - \theta'\)</span>, and its expectation is twice the covariance. <a href="https://doi.org/10.1214/aos/1176350174">Holland and Rosenbaum (1986)</a> prove much more: <em>conditional association</em>, non-negative covariances between any nondecreasing functions of the items, even within subgroups defined by other items. So <span class="math inline">\(H_{ij} \ge 0\)</span> for every pair is a necessary condition for the MHM, not a convention.</p>
-<p><strong>Ordering.</strong> Write <span class="math inline">\(r\)</span> for the sum score. <a href="https://doi.org/10.1007/BF02294219">Grayson (1988)</a> showed that under these assumptions <span class="math inline">\(r\)</span> has monotone likelihood ratio in <span class="math inline">\(\theta\)</span>: for <span class="math inline">\(r' &gt; r\)</span>, <span class="math inline">\(\Pr(r' \mid \theta)/\Pr(r \mid \theta)\)</span> is nondecreasing in <span class="math inline">\(\theta\)</span>. By Bayes’ theorem the posterior of <span class="math inline">\(\theta\)</span> given <span class="math inline">\(r'\)</span> is then stochastically larger than given <span class="math inline">\(r\)</span>, whatever the prior, so <span class="math inline">\(E(\theta \mid r)\)</span> and every posterior quantile rise with <span class="math inline">\(r\)</span>. Compare the sufficiency callout in <a href="../lessons/rasch.html">The Rasch model</a>: there the pattern carries no information beyond <span class="math inline">\(r\)</span>; here the pattern may carry more, but a higher <span class="math inline">\(r\)</span> still means a higher <span class="math inline">\(\theta\)</span> on average. <a href="https://doi.org/10.1007/BF02294555">Hemker et al.&nbsp;(1997)</a> show that the second result doesn’t carry over to polytomous items in general.</p>
+<p><strong>Ordering.</strong> Write <span class="math inline">\(r\)</span> for the sum score. <a href="https://doi.org/10.1007/BF02294219">Grayson (1988)</a> showed that under these assumptions <span class="math inline">\(r\)</span> has monotone likelihood ratio in <span class="math inline">\(\theta\)</span>: for <span class="math inline">\(r' &gt; r\)</span>, <span class="math inline">\(\Pr(r' \mid \theta)/\Pr(r \mid \theta)\)</span> is nondecreasing in <span class="math inline">\(\theta\)</span>. By Bayes’ theorem the posterior of <span class="math inline">\(\theta\)</span> given <span class="math inline">\(r'\)</span> is then stochastically larger than given <span class="math inline">\(r\)</span>, whatever the prior, so <span class="math inline">\(E(\theta \mid r)\)</span> and every posterior quantile rise with <span class="math inline">\(r\)</span>. Compare the sufficiency callout in <a href="../lessons/rasch.html">The Rasch model</a>: there the pattern carries no information beyond <span class="math inline">\(r\)</span>; here the pattern may carry more, but a higher <span class="math inline">\(r\)</span> still means a higher <span class="math inline">\(\theta\)</span> on average. <a href="https://doi.org/10.1007/BF02294555">Hemker et al.&nbsp;(1997)</a> show that the ordering result doesn’t carry over to polytomous items in general.</p>
 </div>
 </div>
 </div>
@@ -2287,7 +2281,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>At a slope of 0, <span class="math inline">\(H\)</span> hovers around 0; raise the slope and errors become rarer. Now move the difficulties apart: <span class="math inline">\(H\)</span> rises again, since an error needs a respondent between the two items. So <span class="math inline">\(H\)</span> depends on the slopes <em>and</em> the spacing of the items, which merits comment before comparing <span class="math inline">\(H\)</span> across scales. Turn on the toggle and errors outnumber chance: <span class="math inline">\(H\)</span> is negative, which the MHM forbids.</p>
+<p>At a slope of 0, <span class="math inline">\(H\)</span> hovers around 0; raise the slope and errors become rarer. Now move the difficulties apart: <span class="math inline">\(H\)</span> rises again, since an error needs a respondent between the two items. So <span class="math inline">\(H\)</span> depends on the slopes and the spacing of the items, which merits comment before comparing <span class="math inline">\(H\)</span> across scales. Turn on the toggle and errors outnumber chance: <span class="math inline">\(H\)</span> is negative, which the MHM forbids.</p>
 <p>If you’ve done <a href="../lessons/unfolding.html">Unfolding models</a>: MUDFOLD’s <span class="math inline">\(H\)</span> is this coefficient with a different definition of an error, one built for statements whose curves peak.</p>
 <div class="cell">
 <details class="code-fold hidden">
@@ -2311,7 +2305,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="building-scales-from-the-bottom-up-automated-item-selection" class="level3">
 <h3 class="anchored" data-anchor-id="building-scales-from-the-bottom-up-automated-item-selection">Building scales from the bottom up: automated item selection</h3>
-<p>Which items in a pool form a scale? Mokken’s <strong>automated item selection procedure</strong> (AISP) starts with the most scalable pair, adds items while every <span class="math inline">\(H_i\)</span> stays above the bound <span class="math inline">\(c\)</span>, and starts a second scale from the leftovers (<a href="https://doi.org/10.1515/9783110813203">Mokken, 1971</a>; <a href="https://doi.org/10.18637/jss.v048.i05">van der Ark, 2012</a>). Raising <span class="math inline">\(c\)</span> splits scales into smaller ones; a genetic algorithm that searches whole partitions sometimes does better than adding one item at a time (<a href="https://doi.org/10.1007/s00357-013-9122-y">Straat, van der Ark &amp; Sijtsma, 2013</a>). <a href="https://doi.org/10.1111/bmsp.12078">Sijtsma and van der Ark (2017)</a> describe AISP as a first look at a pool whose structure isn’t known: it groups items and says nothing about why they belong together.</p>
+<p>Which items in a pool form a scale? Mokken’s <strong>automated item selection procedure</strong> (AISP) starts with the most scalable pair, adds items while every <span class="math inline">\(H_i\)</span> stays above the bound <span class="math inline">\(c\)</span>, and starts a second scale from the leftovers (<a href="https://doi.org/10.1515/9783110813203">Mokken, 1971</a>; <a href="https://doi.org/10.18637/jss.v048.i05">van der Ark, 2012</a>). Raising <span class="math inline">\(c\)</span> splits scales into smaller ones; a genetic algorithm that searches whole partitions sometimes does better than adding one item at a time (<a href="https://doi.org/10.1007/s00357-013-9122-y">Straat, van der Ark &amp; Sijtsma, 2013</a>). <a href="https://doi.org/10.1111/bmsp.12078">Sijtsma and van der Ark (2017)</a> describe AISP as a first look at a pool whose structure isn’t known: it groups items and gives no reason why they belong together.</p>
 </section>
 <section id="checking-monotonicity-in-rest-score-groups" class="level3">
 <h3 class="anchored" data-anchor-id="checking-monotonicity-in-rest-score-groups">Checking monotonicity in rest-score groups</h3>
@@ -2321,11 +2315,11 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/ctt-limits.html">Where CTT breaks</a>: the sum score contains the item, so at the extremes its proportion is fixed by construction (every curve ended at exactly 1), and problem 3 there swapped in the <strong>rest score</strong>, the sum of the other items. <a href="../lessons/rasch.html">The Rasch model</a> met the same fact in the <code>wirs</code> table, where observed and predicted proportions agreed at sum scores 0 and 6 by construction.</p>
+<p><strong>Recall</strong> from <a href="../lessons/ctt-limits.html">Where CTT breaks</a>: the sum score contains the item, so at the extremes its proportion is fixed by construction (every curve ended at exactly 1), and problem 3 there swapped in the rest score, the sum of the other items. <a href="../lessons/rasch.html">The Rasch model</a> met the same fact in the <code>wirs</code> table, where observed and predicted proportions agreed at sum scores 0 and 6 by construction.</p>
 </div>
 </div>
 </div>
-<p>How do we check that a curve never falls when we never see <span class="math inline">\(\theta\)</span>? Use the rest score <span class="math inline">\(R_{(i)}\)</span> in its place. Under the MHM, <span class="math inline">\(\Pr(x_i = 1 \mid R_{(i)} = s)\)</span> is nondecreasing in <span class="math inline">\(s\)</span> (<a href="https://doi.org/10.1177/01466210122032028">Junker &amp; Sijtsma, 2001</a>; <a href="https://doi.org/10.4135/9781412984676">Sijtsma &amp; Molenaar, 2002, ch.&nbsp;5</a>). Not the sum score, which contains the item and so builds part of the rise into the check. <code>mokken</code> pools adjacent rest scores into groups of a minimum size (<span class="math inline">\(N/10\)</span> by default when <span class="math inline">\(N \ge 500\)</span>) and compares every pair of groups: a drop larger than 0.03 is a violation, and a one-sided test says whether it is significant (<a href="https://doi.org/10.18637/jss.v020.i11">van der Ark, 2007</a>).</p>
+<p>How do we check that a curve never falls when we never see <span class="math inline">\(\theta\)</span>? Use the rest score <span class="math inline">\(R_{(i)}\)</span> in its place. Under the MHM, <span class="math inline">\(\Pr(x_i = 1 \mid R_{(i)} = s)\)</span> is nondecreasing in <span class="math inline">\(s\)</span> (<a href="https://doi.org/10.1177/01466210122032028">Junker &amp; Sijtsma, 2001</a>; <a href="https://doi.org/10.4135/9781412984676">Sijtsma &amp; Molenaar, 2002, ch.&nbsp;5</a>). Not the sum score, which contains the item and so builds part of the rise into the check. <code>mokken</code> pools adjacent rest scores into groups of a minimum size (<span class="math inline">\(N/10\)</span> by default when <span class="math inline">\(N \ge 500\)</span>) and compares every pair of groups: a drop larger than 0.03 is a violation, and a one-sided test checks whether it is significant (<a href="https://doi.org/10.18637/jss.v020.i11">van der Ark, 2007</a>).</p>
 <section id="try-it-rest-score-groups" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-rest-score-groups">Try it: rest-score groups</h4>
 <p>A thousand simulated respondents answer ten ordinary items and one target item whose true curve you choose. Groups involved in a significant drop are drawn in orange; the grey bars show which rest scores each group pools.</p>
@@ -2464,7 +2458,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Monotonicity says nothing about whether curves cross. Adding “the curves don’t cross” to the MHM gives the <strong>double monotonicity model</strong>, whose content is <strong>invariant item ordering</strong> (IIO): the items come in the same order of difficulty for every respondent (<a href="https://doi.org/10.1111/j.2044-8317.1996.tb01076.x">Sijtsma &amp; Junker, 1996</a>). This is the ordinal part of specific objectivity. The Rasch model implies IIO; the 2PL generally doesn’t. When does it matter? When an interpretation rests on the order of the items: a developmental sequence, a hierarchy of symptoms.</p>
+<p>Monotonicity implies nothing about whether curves cross. Adding “the curves don’t cross” to the MHM gives the <strong>double monotonicity model</strong>, whose content is <strong>invariant item ordering</strong> (IIO): the items come in the same order of difficulty for every respondent (<a href="https://doi.org/10.1111/j.2044-8317.1996.tb01076.x">Sijtsma &amp; Junker, 1996</a>). This is the ordinal part of specific objectivity. The Rasch model implies IIO; the 2PL generally doesn’t. When does IIO matter? When an interpretation rests on the order of the items: a developmental sequence, a hierarchy of symptoms.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2477,7 +2471,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>check.iio()</code> follows <a href="https://doi.org/10.1177/0013164409355697">Ligtvoet, van der Ark, te Marvelde and Sijtsma (2010)</a>. For each pair of items it compares their proportions within rest-score groups (the rest score now leaving out both items) and flags significant reversals, then removes items one at a time, the one with the most violations first, until none are left. The coefficient <span class="math inline">\(H^T\)</span> is an <span class="math inline">\(H\)</span> computed with the roles of respondents and items swapped: near 0 when the curves lie close together, higher when they are well separated, so it says how accurately the order can be read off. <code>mokken</code> reports it for the items that remain.</p>
+<p><code>check.iio()</code> follows <a href="https://doi.org/10.1177/0013164409355697">Ligtvoet, van der Ark, te Marvelde and Sijtsma (2010)</a>. For each pair of items it compares their proportions within rest-score groups (the rest score now leaving out both items) and flags significant reversals, then removes items one at a time, the one with the most violations first, until none are left. The coefficient <span class="math inline">\(H^T\)</span> is an <span class="math inline">\(H\)</span> computed with the roles of respondents and items swapped: near 0 when the curves lie close together, higher when they are well separated, so it measures how accurately the order can be read off. <code>mokken</code> reports it for the items that remain.</p>
 </div>
 </div>
 </div>
@@ -2722,7 +2716,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>With the default bandwidth the kernel curve rises to about 0.8 and falls back to about 0.2 (a little below the true peak, since the rank-based abilities are noisy), while the logistic fit, which can only rise or fall, draws a gentle line through it. Shrink <span class="math inline">\(h\)</span> toward 0.05 and the curve turns jagged; push it past 1 and the peak flattens, as each point averages over respondents far away. Switch to the logistic item and the kernel and the logistic fit nearly coincide. A kernel curve is a check on a parametric curve, not a replacement for one: where the two agree, the parametric model’s extra assumptions cost little; where they part, the kernel shows how (<a href="https://doi.org/10.1177/01466210122032046">Douglas &amp; Cohen, 2001</a>).</p>
-<p>Where does this leave us? The models differ in what they assume about each curve: that it rises (MHM); that it rises and crosses no other (double monotonicity); that it has a particular shape (Rasch, 2PL). Each claim about a scale leans on a different one. That the sum score orders respondents leans only on the MHM, which <span class="math inline">\(H\)</span> and the rest-score checks test while asking little of the data. That the items come in a fixed order leans on double monotonicity, and needs its own check. Comparing items across forms or groups, or stating precision at a point on the scale, leans on a parametric curve: the kernel curves show where that curve departs from the data, and held-out responses show how much its extra structure buys in prediction (<a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>).</p>
+<p>Where does this leave us? The models differ in what they assume about each curve: that it rises (MHM); that it rises and crosses no other (double monotonicity); that it has a particular shape (Rasch, 2PL). Each claim about a scale leans on a different one of these models. That the sum score orders respondents leans only on the MHM, which <span class="math inline">\(H\)</span> and the rest-score checks test while asking little of the data. That the items come in a fixed order leans on double monotonicity, and needs its own check. Comparing items across forms or groups, or stating precision at a point on the scale, leans on a parametric curve: the kernel curves show where that curve departs from the data, and held-out responses show how much its extra structure buys in prediction (<a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>).</p>
 </section>
 </section>
 </section>
@@ -2889,7 +2883,7 @@ removed 0.82 3.04
 kept    1.03 2.19</code></pre>
 </div>
 </div>
-<p>They do, often. <span class="math inline">\(H^T\)</span> for all 44 items is 0.21, and the backward selection removes 22 items, leaving an <span class="math inline">\(H^T\)</span> of 0.25, below the 0.28 of the simulation’s Rasch items. The removed items include both the flattest 2PL slope (0.82) and the steepest (3.04); the survivors’ slopes run from 1.03 to 2.19. Invariant item ordering and equal slopes are close relatives. (If you’ve done <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>, the 2PL is that lesson’s model, with a slope for each item; the Rasch model’s slider in <a href="../lessons/rasch.html">The Rasch model</a> previewed it.) The kernel curves show it:</p>
+<p>They do, often. <span class="math inline">\(H^T\)</span> for all 44 items is 0.21, and the backward selection removes 22 items, leaving an <span class="math inline">\(H^T\)</span> of 0.25, below the 0.28 of the simulation’s Rasch items. The removed items include both the flattest 2PL slope (0.82) and the steepest (3.04); the survivors’ slopes run from 1.03 to 2.19. Invariant item ordering and equal slopes are close relatives. (If you’ve done <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>, the 2PL is that lesson’s model, with a slope for each item; the Rasch model’s slider in <a href="../lessons/rasch.html">The Rasch model</a> previewed it.) The kernel curves show the crossing:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3026,7 +3020,7 @@ item39_kernel  0.05  0.16  0.25 0.36 0.47 0.59</code></pre>
 5 0.10 0.32 -0.04  0.19 0.20</code></pre>
 </div>
 </div>
-<p>The scale <span class="math inline">\(H\)</span> is 0.10, and three conflict-weight items have <span class="math inline">\(H_i\)</span> from −0.24 to −0.31: children who do well on the rest of the test tend to do <em>worse</em> on them, which the MHM rules out. What does the curve look like? The rest-score groups below are <code>mokken</code>’s own, of at least 96 children each.</p>
+<p>The scale <span class="math inline">\(H\)</span> is 0.10, and three conflict-weight items have <span class="math inline">\(H_i\)</span> from −0.24 to −0.31: children who do well on the rest of the test tend to do worse on them, which the MHM rules out. What does the curve look like? The rest-score groups below are <code>mokken</code>’s own, of at least 96 children each.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -3163,7 +3157,7 @@ W1_2PL      0.94  0.94  0.93 0.92 0.92 0.91 0.90</code></pre>
 </div>
 </div>
 <p>On D1 kernel and 2PL agree. For CW1 the 2PL has a slope of −2.83 and does what a logistic curve must: it falls all the way, from 1.00 to 0.01. The kernel curve rises to 0.89 near an ability of −1.7, falls to 0.24 by 1.1 and stays near a quarter up to 1.7, not far from a guesser’s one in three. (The ends of the kernel curves rest on few children, 11 below −2 and 11 above 2, so CW1’s upturn at the top and D1’s bump at the bottom carry little weight.) For W1, which nearly every child solves, the 2PL is flat at about 0.9 while the kernel curve rises from 0.63 to 1.00. A single continuum doesn’t describe these items, and the kernel curves show where each parametric curve departs from the data.</p>
-<p>These 484 children have only 16 distinct totals, so many share a total, and the code above ranks them in row order. Another row order moves them, and the curves with them. The check below recomputes CW1 and W1 with midranks, under 20 random row orders, and with midranks of the rest score, which leaves the item out of its own ability.</p>
+<p>These 484 children have only 16 distinct totals, so many share a total, and the code above ranks them in row order. Another row order moves their ranks, and the curves with them. The check below recomputes CW1 and W1 with midranks, under 20 random row orders, and with midranks of the rest score, which leaves the item out of its own ability.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3391,8 +3385,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3401,69 +3394,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3477,7 +3409,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3640,54 +3571,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3785,9 +3706,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

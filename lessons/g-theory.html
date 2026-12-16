@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Many sources of error: generalizability theory – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2167,7 +2161,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>: an observed score is <span class="math inline">\(X = T + E\)</span>, reliability is <span class="math inline">\(\sigma^2_T/(\sigma^2_T + \sigma^2_E)\)</span>, alpha estimates it from the items of one administration, and the Spearman–Brown formula says what lengthening the test does.</p>
+<p><strong>Recall</strong> from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>: an observed score is <span class="math inline">\(X = T + E\)</span>, reliability is <span class="math inline">\(\sigma^2_T/(\sigma^2_T + \sigma^2_E)\)</span>, alpha estimates it from the items of one administration, and the Spearman–Brown formula predicts what lengthening the test does.</p>
 </div>
 </div>
 </div>
@@ -2188,14 +2182,14 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <h3 class="anchored" data-anchor-id="variance-components">Variance components</h3>
 <p>Take the cleverness design: every person <span class="math inline">\(p\)</span> does every task <span class="math inline">\(t\)</span>, and every rater <span class="math inline">\(r\)</span> rates every response, so all three are <strong>crossed</strong>. A rating is a sum of effects: <span class="math display">\[X_{ptr} = \mu + \nu_p + \nu_t + \nu_r + \nu_{pt} + \nu_{pr} + \nu_{tr} + \nu_{ptr,e}.\]</span> Each <span class="math inline">\(\nu\)</span> is a random effect with mean zero and its own variance, and the effects are uncorrelated, so the variance of one rating splits into seven <strong>variance components</strong>, <span class="math inline">\(\sigma^2_p + \sigma^2_t + \dots + \sigma^2_{ptr,e}\)</span> (<a href="https://doi.org/10.1007/978-1-4757-3456-0">Brennan, 2001</a>). <span class="math inline">\(\sigma^2_p\)</span> is how much people differ, the signal; <span class="math inline">\(\sigma^2_r\)</span>, how much raters differ in severity; <span class="math inline">\(\sigma^2_{pt}\)</span>, how much people’s standing changes from task to task; <span class="math inline">\(\sigma^2_{pr}\)</span>, raters disagreeing about who is better. The last term mixes the three-way interaction with whatever else the design can’t separate from it, hence the <span class="math inline">\(e\)</span>.</p>
 <p>Not every design is crossed. If each essay is read by its own teachers, raters are <strong>nested</strong> within essays (<span class="math inline">\(r{:}p\)</span>), and a teacher seen with one essay can’t show both how harsh they are and how they react to that essay: <span class="math inline">\(\sigma^2_r\)</span> and <span class="math inline">\(\sigma^2_{pr}\)</span> merge into <span class="math inline">\(\sigma^2_{r:p}\)</span> (<a href="https://doi.org/10.1007/978-1-4757-3456-0">Brennan, 2001</a>).</p>
-<p>How do we estimate them? Classically, by setting the mean squares of an analysis of variance equal to their expected values, a reasonable choice for a balanced design (<a href="https://doi.org/10.1007/978-1-4757-3456-0">Brennan, 2001</a>) and one the essay section uses as a check. This lesson fits each term as a random intercept in a mixed model, with <code>lme4</code> (<a href="https://doi.org/10.18637/jss.v067.i01">Bates, Mächler, Bolker &amp; Walker, 2015</a>) and a long table of one row per rating:</p>
+<p>How do we estimate the variance components? Classically, by setting the mean squares of an analysis of variance equal to their expected values, a reasonable choice for a balanced design (<a href="https://doi.org/10.1007/978-1-4757-3456-0">Brennan, 2001</a>) and one the essay section uses as a check. This lesson fits each term as a random intercept in a mixed model, with <code>lme4</code> (<a href="https://doi.org/10.18637/jss.v067.i01">Bates, Mächler, Bolker &amp; Walker, 2015</a>) and a long table of one row per rating:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lmer</span>(resp <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> id) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> item) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> rater) <span class="sc">+</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>       (<span class="dv">1</span> <span class="sc">|</span> id<span class="sc">:</span>item) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> id<span class="sc">:</span>rater) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> item<span class="sc">:</span>rater), <span class="at">data =</span> ratings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The residual variance is <span class="math inline">\(\sigma^2_{ptr,e}\)</span>. <code>lmer</code> estimates the variances by restricted maximum likelihood (REML). Plain maximum likelihood treats the fixed effects as known and so underestimates each variance, by more the fewer levels a facet has; REML removes that bias (<a href="https://doi.org/10.1093/biomet/58.3.545">Patterson &amp; Thompson, 1971</a>; <a href="https://doi.org/10.1080/01621459.1977.10480998">Harville, 1977</a>), which matters with facets of three and five levels. In a balanced design REML reproduces the ANOVA estimates whenever none is negative (<a href="https://doi.org/10.1002/9780470316856">Searle, Casella &amp; McCulloch, 1992</a>), and it also handles sparse designs like the second table’s.</p>
 </section>
 <section id="two-g-coefficients" class="level3">
 <h3 class="anchored" data-anchor-id="two-g-coefficients">Two G coefficients</h3>
-<p>Why are some components error only some of the time? It depends on the decision. For a <strong>relative</strong> decision (who ranks above whom), only the components that change a person’s standing count: those that interact with <span class="math inline">\(p\)</span>. For a score averaged over <span class="math inline">\(n_t\)</span> tasks and <span class="math inline">\(n_r\)</span> raters, the relative error variance is <span class="math display">\[\sigma^2_\delta = \frac{\sigma^2_{pt}}{n_t} + \frac{\sigma^2_{pr}}{n_r} + \frac{\sigma^2_{ptr,e}}{n_t n_r}.\]</span> For an <strong>absolute</strong> decision (is this score above 3? how clever is this list, on the rating scale?), a harsh rater or a hard task moves the score itself, so the main effects count too: <span class="math display">\[\sigma^2_\Delta = \sigma^2_\delta + \frac{\sigma^2_t}{n_t} + \frac{\sigma^2_r}{n_r} + \frac{\sigma^2_{tr}}{n_t n_r}.\]</span> Each coefficient sets the universe-score variance against one of them (<a href="https://doi.org/10.1007/978-1-4757-3456-0">Brennan, 2001</a>): the <strong>generalizability coefficient</strong> <span class="math inline">\(E\rho^2 = \sigma^2_p/(\sigma^2_p + \sigma^2_\delta)\)</span> and the <strong>dependability coefficient</strong> <span class="math inline">\(\Phi = \sigma^2_p/(\sigma^2_p + \sigma^2_\Delta)\)</span>. Since <span class="math inline">\(\sigma^2_\Delta \ge \sigma^2_\delta\)</span>, <span class="math inline">\(\Phi\)</span> is never the larger. Error near a cut score is taken up in <a href="../lessons/score-meaning.html">What does a score mean?</a>.</p>
+<p>Why are some components error only some of the time? It depends on the decision. For a <strong>relative</strong> decision (who ranks above whom), only the components that change a person’s standing count: those that interact with <span class="math inline">\(p\)</span>. For a score averaged over <span class="math inline">\(n_t\)</span> tasks and <span class="math inline">\(n_r\)</span> raters, the relative error variance is <span class="math display">\[\sigma^2_\delta = \frac{\sigma^2_{pt}}{n_t} + \frac{\sigma^2_{pr}}{n_r} + \frac{\sigma^2_{ptr,e}}{n_t n_r}.\]</span> For an <strong>absolute</strong> decision (is this score above 3? how clever is this list, on the rating scale?), a harsh rater or a hard task moves the score itself, so the main effects count too: <span class="math display">\[\sigma^2_\Delta = \sigma^2_\delta + \frac{\sigma^2_t}{n_t} + \frac{\sigma^2_r}{n_r} + \frac{\sigma^2_{tr}}{n_t n_r}.\]</span> Each coefficient sets the universe-score variance against one of these error variances (<a href="https://doi.org/10.1007/978-1-4757-3456-0">Brennan, 2001</a>): the <strong>generalizability coefficient</strong> <span class="math inline">\(E\rho^2 = \sigma^2_p/(\sigma^2_p + \sigma^2_\delta)\)</span> and the <strong>dependability coefficient</strong> <span class="math inline">\(\Phi = \sigma^2_p/(\sigma^2_p + \sigma^2_\Delta)\)</span>. Since <span class="math inline">\(\sigma^2_\Delta \ge \sigma^2_\delta\)</span>, <span class="math inline">\(\Phi\)</span> is never the larger. Error near a cut score is taken up in <a href="../lessons/score-meaning.html">What does a score mean?</a>.</p>
 <p>Both have the form of reliability in <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>, <span class="math inline">\(\sigma^2_T/(\sigma^2_T + \sigma^2_E)\)</span>: the “true” variance is universe-score variance, <span class="math inline">\(\sigma^2_p\)</span>, what stays with a person across the conditions we generalize over, and the error is what changes from one sample of conditions to another. Fix a facet and the split moves (the interrater section shows how).</p>
 <section id="try-it-the-two-coefficients-side-by-side" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-the-two-coefficients-side-by-side">Try it: the two coefficients side by side</h4>
@@ -2284,7 +2278,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The coefficients agree when raters and tasks don’t differ in harshness or difficulty (cleverness: 0.71 and 0.71) and part when they do (essays, one teacher: 0.47 and 0.40). The interrater section takes up which design each one describes.</p>
+<p>The coefficients agree when raters and tasks don’t differ in harshness or difficulty (cleverness: 0.71 and 0.71) and part when they do (essays, one teacher: 0.47 and 0.40). The interrater section takes up which design each coefficient describes.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2344,7 +2338,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="d-studies-what-would-another-design-buy" class="level3">
 <h3 class="anchored" data-anchor-id="d-studies-what-would-another-design-buy">D studies: what would another design buy?</h3>
-<p>A <strong>decision study</strong> (D study) uses the G study’s components to ask what a different design would give for the universe of generalization: which facets are random, and how many conditions of each are averaged over. Change <span class="math inline">\(n_t\)</span> and <span class="math inline">\(n_r\)</span> in the formulas and recompute. With one facet this is Spearman–Brown (problem 1); with two, the components say which lever moves the coefficient more.</p>
+<p>A <strong>decision study</strong> (D study) uses the G study’s components to ask what a different design would give for the universe of generalization: which facets are random, and how many conditions of each are averaged over. Change <span class="math inline">\(n_t\)</span> and <span class="math inline">\(n_r\)</span> in the formulas and recompute. With one facet this is Spearman–Brown (problem 1); with two, the components show which lever moves the coefficient more.</p>
 <section id="try-it-a-d-study" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-a-d-study">Try it: a D study</h4>
 <p>The components are the ones set in the previous widget. Each line is a number of raters; the horizontal axis is the number of tasks.</p>
@@ -2399,7 +2393,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>With the cleverness components, ten tasks with one rater reach 0.74, one task with ten raters 0.49: person × task (0.284) dwarfs person × rater (0.053). That answers the question we opened with, going by precision alone: spend the ten ratings on ten tasks. Cost may pull the other way. Ten ratings are ten ratings to the raters, but ten tasks ask far more of each respondent than one does (problem 2 puts prices on both). Switch the previous widget to the essays and raters become the lever. Every curve flattens: past a point only the <em>other</em> facet helps.</p>
+<p>With the cleverness components, ten tasks with one rater reach 0.74, one task with ten raters 0.49: person × task (0.284) dwarfs person × rater (0.053). That answers the question we opened with, going by precision alone: spend the ten ratings on ten tasks. Cost may pull the other way. Ten ratings are ten ratings to the raters, but ten tasks ask far more of each respondent than one does (problem 2 puts prices on both). Switch the previous widget to the essays and raters become the lever. Every curve flattens: past a point only the other facet helps.</p>
 <p>What are we assuming when a D study adds raters we never had, ten when the data had five? That new raters are exchangeable draws from the universe of generalization, disagreeing with the others as much as the old ones did, and that the design stays crossed. Raters from a different pool change <span class="math inline">\(\sigma^2_r\)</span> and <span class="math inline">\(\sigma^2_{pr}\)</span>; if each respondent gets different raters, severity joins the relative error (next section). And components estimated from a handful of raters make a far projection uncertain (Simulate shows how noisy a facet with three levels is).</p>
 </section>
 </section>
@@ -2616,7 +2610,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>People differ (person, 32.1% of the variance of one rating), but person × task is nearly as large (29.4%): being clever with a rope says only so much about being clever with a paperclip. Raters account for little: 2.1% for severity and 5.5% for disagreement about who is cleverer. The task component is estimated at zero, so the three objects are about equally hard to be clever with. How much did REML matter? Refit by plain maximum likelihood:</p>
+<p>People differ (person, 32.1% of the variance of one rating), but person × task is nearly as large (29.4%): being clever with a rope reveals only so much about being clever with a paperclip. Raters account for little: 2.1% for severity and 5.5% for disagreement about who is cleverer. The task component is estimated at zero, so the three objects are about equally hard to be clever with. How much did REML matter? Refit by plain maximum likelihood:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2726,7 +2720,7 @@ ML   0.0000 0.0163</code></pre>
         0.64         0.33 </code></pre>
 </div>
 </div>
-<p>A second rater would score the same list much as the first did (0.64), but a respondent’s cleverness with one object says much less about their cleverness in general (0.33). Same ratings, two universes.</p>
+<p>A second rater would score the same list much as the first did (0.64), but a respondent’s cleverness with one object reveals much less about their cleverness in general (0.33). Same ratings, two universes.</p>
 </section>
 <section id="essays-when-raters-matter" class="level3">
 <h3 class="anchored" data-anchor-id="essays-when-raters-matter">Essays: when raters matter</h3>
@@ -2775,7 +2769,7 @@ ML   0.0000 0.0163</code></pre>
 435 270 126  34  11   4   1 </code></pre>
 </div>
 </div>
-<p>This design is sparse. Every teacher rated 5 essays, but 435 of the 881 essays were rated by a single teacher, and only 50 by four or more. This is neither fully crossed nor nested. Two essays may share a teacher, but most pairs don’t; it is an <em>incomplete crossing</em>, and each teacher’s five essays link the teachers to one another. Treating raters as nested within essays is a simplification that ignores those links.</p>
+<p>This design is sparse. Every teacher rated 5 essays, but 435 of the 881 essays were rated by a single teacher, and only 50 by four or more. The design is neither fully crossed nor nested. Two essays may share a teacher, but most pairs don’t; it is an <em>incomplete crossing</em>, and each teacher’s five essays link the teachers to one another. Treating raters as nested within essays is a simplification that ignores those links.</p>
 <p>How does the fit handle the essay–teacher pairs never observed? Nothing is filled in. REML uses only the ratings that exist and learns each component where ratings overlap: a teacher’s severity from how their five essays fare against other ratings of those essays, essay × rater from essays that two or more teachers read, essay × criterion from the four criteria of every rating. An essay read by one teacher informs the essay and criterion components but can’t, alone, separate that teacher’s view of it from the essay itself.</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -2865,7 +2859,7 @@ absolute 0.40 0.56 0.65 0.73</code></pre>
 <pre><code>[1] 0.87 0.50</code></pre>
 </div>
 </div>
-<p>These coefficients describe designs we could run, not the one that was run: they suppose that <em>the same</em> teachers rate every essay on the same criteria. With one such teacher and four criteria, the relative coefficient is 0.47 and the absolute 0.40. A second teacher brings them to 0.62 and 0.56; five, to 0.78 and 0.73. One teacher on unlimited criteria (a mathematical limit, not a design) reaches only 0.54: the lever is raters.</p>
+<p>These coefficients describe designs we could run, not the one that was run: they suppose that the same teachers rate every essay on the same criteria. With one such teacher and four criteria, the relative coefficient is 0.47 and the absolute 0.40. A second teacher brings them to 0.62 and 0.56; five, to 0.78 and 0.73. One teacher on unlimited criteria (a mathematical limit, not a design) reaches only 0.54: the lever is raters.</p>
 <p>What if each essay gets different teachers, closer to what happened here? It depends on which error each comparison feels:</p>
 <table class="caption-top table">
 <colgroup>
@@ -3030,7 +3024,7 @@ residual           0.597 0.597           0.648</code></pre>
 </div>
 </div>
 <p>ANOVA and REML agree to the third decimal: in a balanced design with no negative estimate, REML is the ANOVA solution. The full sparse fit is close: essay 0.754 against 0.775, rater within essay 0.886 against 0.902, residual 0.648 against 0.597. The gaps have three sources: a different set of essays (126 of 881, picked by how many teachers they got); a small sample, so noisy estimates (criterion, from four levels, most of all: 0.010 against 0.023); and a design that can’t split rater within essay into severity and essay × rater, as the full fit can. Where the data allow the classical estimate, REML on the sparse design gives much the same answer. That checks the calculation under a simplified design. It doesn’t show that the full model is right, or that teachers were assigned to essays in a way unrelated to the essays’ quality.</p>
-<p>The two tables call for different designs, and only their variance components could say so.</p>
+<p>The two tables call for different designs, and only their variance components could show it.</p>
 </section>
 </section>
 </section>
@@ -3210,8 +3204,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3220,69 +3213,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3296,7 +3228,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3459,54 +3390,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3604,9 +3525,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

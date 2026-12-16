@@ -1,7 +1,7 @@
 // Widget helpers for the lesson "From construct map to items". Pure functions only;
 // colours and the seeded rng come from irt.js. Import with:
 //   import {alphaOf, simWording, simAcquiescence, spearmanBrown} from "./widgets/instrument-building.js"
-import {rng, cor, corMatrix, eigenSym} from "./irt.js";
+import {rng, cor, corMatrix} from "./irt.js";
 
 // Cut a continuous response into four ordered categories, 1 to 4, at -1, 0 and 1
 // (as cut(..., breaks = c(-Inf, -1, 0, 1, Inf)) does in the lesson's R code).
@@ -39,7 +39,7 @@ export function simWording({seed = 56, n = 600, lambda = 0.6, gamma = 0.6, gamma
   const avg = (a, b) => { const v = []; for (const i of a) for (const k of b) if (i < k || a !== b) v.push(R[i][k]); return mean(v); };
   const F = [0, 1, 2, 3, 4], V = [5, 6, 7, 8, 9];
   return {
-    R, alpha: alphaOf(X), eig: eigenSym(R),
+    R, alpha: alphaOf(X),
     withinF: avg(F, F), withinR: avg(V, V), across: avg(F, V),
     r2: cor(X.map(row => row.reduce((u, v) => u + v, 0)), trait) ** 2
   };
@@ -48,14 +48,14 @@ export function simWording({seed = 56, n = 600, lambda = 0.6, gamma = 0.6, gamma
 // Acquiescence: every respondent adds their own tendency to agree (SD `acq`) to the
 // raw agreement with every item, whatever its direction. Ten four-point items loading
 // 0.6 on the trait. Returns alpha and the squared correlation of the keyed sum score
-// with the trait for an all-forward scale and a balanced one (five items reversed and
+// with the trait (r2) and with the acquiescence tendency (r2acq) for an all-forward scale and a balanced one (five items reversed and
 // then keyed, x -> 5 - x).
 export function simAcquiescence({seed = 7, n = 600, acq = 0.5, lambda = 0.6} = {}) {
-  const r = rng(seed), fwd = [], bal = [], trait = [];
+  const r = rng(seed), fwd = [], bal = [], trait = [], acqs = [];
   const e = Math.sqrt(1 - lambda ** 2);
   for (let j = 0; j < n; j++) {
     const t = r.norm(), a = acq * r.norm();
-    trait.push(t);
+    trait.push(t); acqs.push(a);
     const rowF = [], rowB = [];
     for (let i = 0; i < 10; i++) {
       const noise = e * r.norm();
@@ -67,7 +67,7 @@ export function simAcquiescence({seed = 7, n = 600, acq = 0.5, lambda = 0.6} = {
   }
   const sum = X => X.map(row => row.reduce((u, v) => u + v, 0));
   return {
-    forward: {alpha: alphaOf(fwd), r2: cor(sum(fwd), trait) ** 2},
-    balanced: {alpha: alphaOf(bal), r2: cor(sum(bal), trait) ** 2}
+    forward: {alpha: alphaOf(fwd), r2: cor(sum(fwd), trait) ** 2, r2acq: acq > 0 ? cor(sum(fwd), acqs) ** 2 : 0},
+    balanced: {alpha: alphaOf(bal), r2: cor(sum(bal), trait) ** 2, r2acq: acq > 0 ? cor(sum(bal), acqs) ** 2 : 0}
   };
 }

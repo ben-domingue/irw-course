@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>From the 1PL to the 4PL – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2143,7 +2137,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>The Rasch model gives every item the same slope, and the chess data have already turned up an item that doesn’t go along: problem Y15, about as hard as Y29, whose success barely moves with skill. What happens when each item gets its own slope, and then its own floor and ceiling? This lesson builds that family, from the 1PL to the 4PL, asks what each new parameter costs and what the data can say about it, and fits all four to the Reading the Mind in the Eyes Test. On that test the evidence here points to the 2PL, and most of the lesson is that evidence.</p>
+<p>The Rasch model gives every item the same slope, and the chess data have already turned up an item that doesn’t go along: problem Y15, about as hard as Y29, whose success barely moves with skill. What happens when each item gets its own slope, and then its own floor and ceiling? This lesson builds that family, from the 1PL to the 4PL, asks what each new parameter costs and what the data can reveal about it, and fits all four to the Reading the Mind in the Eyes Test. On that test the evidence here points to the 2PL, and most of the lesson is that evidence.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2152,8 +2146,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <li>write down the 4PL, say what <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> and <span class="math inline">\(u\)</span> do to a curve, and which constraints give the 3PL, 2PL and Rasch model;</li>
 <li>explain why the weighted score <span class="math inline">\(\sum_i a_i x_i\)</span> replaces the sum score under the 2PL, and why crossing curves give up specific objectivity;</li>
 <li>convert <code>mirt</code>’s intercept to a difficulty, and say how each model fixes the unit of the scale;</li>
-<li>explain why a lower asymptote is hard to estimate, and what data would let one be estimated;</li>
-<li>fit all four models with <code>mirt</code> and compare them by BIC and by what they say about respondents.</li>
+<li>explain why a lower asymptote is hard to estimate, and what data would let it be estimated;</li>
+<li>fit all four models with <code>mirt</code> and compare them by BIC and by what they imply about respondents.</li>
 </ul>
 </section>
 <section id="core-ideas" class="level2">
@@ -2162,7 +2156,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <h3 class="anchored" data-anchor-id="one-family-of-curves">One family of curves</h3>
 <p>One formula covers every model here. For person <span class="math inline">\(j\)</span> and item <span class="math inline">\(i\)</span>, <span class="math display">\[\Pr(x_{ij} = 1) = c_i + (u_i - c_i)\,\frac{\exp\big(a_i(\theta_j - b_i)\big)}{1 + \exp\big(a_i(\theta_j - b_i)\big)}.\]</span></p>
 <ul>
-<li><span class="math inline">\(b_i\)</span> is the item’s <strong>difficulty</strong>, its location on the <span class="math inline">\(\theta\)</span> scale.</li>
+<li><span class="math inline">\(b_i\)</span> is the item’s <a href="../lessons/rasch.html">difficulty</a>, its location on the <span class="math inline">\(\theta\)</span> scale.</li>
 <li><span class="math inline">\(a_i\)</span> is its <strong>slope</strong> or <strong>discrimination</strong>: how quickly the probability rises as <span class="math inline">\(\theta\)</span> passes <span class="math inline">\(b_i\)</span>.</li>
 <li><span class="math inline">\(c_i\)</span> is the <strong>lower asymptote</strong>, the probability of success at very low ability; on multiple-choice items it is called the guessing parameter.</li>
 <li><span class="math inline">\(u_i\)</span> is the <strong>upper asymptote</strong>; below 1, even the strongest respondents sometimes miss (a “slip”).</li>
@@ -2341,7 +2335,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/rasch.html">The Rasch model</a>: under the Rasch model the sum score <span class="math inline">\(r\)</span> is sufficient for <span class="math inline">\(\theta\)</span>: patterns with the same sum score share an ability estimate. That lesson’s widget broke this by switching to a 2PL.</p>
+<p><strong>Recall</strong> from <a href="../lessons/rasch.html">The Rasch model</a>: under the Rasch model the sum score <span class="math inline">\(r\)</span> is sufficient for <span class="math inline">\(\theta\)</span>: patterns with the same sum score share an ability estimate. That lesson’s widget broke this sufficiency by switching to a 2PL.</p>
 </div>
 </div>
 </div>
@@ -2495,7 +2489,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Assumptions:</strong> one respondent answers <span class="math inline">\(I\)</span> dichotomous items; responses are locally independent given <span class="math inline">\(\theta\)</span>; the item parameters are known. Write <span class="math inline">\(L_i = \text{logit}^{-1}(a_i(\theta - b_i))\)</span>.</p>
-<p><strong>2PL.</strong> The factorization in the main text puts <span class="math inline">\(\theta\)</span> and the data together only in <span class="math inline">\(\exp(\theta \sum_i a_i x_i)\)</span>, so by the factorization theorem <span class="math inline">\(t = \sum_i a_i x_i\)</span> is sufficient. The score equation says the same thing: differentiating the log likelihood, <span class="math display">\[\frac{\partial \ell}{\partial \theta} = \sum_i a_i\,(x_i - L_i) = t - \sum_i a_i L_i,\]</span> so the MLE solves <span class="math inline">\(\sum_i a_i L_i(\theta) = t\)</span>, which involves the data only through <span class="math inline">\(t\)</span>. Conditioning on <span class="math inline">\(t\)</span> removes <span class="math inline">\(\theta\)</span>, just as conditioning on <span class="math inline">\(r\)</span> did for the Rasch model. It buys little here: with slopes that are real numbers, nearly every pattern has its own weighted score, so the conditional distribution given <span class="math inline">\(t\)</span> usually has one pattern in it and nothing to estimate from.</p>
+<p><strong>2PL.</strong> The factorization in the main text puts <span class="math inline">\(\theta\)</span> and the data together only in <span class="math inline">\(\exp(\theta \sum_i a_i x_i)\)</span>, so by the factorization theorem <span class="math inline">\(t = \sum_i a_i x_i\)</span> is sufficient. The score equation shows the same thing: differentiating the log likelihood, <span class="math display">\[\frac{\partial \ell}{\partial \theta} = \sum_i a_i\,(x_i - L_i) = t - \sum_i a_i L_i,\]</span> so the MLE solves <span class="math inline">\(\sum_i a_i L_i(\theta) = t\)</span>, which involves the data only through <span class="math inline">\(t\)</span>. Conditioning on <span class="math inline">\(t\)</span> removes <span class="math inline">\(\theta\)</span>, just as conditioning on <span class="math inline">\(r\)</span> did for the Rasch model. Conditioning on <span class="math inline">\(t\)</span> gains little here: with slopes that are real numbers, nearly every pattern has its own weighted score, so the conditional distribution given <span class="math inline">\(t\)</span> usually has one pattern in it and nothing to estimate from.</p>
 <p><strong>3PL.</strong> Now <span class="math inline">\(P_i = c_i + (1 - c_i) L_i\)</span>, and <span class="math inline">\(\partial P_i/\partial\theta = a_i (P_i - c_i)(1 - P_i)/(1 - c_i)\)</span>. The same calculation gives <span class="math display">\[\frac{\partial \ell}{\partial \theta} = \sum_i a_i\,(x_i - P_i)\,\frac{P_i - c_i}{P_i\,(1 - c_i)}.\]</span> With <span class="math inline">\(c_i = 0\)</span> the last fraction is 1 and we’re back to the 2PL. With <span class="math inline">\(c_i &gt; 0\)</span> it is a weight that depends on <span class="math inline">\(\theta\)</span>: near 1 for a person well above the item, near 0 for a person well below it, where a correct answer is mostly chance. Each correct answer’s weight therefore changes with the ability at which it is evaluated, and no single function of the pattern carries all the information about <span class="math inline">\(\theta\)</span>. That is the widget’s 3PL result: a lone correct answer can leave the estimate at the bottom of the scale.</p>
 </div>
 </div>
@@ -2505,11 +2499,11 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <section id="reading-mirt-and-what-fixes-the-scale" class="level3">
 <h3 class="anchored" data-anchor-id="reading-mirt-and-what-fixes-the-scale">Reading <code>mirt</code>, and what fixes the scale</h3>
 <p><code>mirt</code> (<a href="https://doi.org/10.18637/jss.v048.i06">Chalmers, 2012</a>) writes these models with an intercept, <span class="math inline">\(\Pr(x = 1) = g + (u - g)\,\text{logit}^{-1}(a\theta + d)\)</span>; its <code>g</code> is our <span class="math inline">\(c\)</span> and its <code>u</code> is our <span class="math inline">\(u\)</span>. Matching <span class="math inline">\(a\theta + d\)</span> with <span class="math inline">\(a(\theta - b)\)</span> gives <span class="math inline">\(b = -d/a\)</span>, the conversion every chunk below uses. When <span class="math inline">\(a\)</span> is near 0, that ratio can be enormous, as the chess data will show.</p>
-<p>What fixes the unit of <span class="math inline">\(\theta\)</span>? The model only sees <span class="math inline">\(a(\theta - b)\)</span>, so multiplying every <span class="math inline">\(\theta\)</span> and <span class="math inline">\(b\)</span> by <span class="math inline">\(k\)</span> and dividing every <span class="math inline">\(a\)</span> by <span class="math inline">\(k\)</span> changes no probability. The unit is a convention the software sets, as the origin was (<a href="../lessons/rasch.html">The Rasch model</a>): the Rasch fit fixes the slopes at 1 and estimates the SD of <span class="math inline">\(\theta\)</span>; the 2PL fixes that SD at 1. A Rasch fit and a 1PL with one common, estimated slope are then the same model reporting different <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. That matters when reading output or comparing numbers across fits, the problem <a href="../lessons/equating.html">Linking and equating</a> takes up, but it says nothing about the data.</p>
+<p>What fixes the unit of <span class="math inline">\(\theta\)</span>? The model only sees <span class="math inline">\(a(\theta - b)\)</span>, so multiplying every <span class="math inline">\(\theta\)</span> and <span class="math inline">\(b\)</span> by <span class="math inline">\(k\)</span> and dividing every <span class="math inline">\(a\)</span> by <span class="math inline">\(k\)</span> changes no probability. The unit is a convention the software sets, as the origin was (<a href="../lessons/rasch.html">The Rasch model</a>): the Rasch fit fixes the slopes at 1 and estimates the SD of <span class="math inline">\(\theta\)</span>; the 2PL fixes that SD at 1. A Rasch fit and a 1PL with one common, estimated slope are then the same model reporting different <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. The convention matters when reading output or comparing numbers across fits, the problem <a href="../lessons/equating.html">Linking and equating</a> takes up, but it carries no information about the data.</p>
 </section>
 <section id="what-the-lower-asymptote-needs" class="level3">
 <h3 class="anchored" data-anchor-id="what-the-lower-asymptote-needs">What the lower asymptote needs</h3>
-<p>The lower asymptote describes people far below an item’s difficulty. If few respondents are down there, the data say little about it, and a 2PL, with a lower slope and a shifted difficulty, can imitate a 3PL where the respondents are.</p>
+<p>The lower asymptote describes people far below an item’s difficulty. If few respondents are down there, the data carry little information about it, and a 2PL, with a lower slope and a shifted difficulty, can imitate a 3PL where the respondents are.</p>
 <section id="try-it-can-a-2pl-stand-in-for-a-3pl" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-can-a-2pl-stand-in-for-a-3pl">Try it: can a 2PL stand in for a 3PL?</h4>
 <div class="cell">
@@ -2599,7 +2593,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>As the widget loads, mean ability is 1.5, so the item is easy for most respondents. The curves differ by at most about 0.01 where respondents are, parting only to the left, where almost nobody is. Slide the mean ability down to −2 and the largest difference grows eight-fold, to 0.08: now many respondents sit near the floor, and the floor matters.</p>
-<p><a href="https://doi.org/10.1007/s11336-024-09977-2">Domingue et al.&nbsp;(2024)</a> looked at this through prediction. They simulated data from the 3PL and asked how much better a fitted 3PL predicted new responses than a fitted 2PL, using the IMV, a measure of predictive gain that <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a> teaches. The average gain never exceeded 0.001, even with pronounced guessing in the generating model, and across 89 IRW datasets it averaged 0.00016. They connect this to the difficulty of identifying the 3PL’s parameters (<a href="https://doi.org/10.1080/15366360903070385">Maris &amp; Bechger, 2009</a>; <a href="https://doi.org/10.1002/j.2333-8504.2005.tb02001.x">Haberman, 2005</a>; <a href="https://doi.org/10.1080/15366360903117079">von Davier, 2009</a>), noting that 3PL estimates may still flag items with guessing problems. The data have more to say about <span class="math inline">\(c\)</span> when the items are multiple choice and a good share of respondents sits near chance, when the sample is large, or when <span class="math inline">\(c\)</span> is fixed or given a prior, as in <a href="../lessons/guessing-priors.html">Guessing and priors</a>; whether the 3PL then predicts held-out responses better is a comparison the data can make.</p>
+<p><a href="https://doi.org/10.1007/s11336-024-09977-2">Domingue et al.&nbsp;(2024)</a> looked at whether the 3PL’s floor matters through prediction. They simulated data from the 3PL and asked how much better a fitted 3PL predicted new responses than a fitted 2PL, using the IMV, a measure of predictive gain that <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a> teaches. The average gain never exceeded 0.001, even with pronounced guessing in the generating model, and across 89 IRW datasets it averaged 0.00016. They connect the small gain to the difficulty of identifying the 3PL’s parameters (<a href="https://doi.org/10.1080/15366360903070385">Maris &amp; Bechger, 2009</a>; <a href="https://doi.org/10.1002/j.2333-8504.2005.tb02001.x">Haberman, 2005</a>; <a href="https://doi.org/10.1080/15366360903117079">von Davier, 2009</a>), noting that 3PL estimates may still flag items with guessing problems. The data carry more information about <span class="math inline">\(c\)</span> when the items are multiple choice and a good share of respondents sits near chance, when the sample is large, or when <span class="math inline">\(c\)</span> is fixed or given a prior, as in <a href="../lessons/guessing-priors.html">Guessing and priors</a>; whether the 3PL then predicts held-out responses better is a comparison the data can make.</p>
 </section>
 </section>
 <section id="the-upper-asymptote-ceilings-and-slips" class="level3">
@@ -2619,7 +2613,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="beyond-four-asymmetric-curves" class="level3">
 <h3 class="anchored" data-anchor-id="beyond-four-asymmetric-curves">Beyond four: asymmetric curves</h3>
-<p>All four models give point-symmetric curves. <a href="https://doi.org/10.1007/BF02296149">Samejima (2000)</a> proposed the logistic positive exponent family, which raises a logistic curve to a positive power so that it can rise slowly and then steeply, or the reverse. <a href="https://doi.org/10.1007/s11336-017-9586-5">Lee and Bolt (2018)</a> study what asymmetry can say about item complexity, and the IRW’s <a href="https://itemresponsewarehouse.org/vignettes/asymmetric_irt.html">asymmetric models vignette</a> fits such models across its tables.</p>
+<p>All four models give point-symmetric curves. <a href="https://doi.org/10.1007/BF02296149">Samejima (2000)</a> proposed the logistic positive exponent family, which raises a logistic curve to a positive power so that it can rise slowly and then steeply, or the reverse. <a href="https://doi.org/10.1007/s11336-017-9586-5">Lee and Bolt (2018)</a> study what asymmetry can reveal about item complexity, and the IRW’s <a href="https://itemresponsewarehouse.org/vignettes/asymmetric_irt.html">asymmetric models vignette</a> fits such models across its tables.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -2764,7 +2758,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>BIC (<a href="https://doi.org/10.1214/aos/1176344136">Schwarz, 1978</a>) adds a penalty for each parameter to minus twice the log likelihood; smaller is better. It prefers the 2PL (204,337) to the Rasch model (205,192, or 855 higher), the 3PL (204,617) and the 4PL (204,707). The 4PL hadn’t converged at EM’s 500-cycle limit, itself a sign that the data say little about four parameters per item. BIC says <em>whether</em> a model is preferred, not how much it improves predictions of new responses; that is for <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>.</p>
+<p>BIC (<a href="https://doi.org/10.1214/aos/1176344136">Schwarz, 1978</a>) adds a penalty for each parameter to minus twice the log likelihood; smaller is better. It prefers the 2PL (204,337) to the Rasch model (205,192, or 855 higher), the 3PL (204,617) and the 4PL (204,707). The 4PL hadn’t converged at EM’s 500-cycle limit, itself a sign that the data carry little information about four parameters per item. BIC shows <em>whether</em> a model is preferred, not how much it improves predictions of new responses; that is for <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2859,7 +2853,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
          84.0000           0.0048          26.0000 </code></pre>
 </div>
 </div>
-<p>The median estimate of <span class="math inline">\(c\)</span> is 0.01. Why so far from 0.25? Only 84 of the 17,680 respondents (0.48%) answered 9 or fewer items correctly, the score expected from picking words at random; the median respondent answered 26. The lower asymptote describes people almost absent from these data. This says not that RMET respondents never guess, but that these data can’t tell how often. Which wrong words they chose is a question for <a href="../lessons/nominal.html">Nominal response and multiple-choice models</a>, with the same data.</p>
+<p>The median estimate of <span class="math inline">\(c\)</span> is 0.01. Why so far from 0.25? Only 84 of the 17,680 respondents (0.48%) answered 9 or fewer items correctly, the score expected from picking words at random; the median respondent answered 26. The lower asymptote describes people almost absent from these data. The estimate of 0.01 means not that RMET respondents never guess, but that these data can’t tell how often. Which wrong words they chose is a question for <a href="../lessons/nominal.html">Nominal response and multiple-choice models</a>, with the same data.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2876,7 +2870,7 @@ Rasch 1.000 0.983 0.982 0.972
 </div>
 </div>
 <p>The four models’ abilities correlate from 0.972 to 0.999, and the three with free slopes at 0.987 or above. The choice matters little for ranking respondents, more for what we say about items.</p>
-<p>What does the evidence say about the RMET? The slopes differ six-fold, BIC prefers the 2PL to the Rasch model by 855 points, the lower asymptote can’t be estimated from a sample with almost no one near chance, and the richer models’ abilities correlate with the 2PL’s at 0.987 or above. On this evidence the 2PL describes the test as it stands; how much better it predicts held-out responses is the comparison <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a> makes. If the RMET were being revised, the Rasch tradition’s question (which items to rewrite so that one slope fits them all) would be a fair one.</p>
+<p>What does the evidence show about the RMET? The slopes differ six-fold, BIC prefers the 2PL to the Rasch model by 855 points, the lower asymptote can’t be estimated from a sample with almost no one near chance, and the richer models’ abilities correlate with the 2PL’s at 0.987 or above. On this evidence the 2PL describes the test as it stands; how much better it predicts held-out responses is the comparison <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a> makes. If the RMET were being revised, the Rasch tradition’s question (which items to rewrite so that one slope fits them all) would be fair to ask.</p>
 <section id="chess-again" class="level3">
 <h3 class="anchored" data-anchor-id="chess-again">Chess, again</h3>
 <div class="callout callout-style-simple callout-tip no-icon">
@@ -3216,7 +3210,7 @@ top third         84 0.10 0.19</code></pre>
 </div>
 </div>
 <p>Run on 24 September 2026: 6 tables fitted, 0 failed. In 5 of the 6, BIC prefers the 2PL to the Rasch model. The SD of log slopes runs from 0.28 to 1.42 (median 0.65); chess and the RMET are marked in orange.</p>
-<p>This answers the Rasch lesson’s question: are equal slopes plausible? The nearer a table’s SD of <span class="math inline">\(\log a\)</span> is to 0, the more so. The IRW’s <a href="https://itemresponsewarehouse.org/vignettes/2pl_across_datasets.html">2PL discrimination vignette</a> takes the question to its cognitive tables, slope by slope. Whether the extra parameters improve predictions of new responses is the other half, reported in <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>.</p>
+<p>The spread across tables answers the Rasch lesson’s question: are equal slopes plausible? The nearer a table’s SD of <span class="math inline">\(\log a\)</span> is to 0, the more plausible equal slopes are. The IRW’s <a href="https://itemresponsewarehouse.org/vignettes/2pl_across_datasets.html">2PL discrimination vignette</a> takes the question to its cognitive tables, slope by slope. Whether the extra parameters improve predictions of new responses is the other half, reported in <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>.</p>
 </section>
 <section id="going-further" class="level2">
 <h2 class="anchored" data-anchor-id="going-further">Going further</h2>
@@ -3233,7 +3227,7 @@ top third         84 0.10 0.19</code></pre>
 <li>Andrich, D. (2004). Controversy and the Rasch model: A characteristic of incompatible paradigms? <em>Medical Care</em>, 42(1 Suppl.), I-7–I-16. <a href="https://doi.org/10.1097/01.mlr.0000103528.48582.7c" class="uri">https://doi.org/10.1097/01.mlr.0000103528.48582.7c</a>. The two traditions, set out side by side.</li>
 <li>Wright, B. D. (1997). A history of social science measurement. <em>Educational Measurement: Issues and Practice</em>, 16(4), 33–45. <a href="https://doi.org/10.1111/j.1745-3992.1997.tb00606.x" class="uri">https://doi.org/10.1111/j.1745-3992.1997.tb00606.x</a>. The case for choosing items that fit the Rasch model.</li>
 <li>Samejima, F. (2000). Logistic positive exponent family of models: Virtue of asymmetric item characteristic curves. <em>Psychometrika</em>, 65(3), 319–335. <a href="https://doi.org/10.1007/BF02296149" class="uri">https://doi.org/10.1007/BF02296149</a>. Curves that aren’t symmetric.</li>
-<li>Lee, S., &amp; Bolt, D. M. (2018). Asymmetric item characteristic curves and item complexity: Insights from simulation and real data analyses. <em>Psychometrika</em>, 83(2), 453–475. <a href="https://doi.org/10.1007/s11336-017-9586-5" class="uri">https://doi.org/10.1007/s11336-017-9586-5</a>. What asymmetry might say about items.</li>
+<li>Lee, S., &amp; Bolt, D. M. (2018). Asymmetric item characteristic curves and item complexity: Insights from simulation and real data analyses. <em>Psychometrika</em>, 83(2), 453–475. <a href="https://doi.org/10.1007/s11336-017-9586-5" class="uri">https://doi.org/10.1007/s11336-017-9586-5</a>. What asymmetry might reveal about items.</li>
 <li>Schwarz, G. (1978). Estimating the dimension of a model. <em>The Annals of Statistics</em>, 6(2), 461–464. <a href="https://doi.org/10.1214/aos/1176344136" class="uri">https://doi.org/10.1214/aos/1176344136</a>. The BIC.</li>
 <li>Chalmers, R. P. (2012). mirt: A multidimensional item response theory package for the R environment. <em>Journal of Statistical Software</em>, 48(6). <a href="https://doi.org/10.18637/jss.v048.i06" class="uri">https://doi.org/10.18637/jss.v048.i06</a>. The package, including its intercept parameterization.</li>
 <li>Baron-Cohen, S., Wheelwright, S., Hill, J., Raste, Y., &amp; Plumb, I. (2001). The “Reading the Mind in the Eyes” Test revised version: A study with normal adults, and adults with Asperger syndrome or high-functioning autism. <em>Journal of Child Psychology and Psychiatry</em>, 42(2), 241–251. <a href="https://doi.org/10.1111/1469-7610.00715" class="uri">https://doi.org/10.1111/1469-7610.00715</a>. The source of the RMET.</li>
@@ -3383,8 +3377,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3393,69 +3386,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3469,7 +3401,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3632,54 +3563,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3777,9 +3698,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

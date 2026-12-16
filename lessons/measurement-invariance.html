@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Measurement invariance: comparing groups with multigroup CFA – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2144,7 +2138,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>In a Dutch community sample, women report a little more anxiety than men on the DASS-21 (0.16 SD, as we’ll see). Is that a difference in anxiety, or a difference in how the items work for women and men? The scores alone can’t say. <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> fitted a factor model to one sample. This lesson fits it to two groups at once and asks, one constraint at a time, whether the same model holds in both: <strong>measurement invariance</strong>. Where it holds, the groups’ factor means can be compared. Where an item breaks it, we find the item and decide what to do about it. The CES-D example below holds the puzzle of the lesson: one item’s loading is four times as large in one group as in the other, and freeing it moves the groups’ difference by only 0.03 SD. Would you call that item invariant? Would freeing it change what you conclude? Those are two separate decisions. We start with a scale where invariance holds, the DASS-21 across women and men, and then turn to one where a single item doesn’t: crying on the CES-D.</p>
+<p>In a Dutch community sample, women report a little more anxiety than men on the DASS-21 (0.16 SD, as we’ll see). Is that a difference in anxiety, or a difference in how the items work for women and men? The scores alone can’t settle the question. <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> fitted a factor model to one sample. This lesson fits it to two groups at once and asks, one constraint at a time, whether the same model holds in both: measurement invariance. Where it holds, the groups’ factor means can be compared. Where an item breaks it, we find the item and decide what to do about it. The CES-D example below holds the puzzle of the lesson: one item’s loading is four times as large in one group as in the other, and freeing it moves the groups’ difference by only 0.03 SD. Would you call that item invariant? Would freeing it change what you conclude? Those are two separate decisions. We start with a scale where invariance holds, the DASS-21 across women and men, and then turn to one where a single item doesn’t: crying on the CES-D.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2390,8 +2384,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>At the start, the groups don’t differ, yet the scalar model puts group B 0.107 SD above A. With equal loadings the error is the shift divided by <span class="math inline">\(k\lambda\)</span> (problem 1), here <span class="math inline">\(0.3/(4 \times 0.7)\)</span>. The partial model recovers the truth. With 300 respondents per group, the scalar step fails 97% of the time; halve the shift and the error halves while the chance of catching it falls to 44%. Raise <span class="math inline">\(k\)</span> to 12 and the error falls to 0.036: more invariant items dilute one shifted one. Move the true mean: the error stays the same size, whatever the groups’ real difference.</p>
-<p>Now shift <em>every</em> intercept by 0.3 instead of one. With all four loadings at 0.7, each item’s mean rises by 0.3, which is exactly what a true difference of <span class="math inline">\(0.3/0.7 \approx 0.43\)</span> SD in the factor would do. The item means can’t tell the two apart, and more items with the same shift don’t help. A shift that touches only some items shows up as items disagreeing with one another; a shift in all of them, proportional to their loadings, looks like the construct. That is why it matters which items carry the comparison: the invariant items, sometimes called anchors, define the common origin, and the conclusion is only as good as they are.</p>
+<p>At the start, the groups don’t differ, yet the scalar model puts group B 0.107 SD above A. With equal loadings the error is the shift divided by <span class="math inline">\(k\lambda\)</span> (problem 1), here <span class="math inline">\(0.3/(4 \times 0.7)\)</span>. The partial model recovers the truth. With 300 respondents per group, the scalar step fails 97% of the time; halve the shift and the error halves while the chance of catching it falls to 44%. Raise <span class="math inline">\(k\)</span> to 12 and the error falls to 0.036: more invariant items dilute a single shifted item. Move the true mean: the error stays the same size, whatever the groups’ real difference.</p>
+<p>Now shift every intercept by 0.3 instead of one. With all four loadings at 0.7, each item’s mean rises by 0.3, which is exactly what a true difference of <span class="math inline">\(0.3/0.7 \approx 0.43\)</span> SD in the factor would do. The item means can’t tell the two apart, and more items with the same shift don’t help. A shift that touches only some items shows up as items disagreeing with one another; a shift in all of them, proportional to their loadings, looks like the construct. That is why it matters which items carry the comparison: the invariant items, sometimes called anchors, define the common origin, and the conclusion is only as good as they are.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2415,7 +2409,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <section id="testing-the-steps" class="level3">
 <h3 class="anchored" data-anchor-id="testing-the-steps">Testing the steps</h3>
 <p>Each step is nested in the one before, so a χ² difference tests it, scaled when the estimator is robust (<a href="https://doi.org/10.1007/BF02296192">Satorra &amp; Bentler, 2001</a>). As with any χ² test, a large enough sample rejects a step for differences too small to matter. So changes in fit indices are read alongside: <a href="https://doi.org/10.1207/s15328007sem0902_5">Cheung and Rensvold (2002)</a> proposed treating a drop in CFI of more than 0.01 as a failed step, and <a href="https://doi.org/10.1080/10705510701301834">Chen (2007)</a> paired it with changes in RMSEA and SRMR; <a href="https://doi.org/10.1016/j.dr.2016.06.004">Putnick and Bornstein (2016)</a> survey how these criteria are used and questioned.</p>
-<p>When a step fails, which constraint is responsible? A <strong>score test</strong> (<code>lavTestScore()</code> in <code>lavaan</code>) says, for each equality constraint, how much the χ² would fall if that constraint alone were released. The largest is the first suspect. But a scalar model with many items holds dozens of constraints, and a few small <span class="math inline">\(p\)</span>-values turn up by chance.</p>
+<p>When a step fails, which constraint is responsible? A <strong>score test</strong> (<code>lavTestScore()</code> in <code>lavaan</code>) gives, for each equality constraint, how much the χ² would fall if that constraint alone were released. The largest is the first suspect. But a scalar model with many items holds dozens of constraints, and a few small <span class="math inline">\(p\)</span>-values turn up by chance.</p>
 <section id="try-it-how-many-flags-by-chance" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-how-many-flags-by-chance">Try it: how many flags by chance?</h4>
 <div class="cell">
@@ -2594,7 +2588,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 4 1 </code></pre>
 </div>
 </div>
-<p>Every item’s top category holds between 1 and 12 responses in each group, and five items (four among men, one among women) hold a single one. Thresholds resting on one response per group are fragile, so we climb the ladder with MLR, items as numbers, and fit WLSMV as the check.</p>
+<p>Every item’s top category holds between 1 and 12 responses in each group, and five items (four among men, one among women) hold a single response. Thresholds resting on one response per group are fragile, so we climb the ladder with MLR, items as numbers, and fit WLSMV as the check.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3346,7 +3340,7 @@ partial_scalar       610.47 372      0.889        0.057 0.078</code></pre>
 </div>
 </div>
 </div>
-<p>Does freeing the item change the comparison? Under full scalar invariance group 2 sits 0.21 SD above group 1 on the symptom factor; with the crying item free, 0.18 SD. The positive-affect factor needs care with its direction. Its items arrive reversed, so a higher value on that factor means <em>less</em> positive affect, and group 2’s −0.10 SD means slightly more positive affect, not less; with a standard error about as large as the difference, the data don’t separate the groups on it. The crying item’s loading is 0.33 in group 1 and 1.28 in group 2 (in units of the first item’s loading), and its intercept 0.085 and 0.183: in group 2, crying goes with the other symptoms far more closely, and at the factor’s zero point it is reported more often.</p>
+<p>Does freeing the item change the comparison? Under full scalar invariance group 2 sits 0.21 SD above group 1 on the symptom factor; with the crying item free, 0.18 SD. The positive-affect factor needs care with its direction. Its items arrive reversed, so a higher value on that factor means less positive affect, and group 2’s −0.10 SD means slightly more positive affect, not less; with a standard error about as large as the difference, the data don’t separate the groups on that factor. The crying item’s loading is 0.33 in group 1 and 1.28 in group 2 (in units of the first item’s loading), and its intercept 0.085 and 0.183: in group 2, crying goes with the other symptoms far more closely, and at the factor’s zero point it is reported more often.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3405,7 +3399,7 @@ partial_scalar       610.47 372      0.889        0.057 0.078</code></pre>
 </div>
 </div>
 <p>As a check with an ordinal estimator, on items scored as any symptom against none, the crying loading again has the largest score test (33.7).</p>
-<p>What might a report say? One view drops the crying item, so that the scale is invariant as it stands. Another keeps it and frees its parameters, so that the symptom comparison rests on the other 15 symptom items (the four positive-affect items belong to the other factor), while the item still counts toward each respondent’s score. Freeing changes the fitted comparison between the latent means; nobody’s sum score changes. A third ignores the failure because it is one item in twenty. The first changes the instrument, and its scores no longer match published norms; the third lets one item push the comparison, by 0.03 SD here; the second needs enough invariant items to carry the comparison. Which cost matters depends on what the comparison is for. Reporting it both ways, with the item and the reason named, lets a reader see how much rests on the one item: here the two give 0.21 and 0.18 SD, and the conclusion doesn’t change.</p>
+<p>What might a report conclude? One view drops the crying item, so that the scale is invariant as it stands. Another keeps it and frees its parameters, so that the symptom comparison rests on the other 15 symptom items (the four positive-affect items belong to the other factor), while the item still counts toward each respondent’s score. Freeing changes the fitted comparison between the latent means; nobody’s sum score changes. A third ignores the failure because it is one item in twenty. The first changes the instrument, and its scores no longer match published norms; the third lets one item push the comparison, by 0.03 SD here; the second needs enough invariant items to carry the comparison. Which cost matters depends on what the comparison is for. Reporting it both ways, with the item and the reason named, lets a reader see how much rests on the one item: here the two give 0.21 and 0.18 SD, and the conclusion doesn’t change.</p>
 </section>
 </section>
 <section id="problems" class="level2">
@@ -3588,8 +3582,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3598,69 +3591,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3674,7 +3606,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3837,54 +3768,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3982,9 +3903,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

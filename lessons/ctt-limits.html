@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Where CTT breaks: toward item response models – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1707,7 +1701,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1738,18 +1732,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1773,7 +1768,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1786,7 +1780,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2134,7 +2128,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p><a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a> ended on a caveat: CTT is a model for the test score, <span class="math inline">\(X = T + E\)</span>, and says nothing about how anyone answers a single item. For many jobs that is all we need. This lesson looks at two places where it isn’t. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys <span class="math inline">\(X = T + E\)</span> exactly can put alpha far from the reliability built into it. The second is the items themselves. Plot the proportion correct on each item against the sum score and the curves differ: they rise at different points and at different rates, they bend, and a few don’t rise at all. Swap the sum score in that picture for an unobserved ability and you have the item response model of <a href="../lessons/rasch.html">the next lesson</a>.</p>
+<p><a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a> ended on a caveat: CTT is a model for the test score, <span class="math inline">\(X = T + E\)</span>, and is silent on how anyone answers a single item. For many jobs a model for the test score is all we need. This lesson looks at two places where it isn’t. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys <span class="math inline">\(X = T + E\)</span> exactly can put alpha far from the reliability built into it. The second is the items themselves. Plot the proportion correct on each item against the sum score and the curves differ: they rise at different points and at different rates, they bend, and a few don’t rise at all. Swap the sum score in that picture for an unobserved ability and you have the item response model of <a href="../lessons/rasch.html">the next lesson</a>.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2152,7 +2146,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <h2 class="anchored" data-anchor-id="core-ideas">Core ideas</h2>
 <section id="coin-flips-have-no-reliability" class="level3">
 <h3 class="anchored" data-anchor-id="coin-flips-have-no-reliability">Coin flips have no reliability</h3>
-<p>Suppose every response on a test were a coin flip. What would alpha be? Recall the formula: for <span class="math inline">\(k\)</span> items, <span class="math display">\[\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right)\]</span> (<a href="https://doi.org/10.1007/BF02310555">Cronbach, 1951</a>), which for 0/1 items is KR-20 (<a href="https://doi.org/10.1007/BF02288391">Kuder &amp; Richardson, 1937</a>). If the flips are independent, the variance of the total is the sum of the item variances, and alpha is about 0, however long the test.</p>
+<p>Suppose every response on a test were a coin flip. What would alpha be? Recall the formula: for <span class="math inline">\(k\)</span> items, <span class="math display">\[\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right)\]</span> (<a href="https://doi.org/10.1007/BF02310555">Cronbach, 1951</a>), which for 0/1 items is KR-20 (<a href="https://doi.org/10.1007/BF02288391">Kuder &amp; Richardson, 1937</a>). If the flips are independent, the variance of the total is the sum of the item variances, and alpha is about 0, no matter how long the test.</p>
 <p>What would it take for alpha to rise? The items would have to share something. So give each respondent a coin of their own. With the last slider at 0, every coin is fair. Move it up and the coins become biased by different amounts, so that some respondents come up “correct” more often than others. A respondent’s coin is now a true score: every item they answer shares it, and it differs from one respondent to the next. The dashed line is the reliability that spread implies; each dot is alpha from one simulated test.</p>
 <section id="try-it-a-test-made-of-coins" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-a-test-made-of-coins">Try it: a test made of coins</h4>
@@ -2252,7 +2246,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>With every coin fair, alpha scatters around zero, and some tests come out negative. More items don’t move it off zero; more respondents only narrow the scatter. Now spread the coins. The items share something, each respondent’s bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown says they should. Reliability needs something shared across items: in a coin test, the respondent’s coin; in a mathematics test, what the student knows.</p>
+<p>With every coin fair, alpha scatters around zero, and some tests come out negative. More items don’t move it off zero; more respondents only narrow the scatter. Now spread the coins. The items share something, each respondent’s bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown predicts. Reliability needs something shared across items: in a coin test, the respondent’s coin; in a mathematics test, what the student knows.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2273,15 +2267,15 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </section>
 </section>
-<section id="ctt-doesnt-say-how-item-responses-arise" class="level3">
-<h3 class="anchored" data-anchor-id="ctt-doesnt-say-how-item-responses-arise">CTT doesn’t say how item responses arise</h3>
+<section id="ctt-is-silent-on-how-item-responses-arise" class="level3">
+<h3 class="anchored" data-anchor-id="ctt-is-silent-on-how-item-responses-arise">CTT is silent on how item responses arise</h3>
 <p>If I asked you to simulate item responses that conform to CTT, what would you do? The model tells you how to make totals: draw a true score <span class="math inline">\(T\)</span>, draw an error <span class="math inline">\(E\)</span>, add them. It doesn’t tell you how a total of 20 on a 50-item test comes about: which 20 items, or why those. Nothing in <span class="math inline">\(X = T + E\)</span> refers to an item (Lord &amp; Novick, 1968; see <a href="https://doi.org/10.1017/s0033312300004622">Guttman’s 1969 review</a>).</p>
 <p>So take the model literally. Here is a recipe for a 50-item test that obeys <span class="math inline">\(X = T + E\)</span> exactly and does nothing more:</p>
 <ol type="1">
 <li>For each respondent, draw a true score <span class="math inline">\(T\)</span> (mean 25, variance <span class="math inline">\(\sigma^2_T\)</span>) and an error <span class="math inline">\(E\)</span> (mean 0, variance <span class="math inline">\(\sigma^2_E\)</span>), and add them to get the total <span class="math inline">\(X\)</span>. The reliability, <span class="math inline">\(\sigma^2_T/(\sigma^2_T + \sigma^2_E)\)</span>, is whatever we chose.</li>
 <li>Give the respondent <span class="math inline">\(X\)</span> correct answers on items picked at random, with easier items more likely to be picked, so that the items’ proportions correct spread out as they do on a real test.</li>
 </ol>
-<p>Step 1 is the classical model. Step 2 is one way of turning a total into item responses, and CTT has nothing to say against it. What does KR-20 make of the result?</p>
+<p>Step 1 is the classical model. Step 2 is one way of turning a total into item responses, and CTT offers no objection to it. What does KR-20 make of the result?</p>
 <section id="try-it-the-recipe" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-the-recipe">Try it: the recipe</h4>
 <p>Set the two variances. Each light blue dot is one pair of settings from a grid, run through the recipe once; the orange dot is yours. If KR-20 reported the reliability we built in, every dot would sit on the dashed diagonal.</p>
@@ -2380,7 +2374,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>At the defaults, a true-score variance of 10 and an error variance of 3, the reliability is about 0.75 and KR-20 is close to zero (0.05). Swap them (3 and 10) and the reliability drops to about 0.23 while KR-20 hardly moves (0.11). Now raise both: KR-20 climbs toward 0.9 whatever the reliability, and with a large error variance it lands well above the diagonal (5 and 25: reliability 0.23, KR-20 0.65). Push both variances very low and KR-20 goes far below zero, since the total then varies less than the items do. KR-20 is tracking the <em>sum</em> of the two variances; reliability is their <em>ratio</em>.</p>
-<p>The formula says why. KR-20 needs only the item variances and the variance of the total. The recipe fixes the first (the item variances add up to about 12 whatever the settings), and the second is <span class="math inline">\(\sigma^2_T + \sigma^2_E\)</span>. So, roughly, <span class="math display">\[\text{KR-20} \approx \frac{50}{49}\left(1 - \frac{12}{\sigma^2_T + \sigma^2_E}\right), \qquad \rho = \frac{\sigma^2_T}{\sigma^2_T + \sigma^2_E}.\]</span> Nothing in the first expression can see how the total splits into true score and error.</p>
+<p>The formula shows why. KR-20 needs only the item variances and the variance of the total. The recipe fixes the first (the item variances add up to about 12 whatever the settings), and the second is <span class="math inline">\(\sigma^2_T + \sigma^2_E\)</span>. So, roughly, <span class="math display">\[\text{KR-20} \approx \frac{50}{49}\left(1 - \frac{12}{\sigma^2_T + \sigma^2_E}\right), \qquad \rho = \frac{\sigma^2_T}{\sigma^2_T + \sigma^2_E}.\]</span> Nothing in the first expression can see how the total splits into true score and error.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2391,8 +2385,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>How does that square with the lower bound? The proof assumed that item errors are uncorrelated, and the recipe breaks that in two directions. A respondent’s error <span class="math inline">\(E\)</span> adds or removes correct answers all over the test, so the items share it: positively correlated errors, which push alpha up. And once the total is fixed, a correct answer on one item is one fewer for the others: negatively correlated errors, which push alpha down. With little error variance the second effect wins, and the bound holds but is loose by 0.7 or so. With a lot of error variance the first wins, and alpha is no longer a lower bound at all. <span class="math inline">\(X = T + E\)</span> allows both, since it makes no claim about items. <a href="https://doi.org/10.1007/s11336-008-9101-0">Sijtsma (2009)</a> argues along related lines that alpha tells us little about how a test’s items hang together.</p>
-<p>No student answers a test this way, but CTT doesn’t rule it out. What would? One thing we might ask is that respondents who score higher be more likely to get <em>each item</em> right. Does the recipe fail that test?</p>
+<p>How does the recipe’s KR-20 square with the lower bound? The proof assumed that item errors are uncorrelated, and the recipe breaks that assumption in two directions. A respondent’s error <span class="math inline">\(E\)</span> adds or removes correct answers all over the test, so the items share it: positively correlated errors, which push alpha up. And once the total is fixed, a correct answer on one item is one fewer for the others: negatively correlated errors, which push alpha down. With little error variance the second effect wins, and the bound holds but is loose by 0.7 or so. With a lot of error variance the first wins, and alpha is no longer a lower bound at all. <span class="math inline">\(X = T + E\)</span> allows both, since it makes no claim about items. <a href="https://doi.org/10.1007/s11336-008-9101-0">Sijtsma (2009)</a> argues along related lines that alpha tells us little about how a test’s items hang together.</p>
+<p>No student answers a test this way, but CTT doesn’t rule it out. What would rule the recipe out? One thing we might ask is that respondents who score higher be more likely to get each item right. Does the recipe fail that test?</p>
 </section>
 <section id="try-it-the-recipes-items" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-the-recipes-items">Try it: the recipe’s items</h4>
@@ -2469,7 +2463,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>It doesn’t. Against the total, every curve rises, apart from some sampling wobble. A respondent with 40 right has had more items picked than one with 20 right, so each item, hard ones included, is more likely to be among them. Part of that is built in, because the total contains the item. Coin flips do the same: among people with <span class="math inline">\(s\)</span> heads in <span class="math inline">\(k\)</span> fair flips, any given flip came up heads with probability <span class="math inline">\(s/k\)</span>, a straight rising line from a test that measures nothing.</p>
+<p>The recipe passes this test: against the total, every item’s curve rises, apart from some sampling wobble. A respondent with 40 right has had more items picked than one with 20 right, so each item, hard ones included, is more likely to be among them. Part of the rise is built in, because the total contains the item. Coin flips do the same: among people with <span class="math inline">\(s\)</span> heads in <span class="math inline">\(k\)</span> fair flips, any given flip came up heads with probability <span class="math inline">\(s/k\)</span>, a straight rising line from a test that measures nothing.</p>
 <p>Now switch to the <strong>rest score</strong>, the sum of the other items. At the default variances (10 and 3, where KR-20 is near zero) the curves go nearly flat. Then set both variances to 25: the curves rise against the rest score too, and KR-20 is far above the built-in reliability of about 0.5. So rising curves are something we should want, but they don’t show that alpha can be trusted.</p>
 <p>What the recipe breaks is a second assumption CTT never writes down: that once we know where a respondent stands, their answers to different items are unrelated. <a href="../lessons/rasch.html">The Rasch model</a> calls this local independence and states both assumptions.</p>
 <div class="cell">
@@ -2638,8 +2632,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The fitted curve in the widget is that logistic regression, with the sum score where Elo was: <span class="math display">\[\Pr(x_{ij} = 1) = \frac{\exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}{1 + \exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}.\]</span> Centring the sum score at its mean, <span class="math inline">\(\bar r\)</span>, makes the intercept <span class="math inline">\(\beta_{0i}\)</span> the log odds of success for a student of average score. Easy items have large intercepts and hard items small ones, so the intercept tracks difficulty. The slope <span class="math inline">\(\beta_{1i}\)</span> says how sharply the item separates students with lower sum scores from those with higher ones: its discrimination.</p>
-<p>That is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replace it with an unknown ability <span class="math inline">\(\theta_j\)</span> for each respondent, fix every slope at 1, and you have <a href="../lessons/rasch.html">the Rasch model</a>; let the slopes differ and you have the 2PL of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
+<p>The fitted curve in the widget is that logistic regression, with the sum score where Elo was: <span class="math display">\[\Pr(x_{ij} = 1) = \frac{\exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}{1 + \exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}.\]</span> Centring the sum score at its mean, <span class="math inline">\(\bar r\)</span>, makes the intercept <span class="math inline">\(\beta_{0i}\)</span> the log odds of success for a student of average score. Easy items have large intercepts and hard items small ones, so the intercept tracks difficulty. The slope <span class="math inline">\(\beta_{1i}\)</span> measures how sharply the item separates students with lower sum scores from those with higher ones: its discrimination.</p>
+<p>This regression is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replace it with an unknown ability <span class="math inline">\(\theta_j\)</span> for each respondent, fix every slope at 1, and you have <a href="../lessons/rasch.html">the Rasch model</a>; let the slopes differ and you have the 2PL of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2661,7 +2655,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="not-every-item-rises" class="level3">
 <h3 class="anchored" data-anchor-id="not-every-item-rises">Not every item rises</h3>
-<p>So far, more of the construct has meant a higher chance of a positive response. For attitudes it needn’t. Consider the statement “I think capital punishment is necessary but I wish it were not” (item WISHNOTNEC in <a href="https://doi.org/10.1177/014662168801200105">Andrich, 1988</a>; wording as given in the <code>ANDRICH</code> help page of the <a href="https://doi.org/10.32614/CRAN.package.mudfold">mudfold package</a>). Someone firmly against capital punishment disagrees; so, plausibly, does someone firmly in favour, who has no such wish. Items that work like this follow an <strong>unfolding</strong> response process (Coombs, 1964; see <a href="https://doi.org/10.1007/bf02289474">Flament’s 1966 review</a>), and they have their own models, the subject of <a href="../lessons/unfolding.html">Unfolding models</a>. For CTT they pose a problem that keying can’t solve: an item whose curve rises and then falls is neither forward nor reversed. The data section shows one.</p>
+<p>So far, more of the construct has meant a higher chance of a positive response. For attitudes it needn’t. Consider the statement “I think capital punishment is necessary but I wish it were not” (item WISHNOTNEC in <a href="https://doi.org/10.1177/014662168801200105">Andrich, 1988</a>; wording as given in the <code>ANDRICH</code> help page of the <a href="https://doi.org/10.32614/CRAN.package.mudfold">mudfold package</a>). Someone firmly against capital punishment disagrees; so, plausibly, does someone firmly in favour, who has no such wish. Items that work like this follow an unfolding response process (Coombs, 1964; see <a href="https://doi.org/10.1007/bf02289474">Flament’s 1966 review</a>), and they have their own models, the subject of <a href="../lessons/unfolding.html">Unfolding models</a>. For CTT they pose a problem that keying can’t solve: an item whose curve rises and then falls is neither forward nor reversed. The data section shows one.</p>
 </section>
 <section id="when-is-ctt-enough" class="level3">
 <h3 class="anchored" data-anchor-id="when-is-ctt-enough">When is CTT enough?</h3>
@@ -3070,7 +3064,7 @@ CRIMDESERV
       0.35 </code></pre>
 </div>
 </div>
-<p>Unkeyed, a higher total means agreeing with more statements, whatever they say, and KR-20 reflects that:</p>
+<p>Unkeyed, a higher total means agreeing with more statements, whatever they state, and KR-20 reflects that:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3151,7 +3145,7 @@ CRIMDESERV
       0.09 </code></pre>
 </div>
 </div>
-<p>Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can’t say which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? Score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.</p>
+<p>Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can’t settle which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? Score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3189,7 +3183,7 @@ s               3.53       1.22    2.89     0.00
 I(s^2)         -0.42       0.18   -2.36     0.02</code></pre>
 </div>
 </div>
-<p>Neighbouring scores are pooled where respondents are thin. DONTBELIEV rises from 0.44 among the most opposed to 0.75 in the 2–3 group, then falls back to 0.33 and 0.38: highest in the middle, though the peak rests on four respondents. WISHNOTNEC, the statement on the “in favour” side of the middle, rises from 0 to 1.00 at a score of 4 and then drops to 0.85 among the most in favour. A squared term in a logistic regression is negative (−0.42, standard error 0.18): the fitted curve turns over inside the range. Two respondents out of 13 make that dip, so WISHNOTNEC alone wouldn’t settle it; together with DONTBELIEV and what the statements say, it is what an unfolding process looks like with 54 respondents. A sum score, keyed or not, treats each statement as pointing one way. <a href="../lessons/unfolding.html">Unfolding models</a> returns to these data with a model built for them.</p>
+<p>Neighbouring scores are pooled where respondents are thin. DONTBELIEV rises from 0.44 among the most opposed to 0.75 in the 2–3 group, then falls back to 0.33 and 0.38: highest in the middle, though the peak rests on four respondents. WISHNOTNEC, the statement on the “in favour” side of the middle, rises from 0 to 1.00 at a score of 4 and then drops to 0.85 among the most in favour. A squared term in a logistic regression is negative (−0.42, standard error 0.18): the fitted curve turns over inside the range. Two respondents out of 13 make that dip, so WISHNOTNEC alone wouldn’t settle the question; together with DONTBELIEV and what the statements mean, the dip is what an unfolding process looks like with 54 respondents. A sum score, keyed or not, treats each statement as pointing one way. <a href="../lessons/unfolding.html">Unfolding models</a> returns to these data with a model built for them.</p>
 </section>
 </section>
 <section id="problems" class="level2">
@@ -3217,7 +3211,7 @@ I(s^2)         -0.42       0.18   -2.36     0.02</code></pre>
 <h2 class="anchored" data-anchor-id="going-further">Going further</h2>
 <ul>
 <li>Lord, F. M., &amp; Novick, M. R. (1968). <em>Statistical theories of mental test scores</em>. Addison-Wesley. The classical model in full, including what it assumes about items and what it doesn’t. Guttman’s review: <a href="https://doi.org/10.1017/s0033312300004622" class="uri">https://doi.org/10.1017/s0033312300004622</a>.</li>
-<li>Sijtsma, K. (2009). On the use, the misuse, and the very limited usefulness of Cronbach’s alpha. <em>Psychometrika</em>, 74(1), 107–120. <a href="https://doi.org/10.1007/s11336-008-9101-0" class="uri">https://doi.org/10.1007/s11336-008-9101-0</a>. Argues that alpha says little about a test’s internal structure, and proposes the greatest lower bound instead.</li>
+<li>Sijtsma, K. (2009). On the use, the misuse, and the very limited usefulness of Cronbach’s alpha. <em>Psychometrika</em>, 74(1), 107–120. <a href="https://doi.org/10.1007/s11336-008-9101-0" class="uri">https://doi.org/10.1007/s11336-008-9101-0</a>. Argues that alpha reveals little about a test’s internal structure, and proposes the greatest lower bound instead.</li>
 <li>Green, S. B., &amp; Hershberger, S. L. (2000). Correlated errors in true score models and their effect on coefficient alpha. <em>Structural Equation Modeling</em>, 7(2), 251–270. <a href="https://doi.org/10.1207/S15328007SEM0702_6" class="uri">https://doi.org/10.1207/S15328007SEM0702_6</a>. What correlated item errors, like the recipe’s, do to alpha.</li>
 <li>Ramsay, J. O. (1991). Kernel smoothing approaches to nonparametric item characteristic curve estimation. <em>Psychometrika</em>, 56(4), 611–630. <a href="https://doi.org/10.1007/BF02294494" class="uri">https://doi.org/10.1007/BF02294494</a>. Smooth item curves estimated without a parametric form, a more careful version of this lesson’s plots.</li>
 <li>Sijtsma, K., &amp; Molenaar, I. W. (2002). <em>Introduction to nonparametric item response theory</em>. Sage. <a href="https://doi.org/10.4135/9781412984676" class="uri">https://doi.org/10.4135/9781412984676</a>. Rising item curves as an assumption you can test, following Mokken (1971).</li>
@@ -3367,8 +3361,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3377,69 +3370,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3453,7 +3385,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3616,54 +3547,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3761,9 +3682,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

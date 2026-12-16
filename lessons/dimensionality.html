@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Dimensionality and multidimensional IRT – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2142,7 +2136,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>Every item response model so far has given each respondent one number, <span class="math inline">\(\theta\)</span>. Is one enough? <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> asked the question of grit with two correlated factors, and showed that an ordinal factor model <em>is</em> a graded response model. This lesson fits item response models with more than one ability. The curve becomes a surface, the model acquires a frame the data cannot fix, and a new question becomes answerable: not <em>whether</em> a second dimension fits better (with enough data it nearly always does) but <em>how much</em> it buys. Along the way we meet items that share more than the construct.</p>
+<p>Every item response model so far has given each respondent one number, <span class="math inline">\(\theta\)</span>. Is one enough? <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> asked the question of grit with two correlated factors, and showed that an ordinal factor model is a graded response model. This lesson fits item response models with more than one ability. The curve becomes a surface, the model acquires a frame the data cannot fix, and a new question becomes answerable: not <em>whether</em> a second dimension fits better (with enough data it nearly always does) but <em>how much</em> it buys. Along the way we meet items that share more than the construct.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2295,7 +2289,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>What should you have seen? In the compensatory model the contours are straight parallel lines, so moving along one trades <span class="math inline">\(\theta_1\)</span> for <span class="math inline">\(\theta_2\)</span> at a fixed rate, <span class="math inline">\(a_1/a_2\)</span>. Set <span class="math inline">\(a_2\)</span> to 0 and the lines stand upright: the surface is a 2PL curve pulled out sideways. Switch to the partially compensatory model and the contours bend into corners. A respondent with <span class="math inline">\(\theta_1 = 1\)</span> and <span class="math inline">\(\theta_2 = -1\)</span> has a probability of 0.622 under the compensatory model and 0.220 under the other, and no amount of <span class="math inline">\(\theta_2\)</span> lifts the second above 0.818.</p>
+<p>What should you have seen? In the compensatory model the contours are straight parallel lines, so moving along a contour trades <span class="math inline">\(\theta_1\)</span> for <span class="math inline">\(\theta_2\)</span> at a fixed rate, <span class="math inline">\(a_1/a_2\)</span>. Set <span class="math inline">\(a_2\)</span> to 0 and the lines stand upright: the surface is a 2PL curve pulled out sideways. Switch to the partially compensatory model and the contours bend into corners. A respondent with <span class="math inline">\(\theta_1 = 1\)</span> and <span class="math inline">\(\theta_2 = -1\)</span> has a probability of 0.622 under the compensatory model and 0.220 under the other, and no amount of <span class="math inline">\(\theta_2\)</span> lifts the partially compensatory probability above 0.818.</p>
 <p>Which form is right is a question about the item. <code>mirt</code> fits both (<code>itemtype = "PC2PL"</code>); the rest of this lesson uses the compensatory form, the one that follows from factor analysis.</p>
 <div class="cell">
 <details class="code-fold hidden">
@@ -2478,7 +2472,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <section id="how-much-better-is-a-second-dimension" class="level3">
 <h3 class="anchored" data-anchor-id="how-much-better-is-a-second-dimension">How much better is a second dimension?</h3>
 <p>AIC and BIC charge a second dimension for its extra parameters and say <em>whether</em> the gain is worth them, not <em>how much</em> better it is on a scale that means the same thing from test to test.</p>
-<p>If you’ve done <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>, you’ve met the answer used here. Hold out a random fifth of the <em>responses</em> (not respondents), fit both models to the rest, and predict the held-out ones (<a href="https://doi.org/10.1177/01466216211066603">Stenhaug &amp; Domingue, 2022</a>). The InterModel Vigorish (<a href="https://doi.org/10.1371/journal.pone.0316491">Domingue et al., 2025</a>; for item response models, <a href="https://doi.org/10.1007/s11336-024-09977-2">Domingue et al., 2024</a>) turns each model’s predictive accuracy into the weight of an equivalent coin, <span class="math inline">\(w_0\)</span> and <span class="math inline">\(w_1\)</span>, and reports <span class="math inline">\((w_1 - w_0)/w_0\)</span>, the expected return on a fair bet placed with the better predictions. For scale: in their simulations the 2PL gained about 0.01 over the Rasch model when slopes varied substantially.</p>
+<p>If you’ve done <a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>, you’ve met the answer used here. Hold out a random fifth of the responses (not respondents), fit both models to the rest, and predict the held-out ones (<a href="https://doi.org/10.1177/01466216211066603">Stenhaug &amp; Domingue, 2022</a>). The InterModel Vigorish (<a href="https://doi.org/10.1371/journal.pone.0316491">Domingue et al., 2025</a>; for item response models, <a href="https://doi.org/10.1007/s11336-024-09977-2">Domingue et al., 2024</a>) turns each model’s predictive accuracy into the weight of an equivalent coin, <span class="math inline">\(w_0\)</span> and <span class="math inline">\(w_1\)</span>, and reports <span class="math inline">\((w_1 - w_0)/w_0\)</span>, the expected return on a fair bet placed with the better predictions. For scale: in their simulations the 2PL gained about 0.01 over the Rasch model when slopes varied substantially.</p>
 </section>
 <section id="local-dependence" class="level3">
 <h3 class="anchored" data-anchor-id="local-dependence">Local dependence</h3>
@@ -2492,14 +2486,14 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>A second dimension is one way to see local dependence. Items built around a shared stimulus (a passage, a graph, a scenario) form a <strong>testlet</strong> (<a href="https://doi.org/10.1111/j.1745-3984.1987.tb00274.x">Wainer &amp; Kiely, 1987</a>), and items worded the same way can behave like one. Each group shares something beyond <span class="math inline">\(\theta\)</span>, so their residuals correlate once <span class="math inline">\(\theta\)</span> is accounted for. <a href="https://doi.org/10.1177/014662168400800201">Yen (1984)</a> proposed that residual correlation, <span class="math inline">\(Q_3\)</span>, as a check, and <a href="https://doi.org/10.3102/10769986022003265">Chen and Thissen (1997)</a> gave χ² indexes for pairs of items. A model can give each testlet a dimension of its own (<a href="https://doi.org/10.1007/BF02294533">Bradlow, Wainer &amp; Wang, 1999</a>), a case of the bifactor model below.</p>
+<p>A second dimension is one way to see local dependence. Items built around a shared stimulus (a passage, a graph, a scenario) form a <strong>testlet</strong> (<a href="https://doi.org/10.1111/j.1745-3984.1987.tb00274.x">Wainer &amp; Kiely, 1987</a>), and items worded the same way can behave like a testlet. Each group shares something beyond <span class="math inline">\(\theta\)</span>, so their residuals correlate once <span class="math inline">\(\theta\)</span> is accounted for. <a href="https://doi.org/10.1177/014662168400800201">Yen (1984)</a> proposed that residual correlation, <span class="math inline">\(Q_3\)</span>, as a check, and <a href="https://doi.org/10.3102/10769986022003265">Chen and Thissen (1997)</a> gave χ² indexes for pairs of items. A model can give each testlet a dimension of its own (<a href="https://doi.org/10.1007/BF02294533">Bradlow, Wainer &amp; Wang, 1999</a>), a case of the bifactor model below.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>: alpha is a lower bound on reliability <em>if the item errors are uncorrelated</em>, and the proof leans on that assumption. <strong>Omega</strong> (<a href="../lessons/fa-confirmatory.html">Factor analysis II</a>) comes in two versions for a bifactor model: omega total counts the general and specific factors as signal, and omega hierarchical counts only the general factor.</p>
+<p><strong>Recall</strong> from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>: alpha is a lower bound on reliability if the item errors are uncorrelated, and the proof leans on that assumption. Omega (<a href="../lessons/fa-confirmatory.html">Factor analysis II</a>) comes in two versions for a bifactor model: omega total counts the general and specific factors as signal, and omega hierarchical counts only the general factor.</p>
 </div>
 </div>
 </div>
@@ -2595,8 +2589,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="the-bifactor-model" class="level3">
 <h3 class="anchored" data-anchor-id="the-bifactor-model">The bifactor model</h3>
-<p>The testlet widget used a <strong>bifactor</strong> model (<a href="https://doi.org/10.1007/BF02287965">Holzinger &amp; Swineford, 1937</a>; for item responses, <a href="https://doi.org/10.1007/BF02295430">Gibbons &amp; Hedeker, 1992</a>): every item loads on a general factor and on one specific factor for its group, and all the factors are uncorrelated. The general factor is the construct; each specific factor is what a group of items shares beyond it (a facet, a testlet, a wording). That structure matches one construct with facets, and it is how <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> asked whether the DASS-21 yields one score or three (omega hierarchical 0.879). The <strong>second-order</strong> model, in which one higher factor explains the correlations among first-order factors, is a bifactor model with proportionality constraints on the loadings (<a href="https://doi.org/10.1007/BF02294531">Yung, Thissen &amp; McLeod, 1999</a>).</p>
-<p>The bifactor model’s flexibility has a cost. <a href="https://doi.org/10.1080/00273171.2017.1309262">Bonifay and Cai (2017)</a> fitted item response models to 1,000 data sets sampled at random from all possible response patterns, and found that the bifactor and exploratory factor models tended to fit almost any of them, while a unidimensional 3PL with one <em>more</em> parameter did not. Counting parameters, they argued, understates a model’s complexity; its <strong>fitting propensity</strong> also depends on its functional form. For factor models fitted to continuous data, <a href="https://doi.org/10.1037/met0000529">Bader and Moshagen (2025)</a> found the differences in fitting propensity among single-factor, correlated-factors, higher-order and bifactor models mostly driven by the number of free parameters, and <a href="https://doi.org/10.1037/met0000735">Bonifay, Cai, Falk and Preacher (2025)</a> reassess the question with analytic examples. Either way, a good bifactor fit is weak evidence, on its own, that a general factor exists. In miniature: data from two factors correlated 0.3, with no general factor at all.</p>
+<p>The testlet widget used a bifactor model (<a href="https://doi.org/10.1007/BF02287965">Holzinger &amp; Swineford, 1937</a>; for item responses, <a href="https://doi.org/10.1007/BF02295430">Gibbons &amp; Hedeker, 1992</a>): every item loads on a general factor and on one specific factor for its group, and all the factors are uncorrelated. The general factor is the construct; each specific factor is what a group of items shares beyond it (a facet, a testlet, a wording). That structure matches one construct with facets, and it is how <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> asked whether the DASS-21 yields one score or three (omega hierarchical 0.879). The <strong>second-order</strong> model, in which one higher factor explains the correlations among first-order factors, is a bifactor model with proportionality constraints on the loadings (<a href="https://doi.org/10.1007/BF02294531">Yung, Thissen &amp; McLeod, 1999</a>).</p>
+<p>The bifactor model’s flexibility has a cost. <a href="https://doi.org/10.1080/00273171.2017.1309262">Bonifay and Cai (2017)</a> fitted item response models to 1,000 data sets sampled at random from all possible response patterns, and found that the bifactor and exploratory factor models tended to fit almost any of them, while a unidimensional 3PL with one more parameter did not. Counting parameters, they argued, understates a model’s complexity; its <strong>fitting propensity</strong> also depends on its functional form. For factor models fitted to continuous data, <a href="https://doi.org/10.1037/met0000529">Bader and Moshagen (2025)</a> found the differences in fitting propensity among single-factor, correlated-factors, higher-order and bifactor models mostly driven by the number of free parameters, and <a href="https://doi.org/10.1037/met0000735">Bonifay, Cai, Falk and Preacher (2025)</a> reassess the question with analytic examples. Either way, a good bifactor fit is weak evidence, on its own, that a general factor exists. In miniature: data from two factors correlated 0.3, with no general factor at all.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -2641,7 +2635,7 @@ bifactor     55.092 48 0.998 0.012 29597.33</code></pre>
    0.59 </code></pre>
 </div>
 </div>
-<p>The bifactor model fits as well as the true model (CFI 0.998 for both; AIC 29,597 against 29,596), and reports a general factor with loadings from 0.20 to 0.73 and an omega hierarchical of 0.59. A bifactor fit says the data can be described with a general factor, not that one is there.</p>
+<p>The bifactor model fits as well as the true model (CFI 0.998 for both; AIC 29,597 against 29,596), and reports a general factor with loadings from 0.20 to 0.73 and an omega hierarchical of 0.59. A bifactor fit shows that the data can be described with a general factor, not that a general factor is there.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -2781,7 +2775,7 @@ bifactor     55.092 48 0.998 0.012 29597.33</code></pre>
   5 386 </code></pre>
 </div>
 </div>
-<p>Grit was asked only in the second wave, so we keep wave 2 of the mindset items too: 777 respondents answered both. They come from 386 families with both twins in the sample, plus 5 with one. Nothing below rests on a standard error, but one would need to account for the families.</p>
+<p>Grit was asked only in the second wave, so we keep wave 2 of the mindset items too: 777 respondents answered both. They come from 386 families with both twins in the sample, plus 5 with one. Nothing below rests on a standard error, but any standard error would need to account for the families.</p>
 <p>On keying: both tables arrive as answered, with 1 meaning “Very much like me” (grit) or “Strongly agree” (mindset), per the option text in the IRW. We reverse the six grit items worded toward grit and the four mindset items worded toward an incremental view, so that higher means more grit and more of a “growth” view of intelligence.</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -3119,7 +3113,7 @@ F1 0.98  0.23
 F2 0.48 -0.86</code></pre>
 </div>
 </div>
-<p>It does. After an oblimin rotation every mindset item loads 0.65 to 0.87 on one factor, and the grit items load on the other, which correlates 0.19 with it. Varimax gives other numbers with the same log likelihood; the last two outputs show the slope <code>mirt</code> fixed and the rotated abilities from <code>fscores()</code>.</p>
+<p>The split survives. After an oblimin rotation every mindset item loads 0.65 to 0.87 on one factor, and the grit items load on the other, which correlates 0.19 with it. Varimax gives other numbers with the same log likelihood; the last two outputs show the slope <code>mirt</code> fixed and the rotated abilities from <code>fscores()</code>.</p>
 <p>qgrit11 loads −0.37 here, and its item-rest correlation is −0.10. It reads “I become very interested in new pursuits every few months” (the IRW’s item text for the Grit-O; Duckworth et al., 2007). The scale treats agreement as low consistency of interest, but here it correlates negatively with every keyed perseverance item. Becoming very interested in new things may simply read as a good trait at 13. It is an item worth reading closely (problem 2).</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
@@ -3287,7 +3281,7 @@ exploratory  0.0093 0.0046 0.0101 0.0059 0.0074</code></pre>
 </div>
 </div>
 </div>
-<p>Four mindset items say intelligence is fixed and four say it can change. Is that one dimension or two?</p>
+<p>Four mindset items state that intelligence is fixed and four that it can change. Are the mindset items one dimension or two?</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3450,8 +3444,8 @@ qdweckt8 0.57 0.67</code></pre>
        0.94        0.80        0.87 </code></pre>
 </div>
 </div>
-<p>Two correlated dimensions, one per wording, fit far better than one (AIC 17,460 against 16,960), and correlate 0.68. A model with a method factor for the incremental-worded items, uncorrelated with a general mindset dimension, says the same thing another way: those four items load 0.51 to 0.68 on the method factor, and it fits a little better than the two correlated dimensions (AIC 16,943 against 16,960), which is the bifactor model’s flexibility at work as much as evidence for either story. These omegas use the standardized loadings of the latent responses behind the ratings, so they describe a sum of those continuous responses, not the raw rating sum; for a decision about the rating sum, its reliability would be estimated on that metric. On that footing, omega hierarchical is 0.80, the share of the mindset score’s variance that the general dimension accounts for, against an omega total of 0.94. Alpha, 0.87, sits between them, as it did in the testlet widget. (The comparison is rough, since alpha is on the observed ratings.)</p>
-<p>So, one score or two? Two assumptions sit under the answer. One grit-and-mindset score assumes a single construct; the two correlate 0.26, and a second dimension predicts held-out responses about as much better as a 2PL does over the Rasch model. Two mindset scores assume the entity and incremental items tap different beliefs, rather than one belief seen through two wordings; they correlate 0.68, and the general factor carries most of the score. The held-out comparison speaks to the first split: separating grit from mindset gains 0.0116, positive in every fold. For the wording split this lesson has only AIC, and the bifactor model’s flexibility makes that weak evidence on its own; the held-out comparison for it is problem 3. Every extra dimension fits; the question is which predict well enough to earn a score.</p>
+<p>Two correlated dimensions, one per wording, fit far better than one (AIC 17,460 against 16,960), and correlate 0.68. A model with a method factor for the incremental-worded items, uncorrelated with a general mindset dimension, makes the same point another way: those four items load 0.51 to 0.68 on the method factor, and it fits a little better than the two correlated dimensions (AIC 16,943 against 16,960), which is the bifactor model’s flexibility at work as much as evidence for either story. These omegas use the standardized loadings of the latent responses behind the ratings, so they describe a sum of those continuous responses, not the raw rating sum; for a decision about the rating sum, its reliability would be estimated on that metric. On that footing, omega hierarchical is 0.80, the share of the mindset score’s variance that the general dimension accounts for, against an omega total of 0.94. Alpha, 0.87, sits between them, as it did in the testlet widget. (The comparison is rough, since alpha is on the observed ratings.)</p>
+<p>So, one score or two? Two assumptions sit under the answer. One grit-and-mindset score assumes a single construct; the two correlate 0.26, and a second dimension predicts held-out responses about as much better as a 2PL does over the Rasch model. Two mindset scores assume the entity and incremental items tap different beliefs, rather than one belief seen through two wordings; they correlate 0.68, and the general factor carries most of the score. The held-out comparison speaks to the first split: separating grit from mindset gains 0.0116, positive in every fold. For the wording split this lesson has only AIC, and the bifactor model’s flexibility makes that weak evidence on its own; the held-out comparison for the wording split is problem 3. Every extra dimension fits; the question is which predict well enough to earn a score.</p>
 </section>
 </section>
 <section id="problems" class="level2">
@@ -3477,7 +3471,7 @@ qdweckt8 0.57 0.67</code></pre>
 </section>
 <section id="across-the-irw" class="level2">
 <h2 class="anchored" data-anchor-id="across-the-irw">Across the IRW</h2>
-<p>How often does one dimension hold? The IRW’s <a href="https://itemresponsewarehouse.org/vignettes/dimensionality.html">dimensionality vignette</a> answers with parallel analysis, and <a href="../lessons/fa-exploratory.html">Factor analysis I</a> quoted it: one factor in only 3% of 810 tables. That criterion, like AIC, says <em>whether</em>. <a href="https://github.com/ben-domingue/irw-course/blob/main/deepdives/dimensionality/compute.R"><code>compute.R</code></a> asks <em>how much</em>, with this lesson’s tool. For IRW tables with 6 to 40 items and at least 500 respondents (at most 1,000 sampled per table), it splits each item near its median, fits one- and two-dimensional (exploratory) 2PL models in five-fold cross-validation, and records the IMV of the second dimension, with the ratio of the first two eigenvalues of the item correlations as the vignette’s index for comparison.</p>
+<p>How often does one dimension hold? The IRW’s <a href="https://itemresponsewarehouse.org/vignettes/dimensionality.html">dimensionality vignette</a> answers with parallel analysis, and <a href="../lessons/fa-exploratory.html">Factor analysis I</a> quoted it: one factor in only 3% of 810 tables. That criterion, like AIC, answers <em>whether</em>. <a href="https://github.com/ben-domingue/irw-course/blob/main/deepdives/dimensionality/compute.R"><code>compute.R</code></a> asks <em>how much</em>, with this lesson’s tool. For IRW tables with 6 to 40 items and at least 500 respondents (at most 1,000 sampled per table), it splits each item near its median, fits one- and two-dimensional (exploratory) 2PL models in five-fold cross-validation, and records the IMV of the second dimension, with the ratio of the first two eigenvalues of the item correlations as the vignette’s index for comparison.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -3525,7 +3519,7 @@ qdweckt8 0.57 0.67</code></pre>
 </div>
 </div>
 <p>Run on 25 September 2026: 5 tables fitted, 0 failed. The IMV of a second dimension has median -0.0149 (range -0.1167 to 0.0321).</p>
-<p>The pilot checks the pipeline. <code>psychtools_bfi</code>, built for five traits, gains 0.032 from a second dimension, and the reading test loses a little, as it should when there is nothing for a second dimension to find. The three random tables lose more, down to −0.117 for a seven-item anxiety scale with 544 respondents, where an unconstrained second dimension adds seven slopes to estimate from little data. A negative IMV here is a fact about fitting an exploratory model to a small table, not about the scale. The full run will say how often a second dimension pays across the warehouse, and whether the eigenvalue ratio predicts when.</p>
+<p>The pilot checks the pipeline. <code>psychtools_bfi</code>, built for five traits, gains 0.032 from a second dimension, and the reading test loses a little, as it should when there is nothing for a second dimension to find. The three random tables lose more, down to −0.117 for a seven-item anxiety scale with 544 respondents, where an unconstrained second dimension adds seven slopes to estimate from little data. A negative IMV here is a fact about fitting an exploratory model to a small table, not about the scale. The full run will show how often a second dimension pays across the warehouse, and whether the eigenvalue ratio predicts when.</p>
 </section>
 <section id="going-further" class="level2">
 <h2 class="anchored" data-anchor-id="going-further">Going further</h2>
@@ -3690,8 +3684,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3700,69 +3693,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3776,7 +3708,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3939,54 +3870,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -4084,9 +4005,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

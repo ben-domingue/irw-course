@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Continuous responses: sliders and bounded scales – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2142,7 +2136,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>Some items offer no categories: the respondent marks a point on a line, or drags a slider from 0 to 100. <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> imagined a continuous latent response behind every ordered category; a line seems to hand it to us directly. So do we just fit a factor model? That rests on assumptions about how respondents use the line, and this lesson asks what they are and how the data can check them. But a line has ends, and respondents use them: on one climate-risk slider, almost a quarter of the ratings sit at 100. We build the linear model and Samejima’s continuous response model, look at models that treat the ends as part of the response, and ask what cutting a line into categories costs. On five impulsivity items marked on a line, the graded model fitted to the cut line <em>reports</em> more information than the continuous models, which it can’t have if they hold. Checking that claim takes up most of the real-data section.</p>
+<p>Some items offer no categories: the respondent marks a point on a line, or drags a slider from 0 to 100. <a href="../lessons/fa-confirmatory.html">Factor analysis II</a> imagined a continuous latent response behind every ordered category; a line seems to hand that response to us directly. So do we just fit a factor model? A factor model rests on assumptions about how respondents use the line, and this lesson asks what they are and how the data can check them. But a line has ends, and respondents use them: on one climate-risk slider, almost a quarter of the ratings sit at 100. We build the linear model and Samejima’s continuous response model, look at models that treat the ends as part of the response, and ask what cutting a line into categories costs. On five impulsivity items marked on a line, the graded model fitted to the cut line <em>reports</em> more information than the continuous models, which a cut line can’t carry if the continuous models hold. Checking that claim takes up most of the real-data section.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2170,7 +2164,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>On a line there is nothing to cut. A respondent’s mark <span class="math inline">\(x_{ij}\)</span>, in millimetres or slider points, can be modelled directly: <span class="math display">\[x_{ij} = \mu_i + \lambda_i\theta_j + \varepsilon_{ij}, \qquad \varepsilon_{ij} \sim N(0, \psi_i),\]</span> with <span class="math inline">\(\theta_j\)</span> standard normal. This is the one-factor model of <a href="../lessons/fa-exploratory.html">Factor analysis I</a>, with <span class="math inline">\(\psi_i\)</span> the unique variance, read as an item response model for continuous responses (<a href="https://doi.org/10.1207/s15327906mbr2903_2">Mellenbergh, 1994</a>; <a href="https://doi.org/10.1177/014662167700100407">Bejar, 1977</a>, applies such a model to personality items).</p>
-<p>How much does one response say about <span class="math inline">\(\theta\)</span>? Given <span class="math inline">\(\theta\)</span>, the response is normal with mean <span class="math inline">\(\mu_i + \lambda_i\theta\)</span> and variance <span class="math inline">\(\psi_i\)</span>, so its log likelihood is <span class="math display">\[\ell_i(\theta) = -\frac{(x_{ij} - \mu_i - \lambda_i\theta)^2}{2\psi_i} + \text{const},\]</span> a parabola in <span class="math inline">\(\theta\)</span>. Information is the expected curvature of the log likelihood, <span class="math inline">\(-E[\ell_i''(\theta)]\)</span>. Differentiating twice gives <span class="math inline">\(\ell_i''(\theta) = -\lambda_i^2/\psi_i\)</span>, so the item’s information is <span class="math inline">\(\lambda_i^2/\psi_i\)</span>. Neither <span class="math inline">\(\theta\)</span> nor the response appears in it, for two reasons. The mean of the response is a straight line in <span class="math inline">\(\theta\)</span>, so a step in <span class="math inline">\(\theta\)</span> moves it by <span class="math inline">\(\lambda_i\)</span> everywhere. And the noise around that mean, <span class="math inline">\(\psi_i\)</span>, is the same at every <span class="math inline">\(\theta\)</span>. For a 0/1 item neither holds: the curve is steepest near <span class="math inline">\(b\)</span> and flat far from it, and the variance <span class="math inline">\(P(1-P)\)</span> changes with <span class="math inline">\(\theta\)</span>. That is why its information has a peak.</p>
+<p>How much information does one response carry about <span class="math inline">\(\theta\)</span>? Given <span class="math inline">\(\theta\)</span>, the response is normal with mean <span class="math inline">\(\mu_i + \lambda_i\theta\)</span> and variance <span class="math inline">\(\psi_i\)</span>, so its log likelihood is <span class="math display">\[\ell_i(\theta) = -\frac{(x_{ij} - \mu_i - \lambda_i\theta)^2}{2\psi_i} + \text{const},\]</span> a parabola in <span class="math inline">\(\theta\)</span>. Information is the expected curvature of the log likelihood, <span class="math inline">\(-E[\ell_i''(\theta)]\)</span>. Differentiating twice gives <span class="math inline">\(\ell_i''(\theta) = -\lambda_i^2/\psi_i\)</span>, so the item’s information is <span class="math inline">\(\lambda_i^2/\psi_i\)</span>. Neither <span class="math inline">\(\theta\)</span> nor the response appears in it, for two reasons. The mean of the response is a straight line in <span class="math inline">\(\theta\)</span>, so a step in <span class="math inline">\(\theta\)</span> moves it by <span class="math inline">\(\lambda_i\)</span> everywhere. And the noise around that mean, <span class="math inline">\(\psi_i\)</span>, is the same at every <span class="math inline">\(\theta\)</span>. For a 0/1 item neither holds: the curve is steepest near <span class="math inline">\(b\)</span> and flat far from it, and the variance <span class="math inline">\(P(1-P)\)</span> changes with <span class="math inline">\(\theta\)</span>. That is why a 0/1 item’s information has a peak.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2185,7 +2179,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="the-ends-and-samejimas-model" class="level3">
 <h3 class="anchored" data-anchor-id="the-ends-and-samejimas-model">The ends, and Samejima’s model</h3>
-<p>A line has no ends, but the responses we collect on one usually do: the mark falls on a 112 mm line printed on the page, or a slider stops at 0 and 100. The linear model doesn’t know about these bounds: its mean keeps rising past the top of the scale, and its error variance is the same at the ends as in the middle. <a href="https://doi.org/10.1007/BF02291114">Samejima (1973)</a> extended her graded model to a <strong>continuous response model</strong>. In the parameterization of <a href="https://doi.org/10.1177/014662169802200402">Wang and Zeng (1998)</a> it is easy to fit: divide by the scale’s maximum <span class="math inline">\(M\)</span>, take logits, <span class="math display">\[z_{ij} = \ln\frac{x_{ij}}{M - x_{ij}},\]</span> and fit the linear model to <span class="math inline">\(z_{ij}\)</span>. The logit stretches the ends out to <span class="math inline">\(\pm\infty\)</span>, so the responses stay bounded, and are squeezed near the ends. The <code>EstCRM</code> package (<a href="https://doi.org/10.1177/0146621612436599">Zopluoglu, 2012</a>) fits it by EM; <code>factanal()</code> on the logits gives the same estimates, as the real-data section shows.</p>
+<p>A line has no ends, but the responses we collect on a line usually do: the mark falls on a 112 mm line printed on the page, or a slider stops at 0 and 100. The linear model doesn’t know about these bounds: its mean keeps rising past the top of the scale, and its error variance is the same at the ends as in the middle. <a href="https://doi.org/10.1007/BF02291114">Samejima (1973)</a> extended her graded model to a <strong>continuous response model</strong>. In the parameterization of <a href="https://doi.org/10.1177/014662169802200402">Wang and Zeng (1998)</a> it is easy to fit: divide by the scale’s maximum <span class="math inline">\(M\)</span>, take logits, <span class="math display">\[z_{ij} = \ln\frac{x_{ij}}{M - x_{ij}},\]</span> and fit the linear model to <span class="math inline">\(z_{ij}\)</span>. The logit stretches the ends out to <span class="math inline">\(\pm\infty\)</span>, so the responses stay bounded, and are squeezed near the ends. The <code>EstCRM</code> package (<a href="https://doi.org/10.1177/0146621612436599">Zopluoglu, 2012</a>) fits it by EM; <code>factanal()</code> on the logits gives the same estimates, as the real-data section shows.</p>
 <section id="try-it-the-linear-model-against-samejimas-model" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-the-linear-model-against-samejimas-model">Try it: the linear model against Samejima’s model</h4>
 <p>An item follows Samejima’s model. The shaded band holds 95% of responses at each <span class="math inline">\(\theta\)</span>, and the solid blue line is the median. The orange lines are the linear model that best matches the item across respondents (the regression of the response on <span class="math inline">\(\theta\)</span>), with its own 95% band dashed.</p>
@@ -2416,7 +2410,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>At <span class="math inline">\(\theta = 1.5\)</span> the Samejima and beta curves have the same median, 0.90, but different tails: Samejima’s puts 1.0% of responses above 0.99, the beta 9.9%. Neither puts any response <em>exactly</em> at 1. The inflated model does, 16.2% of them, and 24.5% above 0.99 in all. Set both shares to 0 and the inflated curve becomes the beta.</p>
+<p>At <span class="math inline">\(\theta = 1.5\)</span> the Samejima and beta curves have the same median, 0.90, but different tails: Samejima’s puts 1.0% of responses above 0.99, the beta 9.9%. Neither puts any response exactly at 1. The inflated model does, 16.2% of them, and 24.5% above 0.99 in all. Set both shares to 0 and the inflated curve becomes the beta.</p>
 </section>
 </section>
 <section id="responses-at-the-ends" class="level3">
@@ -2505,7 +2499,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <details class="code-fold hidden">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb12" data-startfrom="198" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 197;"><span id="cb12-198"><a href="#cb12-198" aria-hidden="true" tabindex="-1"></a><span class="fu">quiz</span>({</span>
-<span id="cb12-199"><a href="#cb12-199" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"A third of a slider item's responses are at 100. What can those responses say about respondents above the ceiling?"</span><span class="op">,</span></span>
+<span id="cb12-199"><a href="#cb12-199" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"A third of a slider item's responses are at 100. What can those responses reveal about respondents above the ceiling?"</span><span class="op">,</span></span>
 <span id="cb12-200"><a href="#cb12-200" aria-hidden="true" tabindex="-1"></a>  <span class="dt">options</span><span class="op">:</span> [</span>
 <span id="cb12-201"><a href="#cb12-201" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Only that they are somewhere above it: the item can't tell them apart"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"Everyone above the ceiling gives the same response, so the item carries almost no information there, whichever model is fitted. A model can describe how many sit at the end, not order them."</span>}<span class="op">,</span></span>
 <span id="cb12-202"><a href="#cb12-202" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"A squeeze constant recovers their order"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The squeeze moves every response at 100 to the same logit. It changes where the pile sits, not who is in it."</span>}<span class="op">,</span></span>
@@ -2655,13 +2649,13 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="do-sliders-behave-like-items-with-more-categories" class="level3">
 <h3 class="anchored" data-anchor-id="do-sliders-behave-like-items-with-more-categories">Do sliders behave like items with more categories?</h3>
-<p>That depends on how respondents use them. A respondent who picks only multiples of 10 is answering an 11-category item. In a web experiment by <a href="https://doi.org/10.1177/0894439305281503">Couper, Tourangeau, Conrad and Singer (2006)</a>, visual analogue scales gave the same response distributions as radio buttons, with more missing data and longer completion times. In one by <a href="https://doi.org/10.1177/1525822X12444061">Funke and Reips (2012)</a>, respondents adjusted their ratings more often on the line than on five-point scales, with no difference in means, nonresponse or time. <a href="https://doi.org/10.1145/2858036.2858063">Matejka, Glueck, Grossman and Fitzmaurice (2016)</a> found that a slider’s ticks and labels shift where respondents put it. <a href="https://doi.org/10.1016/S0001-6918(99)00050-5">Preston and Colman (2000)</a> found reliability and validity rising with the number of categories up to about seven. Heaping can be counted: an evenly spread 0–100 response lands on a multiple of 10 about 11% of the time, and the vignette found a table where over half the responses sat on the scale’s quarter points. A paper line scored with a ruler gives respondents no numbers to round to.</p>
+<p>Whether sliders do depends on how respondents use them. A respondent who picks only multiples of 10 is answering an 11-category item. In a web experiment by <a href="https://doi.org/10.1177/0894439305281503">Couper, Tourangeau, Conrad and Singer (2006)</a>, visual analogue scales gave the same response distributions as radio buttons, with more missing data and longer completion times. In one by <a href="https://doi.org/10.1177/1525822X12444061">Funke and Reips (2012)</a>, respondents adjusted their ratings more often on the line than on five-point scales, with no difference in means, nonresponse or time. <a href="https://doi.org/10.1145/2858036.2858063">Matejka, Glueck, Grossman and Fitzmaurice (2016)</a> found that a slider’s ticks and labels shift where respondents put it. <a href="https://doi.org/10.1016/S0001-6918(99)00050-5">Preston and Colman (2000)</a> found reliability and validity rising with the number of categories up to about seven. Heaping can be counted: an evenly spread 0–100 response lands on a multiple of 10 about 11% of the time, and the vignette found a table where over half the responses sat on the scale’s quarter points. A paper line scored with a ruler gives respondents no numbers to round to.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
 <h2 class="anchored" data-anchor-id="simulate">Simulate</h2>
 <p>The code simulates 500 respondents answering six slider items from Samejima’s model, fits the linear model, Samejima’s model (<span class="math inline">\(\nu = 0.5\)</span>) and the graded model on <code>K</code> bins, and compares each with the true test information. The first run takes 20–30 seconds while R and <code>mirt</code> load.</p>
-<p>With the seed as written, the true test information is 5.2; the linear model gives 4.7 and Samejima’s 5.6. The graded model on five bins gives 5.6 at <span class="math inline">\(\theta = 0\)</span> and 1.6 at <span class="math inline">\(\theta = -2\)</span>. That 5.6 is above the truth, which a cut line can’t carry: sampling error, and perhaps the graded model’s logistic link where these data are normal. Keep it in mind. Set <code>ends &lt;- 0.1</code> to push responses to the ends: information falls to 3.3 (linear) and 2.5 (Samejima). Heaping, <code>round_to &lt;- 10</code>, costs little (4.7 for both).</p>
+<p>With the seed as written, the true test information is 5.2; the linear model gives 4.7 and Samejima’s 5.6. The graded model on five bins gives 5.6 at <span class="math inline">\(\theta = 0\)</span> and 1.6 at <span class="math inline">\(\theta = -2\)</span>. That 5.6 is above the truth, which a cut line can’t carry: sampling error, and perhaps the graded model’s logistic link where these data are normal. Keep that excess in mind. Set <code>ends &lt;- 0.1</code> to push responses to the ends: information falls to 3.3 (linear) and 2.5 (Samejima). Heaping, <code>round_to &lt;- 10</code>, costs little (4.7 for both).</p>
 <div class="cell">
 <div id="qwebr-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
@@ -2850,7 +2844,7 @@ item5     0.63       0.63     0.34       0.34</code></pre>
 [5,] 21         0.66       1.91      1.97      1.96</code></pre>
 </div>
 </div>
-<p>More bins mean more information, as the widget says: at <span class="math inline">\(\theta = -2\)</span> it rises from 0.36 with two bins to 1.91 with 21. Five bins keep 89% of the 21-bin information at <span class="math inline">\(\theta = 0\)</span> (1.75 against 1.97) and 58% at <span class="math inline">\(\theta = -2\)</span> (1.10 against 1.91). But from five bins on, every graded fit reports more information at <span class="math inline">\(\theta = 0\)</span> than the continuous models’ 1.4.</p>
+<p>More bins mean more information, as the widget shows: at <span class="math inline">\(\theta = -2\)</span> it rises from 0.36 with two bins to 1.91 with 21. Five bins keep 89% of the 21-bin information at <span class="math inline">\(\theta = 0\)</span> (1.75 against 1.97) and 58% at <span class="math inline">\(\theta = -2\)</span> (1.10 against 1.91). But from five bins on, every graded fit reports more information at <span class="math inline">\(\theta = 0\)</span> than the continuous models’ 1.4.</p>
 <p>Does the graded model inflate information on its own? Simulate from the fitted linear model, cut the same way and refit:</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -2870,7 +2864,7 @@ item5     0.63       0.63     0.34       0.34</code></pre>
         1.426047         1.353969 </code></pre>
 </div>
 </div>
-<p>On data that follow the linear model, the graded model reports 1.35, a little below the true 1.43. So the gap comes from something in the EPI lines. Which model is right about them? A check that leans on neither: split the five items into a pair and a triple (10 ways) and correlate the halves’ sums. More information means halves that agree more, and each fitted model says how much they should.</p>
+<p>On data that follow the linear model, the graded model reports 1.35, a little below the true 1.43. So the gap comes from something in the EPI lines. Which model is right about them? A check that leans on neither: split the five items into a pair and a triple (10 ways) and correlate the halves’ sums. More information means halves that agree more, and each fitted model implies how much they should.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3129,7 +3123,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgZG5vcm0sIHBub3JtLCBwYWxldHRlfSBmcm9tIFwiLi93aWRnZXRzL2lydC5qc1wiXG5pbXBvcnQge3NhbWVqaW1hQmFuZCwgbGluZWFyTWF0Y2gsIGxvZ2l0Tm9ybWFsRGVucywgYmV0YURlbnMsIGJldGFVcHBlciwgc3F1ZWV6ZVNhbXBsZSwgc3F1ZWV6ZSwgdHdvSXRlbUluZm8sIGN1dHMsIGN1dEluZm8sIGxpbmVJbmZvfSBmcm9tIFwiLi93aWRnZXRzL2NvbnRpbnVvdXMtcmVzcG9uc2VzLmpzXCJcbmltcG9ydCB7cXVpeiwgcHJlZGljdH0gZnJvbSBcIi4vd2lkZ2V0cy9xdWl6LmpzXCJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBsYl9hID0gSW5wdXRzLnJhbmdlKFswLjUsIDNdLCB7dmFsdWU6IDEsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiU2xvcGUgb24gdGhlIGxvZ2l0IHNjYWxlXCJ9KVxudmlld29mIGxiX2IgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAtMSwgc3RlcDogMC4xLCBsYWJlbDogXCJMb2NhdGlvbiBiIChtZWRpYW4gcmVzcG9uc2UgMC41KVwifSlcbnZpZXdvZiBsYl9zID0gSW5wdXRzLnJhbmdlKFswLjMsIDJdLCB7dmFsdWU6IDAuNiwgc3RlcDogMC4wNSwgbGFiZWw6IFwiUmVzaWR1YWwgU0Qgb24gdGhlIGxvZ2l0IHNjYWxlXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibGJfdGggPSBncmlkKC0zLCAzLCAxMjEpXG5sYl9saW4gPSBsaW5lYXJNYXRjaChsYl9hLCBsYl9iLCBsYl9zKVxubGJfcm93cyA9IGxiX3RoLm1hcCh0ID0+IHsgY29uc3QgcSA9IHNhbWVqaW1hQmFuZCh0LCBsYl9hLCBsYl9iLCBsYl9zKTsgY29uc3QgbSA9IGxiX2xpbi5pbnRlcmNlcHQgKyBsYl9saW4uc2xvcGUgKiB0O1xuICByZXR1cm4ge3RoZXRhOiB0LCAuLi5xLCBsbTogbSwgbGxvOiBtIC0gMS45NiAqIGxiX2xpbi5zZCwgbGhpOiBtICsgMS45NiAqIGxiX2xpbi5zZH07IH0pXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDMyMCwgeDoge2xhYmVsOiBcIs64XCIsIGRvbWFpbjogWy0zLCAzXX0sIHk6IHtsYWJlbDogXCJSZXNwb25zZSAoMCB0byAxKVwiLCBkb21haW46IFstMC40LCAxLjRdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmFyZWFZKGxiX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHkxOiBcImxvXCIsIHkyOiBcImhpXCIsIGZpbGw6IHBhbGV0dGUubGlnaHQsIGZpbGxPcGFjaXR5OiAwLjV9KSxcbiAgICBQbG90LnJ1bGVZKFswLCAxXSwge3N0cm9rZTogcGFsZXR0ZS5pbmt9KSxcbiAgICBQbG90LmxpbmUobGJfcm93cywge3g6IFwidGhldGFcIiwgeTogXCJtZWRpYW5cIiwgc3Ryb2tlOiBwYWxldHRlLm1haW4sIHN0cm9rZVdpZHRoOiAyLjV9KSxcbiAgICBQbG90LmxpbmUobGJfcm93cywge3g6IFwidGhldGFcIiwgeTogXCJsbVwiLCBzdHJva2U6IHBhbGV0dGUuY29udHJhc3QsIHN0cm9rZVdpZHRoOiAyfSksXG4gICAgUGxvdC5saW5lKGxiX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHk6IFwibGxvXCIsIHN0cm9rZTogcGFsZXR0ZS5jb250cmFzdCwgc3Ryb2tlRGFzaGFycmF5OiBcIjUsNFwifSksXG4gICAgUGxvdC5saW5lKGxiX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHk6IFwibGhpXCIsIHN0cm9rZTogcGFsZXR0ZS5jb250cmFzdCwgc3Ryb2tlRGFzaGFycmF5OiBcIjUsNFwifSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImxiX291dCA9IHsgY29uc3QgdyA9IGxiX3RoLm1hcCh0ID0+IGRub3JtKHQpKSwgc3cgPSB3LnJlZHVjZSgodSwgdikgPT4gdSArIHYsIDApO1xuICByZXR1cm4gbGJfcm93cy5yZWR1Y2UoKHMsIHIsIGspID0+IHMgKyAoci5sbG8gPCAwIHx8IHIubGhpID4gMSA/IHdba10gOiAwKSwgMCkgLyBzdzsgfVxubWRgVGhlIGxpbmVhciBtb2RlbCdzIGJhbmQgbGVhdmVzIHRoZSBzY2FsZSBmb3IgKiokeygxMDAgKiBsYl9vdXQpLnRvRml4ZWQoMCl9JSoqIG9mIHJlc3BvbmRlbnRzLiBJdHMgcmVzaWR1YWwgU0QgaXMgKioke2xiX2xpbi5zZC50b0ZpeGVkKDMpfSoqIGV2ZXJ5d2hlcmU7IHVuZGVyIFNhbWVqaW1hJ3MgbW9kZWwgdGhlIFNEIGlzICoqJHtzYW1lamltYUJhbmQobGJfYiwgbGJfYSwgbGJfYiwgbGJfcykuc2QudG9GaXhlZCgzKX0qKiBhdCDOuCA9IGIgYW5kICoqJHtzYW1lamltYUJhbmQobGJfYiArIDIsIGxiX2EsIGxiX2IsIGxiX3MpLnNkLnRvRml4ZWQoMyl9KiogdHdvIHVuaXRzIGFib3ZlIGl0LiBTYW1lamltYSdzIGl0ZW0gaW5mb3JtYXRpb24sIHNsb3BlwrIgb3ZlciByZXNpZHVhbCB2YXJpYW5jZSwgaXMgKiokeyhsYl9hICogbGJfYSAvIChsYl9zICogbGJfcykpLnRvRml4ZWQoMil9KiogYXQgZXZlcnkgzrguYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiQW4gaXRlbSBmb2xsb3dzIFNhbWVqaW1hJ3MgbW9kZWwgd2l0aCBsb2dpdCBzbG9wZSAxLjIgYW5kIHJlc2lkdWFsIFNEIDAuOC4gV2hhdCBpcyBpdHMgaW5mb3JtYXRpb24gYXQgJFxcXFx0aGV0YSA9IDIkLCBuZWFyIHRoZSB0b3Agb2YgdGhlIHNjYWxlP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiMi4yNSwgdGhlIHNhbWUgYXMgZXZlcnl3aGVyZSBlbHNlXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJJbmZvcm1hdGlvbiBpcyBzbG9wZcKyIG92ZXIgcmVzaWR1YWwgdmFyaWFuY2Ugb24gdGhlIGxvZ2l0IHNjYWxlLCAkMS40NC8wLjY0ID0gMi4yNSQuIFRoZSBsb2dpdCBpcyBhIG9uZS10by1vbmUgdHJhbnNmb3JtYXRpb24gb2YgdGhlIHJlc3BvbnNlLCBzbyB0aGUgaW5mb3JtYXRpb24gYWJvdXQgJFxcXFx0aGV0YSQgaXMgdGhlIHNhbWUgb24gZWl0aGVyIHNjYWxlLCBhdCBldmVyeSAkXFxcXHRoZXRhJC5cIn0sXG4gICAge3RleHQ6IFwiTGVzcyB0aGFuIDIuMjU6IHJlc3BvbnNlcyBuZWFyIHRoZSB0b3AgYXJlIHNxdWVlemVkIHRvZ2V0aGVyXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhleSBhcmUgc3F1ZWV6ZWQgb24gdGhlIHJlc3BvbnNlIHNjYWxlLCBidXQgdGhlIGxvZ2l0IHNwcmVhZHMgdGhlbSBvdXQgYWdhaW4sIGFuZCBhIG9uZS10by1vbmUgdHJhbnNmb3JtYXRpb24gbG9zZXMgbm8gaW5mb3JtYXRpb24uXCJ9LFxuICAgIHt0ZXh0OiBcIk1vcmUgdGhhbiAyLjI1OiByZXNwb25zZXMgbmVhciB0aGUgdG9wIHZhcnkgbGVzc1wiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoZSBzbWFsbGVyIFNEIG5lYXIgdGhlIHRvcCBjb21lcyB3aXRoIGEgc21hbGxlciBjaGFuZ2UgaW4gdGhlIG1lYW4gcGVyIHVuaXQgb2Ygzrg7IG9uIHRoZSBsb2dpdCBzY2FsZSBib3RoIGFyZSBjb25zdGFudC5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBkbl90aCA9IElucHV0cy5yYW5nZShbLTIuNSwgMi41XSwge3ZhbHVlOiAxLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwizrhcIn0pXG52aWV3b2YgZG5fdzEgPSBJbnB1dHMucmFuZ2UoWzAsIDAuM10sIHt2YWx1ZTogMC4wMiwgc3RlcDogMC4wMSwgbGFiZWw6IFwiz4kxLCBzaGFyZSBhdCAxIHdoZW4gzrggPSAwXCJ9KVxudmlld29mIGRuX3cwID0gSW5wdXRzLnJhbmdlKFswLCAwLjNdLCB7dmFsdWU6IDAuMDIsIHN0ZXA6IDAuMDEsIGxhYmVsOiBcIs+JMCwgc2hhcmUgYXQgMCB3aGVuIM64ID0gMFwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImRuID0geyBjb25zdCBtdSA9IDEuNSAqIGRuX3RoLCBtID0gMSAvICgxICsgTWF0aC5leHAoLW11KSk7XG4gIGNvbnN0IHNoID0gKHcsIHMpID0+IHcgPD0gMCA/IDAgOiAxIC8gKDEgKyBNYXRoLmV4cCgtKE1hdGgubG9nKHcgLyAoMSAtIHcpKSArIHMgKiAxLjUgKiBkbl90aCkpKTtcbiAgbGV0IHcxID0gc2goZG5fdzEsIDEpLCB3MCA9IHNoKGRuX3cwLCAtMSk7IGNvbnN0IHRvdCA9IHcwICsgdzE7IGlmICh0b3QgPiAwLjk1KSB7IHcxICo9IDAuOTUgLyB0b3Q7IHcwICo9IDAuOTUgLyB0b3Q7IH1cbiAgcmV0dXJuIHttdSwgbSwgdzAsIHcxfTsgfVxuZG5fcm93cyA9IGdyaWQoMC4wMDMsIDAuOTk3LCAyMDApLmZsYXRNYXAoeCA9PiBbXG4gIHt4LCBkOiBsb2dpdE5vcm1hbERlbnMoeCwgZG4ubXUsIDEpLCBtb2RlbDogXCJTYW1lamltYSAobG9naXQtbm9ybWFsKVwifSxcbiAge3gsIGQ6IGJldGFEZW5zKHgsIGRuLm0sIDEwKSwgbW9kZWw6IFwiQmV0YVwifSxcbiAge3gsIGQ6ICgxIC0gZG4udzAgLSBkbi53MSkgKiBiZXRhRGVucyh4LCBkbi5tLCAxMCksIG1vZGVsOiBcIlplcm8tb25lIGluZmxhdGVkIGJldGFcIn1dKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsIHg6IHtsYWJlbDogXCJSZXNwb25zZSAoMCB0byAxKVwiLCBkb21haW46IFswLCAxXX0sIHk6IHtsYWJlbDogXCJEZW5zaXR5XCIsIGRvbWFpbjogWzAsIDhdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiU2FtZWppbWEgKGxvZ2l0LW5vcm1hbClcIiwgXCJCZXRhXCIsIFwiWmVyby1vbmUgaW5mbGF0ZWQgYmV0YVwiXSwgcmFuZ2U6IFtwYWxldHRlLm1haW4sIHBhbGV0dGUubGlnaHQsIHBhbGV0dGUuY29udHJhc3RdfSxcbiAgbWFya3M6IFtQbG90LmxpbmUoZG5fcm93cywge3g6IFwieFwiLCB5OiBkID0+IE1hdGgubWluKGQuZCwgOCksIHN0cm9rZTogXCJtb2RlbFwiLCBzdHJva2VXaWR0aDogMi41fSksXG4gICAgICAgICAgUGxvdC5ydWxlWChbMCwgMV0sIHtzdHJva2U6IHBhbGV0dGUuZ3VpZGUsIHN0cm9rZURhc2hhcnJheTogXCI0LDNcIn0pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImRuX2JldGEgPSBiZXRhVXBwZXIoMC45OSwgZG4ubSwgMTApXG5tZGBTaGFyZSBvZiByZXNwb25zZXMgYWJvdmUgMC45OTogU2FtZWppbWEgKiokeygxMDAgKiAoMSAtIHBub3JtKE1hdGgubG9nKDk5KSAtIGRuLm11KSkpLnRvRml4ZWQoMSl9JSoqLCBiZXRhICoqJHsoMTAwICogZG5fYmV0YSkudG9GaXhlZCgxKX0lKiosIHplcm8tb25lIGluZmxhdGVkIGJldGEgKiokeygxMDAgKiAoZG4udzEgKyAoMSAtIGRuLncwIC0gZG4udzEpICogZG5fYmV0YSkpLnRvRml4ZWQoMSl9JSoqLCBvZiB3aGljaCAqKiR7KDEwMCAqIGRuLncxKS50b0ZpeGVkKDEpfSUqKiBpcyBleGFjdGx5IDEgKGFuZCAqKiR7KDEwMCAqIGRuLncwKS50b0ZpeGVkKDEpfSUqKiBpcyBleGFjdGx5IDApLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBzcV9zaGlmdCA9IElucHV0cy5yYW5nZShbMCwgNV0sIHt2YWx1ZTogNCwgc3RlcDogMC4yNSwgbGFiZWw6IFwiSG93IGZhciB0aGUgaXRlbXMgc2l0IHRvd2FyZCB0aGUgdG9wXCJ9KVxudmlld29mIHNxX251ID0gSW5wdXRzLnJhZGlvKFswLjUsIDAuMDUsIDAuMDA1XSwge3ZhbHVlOiAwLjUsIGxhYmVsOiBcIlNxdWVlemUgY29uc3RhbnQgzr1cIiwgZm9ybWF0OiB2ID0+IFN0cmluZyh2KX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic3EgPSBzcXVlZXplU2FtcGxlKDUwMCwgc3Ffc2hpZnQpXG5zcV96ID0gc3EueDEubWFwKHYgPT4gc3F1ZWV6ZSh2LCBzcV9udSkpXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDI1MCwgeDoge2xhYmVsOiBcIkxvZ2l0IG9mIGl0ZW0gMSdzIHJlc3BvbnNlXCJ9LCB5OiB7bGFiZWw6IFwiUmVzcG9uZGVudHNcIn0sXG4gIG1hcmtzOiBbUGxvdC5yZWN0WShzcV96LCBQbG90LmJpblgoe3k6IFwiY291bnRcIn0sIHt4OiBkID0+IGQsIHRocmVzaG9sZHM6IDYwLCBmaWxsOiBwYWxldHRlLm1haW59KSksIFBsb3QucnVsZVkoWzBdKV1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic3FfaW5mbyA9IFswLjUsIDAuMDUsIDAuMDA1XS5tYXAobnUgPT4gdHdvSXRlbUluZm8oc3EueDEubWFwKHYgPT4gc3F1ZWV6ZSh2LCBudSkpLCBzcS54Mi5tYXAodiA9PiBzcXVlZXplKHYsIG51KSkpLmluZm8pXG5tZGBBdCB0aGUgY2VpbGluZzogKiokeygxMDAgKiBzcS54MS5maWx0ZXIodiA9PiB2ID09PSAxMDApLmxlbmd0aCAvIDUwMCkudG9GaXhlZCgwKX0lKiogb2YgaXRlbSAxJ3MgcmVzcG9uc2VzLiBUZXN0IGluZm9ybWF0aW9uIGZyb20gdGhlIHR3byBpdGVtczogcmF3IHJlc3BvbnNlcyAobGluZWFyIG1vZGVsKSAqKiR7dHdvSXRlbUluZm8oc3EueDEsIHNxLngyKS5pbmZvLnRvRml4ZWQoMil9Kio7IGxvZ2l0cyB3aXRoIM69ID0gMC41LCAwLjA1LCAwLjAwNTogKioke3NxX2luZm8ubWFwKHYgPT4gdi50b0ZpeGVkKDIpKS5qb2luKFwiLCBcIil9KiouIFdpdGhvdXQgdGhlIGNlaWxpbmcgYW5kIHRoZSByb3VuZGluZyBpdCB3b3VsZCBiZSA0LjUwLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJBIHRoaXJkIG9mIGEgc2xpZGVyIGl0ZW0ncyByZXNwb25zZXMgYXJlIGF0IDEwMC4gV2hhdCBjYW4gdGhvc2UgcmVzcG9uc2VzIHNheSBhYm91dCByZXNwb25kZW50cyBhYm92ZSB0aGUgY2VpbGluZz9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIk9ubHkgdGhhdCB0aGV5IGFyZSBzb21ld2hlcmUgYWJvdmUgaXQ6IHRoZSBpdGVtIGNhbid0IHRlbGwgdGhlbSBhcGFydFwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiRXZlcnlvbmUgYWJvdmUgdGhlIGNlaWxpbmcgZ2l2ZXMgdGhlIHNhbWUgcmVzcG9uc2UsIHNvIHRoZSBpdGVtIGNhcnJpZXMgYWxtb3N0IG5vIGluZm9ybWF0aW9uIHRoZXJlLCB3aGljaGV2ZXIgbW9kZWwgaXMgZml0dGVkLiBBIG1vZGVsIGNhbiBkZXNjcmliZSBob3cgbWFueSBzaXQgYXQgdGhlIGVuZCwgbm90IG9yZGVyIHRoZW0uXCJ9LFxuICAgIHt0ZXh0OiBcIkEgc3F1ZWV6ZSBjb25zdGFudCByZWNvdmVycyB0aGVpciBvcmRlclwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoZSBzcXVlZXplIG1vdmVzIGV2ZXJ5IHJlc3BvbnNlIGF0IDEwMCB0byB0aGUgc2FtZSBsb2dpdC4gSXQgY2hhbmdlcyB3aGVyZSB0aGUgcGlsZSBzaXRzLCBub3Qgd2hvIGlzIGluIGl0LlwifSxcbiAgICB7dGV4dDogXCJBbiBvcmRlcmVkIGJldGEgbW9kZWwgcmVjb3ZlcnMgdGhlaXIgb3JkZXJcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJJdCBwcmVkaWN0cyBob3cgbWFueSByZXNwb25kZW50cyByZWFjaCAxIGF0IGVhY2ggzrgsIHdoaWNoIGlzIHVzZWZ1bCwgYnV0IHRoZWlyIHJlc3BvbnNlcyBhcmUgaWRlbnRpY2FsLCBzbyBubyBtb2RlbCBjYW4gb3JkZXIgdGhlbS5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgY3RfbCA9IElucHV0cy5yYW5nZShbMC4zLCAwLjldLCB7dmFsdWU6IDAuNiwgc3RlcDogMC4wNSwgbGFiZWw6IFwiTG9hZGluZyDOu1wifSlcbnZpZXdvZiBjdF9LID0gSW5wdXRzLnJhbmdlKFsyLCAyMV0sIHt2YWx1ZTogNSwgc3RlcDogMSwgbGFiZWw6IFwiQ2F0ZWdvcmllcyBLXCJ9KVxudmlld29mIGN0X2tpbmQgPSBJbnB1dHMucmFkaW8oW1wiRXF1YWwgc2hhcmVzXCIsIFwiRXF1YWwgd2lkdGhcIl0sIHt2YWx1ZTogXCJFcXVhbCBzaGFyZXNcIiwgbGFiZWw6IFwiQ3V0c1wifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJjdF90ID0gY3V0cyhjdF9LLCBjdF9raW5kID09PSBcIkVxdWFsIHdpZHRoXCIgPyBcImVxdWFsXCIgOiBcInF1YW50aWxlXCIpXG5jdF9mdWxsID0gbGluZUluZm8oY3RfbClcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMjkwLCB4OiB7bGFiZWw6IFwizrhcIiwgZG9tYWluOiBbLTMsIDNdfSwgeToge2xhYmVsOiBcIkl0ZW0gaW5mb3JtYXRpb25cIiwgZG9tYWluOiBbMCwgY3RfZnVsbCAqIDEuMTVdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiVGhlIGxpbmVcIiwgYEN1dCBpbnRvICR7Y3RfS31gXSwgcmFuZ2U6IFtwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLm1haW5dfSxcbiAgbWFya3M6IFtQbG90LnJ1bGVZKFtjdF9mdWxsXSwge3N0cm9rZTogcGFsZXR0ZS5jb250cmFzdCwgc3Ryb2tlV2lkdGg6IDIsIHN0cm9rZURhc2hhcnJheTogXCI1LDRcIn0pLFxuICAgICAgICAgIFBsb3QubGluZShncmlkKC0zLCAzLCAxMjEpLm1hcCh0ID0+ICh7dGhldGE6IHQsIEk6IGN1dEluZm8odCwgY3RfbCwgY3RfdCl9KSksIHt4OiBcInRoZXRhXCIsIHk6IFwiSVwiLCBzdHJva2U6IHBhbGV0dGUubWFpbiwgc3Ryb2tlV2lkdGg6IDIuNX0pLFxuICAgICAgICAgIFBsb3QucnVsZVkoWzBdKV1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgVGhlIGxpbmUgY2FycmllcyAqKiR7Y3RfZnVsbC50b0ZpeGVkKDIpfSoqIGF0IGV2ZXJ5IM64LiBDdXQgaW50byAke2N0X0t9LCB0aGUgaXRlbSBrZWVwcyAqKiR7KDEwMCAqIGN1dEluZm8oMCwgY3RfbCwgY3RfdCkgLyBjdF9mdWxsKS50b0ZpeGVkKDApfSUqKiBvZiBpdCBhdCDOuCA9IDAgYW5kICoqJHsoMTAwICogY3V0SW5mbygtMiwgY3RfbCwgY3RfdCkgLyBjdF9mdWxsKS50b0ZpeGVkKDApfSUqKiBhdCDOuCA9IOKIkjIuYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkEgc2xpZGVyIGl0ZW0gd2l0aCBsb2FkaW5nIDAuNiBpcyBjdXQgaW50byB0aHJlZSBjYXRlZ29yaWVzIGhvbGRpbmcgZXF1YWwgc2hhcmVzLiBXaGVyZSBpcyB0aGUgbG9zcyBvZiBpbmZvcm1hdGlvbiBsYXJnZXN0P1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiSW4gdGhlIHRhaWxzLCBuZWFyIM64ID0gwrEyXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJUaGUgdHdvIGN1dHMgc2l0IG5lYXIgdGhlIG1pZGRsZSBvZiB0aGUgZGlzdHJpYnV0aW9uLCBsZWF2aW5nIGVhY2ggdGFpbCBpbnNpZGUgb25lIGNhdGVnb3J5LiBUaGUgd2lkZ2V0IGdpdmVzIDgxJSBrZXB0IGF0IM64ID0gMCBhbmQgNDclIGF0IM64ID0g4oiSMi5cIn0sXG4gICAge3RleHQ6IFwiSW4gdGhlIG1pZGRsZSwgbmVhciDOuCA9IDBcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJDdXRzIGF0IGVxdWFsIHNoYXJlcyBzaXQgbmVhciB0aGUgbWlkZGxlLCBzbyB0aGF0IGlzIHdoZXJlIHRoZSBjdXQgaXRlbSBpcyBtb3N0IGluZm9ybWF0aXZlLlwifSxcbiAgICB7dGV4dDogXCJOb3doZXJlOiB0aHJlZSBjYXRlZ29yaWVzIGtlZXAgYWxsIHRoZSBpbmZvcm1hdGlvblwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIk1lcmdpbmcgY2FuJ3QgYWRkIGluZm9ybWF0aW9uIGFuZCB1c3VhbGx5IGxvc2VzIHNvbWU7IG9ubHkgYnkgSyA9IDIxIG9yIHNvIGlzIHRoZSBsb3NzIHNtYWxsLlwifVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByZWRpY3Qoe1xuICBxOiBcIkN1dCBlYWNoIEVQSSBsaW5lIGludG8gZml2ZSBiaW5zIG9mIGVxdWFsIHdpZHRoIGFuZCBmaXQgdGhlIGdyYWRlZCByZXNwb25zZSBtb2RlbC4gSXRzIHRlc3QgaW5mb3JtYXRpb24gYXQgzrggPSAwLCBhZ2FpbnN0IHRoZSAxLjQgYm90aCBjb250aW51b3VzIG1vZGVscyByZXBvcnQgZm9yIHRoZSBmdWxsIGxpbmVzLCB3aWxsIGJlOlwiLFxuICBjaG9pY2VzOiBbXCJMb3dlcjogY3V0dGluZyBsb3NlcyBpbmZvcm1hdGlvblwiLCBcIkFib3V0IHRoZSBzYW1lXCIsIFwiSGlnaGVyXCJdLFxuICBhbnN3ZXI6IFwiSGlnaGVyXCIsXG4gIHJldmVhbDogXCIxLjc1IHdpdGggZml2ZSBiaW5zLCBhbmQgMS45NyB3aXRoIDIxLiBJZiB0aGUgbGluZWFyIG1vZGVsIGhlbGQsIG5vIGN1dCB2ZXJzaW9uIGNvdWxkIGhhdmUgbW9yZSB0aGFuIDEuNCwgc28gZWl0aGVyIHRoZSBjb250aW51b3VzIG1vZGVscyB1bmRlcnN0YXRlIHRoZSBpbmZvcm1hdGlvbiBpbiB0aGUgbGluZXMgb3IgdGhlIGdyYWRlZCBtb2RlbCBvdmVyc3RhdGVzIGl0LiBUaGUgY2hlY2tzIGJlbG93IGFzayB3aGljaC5cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbGJfYScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdsYl9iJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2xiX3MnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZG5fdGgnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZG5fdzEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZG5fdzAnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3Ffc2hpZnQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3FfbnUnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY3RfbCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjdF9LJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2N0X2tpbmQnKSJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgZG5vcm0sIHBub3JtLCBwYWxldHRlfSBmcm9tIFwiLi93aWRnZXRzL2lydC5qc1wiXG5pbXBvcnQge3NhbWVqaW1hQmFuZCwgbGluZWFyTWF0Y2gsIGxvZ2l0Tm9ybWFsRGVucywgYmV0YURlbnMsIGJldGFVcHBlciwgc3F1ZWV6ZVNhbXBsZSwgc3F1ZWV6ZSwgdHdvSXRlbUluZm8sIGN1dHMsIGN1dEluZm8sIGxpbmVJbmZvfSBmcm9tIFwiLi93aWRnZXRzL2NvbnRpbnVvdXMtcmVzcG9uc2VzLmpzXCJcbmltcG9ydCB7cXVpeiwgcHJlZGljdH0gZnJvbSBcIi4vd2lkZ2V0cy9xdWl6LmpzXCJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBsYl9hID0gSW5wdXRzLnJhbmdlKFswLjUsIDNdLCB7dmFsdWU6IDEsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiU2xvcGUgb24gdGhlIGxvZ2l0IHNjYWxlXCJ9KVxudmlld29mIGxiX2IgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAtMSwgc3RlcDogMC4xLCBsYWJlbDogXCJMb2NhdGlvbiBiIChtZWRpYW4gcmVzcG9uc2UgMC41KVwifSlcbnZpZXdvZiBsYl9zID0gSW5wdXRzLnJhbmdlKFswLjMsIDJdLCB7dmFsdWU6IDAuNiwgc3RlcDogMC4wNSwgbGFiZWw6IFwiUmVzaWR1YWwgU0Qgb24gdGhlIGxvZ2l0IHNjYWxlXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibGJfdGggPSBncmlkKC0zLCAzLCAxMjEpXG5sYl9saW4gPSBsaW5lYXJNYXRjaChsYl9hLCBsYl9iLCBsYl9zKVxubGJfcm93cyA9IGxiX3RoLm1hcCh0ID0+IHsgY29uc3QgcSA9IHNhbWVqaW1hQmFuZCh0LCBsYl9hLCBsYl9iLCBsYl9zKTsgY29uc3QgbSA9IGxiX2xpbi5pbnRlcmNlcHQgKyBsYl9saW4uc2xvcGUgKiB0O1xuICByZXR1cm4ge3RoZXRhOiB0LCAuLi5xLCBsbTogbSwgbGxvOiBtIC0gMS45NiAqIGxiX2xpbi5zZCwgbGhpOiBtICsgMS45NiAqIGxiX2xpbi5zZH07IH0pXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDMyMCwgeDoge2xhYmVsOiBcIs64XCIsIGRvbWFpbjogWy0zLCAzXX0sIHk6IHtsYWJlbDogXCJSZXNwb25zZSAoMCB0byAxKVwiLCBkb21haW46IFstMC40LCAxLjRdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmFyZWFZKGxiX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHkxOiBcImxvXCIsIHkyOiBcImhpXCIsIGZpbGw6IHBhbGV0dGUubGlnaHQsIGZpbGxPcGFjaXR5OiAwLjV9KSxcbiAgICBQbG90LnJ1bGVZKFswLCAxXSwge3N0cm9rZTogcGFsZXR0ZS5pbmt9KSxcbiAgICBQbG90LmxpbmUobGJfcm93cywge3g6IFwidGhldGFcIiwgeTogXCJtZWRpYW5cIiwgc3Ryb2tlOiBwYWxldHRlLm1haW4sIHN0cm9rZVdpZHRoOiAyLjV9KSxcbiAgICBQbG90LmxpbmUobGJfcm93cywge3g6IFwidGhldGFcIiwgeTogXCJsbVwiLCBzdHJva2U6IHBhbGV0dGUuY29udHJhc3QsIHN0cm9rZVdpZHRoOiAyfSksXG4gICAgUGxvdC5saW5lKGxiX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHk6IFwibGxvXCIsIHN0cm9rZTogcGFsZXR0ZS5jb250cmFzdCwgc3Ryb2tlRGFzaGFycmF5OiBcIjUsNFwifSksXG4gICAgUGxvdC5saW5lKGxiX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHk6IFwibGhpXCIsIHN0cm9rZTogcGFsZXR0ZS5jb250cmFzdCwgc3Ryb2tlRGFzaGFycmF5OiBcIjUsNFwifSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImxiX291dCA9IHsgY29uc3QgdyA9IGxiX3RoLm1hcCh0ID0+IGRub3JtKHQpKSwgc3cgPSB3LnJlZHVjZSgodSwgdikgPT4gdSArIHYsIDApO1xuICByZXR1cm4gbGJfcm93cy5yZWR1Y2UoKHMsIHIsIGspID0+IHMgKyAoci5sbG8gPCAwIHx8IHIubGhpID4gMSA/IHdba10gOiAwKSwgMCkgLyBzdzsgfVxubWRgVGhlIGxpbmVhciBtb2RlbCdzIGJhbmQgbGVhdmVzIHRoZSBzY2FsZSBmb3IgKiokeygxMDAgKiBsYl9vdXQpLnRvRml4ZWQoMCl9JSoqIG9mIHJlc3BvbmRlbnRzLiBJdHMgcmVzaWR1YWwgU0QgaXMgKioke2xiX2xpbi5zZC50b0ZpeGVkKDMpfSoqIGV2ZXJ5d2hlcmU7IHVuZGVyIFNhbWVqaW1hJ3MgbW9kZWwgdGhlIFNEIGlzICoqJHtzYW1lamltYUJhbmQobGJfYiwgbGJfYSwgbGJfYiwgbGJfcykuc2QudG9GaXhlZCgzKX0qKiBhdCDOuCA9IGIgYW5kICoqJHtzYW1lamltYUJhbmQobGJfYiArIDIsIGxiX2EsIGxiX2IsIGxiX3MpLnNkLnRvRml4ZWQoMyl9KiogdHdvIHVuaXRzIGFib3ZlIGl0LiBTYW1lamltYSdzIGl0ZW0gaW5mb3JtYXRpb24sIHNsb3BlwrIgb3ZlciByZXNpZHVhbCB2YXJpYW5jZSwgaXMgKiokeyhsYl9hICogbGJfYSAvIChsYl9zICogbGJfcykpLnRvRml4ZWQoMil9KiogYXQgZXZlcnkgzrguYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiQW4gaXRlbSBmb2xsb3dzIFNhbWVqaW1hJ3MgbW9kZWwgd2l0aCBsb2dpdCBzbG9wZSAxLjIgYW5kIHJlc2lkdWFsIFNEIDAuOC4gV2hhdCBpcyBpdHMgaW5mb3JtYXRpb24gYXQgJFxcXFx0aGV0YSA9IDIkLCBuZWFyIHRoZSB0b3Agb2YgdGhlIHNjYWxlP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiMi4yNSwgdGhlIHNhbWUgYXMgZXZlcnl3aGVyZSBlbHNlXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJJbmZvcm1hdGlvbiBpcyBzbG9wZcKyIG92ZXIgcmVzaWR1YWwgdmFyaWFuY2Ugb24gdGhlIGxvZ2l0IHNjYWxlLCAkMS40NC8wLjY0ID0gMi4yNSQuIFRoZSBsb2dpdCBpcyBhIG9uZS10by1vbmUgdHJhbnNmb3JtYXRpb24gb2YgdGhlIHJlc3BvbnNlLCBzbyB0aGUgaW5mb3JtYXRpb24gYWJvdXQgJFxcXFx0aGV0YSQgaXMgdGhlIHNhbWUgb24gZWl0aGVyIHNjYWxlLCBhdCBldmVyeSAkXFxcXHRoZXRhJC5cIn0sXG4gICAge3RleHQ6IFwiTGVzcyB0aGFuIDIuMjU6IHJlc3BvbnNlcyBuZWFyIHRoZSB0b3AgYXJlIHNxdWVlemVkIHRvZ2V0aGVyXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhleSBhcmUgc3F1ZWV6ZWQgb24gdGhlIHJlc3BvbnNlIHNjYWxlLCBidXQgdGhlIGxvZ2l0IHNwcmVhZHMgdGhlbSBvdXQgYWdhaW4sIGFuZCBhIG9uZS10by1vbmUgdHJhbnNmb3JtYXRpb24gbG9zZXMgbm8gaW5mb3JtYXRpb24uXCJ9LFxuICAgIHt0ZXh0OiBcIk1vcmUgdGhhbiAyLjI1OiByZXNwb25zZXMgbmVhciB0aGUgdG9wIHZhcnkgbGVzc1wiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoZSBzbWFsbGVyIFNEIG5lYXIgdGhlIHRvcCBjb21lcyB3aXRoIGEgc21hbGxlciBjaGFuZ2UgaW4gdGhlIG1lYW4gcGVyIHVuaXQgb2Ygzrg7IG9uIHRoZSBsb2dpdCBzY2FsZSBib3RoIGFyZSBjb25zdGFudC5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBkbl90aCA9IElucHV0cy5yYW5nZShbLTIuNSwgMi41XSwge3ZhbHVlOiAxLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwizrhcIn0pXG52aWV3b2YgZG5fdzEgPSBJbnB1dHMucmFuZ2UoWzAsIDAuM10sIHt2YWx1ZTogMC4wMiwgc3RlcDogMC4wMSwgbGFiZWw6IFwiz4kxLCBzaGFyZSBhdCAxIHdoZW4gzrggPSAwXCJ9KVxudmlld29mIGRuX3cwID0gSW5wdXRzLnJhbmdlKFswLCAwLjNdLCB7dmFsdWU6IDAuMDIsIHN0ZXA6IDAuMDEsIGxhYmVsOiBcIs+JMCwgc2hhcmUgYXQgMCB3aGVuIM64ID0gMFwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImRuID0geyBjb25zdCBtdSA9IDEuNSAqIGRuX3RoLCBtID0gMSAvICgxICsgTWF0aC5leHAoLW11KSk7XG4gIGNvbnN0IHNoID0gKHcsIHMpID0+IHcgPD0gMCA/IDAgOiAxIC8gKDEgKyBNYXRoLmV4cCgtKE1hdGgubG9nKHcgLyAoMSAtIHcpKSArIHMgKiAxLjUgKiBkbl90aCkpKTtcbiAgbGV0IHcxID0gc2goZG5fdzEsIDEpLCB3MCA9IHNoKGRuX3cwLCAtMSk7IGNvbnN0IHRvdCA9IHcwICsgdzE7IGlmICh0b3QgPiAwLjk1KSB7IHcxICo9IDAuOTUgLyB0b3Q7IHcwICo9IDAuOTUgLyB0b3Q7IH1cbiAgcmV0dXJuIHttdSwgbSwgdzAsIHcxfTsgfVxuZG5fcm93cyA9IGdyaWQoMC4wMDMsIDAuOTk3LCAyMDApLmZsYXRNYXAoeCA9PiBbXG4gIHt4LCBkOiBsb2dpdE5vcm1hbERlbnMoeCwgZG4ubXUsIDEpLCBtb2RlbDogXCJTYW1lamltYSAobG9naXQtbm9ybWFsKVwifSxcbiAge3gsIGQ6IGJldGFEZW5zKHgsIGRuLm0sIDEwKSwgbW9kZWw6IFwiQmV0YVwifSxcbiAge3gsIGQ6ICgxIC0gZG4udzAgLSBkbi53MSkgKiBiZXRhRGVucyh4LCBkbi5tLCAxMCksIG1vZGVsOiBcIlplcm8tb25lIGluZmxhdGVkIGJldGFcIn1dKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAzMDAsIHg6IHtsYWJlbDogXCJSZXNwb25zZSAoMCB0byAxKVwiLCBkb21haW46IFswLCAxXX0sIHk6IHtsYWJlbDogXCJEZW5zaXR5XCIsIGRvbWFpbjogWzAsIDhdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiU2FtZWppbWEgKGxvZ2l0LW5vcm1hbClcIiwgXCJCZXRhXCIsIFwiWmVyby1vbmUgaW5mbGF0ZWQgYmV0YVwiXSwgcmFuZ2U6IFtwYWxldHRlLm1haW4sIHBhbGV0dGUubGlnaHQsIHBhbGV0dGUuY29udHJhc3RdfSxcbiAgbWFya3M6IFtQbG90LmxpbmUoZG5fcm93cywge3g6IFwieFwiLCB5OiBkID0+IE1hdGgubWluKGQuZCwgOCksIHN0cm9rZTogXCJtb2RlbFwiLCBzdHJva2VXaWR0aDogMi41fSksXG4gICAgICAgICAgUGxvdC5ydWxlWChbMCwgMV0sIHtzdHJva2U6IHBhbGV0dGUuZ3VpZGUsIHN0cm9rZURhc2hhcnJheTogXCI0LDNcIn0pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImRuX2JldGEgPSBiZXRhVXBwZXIoMC45OSwgZG4ubSwgMTApXG5tZGBTaGFyZSBvZiByZXNwb25zZXMgYWJvdmUgMC45OTogU2FtZWppbWEgKiokeygxMDAgKiAoMSAtIHBub3JtKE1hdGgubG9nKDk5KSAtIGRuLm11KSkpLnRvRml4ZWQoMSl9JSoqLCBiZXRhICoqJHsoMTAwICogZG5fYmV0YSkudG9GaXhlZCgxKX0lKiosIHplcm8tb25lIGluZmxhdGVkIGJldGEgKiokeygxMDAgKiAoZG4udzEgKyAoMSAtIGRuLncwIC0gZG4udzEpICogZG5fYmV0YSkpLnRvRml4ZWQoMSl9JSoqLCBvZiB3aGljaCAqKiR7KDEwMCAqIGRuLncxKS50b0ZpeGVkKDEpfSUqKiBpcyBleGFjdGx5IDEgKGFuZCAqKiR7KDEwMCAqIGRuLncwKS50b0ZpeGVkKDEpfSUqKiBpcyBleGFjdGx5IDApLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBzcV9zaGlmdCA9IElucHV0cy5yYW5nZShbMCwgNV0sIHt2YWx1ZTogNCwgc3RlcDogMC4yNSwgbGFiZWw6IFwiSG93IGZhciB0aGUgaXRlbXMgc2l0IHRvd2FyZCB0aGUgdG9wXCJ9KVxudmlld29mIHNxX251ID0gSW5wdXRzLnJhZGlvKFswLjUsIDAuMDUsIDAuMDA1XSwge3ZhbHVlOiAwLjUsIGxhYmVsOiBcIlNxdWVlemUgY29uc3RhbnQgzr1cIiwgZm9ybWF0OiB2ID0+IFN0cmluZyh2KX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic3EgPSBzcXVlZXplU2FtcGxlKDUwMCwgc3Ffc2hpZnQpXG5zcV96ID0gc3EueDEubWFwKHYgPT4gc3F1ZWV6ZSh2LCBzcV9udSkpXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDI1MCwgeDoge2xhYmVsOiBcIkxvZ2l0IG9mIGl0ZW0gMSdzIHJlc3BvbnNlXCJ9LCB5OiB7bGFiZWw6IFwiUmVzcG9uZGVudHNcIn0sXG4gIG1hcmtzOiBbUGxvdC5yZWN0WShzcV96LCBQbG90LmJpblgoe3k6IFwiY291bnRcIn0sIHt4OiBkID0+IGQsIHRocmVzaG9sZHM6IDYwLCBmaWxsOiBwYWxldHRlLm1haW59KSksIFBsb3QucnVsZVkoWzBdKV1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic3FfaW5mbyA9IFswLjUsIDAuMDUsIDAuMDA1XS5tYXAobnUgPT4gdHdvSXRlbUluZm8oc3EueDEubWFwKHYgPT4gc3F1ZWV6ZSh2LCBudSkpLCBzcS54Mi5tYXAodiA9PiBzcXVlZXplKHYsIG51KSkpLmluZm8pXG5tZGBBdCB0aGUgY2VpbGluZzogKiokeygxMDAgKiBzcS54MS5maWx0ZXIodiA9PiB2ID09PSAxMDApLmxlbmd0aCAvIDUwMCkudG9GaXhlZCgwKX0lKiogb2YgaXRlbSAxJ3MgcmVzcG9uc2VzLiBUZXN0IGluZm9ybWF0aW9uIGZyb20gdGhlIHR3byBpdGVtczogcmF3IHJlc3BvbnNlcyAobGluZWFyIG1vZGVsKSAqKiR7dHdvSXRlbUluZm8oc3EueDEsIHNxLngyKS5pbmZvLnRvRml4ZWQoMil9Kio7IGxvZ2l0cyB3aXRoIM69ID0gMC41LCAwLjA1LCAwLjAwNTogKioke3NxX2luZm8ubWFwKHYgPT4gdi50b0ZpeGVkKDIpKS5qb2luKFwiLCBcIil9KiouIFdpdGhvdXQgdGhlIGNlaWxpbmcgYW5kIHRoZSByb3VuZGluZyBpdCB3b3VsZCBiZSA0LjUwLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJBIHRoaXJkIG9mIGEgc2xpZGVyIGl0ZW0ncyByZXNwb25zZXMgYXJlIGF0IDEwMC4gV2hhdCBjYW4gdGhvc2UgcmVzcG9uc2VzIHJldmVhbCBhYm91dCByZXNwb25kZW50cyBhYm92ZSB0aGUgY2VpbGluZz9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIk9ubHkgdGhhdCB0aGV5IGFyZSBzb21ld2hlcmUgYWJvdmUgaXQ6IHRoZSBpdGVtIGNhbid0IHRlbGwgdGhlbSBhcGFydFwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiRXZlcnlvbmUgYWJvdmUgdGhlIGNlaWxpbmcgZ2l2ZXMgdGhlIHNhbWUgcmVzcG9uc2UsIHNvIHRoZSBpdGVtIGNhcnJpZXMgYWxtb3N0IG5vIGluZm9ybWF0aW9uIHRoZXJlLCB3aGljaGV2ZXIgbW9kZWwgaXMgZml0dGVkLiBBIG1vZGVsIGNhbiBkZXNjcmliZSBob3cgbWFueSBzaXQgYXQgdGhlIGVuZCwgbm90IG9yZGVyIHRoZW0uXCJ9LFxuICAgIHt0ZXh0OiBcIkEgc3F1ZWV6ZSBjb25zdGFudCByZWNvdmVycyB0aGVpciBvcmRlclwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoZSBzcXVlZXplIG1vdmVzIGV2ZXJ5IHJlc3BvbnNlIGF0IDEwMCB0byB0aGUgc2FtZSBsb2dpdC4gSXQgY2hhbmdlcyB3aGVyZSB0aGUgcGlsZSBzaXRzLCBub3Qgd2hvIGlzIGluIGl0LlwifSxcbiAgICB7dGV4dDogXCJBbiBvcmRlcmVkIGJldGEgbW9kZWwgcmVjb3ZlcnMgdGhlaXIgb3JkZXJcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJJdCBwcmVkaWN0cyBob3cgbWFueSByZXNwb25kZW50cyByZWFjaCAxIGF0IGVhY2ggzrgsIHdoaWNoIGlzIHVzZWZ1bCwgYnV0IHRoZWlyIHJlc3BvbnNlcyBhcmUgaWRlbnRpY2FsLCBzbyBubyBtb2RlbCBjYW4gb3JkZXIgdGhlbS5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgY3RfbCA9IElucHV0cy5yYW5nZShbMC4zLCAwLjldLCB7dmFsdWU6IDAuNiwgc3RlcDogMC4wNSwgbGFiZWw6IFwiTG9hZGluZyDOu1wifSlcbnZpZXdvZiBjdF9LID0gSW5wdXRzLnJhbmdlKFsyLCAyMV0sIHt2YWx1ZTogNSwgc3RlcDogMSwgbGFiZWw6IFwiQ2F0ZWdvcmllcyBLXCJ9KVxudmlld29mIGN0X2tpbmQgPSBJbnB1dHMucmFkaW8oW1wiRXF1YWwgc2hhcmVzXCIsIFwiRXF1YWwgd2lkdGhcIl0sIHt2YWx1ZTogXCJFcXVhbCBzaGFyZXNcIiwgbGFiZWw6IFwiQ3V0c1wifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJjdF90ID0gY3V0cyhjdF9LLCBjdF9raW5kID09PSBcIkVxdWFsIHdpZHRoXCIgPyBcImVxdWFsXCIgOiBcInF1YW50aWxlXCIpXG5jdF9mdWxsID0gbGluZUluZm8oY3RfbClcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMjkwLCB4OiB7bGFiZWw6IFwizrhcIiwgZG9tYWluOiBbLTMsIDNdfSwgeToge2xhYmVsOiBcIkl0ZW0gaW5mb3JtYXRpb25cIiwgZG9tYWluOiBbMCwgY3RfZnVsbCAqIDEuMTVdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiVGhlIGxpbmVcIiwgYEN1dCBpbnRvICR7Y3RfS31gXSwgcmFuZ2U6IFtwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLm1haW5dfSxcbiAgbWFya3M6IFtQbG90LnJ1bGVZKFtjdF9mdWxsXSwge3N0cm9rZTogcGFsZXR0ZS5jb250cmFzdCwgc3Ryb2tlV2lkdGg6IDIsIHN0cm9rZURhc2hhcnJheTogXCI1LDRcIn0pLFxuICAgICAgICAgIFBsb3QubGluZShncmlkKC0zLCAzLCAxMjEpLm1hcCh0ID0+ICh7dGhldGE6IHQsIEk6IGN1dEluZm8odCwgY3RfbCwgY3RfdCl9KSksIHt4OiBcInRoZXRhXCIsIHk6IFwiSVwiLCBzdHJva2U6IHBhbGV0dGUubWFpbiwgc3Ryb2tlV2lkdGg6IDIuNX0pLFxuICAgICAgICAgIFBsb3QucnVsZVkoWzBdKV1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgVGhlIGxpbmUgY2FycmllcyAqKiR7Y3RfZnVsbC50b0ZpeGVkKDIpfSoqIGF0IGV2ZXJ5IM64LiBDdXQgaW50byAke2N0X0t9LCB0aGUgaXRlbSBrZWVwcyAqKiR7KDEwMCAqIGN1dEluZm8oMCwgY3RfbCwgY3RfdCkgLyBjdF9mdWxsKS50b0ZpeGVkKDApfSUqKiBvZiBpdCBhdCDOuCA9IDAgYW5kICoqJHsoMTAwICogY3V0SW5mbygtMiwgY3RfbCwgY3RfdCkgLyBjdF9mdWxsKS50b0ZpeGVkKDApfSUqKiBhdCDOuCA9IOKIkjIuYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIkEgc2xpZGVyIGl0ZW0gd2l0aCBsb2FkaW5nIDAuNiBpcyBjdXQgaW50byB0aHJlZSBjYXRlZ29yaWVzIGhvbGRpbmcgZXF1YWwgc2hhcmVzLiBXaGVyZSBpcyB0aGUgbG9zcyBvZiBpbmZvcm1hdGlvbiBsYXJnZXN0P1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiSW4gdGhlIHRhaWxzLCBuZWFyIM64ID0gwrEyXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJUaGUgdHdvIGN1dHMgc2l0IG5lYXIgdGhlIG1pZGRsZSBvZiB0aGUgZGlzdHJpYnV0aW9uLCBsZWF2aW5nIGVhY2ggdGFpbCBpbnNpZGUgb25lIGNhdGVnb3J5LiBUaGUgd2lkZ2V0IGdpdmVzIDgxJSBrZXB0IGF0IM64ID0gMCBhbmQgNDclIGF0IM64ID0g4oiSMi5cIn0sXG4gICAge3RleHQ6IFwiSW4gdGhlIG1pZGRsZSwgbmVhciDOuCA9IDBcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJDdXRzIGF0IGVxdWFsIHNoYXJlcyBzaXQgbmVhciB0aGUgbWlkZGxlLCBzbyB0aGF0IGlzIHdoZXJlIHRoZSBjdXQgaXRlbSBpcyBtb3N0IGluZm9ybWF0aXZlLlwifSxcbiAgICB7dGV4dDogXCJOb3doZXJlOiB0aHJlZSBjYXRlZ29yaWVzIGtlZXAgYWxsIHRoZSBpbmZvcm1hdGlvblwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIk1lcmdpbmcgY2FuJ3QgYWRkIGluZm9ybWF0aW9uIGFuZCB1c3VhbGx5IGxvc2VzIHNvbWU7IG9ubHkgYnkgSyA9IDIxIG9yIHNvIGlzIHRoZSBsb3NzIHNtYWxsLlwifVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByZWRpY3Qoe1xuICBxOiBcIkN1dCBlYWNoIEVQSSBsaW5lIGludG8gZml2ZSBiaW5zIG9mIGVxdWFsIHdpZHRoIGFuZCBmaXQgdGhlIGdyYWRlZCByZXNwb25zZSBtb2RlbC4gSXRzIHRlc3QgaW5mb3JtYXRpb24gYXQgzrggPSAwLCBhZ2FpbnN0IHRoZSAxLjQgYm90aCBjb250aW51b3VzIG1vZGVscyByZXBvcnQgZm9yIHRoZSBmdWxsIGxpbmVzLCB3aWxsIGJlOlwiLFxuICBjaG9pY2VzOiBbXCJMb3dlcjogY3V0dGluZyBsb3NlcyBpbmZvcm1hdGlvblwiLCBcIkFib3V0IHRoZSBzYW1lXCIsIFwiSGlnaGVyXCJdLFxuICBhbnN3ZXI6IFwiSGlnaGVyXCIsXG4gIHJldmVhbDogXCIxLjc1IHdpdGggZml2ZSBiaW5zLCBhbmQgMS45NyB3aXRoIDIxLiBJZiB0aGUgbGluZWFyIG1vZGVsIGhlbGQsIG5vIGN1dCB2ZXJzaW9uIGNvdWxkIGhhdmUgbW9yZSB0aGFuIDEuNCwgc28gZWl0aGVyIHRoZSBjb250aW51b3VzIG1vZGVscyB1bmRlcnN0YXRlIHRoZSBpbmZvcm1hdGlvbiBpbiB0aGUgbGluZXMgb3IgdGhlIGdyYWRlZCBtb2RlbCBvdmVyc3RhdGVzIGl0LiBUaGUgY2hlY2tzIGJlbG93IGFzayB3aGljaC5cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbGJfYScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdsYl9iJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2xiX3MnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZG5fdGgnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZG5fdzEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZG5fdzAnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3Ffc2hpZnQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3FfbnUnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY3RfbCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjdF9LJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2N0X2tpbmQnKSJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -3217,8 +3211,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3227,69 +3220,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3303,7 +3235,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3466,54 +3397,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3611,9 +3532,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

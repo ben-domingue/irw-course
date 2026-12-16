@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Mixture models: when respondents differ in kind – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1704,7 +1698,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1735,18 +1729,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1770,7 +1765,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1783,7 +1777,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2142,7 +2136,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p>Every model so far has assumed one measurement model for every respondent. What if some respondents answer a different question, or none at all? On an online extraversion survey analysed below, about half the respondents from one platform answer as if the content of the items didn’t matter, and their sum scores are exactly as high as everyone else’s. A <strong>mixture model</strong> lets respondents belong to latent classes, each with its own measurement model, and asks the data who is in which. <a href="../lessons/guessing-priors.html">Guessing and priors</a> fitted the simplest one. This lesson takes the idea to inattentive responding and response styles, and asks when a class is a kind of respondent and when it merely patches the model.</p>
+<p>Every model so far has assumed one measurement model for every respondent. What if some respondents answer a different question, or none at all? On an online extraversion survey analysed below, about half the respondents from one platform answer as if the content of the items didn’t matter, and their sum scores are exactly as high as everyone else’s. A <strong>mixture model</strong> lets respondents belong to latent classes, each with its own measurement model, and asks the data who is in which. <a href="../lessons/guessing-priors.html">Guessing and priors</a> fitted the simplest mixture. This lesson takes the idea to inattentive responding and response styles, and asks when a class is a kind of respondent and when it merely patches the model.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2170,7 +2164,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Here neither class is fixed. On a survey, the second class might be a <strong>content-free class</strong>: respondents who agree (or disagree) whatever an item says.</p>
+<p>Here neither class is fixed. On a survey, the second class might be a <strong>content-free class</strong>: respondents who agree (or disagree) whatever an item states.</p>
 <section id="try-it-whose-pattern-is-it" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-whose-pattern-is-it">Try it: whose pattern is it?</h4>
 <p>Ten keyed items, five worded forward (F1–F5) and five reversed (R1–R5), with difficulties from −1 to 1 in each half. Engaged respondents follow the Rasch model, <span class="math inline">\(\theta\)</span> standard normal; content-free respondents agree with any item with the probability you set. Tick the items scored 1.</p>
@@ -2260,7 +2254,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Both hold within a class, not between classes. Why can the pattern carry the class when the sum can’t? If two classes’ difficulties differ only by a constant, the class posterior depends on the pattern only through the sum (first Go deeper callout): the classes are levels of one continuum. Only when the difficulty profiles cross does the pattern carry the class, and then the classes differ in kind. If you’ve done <a href="../lessons/cdm.html">Latent classes and cognitive diagnosis</a>, classes there were fixed by the attributes mastered; here a class is defined by the model a respondent follows.</p>
+<p>Sufficiency and specific objectivity both hold within a class, not between classes. Why can the pattern carry the class when the sum can’t? If two classes’ difficulties differ only by a constant, the class posterior depends on the pattern only through the sum (first Go deeper callout): the classes are levels of one continuum. Only when the difficulty profiles cross does the pattern carry the class, and then the classes differ in kind. If you’ve done <a href="../lessons/cdm.html">Latent classes and cognitive diagnosis</a>, classes there were fixed by the attributes mastered; here a class is defined by the model a respondent follows.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2310,7 +2304,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/person-fit.html">Person fit</a>: <span class="math inline">\(l_z\)</span> (<code>mirt</code>’s <code>Zh</code>) standardizes a pattern’s log likelihood at <span class="math inline">\(\hat\theta\)</span>; below 0 is underfit, above 0 overfit. Misfit says the model doesn’t describe the respondent, not why.</p>
+<p><strong>Recall</strong> from <a href="../lessons/person-fit.html">Person fit</a>: <span class="math inline">\(l_z\)</span> (<code>mirt</code>’s <code>Zh</code>) standardizes a pattern’s log likelihood at <span class="math inline">\(\hat\theta\)</span>; below 0 is underfit, above 0 overfit. Misfit shows that the model doesn’t describe the respondent, not why.</p>
 </div>
 </div>
 </div>
@@ -2379,7 +2373,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>No screen sees every kind: sameness flags every straight line and no random responder; even–odd and Mahalanobis catch some random responders and almost no fast readers; speed flags about three-quarters of all three fast kinds, readers included. Careless responding isn’t one behaviour, and each screen sees one of them (<a href="https://doi.org/10.1016/j.jrp.2016.04.010">Niessen et al., 2016</a>). A straight line also overfits: it is more predictable than the model expects.</p>
+<p>No screen sees every kind: sameness flags every straight line and no random responder; even–odd and Mahalanobis catch some random responders and almost no fast readers; speed flags about three-quarters of all three fast kinds, readers included. Careless responding isn’t one behaviour, and each screen sees one kind (<a href="https://doi.org/10.1016/j.jrp.2016.04.010">Niessen et al., 2016</a>). A straight line also overfits: it is more predictable than the model expects.</p>
 </section>
 </section>
 <section id="the-content-free-class" class="level3">
@@ -2405,7 +2399,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>That widget gave every respondent a little acquiescence. Here a few respondents have all of it.</p>
+<p>The instrument-building lesson’s widget gave every respondent a little acquiescence. Here a few respondents have all of it.</p>
 <section id="try-it-balanced-or-all-forward" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-balanced-or-all-forward">Try it: balanced or all forward?</h4>
 <p>800 simulated respondents answer ten five-point items. Engaged respondents follow one trait; a content-free class either gives one option throughout (drawn at random per respondent) or agrees with everything (4 or 5).</p>
@@ -2610,7 +2604,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>At a spread of 0.3 and no shift, both classes average 2.00, but B puts 0.47 of its responses in the end categories against A’s 0.24: an extreme style. With the spread at 1 and a shift, B differs only in level. Combine the two and B uses the ends more <em>and</em> sits lower. So ask of any style class: style, or trait? If you’ve done <a href="../lessons/irtrees.html">IRTree models</a>, they separate the two by modelling the choice of an end category as its own node (<a href="https://doi.org/10.1037/a0028111">Böckenholt, 2012</a>).</p>
+<p>At a spread of 0.3 and no shift, both classes average 2.00, but B puts 0.47 of its responses in the end categories against A’s 0.24: an extreme style. With the spread at 1 and a shift, B differs only in level. Combine the two and B uses the ends more and sits lower. So ask of any style class: style, or trait? If you’ve done <a href="../lessons/irtrees.html">IRTree models</a>, they separate the two by modelling the choice of an end category as its own node (<a href="https://doi.org/10.1037/a0028111">Böckenholt, 2012</a>).</p>
 </section>
 </section>
 <section id="how-many-classes-and-are-they-real" class="level3">
@@ -2659,7 +2653,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="when-responses-cant-tell-times-can" class="level3">
 <h3 class="anchored" data-anchor-id="when-responses-cant-tell-times-can">When responses can’t tell, times can</h3>
-<p>On a test with no chance floor, a disengaged respondent and an engaged one who finds every item too hard may both get everything wrong. No mixture of response models can separate identical patterns. What else did the respondent give us? Their time: a disengaged respondent tends to answer quickly and an engaged low scorer slowly (<a href="https://doi.org/10.1111/bmsp.12054">Wang &amp; Xu, 2015</a>; <a href="https://doi.org/10.1007/s11336-021-09817-7">Ulitzsch, Pohl et al., 2022</a>). The simplest version gives each class its own distribution of mean log time per item. If you’ve done <a href="../lessons/response-time.html">Response time and the speed-accuracy tradeoff</a>, it modelled log time item by item; the full joint model is beyond this lesson.</p>
+<p>On a test with no chance floor, a disengaged respondent and an engaged one who finds every item too hard may both get everything wrong. No mixture of response models can separate identical patterns. What else did the respondent give us? Their time: a disengaged respondent tends to answer quickly and an engaged low scorer slowly (<a href="https://doi.org/10.1111/bmsp.12054">Wang &amp; Xu, 2015</a>; <a href="https://doi.org/10.1007/s11336-021-09817-7">Ulitzsch, Pohl et al., 2022</a>). The simplest version gives each class its own distribution of mean log time per item. If you’ve done <a href="../lessons/response-time.html">Response time and the speed-accuracy tradeoff</a>, that lesson modelled log time item by item; the full joint model is beyond this lesson.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -2962,7 +2956,7 @@ passed_all_four FALSE TRUE
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/irw-data.html">Item response data and the IRW</a>: check keying in the documentation and in the data. The landing page doesn’t say, but the deposit’s total equals the sum of the codes minus one, so the stored PSS codes are already keyed (higher = more stress).</p>
+<p><strong>Recall</strong> from <a href="../lessons/irw-data.html">Item response data and the IRW</a>: check keying in the documentation and in the data. The landing page doesn’t state the keying, but the deposit’s total equals the sum of the codes minus one, so the stored PSS codes are already keyed (higher = more stress).</p>
 </div>
 </div>
 </div>
@@ -3582,9 +3576,9 @@ observed_items FALSE TRUE
 0.33 0.15 0.13 </code></pre>
 </div>
 </div>
-<p>Of 1,243 respondents, 231 got every item they answered wrong; six of them skipped items, which the score ignores. From responses alone, the second class holds 226 respondents, all zero scorers, with a success rate of 0.000. The other five zero scorers all skipped items, and their posteriors fall below 0.5. Adding times changes the classification of 94 respondents: 78 move out of the second class and 16 move in (14 with a nonzero score and 2 zero scorers who skipped items). That leaves 164 respondents with a posterior above 0.5. Set against raw scores, 81 zero scorers are now assigned to the engaged class and 14 nonzero scorers to the other one. The estimated engaged share, <span class="math inline">\(\hat\pi\)</span>, is 0.87 (0.905 from responses alone). It averages the posteriors rather than counting those above a threshold, though here the two roughly agree: 164 is 13% of the sample.</p>
-<p>The second class answers faster, a median of 17 seconds per item against 37. That is not a check on the class. Mean log time went into the model, so the contrast is part of how the class was built. The checks have to come from outside the model. A quarter of the class reported not understanding the task, partly or at all, against 7% of the rest; the attention checks barely separate them (13% of those passing all three are in the class, 15% of those passing two). So the class may hold people who misunderstood the task as well as people who stopped trying. The two need different responses. Someone who misunderstood might be helped by clearer instructions, a worked example, and a second attempt. Someone who disengaged might be helped by a shorter test or a reason to try, and in the meantime their score says little about their ability.</p>
-<p>So what does a class license? The assumptions are on the table: the classes are kinds of respondent, not a continuum the model gets wrong; the cuts and <span class="math inline">\(K\)</span> were fixed before the substantive analysis; outside evidence agrees. The two kinds of evidence answer different questions. Held-out responses say whether a class predicts: on the Kay data two classes gained 0.17 over the Rasch model, but the 2PL gained 0.16 on its own and the mixture only 0.0088 more, so comparing the mixture with its rivals, not only with one class, is what tells you how much the class adds. Evidence the model never saw says what the class is: the platform and the nonsense items on the Kay data, the self-reports on the matrix test. Evidence that helped form the class, like the times, can’t also confirm it. Where a score feeds a decision about a person, as in a campus screening, a high posterior is a probability about how someone answered, and a class is a hypothesis about that, not a verdict on who they are.</p>
+<p>Of 1,243 respondents, 231 got every item they answered wrong; six of them skipped items, which the score ignores. From responses alone, the second class holds 226 respondents, all zero scorers, with a success rate of 0.000. The other five zero scorers all skipped items, and their posteriors fall below 0.5. Adding times changes the classification of 94 respondents: 78 move out of the second class and 16 move in (14 with a nonzero score and 2 zero scorers who skipped items). That leaves 164 respondents with a posterior above 0.5. Set against raw scores, 81 zero scorers are now assigned to the engaged class and 14 nonzero scorers to the second class. The estimated engaged share, <span class="math inline">\(\hat\pi\)</span>, is 0.87 (0.905 from responses alone). It averages the posteriors rather than counting those above a threshold, though here the two roughly agree: 164 is 13% of the sample.</p>
+<p>The second class answers faster, a median of 17 seconds per item against 37. That is not a check on the class. Mean log time went into the model, so the contrast is part of how the class was built. The checks have to come from outside the model. A quarter of the class reported not understanding the task, partly or at all, against 7% of the rest; the attention checks barely separate them (13% of those passing all three are in the class, 15% of those passing two). So the class may hold people who misunderstood the task as well as people who stopped trying. The two groups need different responses. Someone who misunderstood might be helped by clearer instructions, a worked example, and a second attempt. Someone who disengaged might be helped by a shorter test or a reason to try, and in the meantime their score reveals little about their ability.</p>
+<p>So what does a class license? The assumptions are on the table: the classes are kinds of respondent, not a continuum the model gets wrong; the cuts and <span class="math inline">\(K\)</span> were fixed before the substantive analysis; outside evidence agrees. The two kinds of evidence answer different questions. Held-out responses show whether a class predicts: on the Kay data two classes gained 0.17 over the Rasch model, but the 2PL gained 0.16 on its own and the mixture only 0.0088 more, so comparing the mixture with its rivals, not only with one class, is what tells you how much the class adds. Evidence the model never saw shows what the class is: the platform and the nonsense items on the Kay data, the self-reports on the matrix test. Evidence that helped form the class, like the times, can’t also confirm it. Where a score feeds a decision about a person, as in a campus screening, a high posterior is a probability about how someone answered, and a class is a hypothesis about that, not a verdict on who they are.</p>
 </section>
 </section>
 <section id="problems" class="level2">
@@ -3595,7 +3589,7 @@ observed_items FALSE TRUE
 <li><strong>Judgment.</strong> In <a href="https://itemresponsewarehouse.org/tables/depression_anxiety_stress/">depression_anxiety_stress</a>, a voluntary online DASS (<a href="https://doi.org/10.1016/0005-7967(94)00075-U">Lovibond &amp; Lovibond, 1995</a>), some respondents answered “applied to me very much” to all 42 items. Is that a straight line, or severe distress? Use their times, the fake words in the checklist that followed, and the design (items were shown in a random order). What can’t the data tell, and what would you do in a campus screening where a score leads to a follow-up call?</li>
 <li><strong>Design.</strong> Plan a 20-item survey on which both screens and a mixture can find inattentive respondents: keying, antonym pairs, instructed items, nonsense items, timing. Say what each buys, and set the cuts before collecting data. Then a colleague drops everyone in the Kay content-free class before correlating extraversion with political orientation (<code>cov_poli_cont</code>). What changes, and what should happen to respondents with posteriors near 0.5 (<a href="https://doi.org/10.1177/0013164410366686">Credé, 2010</a>)?</li>
 <li><strong>Real data: latent DIF.</strong> Which Kay items function differently between the two classes, and how closely does the class line up with the platform (<a href="https://doi.org/10.1111/j.1745-3984.2005.00007">Cohen &amp; Bolt, 2005</a>; if you’ve done <a href="../lessons/dif.html">Differential item functioning</a>, compare)? When is a class an observed group under another name? Then refit on the three neuroticism pairs (<code>mood</code>, <code>upst</code>, <code>rlxd</code>): is the content-free class a property of the respondent or of the scale?</li>
-<li><strong>Challenge (open).</strong> Fit a mixed graded or partial credit model to the full seven-point Kay ratings and look for style classes beside the content-free one. Does the gain survive against a skewed continuum, simulated to match? I don’t know of a general test that tells a real class from a non-normal continuum.</li>
+<li><strong>Challenge (open).</strong> Fit a mixed graded or partial credit model to the full seven-point Kay ratings and look for style classes beside the content-free class. Does the gain survive against a skewed continuum, simulated to match? I don’t know of a general test that tells a real class from a non-normal continuum.</li>
 </ol>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
@@ -3766,8 +3760,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3776,69 +3769,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3852,7 +3784,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -4015,54 +3946,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -4160,9 +4081,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

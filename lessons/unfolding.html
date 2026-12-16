@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Unfolding models – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1707,7 +1701,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1738,18 +1732,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1773,7 +1768,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1786,7 +1780,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2263,16 +2257,16 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Under the dominance curve the two respondents answer very differently (0.05 and 0.95 at the defaults); under the ideal-point curve they answer alike (0.37 each), since only the distance to <span class="math inline">\(b\)</span> matters. A disagreement doesn’t say which side the respondent is on. This ideal-point curve never reaches 1: even respondents at the statement’s location sometimes disagree.</p>
+<p>Under the dominance curve the two respondents answer very differently (0.05 and 0.95 at the defaults); under the ideal-point curve they answer alike (0.37 each), since only the distance to <span class="math inline">\(b\)</span> matters. A disagreement doesn’t show which side the respondent is on. This ideal-point curve never reaches 1: even respondents at the statement’s location sometimes disagree.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="92" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 91;"><span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a><span class="fu">quiz</span>({</span>
 <span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"Under an ideal-point process, a respondent disagrees with a statement located at $b = 0.5$. What can you conclude about their $</span><span class="sc">\\</span><span class="st">theta$?"</span><span class="op">,</span></span>
 <span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a>  <span class="dt">options</span><span class="op">:</span> [</span>
-<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"That it is probably some distance from 0.5, on one side or the other"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The ideal-point curve is symmetric about $b$, so a disagreement is equally consistent with $</span><span class="sc">\\</span><span class="st">theta$ well below and well above the statement. Other responses have to say which side."</span>}<span class="op">,</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"That it is probably some distance from 0.5, on one side or the other"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"The ideal-point curve is symmetric about $b$, so a disagreement is equally consistent with $</span><span class="sc">\\</span><span class="st">theta$ well below and well above the statement. Other responses have to show which side."</span>}<span class="op">,</span></span>
 <span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"That it is probably below 0.5"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"That is the dominance reading. Under an ideal-point process, respondents far above the statement disagree too."</span>}<span class="op">,</span></span>
-<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Nothing at all"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"It does say something: respondents near $b$ agree most often, so a disagreement makes a $</span><span class="sc">\\</span><span class="st">theta$ near 0.5 less likely."</span>}</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Nothing at all"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"It does carry information: respondents near $b$ agree most often, so a disagreement makes a $</span><span class="sc">\\</span><span class="st">theta$ near 0.5 less likely."</span>}</span>
 <span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>  ]</span>
 <span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -2399,7 +2393,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Recall</strong> from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>: scales mix items worded in both directions, and each has to be reverse-keyed before the items are summed. One Mach IV item, m19, had an item-rest correlation of −0.05 keyed one way and 0.05 the other, so the data couldn’t say which way it ran.</p>
+<p><strong>Recall</strong> from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>: scales mix items worded in both directions, and each has to be reverse-keyed before the items are summed. One Mach IV item, m19, had an item-rest correlation of −0.05 keyed one way and 0.05 the other, so the data couldn’t show which way it ran.</p>
 </div>
 </div>
 </div>
@@ -2528,7 +2522,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The unfolding models keep the first two assumptions and drop the third. Given <span class="math inline">\(\theta\)</span>, agreements are still independent and the likelihood is still a product over statements; only the shape of each curve changes.</p>
+<p>The unfolding models keep the first two assumptions and drop the rising curve. Given <span class="math inline">\(\theta\)</span>, agreements are still independent and the likelihood is still a product over statements; only the shape of each curve changes.</p>
 <p>There is also a nonparametric counterpart. <strong>MUDFOLD</strong> (<a href="https://doi.org/10.1093/pan/4.1.41">van Schuur, 1992</a>; the <code>mudfold</code> package, <a href="https://doi.org/10.32614/rj-2020-002">Balafas, Krijnen, Post &amp; Wit, 2020</a>) looks for the longest order of statements in which triples behave as unfolding predicts, and reports a scalability coefficient <span class="math inline">\(H\)</span>: one minus the ratio of observed to expected violations, so that 1 means none. It asks for no curve shape, only an order, which suits the question whether the statements can be placed on one line at all.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
@@ -2642,7 +2636,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <details class="code-fold hidden">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb16" data-startfrom="273" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 272;"><span id="cb16-273"><a href="#cb16-273" aria-hidden="true" tabindex="-1"></a><span class="fu">quiz</span>({</span>
-<span id="cb16-274"><a href="#cb16-274" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"You want to know whether a set of attitude statements follows an ideal-point process. Which design gives the data the best chance to say?"</span><span class="op">,</span></span>
+<span id="cb16-274"><a href="#cb16-274" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="st">"You want to know whether a set of attitude statements follows an ideal-point process. Which design gives the data the best chance to show it?"</span><span class="op">,</span></span>
 <span id="cb16-275"><a href="#cb16-275" aria-hidden="true" tabindex="-1"></a>  <span class="dt">options</span><span class="op">:</span> [</span>
 <span id="cb16-276"><a href="#cb16-276" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Several statements written to sit in the middle of the scale, and many respondents near the middle"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"Middle statements with respondents on both sides are where the rise and fall show. At the ends a sloped 2PL matches the ideal-point curve."</span>}<span class="op">,</span></span>
 <span id="cb16-277"><a href="#cb16-277" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">text</span><span class="op">:</span> <span class="st">"Many strongly worded statements at both ends"</span><span class="op">,</span> <span class="dt">correct</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">why</span><span class="op">:</span> <span class="st">"End statements see mostly one side of their curve, which a 2PL with a positive or negative slope matches closely."</span>}<span class="op">,</span></span>
@@ -2945,7 +2939,7 @@ posterior                   0.0017 0.0110
 posterior_se_by_respondent  0.0052 0.0043</code></pre>
 </div>
 </div>
-<p>All three models are well ahead of a baseline that ignores the respondent (−1.5300). The GGUM everywhere does slightly <em>worse</em> than the GRM on held-out responses (a difference of −0.0112, standard error 0.0078): its in-sample advantage doesn’t carry over. Statement by statement, it predicts IMM_2, IMM_4 and IMM_6 better than the GRM (by 0.060, 0.035 and 0.030) and the end statements, such as IMM_5 and IMM_10, worse (by 0.065 and 0.060). The mixed model keeps the gains and avoids the losses, beating the GRM by 0.0118 (standard error 0.0051). Two checks in the last lines change part of this. Responses from one respondent aren’t independent, so the standard errors are clustered by respondent (0.0076 and 0.0050, close to the originals). And the predictions above plug in each respondent’s EAP. For an ideal-point curve, a posterior with mass on both sides of the peak can have its mean near the peak with little probability there. Averaging each prediction over the respondent’s training posterior instead, the GGUM everywhere draws level with the GRM (+0.0017, standard error 0.0052), while the mixed model keeps its gain (+0.0110, 0.0043). The case against the GGUM everywhere rested partly on the plug-in; the case for the mixed model doesn’t. One caution: the four compromise statements were chosen by reading them, but after the correlations had been seen, so a set fixed before looking at any data would be a fairer test (problem 2).</p>
+<p>All three models are well ahead of a baseline that ignores the respondent (−1.5300). The GGUM everywhere does slightly <em>worse</em> than the GRM on held-out responses (a difference of −0.0112, standard error 0.0078): its in-sample advantage doesn’t carry over. Statement by statement, it predicts IMM_2, IMM_4 and IMM_6 better than the GRM (by 0.060, 0.035 and 0.030) and the end statements, such as IMM_5 and IMM_10, worse (by 0.065 and 0.060). The mixed model keeps the gains and avoids the losses, beating the GRM by 0.0118 (standard error 0.0051). Two checks in the last lines change part of this comparison. Responses from one respondent aren’t independent, so the standard errors are clustered by respondent (0.0076 and 0.0050, close to the originals). And the predictions above plug in each respondent’s EAP. For an ideal-point curve, a posterior with mass on both sides of the peak can have its mean near the peak with little probability there. Averaging each prediction over the respondent’s training posterior instead, the GGUM everywhere draws level with the GRM (+0.0017, standard error 0.0052), while the mixed model keeps its gain (+0.0110, 0.0043). The case against the GGUM everywhere rested partly on the plug-in; the case for the mixed model doesn’t. One caution: the four compromise statements were chosen by reading them, but after the correlations had been seen, so a set fixed before looking at any data would be a fairer test (problem 2).</p>
 </section>
 <section id="capital-punishment-again" class="level3">
 <h3 class="anchored" data-anchor-id="capital-punishment-again">Capital punishment, again</h3>
@@ -3147,7 +3141,7 @@ demprogres + christians   socdemocr + conservat communists + demprogres
 </div>
 </div>
 </div>
-<p>MUDFOLD orders five of the six parties from left to right (communists, social democrats, liberals, Christian democrats, conservatives), with <span class="math inline">\(H = 0.79\)</span>. The four commonest pairs are the four neighbouring pairs in that order (437 + 341 + 217 + 202 = 1,197 of the 1,786 choices); communists with conservatives came up 4 times. MUDFOLD leaves out the democratic progressives, paired with the liberals (124), social democrats (106) and conservatives (77) alike: a second dimension, or a party chosen for reasons other than left and right, would do that.</p>
+<p>MUDFOLD orders five of the six parties from left to right (communists, social democrats, liberals, Christian democrats, conservatives), with <span class="math inline">\(H = 0.79\)</span>. The four commonest pairs are the four neighbouring pairs in that order (437 + 341 + 217 + 202 = 1,197 of the 1,786 choices); communists with conservatives came up 4 times. MUDFOLD leaves out the democratic progressives, paired with the liberals (124), social democrats (106) and conservatives (77) alike: a second dimension, or a party chosen for reasons other than left and right, would explain the omission.</p>
 </section>
 <section id="roll-calls-in-the-senate" class="level3">
 <h3 class="anchored" data-anchor-id="roll-calls-in-the-senate">Roll calls in the Senate</h3>
@@ -3156,7 +3150,7 @@ demprogres + christians   socdemocr + conservat communists + demprogres
 <p><span class="math display">\[
 \operatorname{logit}\Pr(\text{yea}) = (\theta_j - n_i)^2 - (\theta_j - y_i)^2 = 2(y_i - n_i)\,\theta_j - (y_i^2 - n_i^2) = a_i(\theta_j - b_i),
 \]</span></p>
-<p>with <span class="math inline">\(a_i = 2(y_i - n_i)\)</span> and <span class="math inline">\(b_i = (y_i + n_i)/2\)</span>. The utility is single-peaked, but the vote is a 2PL. The slope’s sign says which side of the chamber the yea outcome sits on, and <span class="math inline">\(b_i\)</span>, the midpoint between the outcomes, is the cutting point: senators to one side vote yea, those to the other nay. Nothing folds, because the vote is a choice between two positions, both on the scale. A survey respondent who disagrees with a statement isn’t choosing a second statement, so disagreement can come from either side. Clinton, Jackman and Rivers assume a normal error, which makes the curve a probit rather than a logistic.</p>
+<p>with <span class="math inline">\(a_i = 2(y_i - n_i)\)</span> and <span class="math inline">\(b_i = (y_i + n_i)/2\)</span>. The utility is single-peaked, but the vote is a 2PL. The slope’s sign shows which side of the chamber the yea outcome sits on, and <span class="math inline">\(b_i\)</span>, the midpoint between the outcomes, is the cutting point: senators to one side vote yea, those to the other nay. Nothing folds, because the vote is a choice between two positions, both on the scale. A survey respondent who disagrees with a statement isn’t choosing a second statement, so disagreement can come from either side. Clinton, Jackman and Rivers assume a normal error, which makes the curve a probit rather than a logistic.</p>
 <p>We take the 118th Congress (2023–2024), in which the Democrats held the Senate by a seat or two. Clinton, Jackman and Rivers fit the model in a Bayesian way; here <code>mirt</code> fits the same 2PL with normal priors on the slopes and intercepts, since on a party-line vote the parties separate perfectly and the slope would otherwise grow without bound.</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -3242,7 +3236,7 @@ slope              nomination other
   yea to the right          4   133</code></pre>
 </div>
 </div>
-<p>With Republicans pointed positive, the parties don’t overlap: Democrats run from −4.24 to −1.73 and Republicans from −0.10 to 4.99. The three independents sit among the Democrats (−2.38 to −1.47), and Joe Manchin, who left the Democrats to sit as an independent in 2024, falls between the parties (−0.79). On 522 of the 659 roll calls the yea lies to the left, including 434 of the 438 nominations: in 2023–2024 the nominees were a Democratic president’s, brought up by a Democratic majority. Of the other 221 votes, 133 put the yea to the right. The negative slopes aren’t reversed items. They say which way each question was put.</p>
+<p>With Republicans pointed positive, the parties don’t overlap: Democrats run from −4.24 to −1.73 and Republicans from −0.10 to 4.99. The three independents sit among the Democrats (−2.38 to −1.47), and Joe Manchin, who left the Democrats to sit as an independent in 2024, falls between the parties (−0.79). On 522 of the 659 roll calls the yea lies to the left, including 434 of the 438 nominations: in 2023–2024 the nominees were a Democratic president’s, brought up by a Democratic majority. Of the other 221 votes, 133 put the yea to the right. The negative slopes aren’t reversed items. They show which way each question was put.</p>
 <p>Is every vote a dominance item, then? The algebra assumes each senator weighs only the distance to the two outcomes, on one scale. When both ends of the chamber oppose a bill for opposite reasons, one side because it goes too far and the other because it doesn’t go far enough, the curve rises and falls, the pattern <a href="https://doi.org/10.1017/pan.2022.33">Duck-Mayr and Montgomery (2023)</a> call “ends against the middle”.</p>
 <div class="cell">
 <details class="code-fold hidden">
@@ -3516,14 +3510,14 @@ party nay yea &lt;NA&gt;
 </div>
 <p>Twenty-one of the 659 roll calls are flagged. Most are votes where a coalition of the middle met opposition from both ends: final passage of the FISA reauthorization (AIC gain 31.2) and two procedural votes on it; the defense authorization of 2023; repeal of the 2002 authorization to use military force in Iraq, with amendments to it; the foreign-aid package for Ukraine and Israel in 2024; and the debt-ceiling deal of 2023. The rest are a spending package, two nominations to the energy regulator, an amendment barring funds to Chinese entities, and three votes on two resolutions to overturn agency rules. The FISA vote splits both parties (28 Democrats yea and 17 nay, 30 Republicans yea and 16 nay). The Republican nays come from the party’s right end (median score 3.72, against 2.48 for its yeas); the Democratic nays lean to its left end, less sharply (−3.17 against −2.94). A line through the plot is nearly flat; the curve with a squared term turns over.</p>
 <p>Look at where the peak sits, though: in the gap between the parties, where only two senators are. As in the mimicry widget, the data see a curve only where there are respondents. They show that both ends voted nay, but not the shape of the curve in between. The other 638 votes show no such turn, which is why a monotone model describes most roll calls. Whether the flagged votes call for a folded curve, or for a second dimension on which the ends agree, is a question the data could be asked (problem 6).</p>
-<p>Whether a statement needs an ideal-point curve is hard to know in advance: a 2PL, with negative slopes at one end, traces one wherever few respondents lie beyond the statement. The immigration data show why in-sample fit isn’t enough, since the GGUM won by AIC and lost on held-out responses. Responses the models haven’t seen are the acid test: fit the candidates, compare their predictions, and let that comparison guide the choice.</p>
+<p>Whether a statement needs an ideal-point curve is hard to know in advance: a 2PL, with negative slopes at one end, traces an ideal-point curve wherever few respondents lie beyond the statement. The immigration data show why in-sample fit isn’t enough, since the GGUM won by AIC and lost on held-out responses. Responses the models haven’t seen are the acid test: fit the candidates, compare their predictions, and let that comparison guide the choice.</p>
 </section>
 </section>
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">Problems</h2>
 <ol type="1">
 <li><strong>Folding the PCM.</strong> Starting from a three-category PCM with steps <span class="math inline">\(b - \tau\)</span> and <span class="math inline">\(b + \tau\)</span>, derive <span class="math inline">\(\Pr(\text{agree}) = e^{\tau}/(e^{\tau} + 2\cosh(\theta - b))\)</span>. Show that the curve peaks at <span class="math inline">\(\theta = b\)</span>, find the height of the peak, and show that far from <span class="math inline">\(b\)</span> the log odds of agreeing fall by one for each unit of <span class="math inline">\(\theta\)</span>.</li>
-<li><strong>Read, then fit (PS9#3).</strong> Read the ten immigration statements (the full wording is in the replication data’s <code>lucid_data.tab</code>, and summarized above) and, before looking at any more output, say which you’d give an ideal-point curve and why. Fit the mixed model with your set in place of <code>compromise</code>, using a new seed for the held-out responses. Does your set beat the GRM out of sample? Then do the same for the eight capital-punishment statements (<a href="https://doi.org/10.1177/014662168801200105">Andrich, 1988</a>), where the 2PL and <code>mirt</code>’s <code>"ideal"</code> item can be mixed the same way. Where did the data agree with your reading, and where couldn’t they say?</li>
+<li><strong>Read, then fit (PS9#3).</strong> Read the ten immigration statements (the full wording is in the replication data’s <code>lucid_data.tab</code>, and summarized above) and, before looking at any more output, say which you’d give an ideal-point curve and why. Fit the mixed model with your set in place of <code>compromise</code>, using a new seed for the held-out responses. Does your set beat the GRM out of sample? Then do the same for the eight capital-punishment statements (<a href="https://doi.org/10.1177/014662168801200105">Andrich, 1988</a>), where the 2PL and <code>mirt</code>’s <code>"ideal"</code> item can be mixed the same way. Where did the data agree with your reading, and where couldn’t they settle it?</li>
 <li><strong>Judgment.</strong> DONTBELIEV correlates with no other statement above 0.18, gets a 2PL slope of −0.11, and gets a GGUM location near 0. With 54 respondents, what could change your mind about whether it follows an ideal-point process? What would you look for in a new sample, and roughly how large would it need to be?</li>
 <li><strong>Design.</strong> Write eight statements about a policy you know well, for 300 respondents, so that a dominance model and an unfolding model could be told apart. Where on the scale must the statements sit, and where must the respondents be? Check your design in the simulation: set <code>delta</code> to your planned locations and <code>np</code> to 300, and see whether the ideal-point model wins.</li>
 <li><strong>Order from pairs.</strong> In <code>eurpar2_mudfold</code>, recover a left-to-right order of the six parties from the pair counts alone (for example, treat the counts as similarities and scale them in one dimension with <code>cmdscale</code>). Compare with MUDFOLD’s order. Where do the democratic progressives land, and does that fit what the counts showed?</li>
@@ -3537,7 +3531,7 @@ party nay yea &lt;NA&gt;
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Stuck, or curious about something this lesson doesn’t cover?</strong> <a href="https://claude.ai/new?q=I%27m%20working%20through%20a%20lesson%20called%20%22Unfolding%20models%22%20in%20an%20open%20psychometrics%20course%20built%20on%20the%20Item%20Response%20Warehouse%20%28IRW%29.%20It%20covers%20unfolding%20%28ideal-point%29%20models%20for%20attitude%20statements%3A%20dominance%20versus%20ideal-point%20response%20processes%2C%20what%20unfolding%20leaves%20in%20the%20data%20%28runs%20of%20agreement%2C%20the%20parallelogram%2C%20negative%20correlations%20between%20the%20ends%29%2C%20the%20hyperbolic%20cosine%20model%20as%20a%20folded%20partial%20credit%20model%2C%20the%20generalized%20graded%20unfolding%20model%20%28GGUM%29%2C%20mirt%27s%20ideal-point%20item%20type%2C%20MUDFOLD%20and%20its%20H%20coefficient%2C%20and%20why%20a%202PL%20with%20negative%20slopes%20can%20mimic%20an%20ideal-point%20model%20when%20statements%20sit%20near%20the%20ends%20of%20the%20scale%2C%20with%20fits%20in%20R%20%28mirt%2C%20GGUM%2C%20mudfold%29%20to%20Duck-Mayr%20and%20Montgomery%27s%20%282023%29%20immigration-policy%20statements%20%28GRM%2C%20GGUM%20and%20a%20mixed%20model%2C%20compared%20in%20and%20out%20of%20sample%29%2C%20Andrich%27s%20capital-punishment%20statements%2C%20European%20party%20activists%27%20pick-two-of-six%20choices%2C%20and%20roll%20calls%20in%20the%20118th%20U.S.%20Senate%20%28why%20a%20spatial%20voting%20model%20with%20quadratic%20utility%20gives%20a%202PL%20whose%20slope%20sign%20says%20which%20side%20the%20yea%20is%20on%2C%20and%20a%20screen%20for%20ends-against-the-middle%20votes%20such%20as%20the%202024%20FISA%20reauthorization%29.%20Please%20act%20as%20a%20patient%20tutor%3A%20answer%20my%20questions%2C%20check%20my%20reasoning%2C%20and%20prefer%20small%20worked%20examples%20in%20R.%20If%20data%20would%20help%2C%20IRW%20tables%20are%20described%20at%20https%3A%2F%2Fitemresponsewarehouse.org%2Fllms.txt.%20My%20first%20question%20is%3A%20" class="btn btn-outline-primary btn-sm" target="_blank">Ask Claude about this lesson</a> opens a new conversation that already knows what the lesson is about; add your question at the end. Claude shows a caution notice on any prompt that arrives through a link; that’s expected.</p>
+<p><strong>Stuck, or curious about something this lesson doesn’t cover?</strong> <a href="https://claude.ai/new?q=I%27m%20working%20through%20a%20lesson%20called%20%22Unfolding%20models%22%20in%20an%20open%20psychometrics%20course%20built%20on%20the%20Item%20Response%20Warehouse%20%28IRW%29.%20It%20covers%20unfolding%20%28ideal-point%29%20models%20for%20attitude%20statements%3A%20dominance%20versus%20ideal-point%20response%20processes%2C%20what%20unfolding%20leaves%20in%20the%20data%20%28runs%20of%20agreement%2C%20the%20parallelogram%2C%20negative%20correlations%20between%20the%20ends%29%2C%20the%20hyperbolic%20cosine%20model%20as%20a%20folded%20partial%20credit%20model%2C%20the%20generalized%20graded%20unfolding%20model%20%28GGUM%29%2C%20mirt%27s%20ideal-point%20item%20type%2C%20MUDFOLD%20and%20its%20H%20coefficient%2C%20and%20why%20a%202PL%20with%20negative%20slopes%20can%20mimic%20an%20ideal-point%20model%20when%20statements%20sit%20near%20the%20ends%20of%20the%20scale%2C%20with%20fits%20in%20R%20%28mirt%2C%20GGUM%2C%20mudfold%29%20to%20Duck-Mayr%20and%20Montgomery%27s%20%282023%29%20immigration-policy%20statements%20%28GRM%2C%20GGUM%20and%20a%20mixed%20model%2C%20compared%20in%20and%20out%20of%20sample%29%2C%20Andrich%27s%20capital-punishment%20statements%2C%20European%20party%20activists%27%20pick-two-of-six%20choices%2C%20and%20roll%20calls%20in%20the%20118th%20U.S.%20Senate%20%28why%20a%20spatial%20voting%20model%20with%20quadratic%20utility%20gives%20a%202PL%20whose%20slope%20sign%20shows%20which%20side%20the%20yea%20is%20on%2C%20and%20a%20screen%20for%20ends-against-the-middle%20votes%20such%20as%20the%202024%20FISA%20reauthorization%29.%20Please%20act%20as%20a%20patient%20tutor%3A%20answer%20my%20questions%2C%20check%20my%20reasoning%2C%20and%20prefer%20small%20worked%20examples%20in%20R.%20If%20data%20would%20help%2C%20IRW%20tables%20are%20described%20at%20https%3A%2F%2Fitemresponsewarehouse.org%2Fllms.txt.%20My%20first%20question%20is%3A%20" class="btn btn-outline-primary btn-sm" target="_blank">Ask Claude about this lesson</a> opens a new conversation that already knows what the lesson is about; add your question at the end. Claude shows a caution notice on any prompt that arrives through a link; that’s expected.</p>
 </div>
 </div>
 </div>
@@ -3624,7 +3618,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgZG5vcm0sIHAycGwsIHJuZywgcGFsZXR0ZX0gZnJvbSBcIi4vd2lkZ2V0cy9pcnQuanNcIlxuaW1wb3J0IHtoY20sIHBjbTMsIGJlc3QyUEwsIG9uZVJ1biwgc2h1ZmZsZX0gZnJvbSBcIi4vd2lkZ2V0cy91bmZvbGRpbmcuanNcIlxuaW1wb3J0IHtxdWl6LCBwcmVkaWN0fSBmcm9tIFwiLi93aWRnZXRzL3F1aXouanNcIlxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGRwX2IgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAwLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiU3RhdGVtZW50IGxvY2F0aW9uIGJcIn0pXG52aWV3b2YgZHBfdGggPSBJbnB1dHMucmFuZ2UoWy00LCA0XSwge3ZhbHVlOiAtMS41LCBzdGVwOiAwLjEsIGxhYmVsOiBcIlJlc3BvbmRlbnQgzrhcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJkcF90YXUgPSAxLjVcbmRwX2dyaWQgPSBncmlkKC00LCA0LCAyNDEpXG5kcF9taXJyb3IgPSAyICogZHBfYiAtIGRwX3RoXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDI4MCwgeDoge2xhYmVsOiBcIs64XCIsIGRvbWFpbjogWy00LCA0XX0sIHk6IHtsYWJlbDogXCJQKGFncmVlKVwiLCBkb21haW46IFswLCAxXX0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IFtcIkRvbWluYW5jZSAoMlBMKVwiLCBcIklkZWFsIHBvaW50XCJdLCByYW5nZTogW3BhbGV0dGUubWFpbiwgcGFsZXR0ZS5jb250cmFzdF19LFxuICBtYXJrczogW1xuICAgIFBsb3QucnVsZVgoW2RwX2JdLCB7c3Ryb2tlOiBwYWxldHRlLmd1aWRlLCBzdHJva2VEYXNoYXJyYXk6IFwiNCwzXCJ9KSxcbiAgICBQbG90LmxpbmUoZHBfZ3JpZC5mbGF0TWFwKHQgPT4gW3t0aGV0YTogdCwgcDogcDJwbCh0LCBkcF9iLCAxLjUpLCBtOiBcIkRvbWluYW5jZSAoMlBMKVwifSwge3RoZXRhOiB0LCBwOiBoY20odCwgZHBfYiwgZHBfdGF1KSwgbTogXCJJZGVhbCBwb2ludFwifV0pLFxuICAgICAge3g6IFwidGhldGFcIiwgeTogXCJwXCIsIHN0cm9rZTogXCJtXCIsIHN0cm9rZVdpZHRoOiAyLjV9KSxcbiAgICBQbG90LmRvdChbe3RoZXRhOiBkcF90aCwgcDogcDJwbChkcF90aCwgZHBfYiwgMS41KX0sIHt0aGV0YTogZHBfdGgsIHA6IGhjbShkcF90aCwgZHBfYiwgZHBfdGF1KX1dLCB7eDogXCJ0aGV0YVwiLCB5OiBcInBcIiwgcjogNSwgZmlsbDogcGFsZXR0ZS5pbmt9KSxcbiAgICBQbG90LmRvdChbe3RoZXRhOiBkcF9taXJyb3IsIHA6IHAycGwoZHBfbWlycm9yLCBkcF9iLCAxLjUpfSwge3RoZXRhOiBkcF9taXJyb3IsIHA6IGhjbShkcF9taXJyb3IsIGRwX2IsIGRwX3RhdSl9XS5maWx0ZXIoZCA9PiBNYXRoLmFicyhkLnRoZXRhKSA8PSA0KSxcbiAgICAgIHt4OiBcInRoZXRhXCIsIHk6IFwicFwiLCByOiA1LCBzdHJva2U6IHBhbGV0dGUuaW5rLCBmaWxsOiBwYWxldHRlLndoaXRlfSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYEF0IM64ID0gJHtkcF90aC50b0ZpeGVkKDEpfSwgUChhZ3JlZSkgaXMgKioke3AycGwoZHBfdGgsIGRwX2IsIDEuNSkudG9GaXhlZCgyKX0qKiB1bmRlciB0aGUgZG9taW5hbmNlIGN1cnZlIGFuZCAqKiR7aGNtKGRwX3RoLCBkcF9iLCBkcF90YXUpLnRvRml4ZWQoMil9KiogdW5kZXIgdGhlIGlkZWFsLXBvaW50IGN1cnZlLiBBdCDOuCA9ICR7ZHBfbWlycm9yLnRvRml4ZWQoMSl9LCBhcyBmYXIgb24gdGhlIG90aGVyIHNpZGUgb2YgdGhlIHN0YXRlbWVudCwgaXQgaXMgKioke3AycGwoZHBfbWlycm9yLCBkcF9iLCAxLjUpLnRvRml4ZWQoMil9KiogYW5kICoqJHtoY20oZHBfbWlycm9yLCBkcF9iLCBkcF90YXUpLnRvRml4ZWQoMil9KiouYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiVW5kZXIgYW4gaWRlYWwtcG9pbnQgcHJvY2VzcywgYSByZXNwb25kZW50IGRpc2FncmVlcyB3aXRoIGEgc3RhdGVtZW50IGxvY2F0ZWQgYXQgJGIgPSAwLjUkLiBXaGF0IGNhbiB5b3UgY29uY2x1ZGUgYWJvdXQgdGhlaXIgJFxcXFx0aGV0YSQ/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCJUaGF0IGl0IGlzIHByb2JhYmx5IHNvbWUgZGlzdGFuY2UgZnJvbSAwLjUsIG9uIG9uZSBzaWRlIG9yIHRoZSBvdGhlclwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiVGhlIGlkZWFsLXBvaW50IGN1cnZlIGlzIHN5bW1ldHJpYyBhYm91dCAkYiQsIHNvIGEgZGlzYWdyZWVtZW50IGlzIGVxdWFsbHkgY29uc2lzdGVudCB3aXRoICRcXFxcdGhldGEkIHdlbGwgYmVsb3cgYW5kIHdlbGwgYWJvdmUgdGhlIHN0YXRlbWVudC4gT3RoZXIgcmVzcG9uc2VzIGhhdmUgdG8gc2F5IHdoaWNoIHNpZGUuXCJ9LFxuICAgIHt0ZXh0OiBcIlRoYXQgaXQgaXMgcHJvYmFibHkgYmVsb3cgMC41XCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiVGhhdCBpcyB0aGUgZG9taW5hbmNlIHJlYWRpbmcuIFVuZGVyIGFuIGlkZWFsLXBvaW50IHByb2Nlc3MsIHJlc3BvbmRlbnRzIGZhciBhYm92ZSB0aGUgc3RhdGVtZW50IGRpc2FncmVlIHRvby5cIn0sXG4gICAge3RleHQ6IFwiTm90aGluZyBhdCBhbGxcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJJdCBkb2VzIHNheSBzb21ldGhpbmc6IHJlc3BvbmRlbnRzIG5lYXIgJGIkIGFncmVlIG1vc3Qgb2Z0ZW4sIHNvIGEgZGlzYWdyZWVtZW50IG1ha2VzIGEgJFxcXFx0aGV0YSQgbmVhciAwLjUgbGVzcyBsaWtlbHkuXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgcGdfb3JkZXIgPSBJbnB1dHMucmFkaW8oW1wiU2h1ZmZsZWRcIiwgXCJBbmRyaWNoJ3Mgb3JkZXJcIl0sIHt2YWx1ZTogXCJTaHVmZmxlZFwiLCBsYWJlbDogXCJPcmRlciB0aGUgc3RhdGVtZW50c1wifSlcbnZpZXdvZiBwZ19zZWVkID0gSW5wdXRzLnJhbmdlKFsxLCA1MF0sIHt2YWx1ZTogMSwgc3RlcDogMSwgbGFiZWw6IFwiU2h1ZmZsZSBzZWVkXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicGdfbmFtZXMgPSBbXCJISURFT1VTXCIsIFwiTElGRVNBQ1JFRFwiLCBcIklORUZGRUNUSVZcIiwgXCJET05UQkVMSUVWXCIsIFwiV0lTSE5PVE5FQ1wiLCBcIk1VU1RIQVZFSVRcIiwgXCJERVRFUlJFTlRcIiwgXCJDUklNREVTRVJWXCJdXG5wZ19vcmQgPSBwZ19vcmRlciA9PT0gXCJBbmRyaWNoJ3Mgb3JkZXJcIiA/IHBnX25hbWVzIDogc2h1ZmZsZShwZ19uYW1lcywgcm5nKHBnX3NlZWQpLnVuaWYpXG5wZ19yb3dzID0gdHJhbnNwb3NlKG11ZF9yb3dzKVxucGdfcG9zID0gcGdfcm93cy5tYXAoKHIsIGkpID0+IHtcbiAgY29uc3QgaGl0cyA9IHBnX29yZC5tYXAoKGssIGopID0+IHJba10gPT09IDEgPyBqIDogbnVsbCkuZmlsdGVyKGogPT4gaiAhPT0gbnVsbCk7XG4gIHJldHVybiB7aSwgY2VudHJlOiBoaXRzLnJlZHVjZSgodSwgdikgPT4gdSArIHYsIDApIC8gaGl0cy5sZW5ndGgsIHJ1bjogb25lUnVuKHIsIHBnX29yZCl9O1xufSkuc29ydCgodSwgdikgPT4gdS5jZW50cmUgLSB2LmNlbnRyZSlcbnBnX3JhbmsgPSBuZXcgTWFwKHBnX3Bvcy5tYXAoKGQsIGspID0+IFtkLmksIGtdKSlcbnBnX2NlbGxzID0gcGdfcm93cy5mbGF0TWFwKChyLCBpKSA9PiBwZ19vcmQubWFwKGsgPT4gKHtyb3c6IHBnX3JhbmsuZ2V0KGkpLCBzdDogaywgeDogcltrXX0pKSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA1NjAsIGhlaWdodDogNTIwLCBtYXJnaW5MZWZ0OiAzMCwgbWFyZ2luQm90dG9tOiA5MCwgcGFkZGluZzogMC4wNCxcbiAgeDoge2xhYmVsOiBudWxsLCBkb21haW46IHBnX29yZCwgdGlja1JvdGF0ZTogLTQwfSwgeToge2xhYmVsOiBudWxsLCBheGlzOiBudWxsfSxcbiAgY29sb3I6IHtkb21haW46IFswLCAxXSwgcmFuZ2U6IFtwYWxldHRlLndoaXRlLCBwYWxldHRlLm1haW5dfSxcbiAgbWFya3M6IFtQbG90LmNlbGwocGdfY2VsbHMsIHt4OiBcInN0XCIsIHk6IFwicm93XCIsIGZpbGw6IFwieFwiLCBzdHJva2U6IHBhbGV0dGUucnVsZSwgc3Ryb2tlV2lkdGg6IDAuM30pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYEluIHRoaXMgb3JkZXIsICoqJHtwZ19wb3MuZmlsdGVyKGQgPT4gZC5ydW4pLmxlbmd0aH0qKiBvZiB0aGUgNTQgcGF0dGVybnMgYXJlIGEgc2luZ2xlIHVuYnJva2VuIHJ1biBvZiBhZ3JlZW1lbnRzLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InF1aXooe1xuICBxOiBcIlNpeCBzdGF0ZW1lbnRzIGFib3V0IGEgcG9saWN5IHNpdCBpbiBvcmRlciBmcm9tIHN0cm9uZ2x5IGFnYWluc3QgKDEpIHRvIHN0cm9uZ2x5IGluIGZhdm91ciAoNiksIGFuZCByZXNwb25zZXMgZm9sbG93IGFuIGlkZWFsLXBvaW50IHByb2Nlc3MuIFdoaWNoIHBhdHRlcm4gb2YgYWdyZWVtZW50ICgxID0gYWdyZWUpIGlzIHRoZSBtb2RlbCAqbGVhc3QqIGxpa2VseSB0byBwcm9kdWNlP1wiLFxuICBvcHRpb25zOiBbXG4gICAge3RleHQ6IFwiMSAwIDAgMCAwIDFcIiwgY29ycmVjdDogdHJ1ZSwgd2h5OiBcIkFncmVlaW5nIHdpdGggYm90aCBleHRyZW1lcyBhbmQgbm90aGluZyBiZXR3ZWVuIGJyZWFrcyB0aGUgcnVuOiBubyBzaW5nbGUgcG9zaXRpb24gaXMgbmVhciBib3RoIGVuZHMgb2YgdGhlIHNjYWxlLlwifSxcbiAgICB7dGV4dDogXCIwIDAgMSAxIDAgMFwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIkEgc2luZ2xlIHJ1biBpbiB0aGUgbWlkZGxlOiBhIHJlc3BvbmRlbnQgbmVhciBzdGF0ZW1lbnRzIDMgYW5kIDQuXCJ9LFxuICAgIHt0ZXh0OiBcIjEgMSAxIDAgMCAwXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiQSBzaW5nbGUgcnVuIGF0IG9uZSBlbmQ6IGEgcmVzcG9uZGVudCB3aG8gaXMgZmFpcmx5IHN0cm9uZ2x5IGFnYWluc3QuXCJ9XG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGZvX2IgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAwLCBzdGVwOiAwLjEsIGxhYmVsOiBcIkxvY2F0aW9uIGJcIn0pXG52aWV3b2YgZm9fdGF1ID0gSW5wdXRzLnJhbmdlKFswLCAzXSwge3ZhbHVlOiAxLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiz4QgKGhhbGYgdGhlIGdhcCBiZXR3ZWVuIHRoZSBzdGVwcylcIn0pXG52aWV3b2YgZm9fZm9sZCA9IElucHV0cy50b2dnbGUoe2xhYmVsOiBcIkZvbGQ6IG1lcmdlIHRoZSB0d28gZGlzYWdyZWUgY2F0ZWdvcmllc1wiLCB2YWx1ZTogZmFsc2V9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImZvX3RoID0gZ3JpZCgtNSwgNSwgMjQxKVxuZm9fcm93cyA9IGZvX2ZvbGRcbiAgPyBmb190aC5mbGF0TWFwKHQgPT4geyBjb25zdCBwID0gcGNtMyh0LCBmb19iLCBmb190YXUpOyByZXR1cm4gW3t0aGV0YTogdCwgcDogcFsxXSwgYzogXCJhZ3JlZVwifSwge3RoZXRhOiB0LCBwOiBwWzBdICsgcFsyXSwgYzogXCJkaXNhZ3JlZSAoZWl0aGVyIHNpZGUpXCJ9XTsgfSlcbiAgOiBmb190aC5mbGF0TWFwKHQgPT4gcGNtMyh0LCBmb19iLCBmb190YXUpLm1hcCgocCwgaykgPT4gKHt0aGV0YTogdCwgcCwgYzogW1wiZGlzYWdyZWUgZnJvbSBiZWxvd1wiLCBcImFncmVlXCIsIFwiZGlzYWdyZWUgZnJvbSBhYm92ZVwiXVtrXX0pKSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMjgwLCB4OiB7bGFiZWw6IFwizrhcIiwgZG9tYWluOiBbLTUsIDVdfSwgeToge2xhYmVsOiBcIlByb2JhYmlsaXR5XCIsIGRvbWFpbjogWzAsIDFdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiZGlzYWdyZWUgZnJvbSBiZWxvd1wiLCBcImFncmVlXCIsIFwiZGlzYWdyZWUgZnJvbSBhYm92ZVwiLCBcImRpc2FncmVlIChlaXRoZXIgc2lkZSlcIl0sIHJhbmdlOiBbcGFsZXR0ZS5saWdodCwgcGFsZXR0ZS5jb250cmFzdCwgcGFsZXR0ZS5tYWluLCBwYWxldHRlLmd1aWRlXX0sXG4gIG1hcmtzOiBbUGxvdC5ydWxlWChbZm9fYiAtIGZvX3RhdSwgZm9fYiArIGZvX3RhdV0sIHtzdHJva2U6IHBhbGV0dGUuZ3VpZGUsIHN0cm9rZURhc2hhcnJheTogXCI0LDNcIn0pLFxuICAgICAgICAgIFBsb3QubGluZShmb19yb3dzLCB7eDogXCJ0aGV0YVwiLCB5OiBcInBcIiwgc3Ryb2tlOiBcImNcIiwgc3Ryb2tlV2lkdGg6IDIuNX0pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtZGBQZWFrIHByb2JhYmlsaXR5IG9mIGFncmVlaW5nLCBhdCDOuCA9ICR7Zm9fYi50b0ZpeGVkKDEpfTogKioke2hjbShmb19iLCBmb19iLCBmb190YXUpLnRvRml4ZWQoMil9KiogZnJvbSB0aGUgaHlwZXJib2xpYyBjb3NpbmUgZm9ybXVsYSwgKioke3BjbTMoZm9fYiwgZm9fYiwgZm9fdGF1KVsxXS50b0ZpeGVkKDIpfSoqIGZyb20gdGhlIHRocmVlIGNhdGVnb3JpZXMuIFRoZSBkYXNoZWQgbGluZXMgYXJlIHRoZSBQQ00ncyBzdGVwcy5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEzIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIG1pX2IgPSBJbnB1dHMucmFuZ2UoWy0zLCAzXSwge3ZhbHVlOiAyLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiU3RhdGVtZW50IGxvY2F0aW9uIGJcIn0pXG52aWV3b2YgbWlfdGF1ID0gSW5wdXRzLnJhbmdlKFswLjUsIDNdLCB7dmFsdWU6IDIsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiz4RcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE0IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWlfZml0ID0gYmVzdDJQTCh0ID0+IGhjbSh0LCBtaV9iLCBtaV90YXUpKVxubWlfZ2FwID0gTWF0aC5tYXgoLi4ubWlfZml0LnRoLm1hcCgodCwgaSkgPT4gTWF0aC5hYnModCkgPD0gMiA/IE1hdGguYWJzKG1pX2ZpdC55W2ldIC0gbWlfZml0LmZpdFtpXSkgOiAwKSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA3MDAsIGhlaWdodDogMjgwLCB4OiB7bGFiZWw6IFwizrhcIiwgZG9tYWluOiBbLTQsIDRdfSwgeToge2xhYmVsOiBcIlAoYWdyZWUpXCIsIGRvbWFpbjogWzAsIDFdfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiSWRlYWwgcG9pbnQgKEhDTSlcIiwgXCJCZXN0IDJQTFwiXSwgcmFuZ2U6IFtwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLm1haW5dfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmFyZWFZKG1pX2ZpdC50aC5tYXAodCA9PiAoe3RoZXRhOiB0LCBkOiBkbm9ybSh0KSAvIGRub3JtKDApICogMC41fSkpLCB7eDogXCJ0aGV0YVwiLCB5OiBcImRcIiwgZmlsbDogcGFsZXR0ZS5saWdodCwgZmlsbE9wYWNpdHk6IDAuNH0pLFxuICAgIFBsb3QubGluZShtaV9maXQudGgubWFwKCh0LCBpKSA9PiAoe3RoZXRhOiB0LCBwOiBtaV9maXQueVtpXSwgbTogXCJJZGVhbCBwb2ludCAoSENNKVwifSkpLCB7eDogXCJ0aGV0YVwiLCB5OiBcInBcIiwgc3Ryb2tlOiBcIm1cIiwgc3Ryb2tlV2lkdGg6IDIuNX0pLFxuICAgIFBsb3QubGluZShtaV9maXQudGgubWFwKCh0LCBpKSA9PiAoe3RoZXRhOiB0LCBwOiBtaV9maXQuZml0W2ldLCBtOiBcIkJlc3QgMlBMXCJ9KSksIHt4OiBcInRoZXRhXCIsIHk6IFwicFwiLCBzdHJva2U6IFwibVwiLCBzdHJva2VXaWR0aDogMi41LCBzdHJva2VEYXNoYXJyYXk6IFwiNiw0XCJ9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYEJlc3QgMlBMIHNsb3BlOiAqKiR7bWlfZml0LmEudG9GaXhlZCgyKX0qKi4gTGFyZ2VzdCBnYXAgYmV0d2VlbiB0aGUgY3VydmVzIGZvciDOuCBiZXR3ZWVuIOKIkjIgYW5kIDI6ICoqJHttaV9nYXAudG9GaXhlZCgyKX0qKi5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE2IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiWW91IHdhbnQgdG8ga25vdyB3aGV0aGVyIGEgc2V0IG9mIGF0dGl0dWRlIHN0YXRlbWVudHMgZm9sbG93cyBhbiBpZGVhbC1wb2ludCBwcm9jZXNzLiBXaGljaCBkZXNpZ24gZ2l2ZXMgdGhlIGRhdGEgdGhlIGJlc3QgY2hhbmNlIHRvIHNheT9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIlNldmVyYWwgc3RhdGVtZW50cyB3cml0dGVuIHRvIHNpdCBpbiB0aGUgbWlkZGxlIG9mIHRoZSBzY2FsZSwgYW5kIG1hbnkgcmVzcG9uZGVudHMgbmVhciB0aGUgbWlkZGxlXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJNaWRkbGUgc3RhdGVtZW50cyB3aXRoIHJlc3BvbmRlbnRzIG9uIGJvdGggc2lkZXMgYXJlIHdoZXJlIHRoZSByaXNlIGFuZCBmYWxsIHNob3cuIEF0IHRoZSBlbmRzIGEgc2xvcGVkIDJQTCBtYXRjaGVzIHRoZSBpZGVhbC1wb2ludCBjdXJ2ZS5cIn0sXG4gICAge3RleHQ6IFwiTWFueSBzdHJvbmdseSB3b3JkZWQgc3RhdGVtZW50cyBhdCBib3RoIGVuZHNcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJFbmQgc3RhdGVtZW50cyBzZWUgbW9zdGx5IG9uZSBzaWRlIG9mIHRoZWlyIGN1cnZlLCB3aGljaCBhIDJQTCB3aXRoIGEgcG9zaXRpdmUgb3IgbmVnYXRpdmUgc2xvcGUgbWF0Y2hlcyBjbG9zZWx5LlwifSxcbiAgICB7dGV4dDogXCJBIGxhcmdlciBzYW1wbGUsIHdoYXRldmVyIHRoZSBzdGF0ZW1lbnRzXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiTW9yZSByZXNwb25kZW50cyBzaGFycGVuIHRoZSBlc3RpbWF0ZXMsIGJ1dCBpZiBubyBzdGF0ZW1lbnQgaGFzIHJlc3BvbmRlbnRzIG9uIGJvdGggc2lkZXMsIHRoZSB0d28gbW9kZWxzIHN0aWxsIHByZWRpY3QgbmVhcmx5IHRoZSBzYW1lIHJlc3BvbnNlcy5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwcmVkaWN0KHtcbiAgcTogXCJXZSBob2xkIG91dCBhIHJhbmRvbSAxMCUgb2YgdGhlIHJlc3BvbnNlcyBhbmQgZml0IGVhY2ggbW9kZWwgdG8gdGhlIHJlc3QuIFdoaWNoIHByZWRpY3RzIHRoZSBoZWxkLW91dCByZXNwb25zZXMgYmVzdDogdGhlIEdSTSBldmVyeXdoZXJlLCB0aGUgR0dVTSBldmVyeXdoZXJlLCBvciB0aGUgR0dVTSBmb3IgdGhlIGZvdXIgY29tcHJvbWlzZSBzdGF0ZW1lbnRzIGFuZCB0aGUgR1JNIGZvciB0aGUgb3RoZXIgc2l4P1wiLFxuICBjaG9pY2VzOiBbXCJUaGUgR1JNIGV2ZXJ5d2hlcmVcIiwgXCJUaGUgR0dVTSBldmVyeXdoZXJlXCIsIFwiVGhlIG1peGVkIG1vZGVsXCJdLFxuICBhbnN3ZXI6IFwiVGhlIG1peGVkIG1vZGVsXCIsXG4gIHJldmVhbDogXCJUaGUgbWl4ZWQgbW9kZWw6IG1lYW4gbG9nIHByb2JhYmlsaXR5IOKIkjEuMzQ4NyBwZXIgaGVsZC1vdXQgcmVzcG9uc2UsIGFnYWluc3Qg4oiSMS4zNjA2IGZvciB0aGUgR1JNIGFuZCDiiJIxLjM3MTggZm9yIHRoZSBHR1VNIGV2ZXJ5d2hlcmUuIFRoZSBHR1VNIHdpbnMgaW4gc2FtcGxlIGJ1dCBub3Qgb3V0IG9mIGl0LiBDaGVjayB0aGUgb3V0cHV0IGJlbG93LlwiXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByZWRpY3Qoe1xuICBxOiBcIk9uIDE5IEFwcmlsIDIwMjQgdGhlIFNlbmF0ZSBwYXNzZWQgYSByZWF1dGhvcml6YXRpb24gb2YgdGhlIEZvcmVpZ24gSW50ZWxsaWdlbmNlIFN1cnZlaWxsYW5jZSBBY3QgKEZJU0EpLCA2MOKAkzM0LiBVc2luZyB0aGUgMlBMIHNjb3Jlcywgd2hlcmUgd2VyZSB0aGUgbmF5cz9cIixcbiAgY2hvaWNlczogW1wiTW9zdGx5IGF0IHRoZSBsZWZ0IGVuZFwiLCBcIk1vc3RseSBhdCB0aGUgcmlnaHQgZW5kXCIsIFwiQXQgYm90aCBlbmRzXCJdLFxuICBhbnN3ZXI6IFwiQXQgYm90aCBlbmRzXCIsXG4gIHJldmVhbDogXCJBdCBib3RoIGVuZHM6IGFtb25nIHRoZSBzZW5hdG9ycyBrZXB0IGhlcmUsIDE3IERlbW9jcmF0cyBhbmQgMTYgUmVwdWJsaWNhbnMgdm90ZWQgbmF5LiBUaGUgUmVwdWJsaWNhbiBuYXlzIGNhbWUgZnJvbSB0aGUgcGFydHkncyByaWdodCBlbmQ7IHRoZSBEZW1vY3JhdGljIG5heXMgbGVhbmVkLCBsZXNzIHNoYXJwbHksIHRvIGl0cyBsZWZ0IGVuZC4gQ2hlY2sgdGhlIG91dHB1dCBiZWxvdy5cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZHBfYicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdkcF90aCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwZ19vcmRlcicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwZ19zZWVkJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2ZvX2InKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZm9fdGF1JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2ZvX2ZvbGQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWlfYicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtaV90YXUnKSJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Z3JpZCwgZG5vcm0sIHAycGwsIHJuZywgcGFsZXR0ZX0gZnJvbSBcIi4vd2lkZ2V0cy9pcnQuanNcIlxuaW1wb3J0IHtoY20sIHBjbTMsIGJlc3QyUEwsIG9uZVJ1biwgc2h1ZmZsZX0gZnJvbSBcIi4vd2lkZ2V0cy91bmZvbGRpbmcuanNcIlxuaW1wb3J0IHtxdWl6LCBwcmVkaWN0fSBmcm9tIFwiLi93aWRnZXRzL3F1aXouanNcIlxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGRwX2IgPSBJbnB1dHMucmFuZ2UoWy0yLCAyXSwge3ZhbHVlOiAwLjUsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiU3RhdGVtZW50IGxvY2F0aW9uIGJcIn0pXG52aWV3b2YgZHBfdGggPSBJbnB1dHMucmFuZ2UoWy00LCA0XSwge3ZhbHVlOiAtMS41LCBzdGVwOiAwLjEsIGxhYmVsOiBcIlJlc3BvbmRlbnQgzrhcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJkcF90YXUgPSAxLjVcbmRwX2dyaWQgPSBncmlkKC00LCA0LCAyNDEpXG5kcF9taXJyb3IgPSAyICogZHBfYiAtIGRwX3RoXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDI4MCwgeDoge2xhYmVsOiBcIs64XCIsIGRvbWFpbjogWy00LCA0XX0sIHk6IHtsYWJlbDogXCJQKGFncmVlKVwiLCBkb21haW46IFswLCAxXX0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IFtcIkRvbWluYW5jZSAoMlBMKVwiLCBcIklkZWFsIHBvaW50XCJdLCByYW5nZTogW3BhbGV0dGUubWFpbiwgcGFsZXR0ZS5jb250cmFzdF19LFxuICBtYXJrczogW1xuICAgIFBsb3QucnVsZVgoW2RwX2JdLCB7c3Ryb2tlOiBwYWxldHRlLmd1aWRlLCBzdHJva2VEYXNoYXJyYXk6IFwiNCwzXCJ9KSxcbiAgICBQbG90LmxpbmUoZHBfZ3JpZC5mbGF0TWFwKHQgPT4gW3t0aGV0YTogdCwgcDogcDJwbCh0LCBkcF9iLCAxLjUpLCBtOiBcIkRvbWluYW5jZSAoMlBMKVwifSwge3RoZXRhOiB0LCBwOiBoY20odCwgZHBfYiwgZHBfdGF1KSwgbTogXCJJZGVhbCBwb2ludFwifV0pLFxuICAgICAge3g6IFwidGhldGFcIiwgeTogXCJwXCIsIHN0cm9rZTogXCJtXCIsIHN0cm9rZVdpZHRoOiAyLjV9KSxcbiAgICBQbG90LmRvdChbe3RoZXRhOiBkcF90aCwgcDogcDJwbChkcF90aCwgZHBfYiwgMS41KX0sIHt0aGV0YTogZHBfdGgsIHA6IGhjbShkcF90aCwgZHBfYiwgZHBfdGF1KX1dLCB7eDogXCJ0aGV0YVwiLCB5OiBcInBcIiwgcjogNSwgZmlsbDogcGFsZXR0ZS5pbmt9KSxcbiAgICBQbG90LmRvdChbe3RoZXRhOiBkcF9taXJyb3IsIHA6IHAycGwoZHBfbWlycm9yLCBkcF9iLCAxLjUpfSwge3RoZXRhOiBkcF9taXJyb3IsIHA6IGhjbShkcF9taXJyb3IsIGRwX2IsIGRwX3RhdSl9XS5maWx0ZXIoZCA9PiBNYXRoLmFicyhkLnRoZXRhKSA8PSA0KSxcbiAgICAgIHt4OiBcInRoZXRhXCIsIHk6IFwicFwiLCByOiA1LCBzdHJva2U6IHBhbGV0dGUuaW5rLCBmaWxsOiBwYWxldHRlLndoaXRlfSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYEF0IM64ID0gJHtkcF90aC50b0ZpeGVkKDEpfSwgUChhZ3JlZSkgaXMgKioke3AycGwoZHBfdGgsIGRwX2IsIDEuNSkudG9GaXhlZCgyKX0qKiB1bmRlciB0aGUgZG9taW5hbmNlIGN1cnZlIGFuZCAqKiR7aGNtKGRwX3RoLCBkcF9iLCBkcF90YXUpLnRvRml4ZWQoMil9KiogdW5kZXIgdGhlIGlkZWFsLXBvaW50IGN1cnZlLiBBdCDOuCA9ICR7ZHBfbWlycm9yLnRvRml4ZWQoMSl9LCBhcyBmYXIgb24gdGhlIG90aGVyIHNpZGUgb2YgdGhlIHN0YXRlbWVudCwgaXQgaXMgKioke3AycGwoZHBfbWlycm9yLCBkcF9iLCAxLjUpLnRvRml4ZWQoMil9KiogYW5kICoqJHtoY20oZHBfbWlycm9yLCBkcF9iLCBkcF90YXUpLnRvRml4ZWQoMil9KiouYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiVW5kZXIgYW4gaWRlYWwtcG9pbnQgcHJvY2VzcywgYSByZXNwb25kZW50IGRpc2FncmVlcyB3aXRoIGEgc3RhdGVtZW50IGxvY2F0ZWQgYXQgJGIgPSAwLjUkLiBXaGF0IGNhbiB5b3UgY29uY2x1ZGUgYWJvdXQgdGhlaXIgJFxcXFx0aGV0YSQ/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCJUaGF0IGl0IGlzIHByb2JhYmx5IHNvbWUgZGlzdGFuY2UgZnJvbSAwLjUsIG9uIG9uZSBzaWRlIG9yIHRoZSBvdGhlclwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiVGhlIGlkZWFsLXBvaW50IGN1cnZlIGlzIHN5bW1ldHJpYyBhYm91dCAkYiQsIHNvIGEgZGlzYWdyZWVtZW50IGlzIGVxdWFsbHkgY29uc2lzdGVudCB3aXRoICRcXFxcdGhldGEkIHdlbGwgYmVsb3cgYW5kIHdlbGwgYWJvdmUgdGhlIHN0YXRlbWVudC4gT3RoZXIgcmVzcG9uc2VzIGhhdmUgdG8gc2hvdyB3aGljaCBzaWRlLlwifSxcbiAgICB7dGV4dDogXCJUaGF0IGl0IGlzIHByb2JhYmx5IGJlbG93IDAuNVwiLCBjb3JyZWN0OiBmYWxzZSwgd2h5OiBcIlRoYXQgaXMgdGhlIGRvbWluYW5jZSByZWFkaW5nLiBVbmRlciBhbiBpZGVhbC1wb2ludCBwcm9jZXNzLCByZXNwb25kZW50cyBmYXIgYWJvdmUgdGhlIHN0YXRlbWVudCBkaXNhZ3JlZSB0b28uXCJ9LFxuICAgIHt0ZXh0OiBcIk5vdGhpbmcgYXQgYWxsXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiSXQgZG9lcyBjYXJyeSBpbmZvcm1hdGlvbjogcmVzcG9uZGVudHMgbmVhciAkYiQgYWdyZWUgbW9zdCBvZnRlbiwgc28gYSBkaXNhZ3JlZW1lbnQgbWFrZXMgYSAkXFxcXHRoZXRhJCBuZWFyIDAuNSBsZXNzIGxpa2VseS5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwZ19vcmRlciA9IElucHV0cy5yYWRpbyhbXCJTaHVmZmxlZFwiLCBcIkFuZHJpY2gncyBvcmRlclwiXSwge3ZhbHVlOiBcIlNodWZmbGVkXCIsIGxhYmVsOiBcIk9yZGVyIHRoZSBzdGF0ZW1lbnRzXCJ9KVxudmlld29mIHBnX3NlZWQgPSBJbnB1dHMucmFuZ2UoWzEsIDUwXSwge3ZhbHVlOiAxLCBzdGVwOiAxLCBsYWJlbDogXCJTaHVmZmxlIHNlZWRcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwZ19uYW1lcyA9IFtcIkhJREVPVVNcIiwgXCJMSUZFU0FDUkVEXCIsIFwiSU5FRkZFQ1RJVlwiLCBcIkRPTlRCRUxJRVZcIiwgXCJXSVNITk9UTkVDXCIsIFwiTVVTVEhBVkVJVFwiLCBcIkRFVEVSUkVOVFwiLCBcIkNSSU1ERVNFUlZcIl1cbnBnX29yZCA9IHBnX29yZGVyID09PSBcIkFuZHJpY2gncyBvcmRlclwiID8gcGdfbmFtZXMgOiBzaHVmZmxlKHBnX25hbWVzLCBybmcocGdfc2VlZCkudW5pZilcbnBnX3Jvd3MgPSB0cmFuc3Bvc2UobXVkX3Jvd3MpXG5wZ19wb3MgPSBwZ19yb3dzLm1hcCgociwgaSkgPT4ge1xuICBjb25zdCBoaXRzID0gcGdfb3JkLm1hcCgoaywgaikgPT4gcltrXSA9PT0gMSA/IGogOiBudWxsKS5maWx0ZXIoaiA9PiBqICE9PSBudWxsKTtcbiAgcmV0dXJuIHtpLCBjZW50cmU6IGhpdHMucmVkdWNlKCh1LCB2KSA9PiB1ICsgdiwgMCkgLyBoaXRzLmxlbmd0aCwgcnVuOiBvbmVSdW4ociwgcGdfb3JkKX07XG59KS5zb3J0KCh1LCB2KSA9PiB1LmNlbnRyZSAtIHYuY2VudHJlKVxucGdfcmFuayA9IG5ldyBNYXAocGdfcG9zLm1hcCgoZCwgaykgPT4gW2QuaSwga10pKVxucGdfY2VsbHMgPSBwZ19yb3dzLmZsYXRNYXAoKHIsIGkpID0+IHBnX29yZC5tYXAoayA9PiAoe3JvdzogcGdfcmFuay5nZXQoaSksIHN0OiBrLCB4OiByW2tdfSkpKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDU2MCwgaGVpZ2h0OiA1MjAsIG1hcmdpbkxlZnQ6IDMwLCBtYXJnaW5Cb3R0b206IDkwLCBwYWRkaW5nOiAwLjA0LFxuICB4OiB7bGFiZWw6IG51bGwsIGRvbWFpbjogcGdfb3JkLCB0aWNrUm90YXRlOiAtNDB9LCB5OiB7bGFiZWw6IG51bGwsIGF4aXM6IG51bGx9LFxuICBjb2xvcjoge2RvbWFpbjogWzAsIDFdLCByYW5nZTogW3BhbGV0dGUud2hpdGUsIHBhbGV0dGUubWFpbl19LFxuICBtYXJrczogW1Bsb3QuY2VsbChwZ19jZWxscywge3g6IFwic3RcIiwgeTogXCJyb3dcIiwgZmlsbDogXCJ4XCIsIHN0cm9rZTogcGFsZXR0ZS5ydWxlLCBzdHJva2VXaWR0aDogMC4zfSldXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC04IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgSW4gdGhpcyBvcmRlciwgKioke3BnX3Bvcy5maWx0ZXIoZCA9PiBkLnJ1bikubGVuZ3RofSoqIG9mIHRoZSA1NCBwYXR0ZXJucyBhcmUgYSBzaW5nbGUgdW5icm9rZW4gcnVuIG9mIGFncmVlbWVudHMuYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicXVpeih7XG4gIHE6IFwiU2l4IHN0YXRlbWVudHMgYWJvdXQgYSBwb2xpY3kgc2l0IGluIG9yZGVyIGZyb20gc3Ryb25nbHkgYWdhaW5zdCAoMSkgdG8gc3Ryb25nbHkgaW4gZmF2b3VyICg2KSwgYW5kIHJlc3BvbnNlcyBmb2xsb3cgYW4gaWRlYWwtcG9pbnQgcHJvY2Vzcy4gV2hpY2ggcGF0dGVybiBvZiBhZ3JlZW1lbnQgKDEgPSBhZ3JlZSkgaXMgdGhlIG1vZGVsICpsZWFzdCogbGlrZWx5IHRvIHByb2R1Y2U/XCIsXG4gIG9wdGlvbnM6IFtcbiAgICB7dGV4dDogXCIxIDAgMCAwIDAgMVwiLCBjb3JyZWN0OiB0cnVlLCB3aHk6IFwiQWdyZWVpbmcgd2l0aCBib3RoIGV4dHJlbWVzIGFuZCBub3RoaW5nIGJldHdlZW4gYnJlYWtzIHRoZSBydW46IG5vIHNpbmdsZSBwb3NpdGlvbiBpcyBuZWFyIGJvdGggZW5kcyBvZiB0aGUgc2NhbGUuXCJ9LFxuICAgIHt0ZXh0OiBcIjAgMCAxIDEgMCAwXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiQSBzaW5nbGUgcnVuIGluIHRoZSBtaWRkbGU6IGEgcmVzcG9uZGVudCBuZWFyIHN0YXRlbWVudHMgMyBhbmQgNC5cIn0sXG4gICAge3RleHQ6IFwiMSAxIDEgMCAwIDBcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJBIHNpbmdsZSBydW4gYXQgb25lIGVuZDogYSByZXNwb25kZW50IHdobyBpcyBmYWlybHkgc3Ryb25nbHkgYWdhaW5zdC5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgZm9fYiA9IElucHV0cy5yYW5nZShbLTIsIDJdLCB7dmFsdWU6IDAsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiTG9jYXRpb24gYlwifSlcbnZpZXdvZiBmb190YXUgPSBJbnB1dHMucmFuZ2UoWzAsIDNdLCB7dmFsdWU6IDEuNSwgc3RlcDogMC4xLCBsYWJlbDogXCLPhCAoaGFsZiB0aGUgZ2FwIGJldHdlZW4gdGhlIHN0ZXBzKVwifSlcbnZpZXdvZiBmb19mb2xkID0gSW5wdXRzLnRvZ2dsZSh7bGFiZWw6IFwiRm9sZDogbWVyZ2UgdGhlIHR3byBkaXNhZ3JlZSBjYXRlZ29yaWVzXCIsIHZhbHVlOiBmYWxzZX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiZm9fdGggPSBncmlkKC01LCA1LCAyNDEpXG5mb19yb3dzID0gZm9fZm9sZFxuICA/IGZvX3RoLmZsYXRNYXAodCA9PiB7IGNvbnN0IHAgPSBwY20zKHQsIGZvX2IsIGZvX3RhdSk7IHJldHVybiBbe3RoZXRhOiB0LCBwOiBwWzFdLCBjOiBcImFncmVlXCJ9LCB7dGhldGE6IHQsIHA6IHBbMF0gKyBwWzJdLCBjOiBcImRpc2FncmVlIChlaXRoZXIgc2lkZSlcIn1dOyB9KVxuICA6IGZvX3RoLmZsYXRNYXAodCA9PiBwY20zKHQsIGZvX2IsIGZvX3RhdSkubWFwKChwLCBrKSA9PiAoe3RoZXRhOiB0LCBwLCBjOiBbXCJkaXNhZ3JlZSBmcm9tIGJlbG93XCIsIFwiYWdyZWVcIiwgXCJkaXNhZ3JlZSBmcm9tIGFib3ZlXCJdW2tdfSkpKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAyODAsIHg6IHtsYWJlbDogXCLOuFwiLCBkb21haW46IFstNSwgNV19LCB5OiB7bGFiZWw6IFwiUHJvYmFiaWxpdHlcIiwgZG9tYWluOiBbMCwgMV19LFxuICBjb2xvcjoge2xlZ2VuZDogdHJ1ZSwgZG9tYWluOiBbXCJkaXNhZ3JlZSBmcm9tIGJlbG93XCIsIFwiYWdyZWVcIiwgXCJkaXNhZ3JlZSBmcm9tIGFib3ZlXCIsIFwiZGlzYWdyZWUgKGVpdGhlciBzaWRlKVwiXSwgcmFuZ2U6IFtwYWxldHRlLmxpZ2h0LCBwYWxldHRlLmNvbnRyYXN0LCBwYWxldHRlLm1haW4sIHBhbGV0dGUuZ3VpZGVdfSxcbiAgbWFya3M6IFtQbG90LnJ1bGVYKFtmb19iIC0gZm9fdGF1LCBmb19iICsgZm9fdGF1XSwge3N0cm9rZTogcGFsZXR0ZS5ndWlkZSwgc3Ryb2tlRGFzaGFycmF5OiBcIjQsM1wifSksXG4gICAgICAgICAgUGxvdC5saW5lKGZvX3Jvd3MsIHt4OiBcInRoZXRhXCIsIHk6IFwicFwiLCBzdHJva2U6IFwiY1wiLCBzdHJva2VXaWR0aDogMi41fSldXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1kYFBlYWsgcHJvYmFiaWxpdHkgb2YgYWdyZWVpbmcsIGF0IM64ID0gJHtmb19iLnRvRml4ZWQoMSl9OiAqKiR7aGNtKGZvX2IsIGZvX2IsIGZvX3RhdSkudG9GaXhlZCgyKX0qKiBmcm9tIHRoZSBoeXBlcmJvbGljIGNvc2luZSBmb3JtdWxhLCAqKiR7cGNtMyhmb19iLCBmb19iLCBmb190YXUpWzFdLnRvRml4ZWQoMil9KiogZnJvbSB0aGUgdGhyZWUgY2F0ZWdvcmllcy4gVGhlIGRhc2hlZCBsaW5lcyBhcmUgdGhlIFBDTSdzIHN0ZXBzLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgbWlfYiA9IElucHV0cy5yYW5nZShbLTMsIDNdLCB7dmFsdWU6IDIuNSwgc3RlcDogMC4xLCBsYWJlbDogXCJTdGF0ZW1lbnQgbG9jYXRpb24gYlwifSlcbnZpZXdvZiBtaV90YXUgPSBJbnB1dHMucmFuZ2UoWzAuNSwgM10sIHt2YWx1ZTogMiwgc3RlcDogMC4xLCBsYWJlbDogXCLPhFwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtaV9maXQgPSBiZXN0MlBMKHQgPT4gaGNtKHQsIG1pX2IsIG1pX3RhdSkpXG5taV9nYXAgPSBNYXRoLm1heCguLi5taV9maXQudGgubWFwKCh0LCBpKSA9PiBNYXRoLmFicyh0KSA8PSAyID8gTWF0aC5hYnMobWlfZml0LnlbaV0gLSBtaV9maXQuZml0W2ldKSA6IDApKVxuUGxvdC5wbG90KHtcbiAgd2lkdGg6IDcwMCwgaGVpZ2h0OiAyODAsIHg6IHtsYWJlbDogXCLOuFwiLCBkb21haW46IFstNCwgNF19LCB5OiB7bGFiZWw6IFwiUChhZ3JlZSlcIiwgZG9tYWluOiBbMCwgMV19LFxuICBjb2xvcjoge2xlZ2VuZDogdHJ1ZSwgZG9tYWluOiBbXCJJZGVhbCBwb2ludCAoSENNKVwiLCBcIkJlc3QgMlBMXCJdLCByYW5nZTogW3BhbGV0dGUuY29udHJhc3QsIHBhbGV0dGUubWFpbl19LFxuICBtYXJrczogW1xuICAgIFBsb3QuYXJlYVkobWlfZml0LnRoLm1hcCh0ID0+ICh7dGhldGE6IHQsIGQ6IGRub3JtKHQpIC8gZG5vcm0oMCkgKiAwLjV9KSksIHt4OiBcInRoZXRhXCIsIHk6IFwiZFwiLCBmaWxsOiBwYWxldHRlLmxpZ2h0LCBmaWxsT3BhY2l0eTogMC40fSksXG4gICAgUGxvdC5saW5lKG1pX2ZpdC50aC5tYXAoKHQsIGkpID0+ICh7dGhldGE6IHQsIHA6IG1pX2ZpdC55W2ldLCBtOiBcIklkZWFsIHBvaW50IChIQ00pXCJ9KSksIHt4OiBcInRoZXRhXCIsIHk6IFwicFwiLCBzdHJva2U6IFwibVwiLCBzdHJva2VXaWR0aDogMi41fSksXG4gICAgUGxvdC5saW5lKG1pX2ZpdC50aC5tYXAoKHQsIGkpID0+ICh7dGhldGE6IHQsIHA6IG1pX2ZpdC5maXRbaV0sIG06IFwiQmVzdCAyUExcIn0pKSwge3g6IFwidGhldGFcIiwgeTogXCJwXCIsIHN0cm9rZTogXCJtXCIsIHN0cm9rZVdpZHRoOiAyLjUsIHN0cm9rZURhc2hhcnJheTogXCI2LDRcIn0pXG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgQmVzdCAyUEwgc2xvcGU6ICoqJHttaV9maXQuYS50b0ZpeGVkKDIpfSoqLiBMYXJnZXN0IGdhcCBiZXR3ZWVuIHRoZSBjdXJ2ZXMgZm9yIM64IGJldHdlZW4g4oiSMiBhbmQgMjogKioke21pX2dhcC50b0ZpeGVkKDIpfSoqLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJxdWl6KHtcbiAgcTogXCJZb3Ugd2FudCB0byBrbm93IHdoZXRoZXIgYSBzZXQgb2YgYXR0aXR1ZGUgc3RhdGVtZW50cyBmb2xsb3dzIGFuIGlkZWFsLXBvaW50IHByb2Nlc3MuIFdoaWNoIGRlc2lnbiBnaXZlcyB0aGUgZGF0YSB0aGUgYmVzdCBjaGFuY2UgdG8gc2hvdyBpdD9cIixcbiAgb3B0aW9uczogW1xuICAgIHt0ZXh0OiBcIlNldmVyYWwgc3RhdGVtZW50cyB3cml0dGVuIHRvIHNpdCBpbiB0aGUgbWlkZGxlIG9mIHRoZSBzY2FsZSwgYW5kIG1hbnkgcmVzcG9uZGVudHMgbmVhciB0aGUgbWlkZGxlXCIsIGNvcnJlY3Q6IHRydWUsIHdoeTogXCJNaWRkbGUgc3RhdGVtZW50cyB3aXRoIHJlc3BvbmRlbnRzIG9uIGJvdGggc2lkZXMgYXJlIHdoZXJlIHRoZSByaXNlIGFuZCBmYWxsIHNob3cuIEF0IHRoZSBlbmRzIGEgc2xvcGVkIDJQTCBtYXRjaGVzIHRoZSBpZGVhbC1wb2ludCBjdXJ2ZS5cIn0sXG4gICAge3RleHQ6IFwiTWFueSBzdHJvbmdseSB3b3JkZWQgc3RhdGVtZW50cyBhdCBib3RoIGVuZHNcIiwgY29ycmVjdDogZmFsc2UsIHdoeTogXCJFbmQgc3RhdGVtZW50cyBzZWUgbW9zdGx5IG9uZSBzaWRlIG9mIHRoZWlyIGN1cnZlLCB3aGljaCBhIDJQTCB3aXRoIGEgcG9zaXRpdmUgb3IgbmVnYXRpdmUgc2xvcGUgbWF0Y2hlcyBjbG9zZWx5LlwifSxcbiAgICB7dGV4dDogXCJBIGxhcmdlciBzYW1wbGUsIHdoYXRldmVyIHRoZSBzdGF0ZW1lbnRzXCIsIGNvcnJlY3Q6IGZhbHNlLCB3aHk6IFwiTW9yZSByZXNwb25kZW50cyBzaGFycGVuIHRoZSBlc3RpbWF0ZXMsIGJ1dCBpZiBubyBzdGF0ZW1lbnQgaGFzIHJlc3BvbmRlbnRzIG9uIGJvdGggc2lkZXMsIHRoZSB0d28gbW9kZWxzIHN0aWxsIHByZWRpY3QgbmVhcmx5IHRoZSBzYW1lIHJlc3BvbnNlcy5cIn1cbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwcmVkaWN0KHtcbiAgcTogXCJXZSBob2xkIG91dCBhIHJhbmRvbSAxMCUgb2YgdGhlIHJlc3BvbnNlcyBhbmQgZml0IGVhY2ggbW9kZWwgdG8gdGhlIHJlc3QuIFdoaWNoIHByZWRpY3RzIHRoZSBoZWxkLW91dCByZXNwb25zZXMgYmVzdDogdGhlIEdSTSBldmVyeXdoZXJlLCB0aGUgR0dVTSBldmVyeXdoZXJlLCBvciB0aGUgR0dVTSBmb3IgdGhlIGZvdXIgY29tcHJvbWlzZSBzdGF0ZW1lbnRzIGFuZCB0aGUgR1JNIGZvciB0aGUgb3RoZXIgc2l4P1wiLFxuICBjaG9pY2VzOiBbXCJUaGUgR1JNIGV2ZXJ5d2hlcmVcIiwgXCJUaGUgR0dVTSBldmVyeXdoZXJlXCIsIFwiVGhlIG1peGVkIG1vZGVsXCJdLFxuICBhbnN3ZXI6IFwiVGhlIG1peGVkIG1vZGVsXCIsXG4gIHJldmVhbDogXCJUaGUgbWl4ZWQgbW9kZWw6IG1lYW4gbG9nIHByb2JhYmlsaXR5IOKIkjEuMzQ4NyBwZXIgaGVsZC1vdXQgcmVzcG9uc2UsIGFnYWluc3Qg4oiSMS4zNjA2IGZvciB0aGUgR1JNIGFuZCDiiJIxLjM3MTggZm9yIHRoZSBHR1VNIGV2ZXJ5d2hlcmUuIFRoZSBHR1VNIHdpbnMgaW4gc2FtcGxlIGJ1dCBub3Qgb3V0IG9mIGl0LiBDaGVjayB0aGUgb3V0cHV0IGJlbG93LlwiXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByZWRpY3Qoe1xuICBxOiBcIk9uIDE5IEFwcmlsIDIwMjQgdGhlIFNlbmF0ZSBwYXNzZWQgYSByZWF1dGhvcml6YXRpb24gb2YgdGhlIEZvcmVpZ24gSW50ZWxsaWdlbmNlIFN1cnZlaWxsYW5jZSBBY3QgKEZJU0EpLCA2MOKAkzM0LiBVc2luZyB0aGUgMlBMIHNjb3Jlcywgd2hlcmUgd2VyZSB0aGUgbmF5cz9cIixcbiAgY2hvaWNlczogW1wiTW9zdGx5IGF0IHRoZSBsZWZ0IGVuZFwiLCBcIk1vc3RseSBhdCB0aGUgcmlnaHQgZW5kXCIsIFwiQXQgYm90aCBlbmRzXCJdLFxuICBhbnN3ZXI6IFwiQXQgYm90aCBlbmRzXCIsXG4gIHJldmVhbDogXCJBdCBib3RoIGVuZHM6IGFtb25nIHRoZSBzZW5hdG9ycyBrZXB0IGhlcmUsIDE3IERlbW9jcmF0cyBhbmQgMTYgUmVwdWJsaWNhbnMgdm90ZWQgbmF5LiBUaGUgUmVwdWJsaWNhbiBuYXlzIGNhbWUgZnJvbSB0aGUgcGFydHkncyByaWdodCBlbmQ7IHRoZSBEZW1vY3JhdGljIG5heXMgbGVhbmVkLCBsZXNzIHNoYXJwbHksIHRvIGl0cyBsZWZ0IGVuZC4gQ2hlY2sgdGhlIG91dHB1dCBiZWxvdy5cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZHBfYicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdkcF90aCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwZ19vcmRlcicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwZ19zZWVkJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2ZvX2InKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZm9fdGF1JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2ZvX2ZvbGQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWlfYicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtaV90YXUnKSJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -3712,8 +3706,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3722,69 +3715,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3798,7 +3730,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3961,54 +3892,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -4106,9 +4027,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

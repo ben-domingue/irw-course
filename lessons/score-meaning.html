@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>What does a score mean? Norms, error bands, and cut scores – Psychometrics with the IRW</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6d1f6519aa0728e7f292468d61fbbea8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1710,7 +1704,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1741,18 +1735,19 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1776,7 +1771,6 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1789,7 +1783,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2183,7 +2177,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>A percentile rank uses nothing but order, so it survives every rescaling and needs no claim about equal units. A linear T keeps the raw distribution’s shape and spacing; a normalized T imposes a normal shape. On a skewed distribution, such as PHQ-9 scores in the general population, the two part in the tail.</p>
-<p>Each is a comparison with one group at one time; the <em>Standards</em> ask that norms describe that group clearly and be renewed often enough to stay accurate (Standards <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114">5.8</a> and <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114">5.9</a>).</p>
+<p>Each norm-referenced score is a comparison with one group at one time; the <em>Standards</em> ask that norms describe that group clearly and be renewed often enough to stay accurate (Standards <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114">5.8</a> and <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114">5.9</a>).</p>
 <section id="try-it-one-score-four-reference-groups" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-one-score-four-reference-groups">Try it: one score, four reference groups</h4>
 <p>The PHQ-9 sum scores analysed below: UK adults in March 2020, two UK age bands, and German adults in 2012. The table converts one score; the panels draw each group, with a movable cut.</p>
@@ -2301,7 +2295,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>A 10 has a percentile rank of 79.0 among all UK adults, 64.7 among 18–34-year-olds, 90.1 among those 55 and over, and 96.2 in the German sample: one score, four meanings. At 20, the UK linear T is 73.5 and the normalized T 68.6; the long right tail stretches one and not the other. At 0, 28.5% of the UK sample are tied. Nobody scores lower, so the midpoint convention gives them half the tied share: a percentile rank of 14.2.</p>
+<p>A 10 has a percentile rank of 79.0 among all UK adults, 64.7 among 18–34-year-olds, 90.1 among those 55 and over, and 96.2 in the German sample: one score, four meanings. At 20, the UK linear T is 73.5 and the normalized T 68.6; the long right tail stretches the linear T and not the normalized T. At 0, 28.5% of the UK sample are tied. Nobody scores lower, so the midpoint convention gives them half the tied share: a percentile rank of 14.2.</p>
 <p>In the panels, the same cut of 10 flags 36.9% of UK 18–34-year-olds, 22.1% of all UK adults, 10.5% of those 55 and over and 4.1% of the German sample. Slide it to 15 and the four shares are 18.5%, 10.9%, 4.6% and 1.2%. A fixed cut flags very different shares of different groups.</p>
 <div class="cell">
 <details class="code-fold hidden">
@@ -2346,7 +2340,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>The conditional SEM gives bands that change width along the scale, and the <em>Standards</em> ask for the standard error near each cut score (Standard <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=56">2.14</a>; <a href="https://doi.org/10.1111/j.1745-3984.1996.tb00485.x">Kolen, Zeng &amp; Hanson, 1996</a>, carry conditional SEMs to a reported scale). The PHQ-9’s items have four categories, so the model below is the graded response model (<a href="https://doi.org/10.1007/BF03372160">Samejima, 1969</a>), with one slope per item and a boundary between adjacent categories (<a href="../lessons/polytomous.html">Models for polytomous responses</a> develops it). All we need here is that its information adds over items, and that it says how much the sum score varies across replications at a given <span class="math inline">\(\theta\)</span>.</p>
+<p>The conditional SEM gives bands that change width along the scale, and the <em>Standards</em> ask for the standard error near each cut score (Standard <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=56">2.14</a>; <a href="https://doi.org/10.1111/j.1745-3984.1996.tb00485.x">Kolen, Zeng &amp; Hanson, 1996</a>, carry conditional SEMs to a reported scale). The PHQ-9’s items have four categories, so the model below is the graded response model (<a href="https://doi.org/10.1007/BF03372160">Samejima, 1969</a>), with one slope per item and a boundary between adjacent categories (<a href="../lessons/polytomous.html">Models for polytomous responses</a> develops it). All we need here is that its information adds over items, and that it predicts how much the sum score varies across replications at a given <span class="math inline">\(\theta\)</span>.</p>
 <div class="callout callout-style-simple callout-tip no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2720,7 +2714,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Reports about groups differ: the best estimate for each respondent is not the best input for describing the group. Estimates that borrow from a prior, such as the posterior mean (EAP; <a href="../lessons/ability-estimation.html">Estimating abilities</a>), are pulled toward the centre, most where the test is imprecise, so their spread is smaller than the population’s. <strong>Plausible values</strong> are draws from each respondent’s posterior instead of its mean; a statistic computed on each set of draws and combined recovers the population’s spread and carries measurement error into its standard error (<a href="https://doi.org/10.1111/j.1745-3984.1992.tb00371.x">Mislevy, Beaton, Kaplan &amp; Sheehan, 1992</a>; <a href="https://doi.org/10.1016/j.stueduc.2005.05.005">Wu, 2005</a>). They are for group statistics only.</p>
+<p>Reports about groups differ: the best estimate for each respondent is not the best input for describing the group. Estimates that borrow from a prior, such as the posterior mean (EAP; <a href="../lessons/ability-estimation.html">Estimating abilities</a>), are pulled toward the centre, most where the test is imprecise, so their spread is smaller than the population’s. Plausible values are draws from each respondent’s posterior instead of its mean; a statistic computed on each set of draws and combined recovers the population’s spread and carries measurement error into its standard error (<a href="https://doi.org/10.1111/j.1745-3984.1992.tb00371.x">Mislevy, Beaton, Kaplan &amp; Sheehan, 1992</a>; <a href="https://doi.org/10.1016/j.stueduc.2005.05.005">Wu, 2005</a>). They are for group statistics only.</p>
 </section>
 </section>
 <section id="simulate" class="level2">
@@ -2842,7 +2836,7 @@ UK, all 2025 5.38          0.22    78.96
      2404.000         2.290         3.213         0.041        96.215 </code></pre>
 </div>
 </div>
-<p>Of the 2,404 respondents who answered every item, 4.1% score 10 or more, and a 10 has a percentile rank of 96.2. An earlier German household survey found a similar share, 5.6% (<a href="https://doi.org/10.1016/j.genhosppsych.2013.04.006">Kocalevent, Hinz &amp; Brähler, 2013</a>). Is the UK’s 22% the pandemic’s doing, then? These data can’t say. The samples differ in country, language, year, sampling (an online quota panel against a household sample) and mode (a screen against an interviewer), and any of these can move a symptom count. What the comparison shows is how much a percentile rank depends on its reference group: the same 10 is the 79th percentile in one and the 96th in the other.</p>
+<p>Of the 2,404 respondents who answered every item, 4.1% score 10 or more, and a 10 has a percentile rank of 96.2. An earlier German household survey found a similar share, 5.6% (<a href="https://doi.org/10.1016/j.genhosppsych.2013.04.006">Kocalevent, Hinz &amp; Brähler, 2013</a>). Is the UK’s 22% the pandemic’s doing, then? These data can’t settle that. The samples differ in country, language, year, sampling (an online quota panel against a household sample) and mode (a screen against an interviewer), and any of these can move a symptom count. What the comparison shows is how much a percentile rank depends on its reference group: the same 10 is the 79th percentile in one and the 96th in the other.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2915,7 +2909,7 @@ Dep_9 3.36 -3.43 -5.04 -6.94</code></pre>
            0.86            0.21            0.27            0.77            2.80 </code></pre>
 </div>
 </div>
-<p>The slopes run from 2.21 (<code>Dep_3</code>) to 3.61 (<code>Dep_2</code>), all above the 1 to 2.2 where most financial-literacy slopes fell in <a href="../lessons/information.html">Information</a>. The cut sits at <span class="math inline">\(\theta = 0.86\)</span>, where the conditional SEM is 0.21; it is 0.27 at <span class="math inline">\(\theta = 0\)</span>, 0.77 at <span class="math inline">\(-1\)</span> and 2.80 at <span class="math inline">\(-2\)</span>. It is precise where the decision is made and says little about how far below it the 28.5% who scored 0 sit.</p>
+<p>The slopes run from 2.21 (<code>Dep_3</code>) to 3.61 (<code>Dep_2</code>), all above the 1 to 2.2 where most financial-literacy slopes fell in <a href="../lessons/information.html">Information</a>. The cut sits at <span class="math inline">\(\theta = 0.86\)</span>, where the conditional SEM is 0.21; it is 0.27 at <span class="math inline">\(\theta = 0\)</span>, 0.77 at <span class="math inline">\(-1\)</span> and 2.80 at <span class="math inline">\(-2\)</span>. The test is precise where the decision is made and shows little about how far below the cut the 28.5% who scored 0 sit.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -3007,7 +3001,7 @@ repeat_under_10  0.171          0.670     0.071     0.519</code></pre>
 </div>
 </div>
 <p>Among the positives, 57.6% have at least a 2.5% posterior probability of a latent score below the cut, the one-sided version of a 95% interval reaching it. That is close to the band count of 56.2%. The average probability is 0.17, and for 10.9% of positives it is over a half. On a repeat administration, 67.0% of positives would have at least a 2.5% chance of a total under 10, and 7.1% would more likely than not fall under it. For a respondent who scored exactly 10 the chance is 0.52, about a coin flip.</p>
-<p>These are three different quantities. <strong>Raw-score variability</strong> is how much a total would move across repeats for a respondent at a fixed <span class="math inline">\(\theta\)</span>: 1.74 points for CTT, 2.36 near the cut for the model. <strong>Uncertainty about the latent score</strong> is the spread of the posterior for <span class="math inline">\(\theta\)</span>, given the responses we saw; it depends on the item curves and on the prior. <strong>The chance of crossing the cut on a repeat</strong> combines the two: it averages the first over the second. A band speaks to the first or the second. If a report has to say how likely a different decision would be next time, the third may be the more direct answer.</p>
+<p>These are three different quantities. <strong>Raw-score variability</strong> is how much a total would move across repeats for a respondent at a fixed <span class="math inline">\(\theta\)</span>: 1.74 points for CTT, 2.36 near the cut for the model. <strong>Uncertainty about the latent score</strong> is the spread of the posterior for <span class="math inline">\(\theta\)</span>, given the responses we saw; it depends on the item curves and on the prior. <strong>The chance of crossing the cut on a repeat</strong> combines the two: it averages raw-score variability over the uncertainty about the latent score. A band speaks to one of those two. If a report has to state how likely a different decision would be next time, the chance of crossing may be the more direct answer.</p>
 <p>Which should a report use? CTT’s band assumes the same error at every score; the model’s assumes its item curves and one <span class="math inline">\(\theta\)</span> describe the data. Whether the graded model’s assumptions hold well enough is a question the data can take up, for instance by checking its predictions of held-out responses (<a href="../lessons/fit-prediction.html">Model fit and out-of-sample prediction</a>). Where they hold, the conditional SEM describes the error where the decision is made, and the one SEM summarizes the scale as a whole.</p>
 </section>
 <section id="change-between-waves" class="level3">
@@ -3087,7 +3081,7 @@ observed_10_plus
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">Problems</h2>
 <ol type="1">
-<li><strong>Derivation.</strong> Show that for two occasions with equal variances, reliabilities <span class="math inline">\(\rho_1\)</span> and <span class="math inline">\(\rho_2\)</span> and correlation <span class="math inline">\(r_{12}\)</span>, the difference score has reliability <span class="math inline">\(\big((\rho_1 + \rho_2)/2 - r_{12}\big)/(1 - r_{12})\)</span> (<a href="https://doi.org/10.1177/001316445601600401">Lord, 1956</a>). When is it zero? Can it be negative, and what would that say about the classical assumptions?</li>
+<li><strong>Derivation.</strong> Show that for two occasions with equal variances, reliabilities <span class="math inline">\(\rho_1\)</span> and <span class="math inline">\(\rho_2\)</span> and correlation <span class="math inline">\(r_{12}\)</span>, the difference score has reliability <span class="math inline">\(\big((\rho_1 + \rho_2)/2 - r_{12}\big)/(1 - r_{12})\)</span> (<a href="https://doi.org/10.1177/001316445601600401">Lord, 1956</a>). When is it zero? Can it be negative, and what would that imply about the classical assumptions?</li>
 <li><strong>Which SEM for change?</strong> Recompute the reliable change threshold with the wave-2 alpha, and with the month-apart correlation (0.70) in place of alpha. How many respondents change reliably under each? What must you assume to treat the correlation as a reliability? Which would you use, and why?</li>
 <li><strong>Old norms.</strong> A clinic in 2026 reads patients’ PHQ-9 scores against the UK spring-2020 percentiles. What would you tell them? Use Standard <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114">5.9</a> and what the German comparison showed about reference groups.</li>
 <li><strong>A report for one respondent.</strong> Design a one-page PHQ-9 report for a respondent who scored 12: score, band, percentile rank with reference group and date, and the cut. What would you leave out, and why?</li>
@@ -3139,7 +3133,7 @@ observed_10_plus
 <li><strong>Timing:</strong> the core ideas and widgets take about 60 minutes; the PHQ-9 analysis works as a 30-minute lab. The graded model fits in a few seconds in local R.</li>
 <li><strong>Changed from the outline:</strong> the cut on <span class="math inline">\(\theta\)</span> is where the test characteristic curve reaches 10. The Simulate section compares the model’s prediction with CTT’s normal approximation rather than with Livingston and Lewis’s beta-binomial model, which the Go deeper callout describes. The German cardiac sample appears only in problem 5.</li>
 <li><strong>Held back:</strong> the accuracy of a cut against a criterion (<a href="../lessons/validity-evidence.html">Validity evidence</a>); norms on a new form, which need the forms linked first (<a href="../lessons/equating.html">Equating and linking</a>); whether a unit means the same across the scale (<a href="../lessons/scale-properties.html">Scale properties</a>); precision at a cut in adaptive testing (<a href="../lessons/item-banks-cat.html">Item banks and adaptive testing</a>); estimating <span class="math inline">\(\theta\)</span> for individuals (<a href="../lessons/ability-estimation.html">Estimating abilities</a>). The fairness of cut scores across groups isn’t treated anywhere in the course.</li>
-<li><strong>Item text:</strong> the PHQ-9 is in the public domain: its instruction manual says no permission is required to reproduce, translate, display or distribute it (<a href="https://www.phqscreeners.com/images/sites/g/files/g10016261/f/201412/instructions.pdf">PHQ instruction manual, n.d., p.&nbsp;8</a>; the <a href="https://www.phqscreeners.com/select-screener">PHQ Screeners site</a> says the same). The lesson still quotes only the first item.</li>
+<li><strong>Item text:</strong> the PHQ-9 is in the public domain: its instruction manual states that no permission is required to reproduce, translate, display or distribute it (<a href="https://www.phqscreeners.com/images/sites/g/files/g10016261/f/201412/instructions.pdf">PHQ instruction manual, n.d., p.&nbsp;8</a>; the <a href="https://www.phqscreeners.com/select-screener">PHQ Screeners site</a> states the same). The lesson still quotes only the first item.</li>
 <li><strong>Sensitivity:</strong> item 9 asks about thoughts of self-harm. The lesson doesn’t analyse it on its own; if students do, a reminder of where support is available is appropriate.</li>
 <li><strong>Solutions:</strong> held back in <code>solutions/score-meaning.qmd</code> (not published). Problem 6 is open.</li>
 </ul>
@@ -3265,8 +3259,7 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3275,69 +3268,8 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3351,7 +3283,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3514,54 +3445,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3659,9 +3580,6 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>
