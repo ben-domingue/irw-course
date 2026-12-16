@@ -1,5 +1,6 @@
-# Confirmatory factor analysis with real data: the Grit-O (grit) and the DASS-21
-# (neurodegenerative_huizinga_2019_dass) from the Item Response Warehouse. Needs the
+# Confirmatory factor analysis with real data: the Grit-O (grit), the DASS-21
+# (neurodegenerative_huizinga_2019_dass) and a published correlation matrix
+# (holzinger_1939_grantwhite9) from the Item Response Warehouse. Needs the
 # lavaan and mirt packages. No login or token needed. Every chunk runs in a few
 # seconds except the two-dimensional graded model (under a minute).
 
@@ -164,3 +165,37 @@ round(omega_h_sub, 3)   # share of each scale's sum-score variance that is speci
 # Check this fit before reading omega from it: its fit, and the specific loadings.
 round(fitMeasures(bi, c("chisq.scaled", "df", "cfi.robust", "rmsea.robust", "srmr")), 3)
 round(apply(L[, c("dep", "anx", "str")], 2, function(l) range(l[l != 0])), 2)   # specific loadings, lowest and highest
+
+## ---- fetch-hs
+# A published matrix from the IRW's covariance family: Holzinger and Swineford's
+# nine ability tests at the Grant-White school. The table is long, one row per cell
+# of the lower triangle (stat = "cor"), plus a reliability for each test
+# (stat = "rel"). Rebuild the square matrix from the "cor" rows.
+hs_url <- "https://redivis.com/api/v1/tables/datapages.irw_cov:v5_0.holzinger_1939_grantwhite9/rows?format=csv"
+hs <- read.csv(hs_url)
+table(hs$stat)
+cells <- hs[hs$stat == "cor", ]
+tests <- c("vis_perc", "cubes", "lozenges", "par_comp", "sen_comp", "wordmean",
+           "addition", "count_dot", "s_c_caps")
+R <- matrix(NA, 9, 9, dimnames = list(tests, tests))
+R[cbind(cells$var1, cells$var2)] <- cells$value
+R[cbind(cells$var2, cells$var1)] <- cells$value
+n_hs <- unique(cells$n)
+n_hs
+
+## ---- hs-fit
+# The same three-factor model, fitted to the printed matrix and N, and to the
+# same students' scores, which ship with lavaan.
+hs_model <- "visual  =~ vis_perc + cubes + lozenges
+             textual =~ par_comp + sen_comp + wordmean
+             speed   =~ addition + count_dot + s_c_caps"
+fit_matrix <- cfa(hs_model, sample.cov = R, sample.nobs = n_hs)
+gw <- subset(HolzingerSwineford1939, school == "Grant-White", select = x1:x9)
+names(gw) <- tests
+round(max(abs(cor(gw) - R)), 3)       # printed vs recomputed correlations
+fit_raw <- cfa(hs_model, data = gw)
+idx <- c("chisq", "df", "cfi", "rmsea", "srmr")
+round(rbind(matrix = fitMeasures(fit_matrix, idx), responses = fitMeasures(fit_raw, idx)), 3)
+# MLR needs the responses: lavaan stops when given only the matrix.
+tryCatch(cfa(hs_model, sample.cov = R, sample.nobs = n_hs, estimator = "MLR"),
+         error = function(e) conditionMessage(e))

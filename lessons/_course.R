@@ -60,7 +60,9 @@ irw_citation <- function(table) {
   doi <- regmatches(ref, regexpr("https://doi\\.org/[^ ]+[^ .,;)]", ref))
   list(reference = if (!is.na(ref) && nzchar(ref)) ref else NA_character_,
        link = or_na(na.omit(c(meta$citation, doi, src))[1]),
-       license = or_na(meta$license),
+       # Core pages give the licence as a string; covariance pages as a schema.org
+       # CreativeWork, whose name is the licence.
+       license = or_na(if (is.list(meta$license)) meta$license$name else meta$license),
        irw_version = or_na(meta$version))
 }
 
