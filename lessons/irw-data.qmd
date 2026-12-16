@@ -40,7 +40,7 @@ By the end of this lesson you should be able to:
 ### Item response data, and the IRW
 
 ::: {.callout-tip appearance="simple"}
-**If you've done** [What is measurement?](measurement.qmd): psychological measurement works through standardized *probes* (items, stimuli, tasks) that draw out responses. From here on every probe is an **item**, whatever its form, and we take the items as given.
+**If you've done** [What is measurement?](measurement.qmd): psychological measurement works through standardized probes (items, stimuli, tasks) that draw out responses. From here on every probe is an item, whatever its form, and we take the items as given.
 :::
 
 Respondents (usually people) meet items, and each meeting produces a response: a right or wrong answer, a rating from 1 to 5, a key pressed on seeing a patch of pixels. Judging whether items are well written or constructs well defined is a separate job, but a measure's quality rests on it; [Constructs and construct maps](constructs.qmd) and the Validity module take up that judgement.
@@ -72,7 +72,7 @@ This lesson, and most of the course, uses core tables. What is in them? A tour, 
 
 What does a core IRW table look like? It has three essential columns ([the IRW data standard](https://itemresponsewarehouse.org/standard.html)): `id`, the thing being measured (usually a respondent, sometimes, say, a word); `item`; and `resp`, the response, always a number.
 
-Within an item, responses are ordinal: higher means more of something (more correct, more agreement). **Dichotomous** responses are 0 or 1; **polytomous** ones have more categories, such as a 1–5 Likert scale. The standard does *not* promise that higher means the same thing on every item: a reverse-worded item, where agreeing means *less* of the trait, may be stored as answered (see *A first look*).
+Within an item, responses are ordinal: higher means more of something (more correct, more agreement). **Dichotomous** responses are 0 or 1; **polytomous** ones have more categories, such as a 1–5 Likert scale. The standard does not promise that higher means the same thing on every item: a reverse-worded item, where agreeing means less of the trait, may be stored as answered (see *A first look*).
 
 Tables are stored **long**: one row per respondent–item response, so 24 answers occupy 24 rows. Why not the familiar spreadsheet, one row per respondent (**wide**)? Because a response can carry information of its own (how long it took, when, which attempt), and in long format each is one more column beside `resp`, while in wide format each would need a second grid. This is what [Wickham (2014)](https://doi.org/10.18637/jss.v059.i10) calls *tidy* data, each observation a row; here the observation is the response.
 
@@ -225,7 +225,7 @@ With the data wide, one row per respondent, four descriptives give a first look 
 1. **Missingness and categories, by item.** An item everyone answered alike carries no information about differences between respondents; an unused category can trouble polytomous models ([Polytomous items](polytomous.qmd)).
 2. **Item means.** For 0/1 items, the proportion of 1s; on a test, a first measure of how easy an item is (the *p*-value of [Classical test theory and reliability](ctt-reliability.qmd), which [The Rasch model](rasch.qmd) replaces with a difficulty). A Likert mean is on the response scale, not a proportion.
 3. **The sum-score distribution.** The simplest score: classical test theory is built on it, and the Rasch model needs nothing more. Its distribution shows any pile-up at floor or ceiling.
-4. **Item-rest correlations**: each item against the sum of the *other* items, positive if the items share something. Including the item itself would inflate the correlation, more so on short tests (problem 1).
+4. **Item-rest correlations**: each item against the sum of the other items, positive if the items share something. Including the item itself would inflate the correlation, more so on short tests (problem 1).
 
 All four assume the items run the same way. Each lesson states its keying once: higher means more of the construct. Reverse-worded items must be flipped (on a 1–5 scale, $x \to 6 - x$) before sums or item-rest correlations mean anything.
 
@@ -271,7 +271,7 @@ quiz({
 
 ### More than responses
 
-Many tables record more than `resp`. **Response time** is one: how long someone took is data too ([Response times](response-time.qmd)). Design columns (`treat`, `wave`, sometimes `cluster_id` for a school) record how data were collected ([Invariance and experience](invariance-experience.qmd)). Covariates (`cov_`) let us compare groups item by item ([Differential item functioning](dif.qmd)) or explain responses ([Explanatory item response models](explanatory-irt.qmd)). And many tables have [item text](https://itemresponsewarehouse.org/itemtext.html).
+Many tables record more than `resp`. Response time is one: how long someone took is data too ([Response times](response-time.qmd)). Design columns (`treat`, `wave`, sometimes `cluster_id` for a school) record how data were collected ([Invariance and experience](invariance-experience.qmd)). Covariates (`cov_`) let us compare groups item by item ([Differential item functioning](dif.qmd)) or explain responses ([Explanatory item response models](explanatory-irt.qmd)). And many tables have [item text](https://itemresponsewarehouse.org/itemtext.html).
 
 Nor are items always questions. In a perception experiment an item can be a stimulus of a given strength, shown to each respondent many times; each showing is a trial ([Ratcliff & Rouder, 1998](https://doi.org/10.1111/1467-9280.00067)). The brightness experiment below is of that kind.
 
@@ -353,14 +353,14 @@ The Mini-IPIP ([Donnellan et al., 2006](https://doi.org/10.1037/1040-3590.18.2.1
 
 Nothing is missing (386 × 20 = 7,720). Item means run from 3.0 to 4.5, the highest for `IPIP_17R`, "Am not really interested in others" ([Donnellan et al., 2006](https://doi.org/10.1037/1040-3590.18.2.192); wording checked against the [IPIP scoring key](https://ipip.ori.org/MiniIPIPKey.htm)). Taken at face value, most respondents strongly agree that they aren't interested in other people.
 
-The ten items ending in `R` are worded in reverse. Stored as answered, or already reversed? The deposit's SPSS file labels every item, `R` items included, 1 = strongly disagree to 5 = strongly agree, suggesting they are stored as answered. If so, each `R` item would correlate *negatively* with its trait's forward items.
+The ten items ending in `R` are worded in reverse. Stored as answered, or already reversed? The deposit's SPSS file labels every item, `R` items included, 1 = strongly disagree to 5 = strongly agree, suggesting they are stored as answered. If so, each `R` item would correlate negatively with its trait's forward items.
 
 ```{r ipip-keying}
 #| echo: true
 #| code-fold: show
 ```
 
-Every within-trait correlation is positive (0.18 to 0.59), as is every within-trait item-rest correlation. The ten `R` items arrive **already reverse-scored**: higher means more of the trait on all 20, and `IPIP_17R`'s 4.5 means most respondents *disagreed*. (The IRW's [item-text notes](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_342/notes.csv) agree, and record that respondents answered a Greek translation.) Keying: higher means more Extraversion, Agreeableness, Conscientiousness, Neuroticism (not emotional stability) or Intellect.
+Every within-trait correlation is positive (0.18 to 0.59), as is every within-trait item-rest correlation. The ten `R` items arrive already reverse-scored: higher means more of the trait on all 20, and `IPIP_17R`'s 4.5 means most respondents disagreed. (The IRW's [item-text notes](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_342/notes.csv) agree, and record that respondents answered a Greek translation.) Keying: higher means more Extraversion, Agreeableness, Conscientiousness, Neuroticism (not emotional stability) or Intellect.
 
 How should an analyst decide which way items run? One route trusts the documentation, the scoring key and codebook; the other reads the direction off the data, from signs like these. The documentation states which way each item was meant to run; the data show which way it runs as stored, and the two can disagree. Here the codebook would have had us reverse ten items twice; [Classical test theory and reliability](ctt-reliability.qmd) meets an item the data can't settle.
 
@@ -396,7 +396,7 @@ Accuracy is about 0.95 at the extremes and 0.50 in the middle, where either dist
 #| code-fold: show
 ```
 
-Response times have a long right tail (median 0.58 s, maximum 14 s). Ratcliff and Rouder set aside responses outside 0.2–2.5 s ([rtdists documentation](https://search.r-project.org/CRAN/refmans/rtdists/html/rr98.html)); the IRW keeps them (3.3% of rows), so we compare medians. **Errors are slower than correct responses**: 0.65 s against 0.56 s.
+Response times have a long right tail (median 0.58 s, maximum 14 s). Ratcliff and Rouder set aside responses outside 0.2–2.5 s ([rtdists documentation](https://search.r-project.org/CRAN/refmans/rtdists/html/rr98.html)); the IRW keeps them (3.3% of rows), so we compare medians. Errors are slower than correct responses: 0.65 s against 0.56 s.
 
 ```{r rr98-bylevel}
 #| echo: true
