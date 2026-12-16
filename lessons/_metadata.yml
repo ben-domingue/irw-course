@@ -16,5 +16,8 @@ format:
     # the second replays a Run click that lands before the editor exists.
     include-in-header: widgets/amd-dispatch.html
     include-after-body: widgets/webr-run-guard.html
+    # quarto-webr's history links land in a zero-width margin and show as
+    # ghost letters at the top right; widgets/webr-margin.css hides them.
+    css: widgets/webr-margin.css
 execute:
   echo: false
