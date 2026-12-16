@@ -252,13 +252,14 @@ cc_ymax = {
 }
 cc_panel = (s, label) => Plot.plot({
   width: 340, height: 230,
-  title: cc_done ? `${label}: ${s === cc_sim.classes ? `four classes, ${cc_hidden.sep} apart` : "continuum"}` : label,
+  title: cc_done ? `${label}${label.endsWith(cc_guess) ? " (your guess)" : ""}: ${s === cc_sim.classes ? `four classes, ${cc_hidden.sep} apart` : "continuum"}` : label,
   x: {label: "Sum score", domain: [-0.5, cc_items + 0.5]}, y: {label: "Respondents", domain: [0, cc_ymax]},
   marks: [
     Plot.rectY(s.sums, Plot.binX({y: "count"}, {x: d => d, thresholds: grid(-0.5, cc_items + 0.5, cc_items + 2), fill: cc_done && s === cc_sim.classes ? palette.contrast : palette.main, inset: cc_items > 20 ? 0.5 : 1})),
     Plot.ruleY([0])
   ]
 })
+htl.html`<p style="font-weight: 600; margin: 0.5rem 0;">${!cc_done ? "Which sample is the four classes? Click A or B above." : cc_guess === cc_key ? `Right: ${cc_key} is the four classes, ${cc_hidden.sep} apart (orange). Press New pair for another round.` : `Not this time: you picked ${cc_guess}, but ${cc_key} is the four classes, ${cc_hidden.sep} apart (orange). Press New pair for another round.`}</p>`
 htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${cc_panel(cc_A, "Sample A")}${cc_panel(cc_B, "Sample B")}</div>`
 ```
 
@@ -272,7 +273,7 @@ cc_record = {
   mutable cc_log = [...mutable cc_log, {id, items: cc_items, sep: cc_hidden.sep, right: cc_guess === cc_key}];
 }
 cc_tally = d3.rollups(cc_log, v => [d3.sum(v, d => d.right), v.length], d => d.items, d => d.sep <= 1 ? "close (0.75 or 1)" : d.sep <= 1.5 ? "middling (1.5)" : "far (2 or 3)")
-md`${cc_done ? `**${cc_guess === cc_key ? "Right" : "Wrong"}:** sample ${cc_key} is the four classes, ${cc_hidden.sep} apart. Sum-score SD: A ${cc_sd(cc_A.sums).toFixed(2)}, B ${cc_sd(cc_B.sums).toFixed(2)}. Average item-rest correlation: A ${cc_mean(cc_A.itemRest).toFixed(2)}, B ${cc_mean(cc_B.itemRest).toFixed(2)}. Press *New pair* for another round.` : "Which sample is the four classes?"}
+md`${cc_done ? `Sum-score SD: A ${cc_sd(cc_A.sums).toFixed(2)}, B ${cc_sd(cc_B.sums).toFixed(2)}. Average item-rest correlation: A ${cc_mean(cc_A.itemRest).toFixed(2)}, B ${cc_mean(cc_B.itemRest).toFixed(2)}.` : ""}
 
 ${cc_log.length === 0 ? "" : "**Your rounds so far**\n\n" + cc_tally.sort((u, v) => u[0] - v[0]).map(([it, g]) => `- ${it} items: ` + ["close (0.75 or 1)", "middling (1.5)", "far (2 or 3)"].filter(band => g.some(d => d[0] === band)).map(band => { const [r, n] = g.find(d => d[0] === band)[1]; return `${band}, ${r} of ${n} right`; }).join("; ")).join("\n")}`
 ```
