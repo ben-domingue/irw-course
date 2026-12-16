@@ -43,7 +43,8 @@ By the end of this lesson you should be able to:
 - read χ², CFI, TLI, RMSEA and SRMR, say what each responds to, and compare nested models;
 - compute omega and omega hierarchical, and say when omega equals alpha;
 - convert an ordinal factor loading and threshold into a slope and a difficulty, and check the conversion against `mirt`;
-- say what each estimator (ML, MLR, WLSMV) and each treatment of missing responses assumes, and what in the data bears on those assumptions.
+- say what each estimator (ML, MLR, WLSMV) and each treatment of missing responses assumes, and what in the data bears on those assumptions;
+- fit a model to a published covariance matrix, and say which analyses need the responses themselves.
 
 ## Core ideas
 
@@ -285,6 +286,24 @@ quiz({
 })
 ```
 
+### When the matrix is all there is
+
+What does an ML fit need from the data? Under multivariate normality the likelihood depends on the responses only through their means and their covariance matrix, so for a model of the covariances the matrix and $N$ are enough: the same estimates, the same χ², the same indices built on it ([Jöreskog, 1969](https://doi.org/10.1007/bf02289343)). `lavaan` accepts them in place of data (`sample.cov` and `sample.nobs`). For much of the twentieth century a correlation table in a paper was how factor-analytic data were shared, and for many studies it is all that survives. The IRW keeps such published matrices in its covariance family ([Item response data and the IRW](irw-data.qmd)), and below a classic one gives the same fit from its published matrix as from its raw scores.
+
+A matrix carries less than the responses, and the previous section used much of what it lacks. MLR's corrections use the fourth moments of the responses, and `lavaan` won't fit MLR without the data. WLSMV needs thresholds and polychoric correlations, with their sampling variability, estimated from the responses. FIML needs each respondent's answers and gaps, and so do the graded model and any score for a person. Most printed matrices hold Pearson correlations, and Pearson correlations of ordered items are attenuated in the way [Factor analysis I](fa-exploratory.qmd) described. A correlation matrix also leaves out the items' scales: a model like ours, whose fit doesn't depend on those scales, gets the right χ² from it, but its standard errors need care ([Cudeck, 1989](https://doi.org/10.1037/0033-2909.105.2.317)). In the case that only a matrix survives, an ML fit to it may be sufficient for some purposes, such as checking whether a published structure holds up, without the checks of the previous section. When the IRW holds the responses, the matrix can be computed afresh, with the correlation that suits the items.
+
+```{ojs}
+//| echo: false
+quiz({
+  q: "A 1970s paper prints the correlation matrix of ten five-category items with N = 400, and the responses are lost. Which of these can you still do?",
+  options: [
+    {text: "Fit a CFA by ML and read its χ², CFI and RMSEA", correct: true, why: "An ML fit depends on the data only through the matrix and N. With a correlation matrix, the standard errors need care (Cudeck, 1989)."},
+    {text: "Refit with MLR to guard against non-normality", correct: false, why: "MLR's corrections need the fourth moments of the responses, which a correlation matrix doesn't carry."},
+    {text: "Fit a graded response model to the items", correct: false, why: "The graded model is fitted to response patterns. A matrix of Pearson correlations doesn't even hold the thresholds."}
+  ]
+})
+```
+
 ## Simulate
 
 The code simulates 1,000 respondents answering eight four-category items from two correlated factors, fits the CFA with `lavaan` and the graded model with `mirt`, and puts both on the logistic IRT scale. The first run takes 20–30 seconds.
@@ -428,6 +447,22 @@ Within each scale the specific factor's share of *that scale's* score is 0.24 fo
 
 Should a clinic report three DASS scores or one? The subscales add information only through their specific factors, which are small here, and the DASS authors describe the total as a sensible composite ([DASS FAQ, no. 26](https://www2.psy.unsw.edu.au/dass/DASSFAQ.htm)). In the case of a community sample like this one, the total may be sufficient for some purposes, with the depression and anxiety scores reported only alongside it. A clinical sample could give a different answer. Would women and men with the same level of distress answer the DASS alike? [Measurement invariance](measurement-invariance.qmd) takes this table up there.
 
+### A published matrix: Holzinger and Swineford
+
+Our last table holds no responses. [holzinger_1939_grantwhite9](https://itemresponsewarehouse.org/tables/holzinger_1939_grantwhite9/) is the correlation matrix of nine ability tests that Holzinger and Swineford (1939; cited in Data sources) gave to 145 seventh- and eighth-graders at the Grant-White school, three each for visual, verbal (`textual` in the model) and speed abilities. Its job: to show what a matrix and its $N$ are enough for. The same students' scores ship with `lavaan` as `HolzingerSwineford1939`, so a fit to the matrix can be checked against a fit to the responses.
+
+```{r fetch-hs}
+#| echo: true
+#| code-fold: show
+```
+
+```{r hs-fit}
+#| echo: true
+#| code-fold: show
+```
+
+The matrix matches the correlations recomputed from the scores to three decimals (the IRW took it from the `psychTools` package, whose copy was most likely computed from these same scores), and the two fits are the same: χ² of 51.5 on 24 df, CFI 0.941, RMSEA 0.089, SRMR 0.072. The fit to the responses could go on to MLR, FIML or the scores of single students; the fit to the matrix stops at ML.
+
 ## Problems
 
 1. **Omega and alpha.** Show that under a one-factor model with equal loadings $\lambda$ and equal unique variances, omega equals alpha. Then show that with unequal loadings (and uncorrelated errors) alpha is smaller.
@@ -439,7 +474,7 @@ Should a clinic report three DASS scores or one? The subscales add information o
 
 ```{r}
 #| output: asis
-ask_claude("fa-confirmatory", "It covers confirmatory factor analysis with lavaan (model syntax, identification, degrees of freedom), fit indices (chi-square, CFI, TLI, RMSEA, SRMR) and nested model comparison, omega and omega hierarchical in bifactor models, ordinal factor analysis as the normal-ogive graded response model (converting loadings and thresholds to slopes and difficulties, compared with mirt), and choosing an estimator (ML, MLR, WLSMV) and a treatment of missing data (FIML, pairwise deletion) from the data, with the Grit-O and DASS-21 as examples.")
+ask_claude("fa-confirmatory", "It covers confirmatory factor analysis with lavaan (model syntax, identification, degrees of freedom), fit indices (chi-square, CFI, TLI, RMSEA, SRMR) and nested model comparison, omega and omega hierarchical in bifactor models, ordinal factor analysis as the normal-ogive graded response model (converting loadings and thresholds to slopes and difficulties, compared with mirt), choosing an estimator (ML, MLR, WLSMV) and a treatment of missing data (FIML, pairwise deletion) from the data, and what a published covariance matrix is enough for (an ML fit) and what needs the responses, with the Grit-O, the DASS-21 and Holzinger and Swineford's Grant-White matrix as examples.")
 ```
 
 ## Going further
@@ -476,5 +511,5 @@ data_sources("fa-confirmatory")
 - **Timing:** about 60 minutes for the core ideas and widgets; the real-data section is a 30-minute lab (the two-dimensional graded model takes under a minute locally).
 - **Placement:** after [From the 1PL to the 4PL](1pl-to-4pl.qmd), although it sits in the factor-analysis module, because the IRT connection needs the 2PL. `lavaan` syntax is introduced here; [Structural equation modeling with lavaan](sem.qmd) builds on it.
 - **Held back:** multigroup CFA and measurement invariance ([Measurement invariance](measurement-invariance.qmd)); paths between latent variables and multigroup SEM ([Structural equation modeling with lavaan](sem.qmd)); multidimensional IRT ([Dimensionality and multidimensional IRT](dimensionality.qmd)); the graded response model in its own right ([Models for polytomous responses](polytomous.qmd)); invariance item by item with a matching variable ([Differential item functioning](dif.qmd)); omega for reported scores ([What does a score mean?](score-meaning.qmd)).
-- **Data:** the DASS is in the public domain ([DASS FAQ, no. 3](https://www2.psy.unsw.edu.au/dass/DASSFAQ.htm)); no item is quoted here. The Grit-O items are described, not reproduced. Grit is fitted with MLR (the FIML and plain-ML fits are shown as checks) and with WLSMV; the DASS structure with WLSMV, and its omega with MLR.
+- **Data:** the DASS is in the public domain ([DASS FAQ, no. 3](https://www2.psy.unsw.edu.au/dass/DASSFAQ.htm)); no item is quoted here. The Grit-O items are described, not reproduced. Grit is fitted with MLR (the FIML and plain-ML fits are shown as checks) and with WLSMV; the DASS structure with WLSMV, and its omega with MLR. The section on published matrices and `holzinger_1939_grantwhite9`, from the IRW's covariance family, were added 2026-12-16 after the family was released; the comparison fit uses `lavaan`'s own copy of the Grant-White scores.
 - **Solutions:** held back in `solutions/fa-confirmatory.qmd` (not published).
