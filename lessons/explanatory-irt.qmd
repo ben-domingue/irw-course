@@ -45,7 +45,7 @@ By the end of this lesson you should be able to:
 
 Each row of a long IRW table is one response $x_{ij}$, and the Rasch model is
 $$\text{logit}\Pr(x_{ij} = 1) = \theta_j + \beta_i, \qquad \theta_j \sim N(0, \sigma^2_\theta),$$
-where $\beta_i = -b_i$ is item $i$'s *easiness*. The items are fixed effects, one indicator each; the respondents are a random intercept. That is a generalized linear mixed model ([Rijmen, Tuerlinckx, De Boeck & Kuppens, 2003](https://doi.org/10.1037/1082-989X.8.2.185)), and `lme4` ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)) fits it in one line ([Doran, Bates, Bliese & Dowling, 2007](https://doi.org/10.18637/jss.v020.i02); [De Boeck et al., 2011](https://doi.org/10.18637/jss.v039.i12)):
+where $\beta_i = -b_i$ is item $i$'s **easiness**. The items are fixed effects, one indicator each; the respondents are a random intercept. That is a generalized linear mixed model ([Rijmen, Tuerlinckx, De Boeck & Kuppens, 2003](https://doi.org/10.1037/1082-989X.8.2.185)), and `lme4` ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)) fits it in one line ([Doran, Bates, Bliese & Dowling, 2007](https://doi.org/10.18637/jss.v020.i02); [De Boeck et al., 2011](https://doi.org/10.18637/jss.v039.i12)):
 
 ```r
 glmer(resp ~ 0 + item + (1 | id), family = binomial, data = long_table)
