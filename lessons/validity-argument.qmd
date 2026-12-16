@@ -17,7 +17,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-A 2022 study of a rating scale for ADHD-like behaviour in dogs reports that its six inattention items have an alpha of 0.81 ([Csibra, Bunford & Gácsi, 2022, sec. 3.2.1](https://doi.org/10.3390/ani12070807)). [Classical test theory and reliability](ctt-reliability.qmd) told us what that number means. It doesn't say that the scale measures inattention, or that it should be used to decide anything about a particular dog. Those are claims about what scores mean and what they are for, the business of **validity**. This lesson treats validity as an argument: a chain of inferences from responses to a decision, each needing its own evidence. In the worked example, a symptom count separates children with and without ADHD almost perfectly, and we ask what that separation is evidence for.
+A 2022 study of a rating scale for ADHD-like behaviour in dogs reports that its six inattention items have an alpha of 0.81 ([Csibra, Bunford & Gácsi, 2022, sec. 3.2.1](https://doi.org/10.3390/ani12070807)). [Classical test theory and reliability](ctt-reliability.qmd) told us what that number means. The alpha doesn't show that the scale measures inattention, or that it should be used to decide anything about a particular dog. Those are claims about what scores mean and what they are for, the business of **validity**. This lesson treats validity as an argument: a chain of inferences from responses to a decision, each needing its own evidence. In the worked example, a symptom count separates children with and without ADHD almost perfectly, and we ask what that separation is evidence for.
 
 ## Goals
 
@@ -33,9 +33,9 @@ By the end of this lesson you should be able to:
 
 ### What gets validated?
 
-The *Standards for Educational and Psychological Testing* define validity as "the degree to which evidence and theory support the interpretations of test scores for proposed uses of tests" ([AERA, APA & NCME, 2014, p. 11](https://www.testingstandards.net/open-access-files.html)). The wording is the point: what is supported is an *interpretation*, *for a use*.
+The *Standards for Educational and Psychological Testing* define validity as "the degree to which evidence and theory support the interpretations of test scores for proposed uses of tests" ([AERA, APA & NCME, 2014, p. 11](https://www.testingstandards.net/open-access-files.html)). The wording is the point: what is supported is an interpretation, for a use.
 
-Why does the use matter? Take a hypothetical state that gives the SAT to every junior. For admissions, scores are read as readiness for college work, and the evidence that matters is whether they predict how admitted students do. To rank the state's schools, the same scores are averaged and read as a measure of what schools teach; now what matters is whether a school's average reflects the school rather than whom it enrols. Evidence for the first use says little about the second.
+Why does the use matter? Take a hypothetical state that gives the SAT to every junior. For admissions, scores are read as readiness for college work, and the evidence that matters is whether they predict how admitted students do. To rank the state's schools, the same scores are averaged and read as a measure of what schools teach; now what matters is whether a school's average reflects the school rather than whom it enrols. Evidence for the first use tells us little about the second.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [What is measurement?](measurement.qmd): the first item on the list of what we want from a measure was insensitivity to attributes other than the target, so that a mathematics test isn't also a test of reading English.
@@ -45,12 +45,12 @@ Where does that desideratum live? In the argument for a use. The *Standards* cal
 
 Is validity, then, a property of the test or of what we do with its scores? The answer rests on an assumption. If the attribute exists and differences in it produce differences in responses, validity can be read as a fact about the test, whatever the scores are used for; [Borsboom, Mellenbergh and van Heerden (2004)](https://doi.org/10.1037/0033-295X.111.4.1061) develop that view, and [Validity as causation](validity-causal.qmd) takes it up. If instead what we can check is always a claim made with the scores, for particular respondents and a particular purpose, then evidence for one use need not carry over to another. The *Standards* take the second view, and advise against speaking of a test's validity without saying which interpretation and use are meant (p. 11).
 
-Whichever view you hold about what validity is, calling a measure "validated" leaves out which interpretation, for which use and which respondents, the evidence supports. The label travels further than the evidence: a scale studied in one population for one purpose is soon used in another, and "validated" doesn't say whether the evidence came along.
+Whichever view you hold about what validity is, calling a measure "validated" leaves out which interpretation, for which use and which respondents, the evidence supports. The label travels further than the evidence: a scale studied in one population for one purpose is soon used in another, and "validated" doesn't tell us whether the evidence came along.
 
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A publisher's manual says: *The XYZ Reading Inventory is a validated measure (test–retest r = 0.88).* What is missing?",
+  q: "A publisher's manual states: *The XYZ Reading Inventory is a validated measure (test–retest r = 0.88).* What is missing?",
   options: [
     {text: "The interpretation and use that the evidence is meant to support, and for whom", correct: true, why: "Evidence supports a claim about what scores mean for some purpose. Without the claim, there is no way to judge whether the evidence is enough."},
     {text: "Nothing: a test–retest correlation of 0.88 shows the inventory is valid", correct: false, why: "A retest correlation shows that scores are stable. That is one link in an argument (more on this below), not the whole of it."},
@@ -73,14 +73,14 @@ The first three are internal evidence, about the test and its responses, and muc
 
 ### The argument
 
-How do we get from responses to a decision? [Kane (1992)](https://doi.org/10.1037/0033-2909.112.3.527) proposed treating the route as an argument, and [Kane (2013)](https://doi.org/10.1111/jedm.12000) calls it the **interpretation/use argument**. It is a chain of inferences, each resting on an assumption (its warrant) that evidence (its backing) must support. Four links are usual ([Cook, Brydges, Ginsburg & Hatala, 2015](https://doi.org/10.1111/medu.12678)):
+How do we get from responses to a decision? [Kane (1992)](https://doi.org/10.1037/0033-2909.112.3.527) proposed treating the route as an argument, and [Kane (2013)](https://doi.org/10.1111/jedm.12000) calls it the **interpretation/use argument**. The argument is a chain of inferences, each resting on an assumption (its warrant) that evidence (its backing) must support. Four links are usual ([Cook, Brydges, Ginsburg & Hatala, 2015](https://doi.org/10.1111/medu.12678)):
 
 1. **Scoring:** from responses to a score. Are the items keyed correctly, and do respondents engage with them as intended?
 2. **Generalization:** from this score to the score over other occasions, forms or raters.
 3. **Extrapolation:** from the test to the attribute, or performance in the world, that we care about.
 4. **Decision:** from the score to an action (Cook et al. call this link implications). Does acting on the score do what it should, at acceptable cost?
 
-The argument is laid out *before* data are collected, for triage: evidence should go to the assumptions most in doubt for this use ([Cook et al., 2015](https://doi.org/10.1111/medu.12678)), and more ambitious claims need more backing ([Kane, 2013](https://doi.org/10.1111/jedm.12000)). The sources of evidence attach to the links: content and response processes mostly back scoring, internal structure (including reliability) backs generalization, relations to other variables back extrapolation, and consequences back the decision. [Cook and Beckman (2006, Table 2)](https://doi.org/10.1016/j.amjmed.2005.10.036) give examples of each source for four kinds of instrument.
+The argument is laid out before data are collected, for triage: evidence should go to the assumptions most in doubt for this use ([Cook et al., 2015](https://doi.org/10.1111/medu.12678)), and more ambitious claims need more backing ([Kane, 2013](https://doi.org/10.1111/jedm.12000)). The sources of evidence attach to the links: content and response processes mostly back scoring, internal structure (including reliability) backs generalization, relations to other variables back extrapolation, and consequences back the decision. [Cook and Beckman (2006, Table 2)](https://doi.org/10.1016/j.amjmed.2005.10.036) give examples of each source for four kinds of instrument.
 
 #### Try it: build an argument
 
@@ -153,7 +153,7 @@ The two SAT uses part company even at generalization. For an admission decision,
 
 The retest correlation is 1: the order is perfectly kept. Yet half the children change classification. Does the use need a stable ranking, the same scores, or the same decision?
 
-The extrapolation and decision claims are where the two SAT uses part company most. The mapping is a guide, not a rule: content evidence also backs extrapolation when the claim is that the items represent a domain, as with the blueprints in [Constructs and construct maps](constructs.qmd).
+The extrapolation and decision claims are where the two SAT uses part company most. The mapping of sources to links is a guide, not a rule: content evidence also backs extrapolation when the claim is that the items represent a domain, as with the blueprints in [Constructs and construct maps](constructs.qmd).
 
 Three questions are worth asking of any validity claim. What is the proposed interpretation and use? What evidence supports it? Is that evidence enough for this use?
 
@@ -162,7 +162,7 @@ Three questions are worth asking of any validity claim. What is the proposed int
 quiz({
   q: "A reading screener's technical report gives a test–retest correlation of 0.90 and nothing else. The proposed use is to flag K–2 children at risk of later reading difficulty. Which link does the evidence back?",
   options: [
-    {text: "Generalization", correct: true, why: "A retest correlation says children keep their order from one testing to the next. That isn't quite the same as getting the same score, or the same decision (see below). It says nothing about what the score predicts or what happens to flagged children."},
+    {text: "Generalization", correct: true, why: "A retest correlation shows that children keep their order from one testing to the next. That isn't quite the same as getting the same score, or the same decision (see below). It tells us nothing about what the score predicts or what happens to flagged children."},
     {text: "Extrapolation", correct: false, why: "Extrapolation needs a relation to something outside the test, here later reading. A test can be very stable and still track something other than risk."},
     {text: "Decision", correct: false, why: "The decision link is about what flagging does: whether flagged children get help that works, and how many are missed. A correlation between two administrations can't speak to that."}
   ]
@@ -175,7 +175,7 @@ quiz({
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): reliability is the share of observed-score variance that is true-score variance, and alpha estimates it from one administration, as a lower bound when the item errors are uncorrelated. A test's correlation with anything is bounded by the square root of its reliability.
 :::
 
-Where does reliability sit in the argument? At the generalization link. The bound in the recall makes it necessary: scores that don't agree with themselves can't agree well with anything else. [Cook and Beckman (2006)](https://doi.org/10.1016/j.amjmed.2005.10.036) give a clinical example. Three blood-pressure readings on a stable patient, within three minutes, come out at 185/100, 80/40 and 140/70. We wouldn't average them to 135/70 and move on. But is agreement among readings enough?
+Where does reliability sit in the argument? At the generalization link. The bound in the recall makes reliability necessary: scores that don't agree with themselves can't agree well with anything else. [Cook and Beckman (2006)](https://doi.org/10.1016/j.amjmed.2005.10.036) give a clinical example. Three blood-pressure readings on a stable patient, within three minutes, come out at 185/100, 80/40 and 140/70. We wouldn't average them to 135/70 and move on. But is agreement among readings enough?
 
 #### Try it: three readings
 
@@ -216,7 +216,7 @@ md`Average of ${bp_n} reading${bp_n > 1 ? "s" : ""}: **${bp.m.toFixed(0)}**, giv
 
 With the error SD at 30, three readings leave the average uncertain by about ±35. Now set the error SD to 3 and the bias to 20: the readings agree closely, and every one is about 20 too high. Reliability measures agreement among readings, and a consistent bias is invisible to it; only a comparison with something outside the cuff, such as a calibrated device, finds it. That comparison is extrapolation evidence.
 
-Back to the dog scale. Under the classical assumptions, an alpha of 0.81 says that at least about 81% of the variance in these owners' subscale totals is true-score variance: the six ratings hang together. That backs generalization across items, for one rater. It doesn't say the items measure inattention rather than, say, obedience, or that another rater would agree. Csibra et al. checked the second, comparing owners' ratings with dog trainers', and describe the agreement as fair for inattention and moderate for hyperactivity/impulsivity.
+Back to the dog scale. Under the classical assumptions, an alpha of 0.81 implies that at least about 81% of the variance in these owners' subscale totals is true-score variance: the six ratings hang together. That backs generalization across items, for one rater. It doesn't show that the items measure inattention rather than, say, obedience, or that another rater would agree. Csibra et al. checked the second, comparing owners' ratings with dog trainers', and describe the agreement as fair for inattention and moderate for hyperactivity/impulsivity.
 
 ```{ojs}
 //| echo: false
@@ -230,26 +230,26 @@ quiz({
 })
 ```
 
-**Part of the argument, or a separate question?** Placing reliability at the generalization link makes it one piece of evidence among others, in the service of validity ([Kane, 2013](https://doi.org/10.1111/jedm.12000)). It can also be kept apart. If validity asks whether the attribute exists and causes the responses ([Borsboom, Mellenbergh & van Heerden, 2004](https://doi.org/10.1037/0033-295X.111.4.1061)), then reliability, a share of variance, answers a different question, and a high value says nothing about what varies. What does each assume? The first, that what we validate is a claim made with scores, so that their consistency is one of its premises; the second, that validity is a fact about the test. On either, reliable scores can support a wrong interpretation.
+**Part of the argument, or a separate question?** Placing reliability at the generalization link makes it one piece of evidence among others, in the service of validity ([Kane, 2013](https://doi.org/10.1111/jedm.12000)). Reliability can also be kept apart. If validity asks whether the attribute exists and causes the responses ([Borsboom, Mellenbergh & van Heerden, 2004](https://doi.org/10.1037/0033-295X.111.4.1061)), then reliability, a share of variance, answers a different question, and a high value tells us nothing about what varies. What does each view assume? Kane's, that what we validate is a claim made with scores, so that their consistency is one of its premises; Borsboom and colleagues', that validity is a fact about the test. On either view, reliable scores can support a wrong interpretation.
 
-Does more reliability at least mean more validity? Not necessarily. [Li (2003)](https://doi.org/10.3102/10769986028002089) separates reliability as a concept, freedom from random error, from the coefficients that estimate it, and keeps it necessary for validity. But among equally good items, a set that overlaps less can be less reliable and predict a broad criterion better, because it covers more of it. Problem 6 works this out.
+Does more reliability at least mean more validity? Not necessarily. [Li (2003)](https://doi.org/10.3102/10769986028002089) separates reliability as a concept, freedom from random error, from the coefficients that estimate it, and keeps reliability necessary for validity. But among equally good items, a set that overlaps less can be less reliable and predict a broad criterion better, because the set covers more of the criterion. Problem 6 works this out.
 
 #### Try it: a criterion that borrows from the test
 
 Agreement with a criterion is the usual backing for extrapolation. What if the criterion already contains the test? Here 1,500 simulated children answer a nine-item screener. An independent criterion (say, impairment judged by a clinician who never sees the screener) flags 15% of them. A "diagnosis" mixes that criterion's information with the screener's own count, putting weight *w* on the count. The *Standards* list this situation, **criterion contamination**, among the artifacts a study of test–criterion relations should look for ([AERA, APA & NCME, 2014, Standard 11.8, p. 180](https://www.testingstandards.net/open-access-files.html)).
 
-Separation is measured by the **AUC**: the chance that a randomly chosen flagged child has a higher count than a randomly chosen unflagged one, ties counting half (0.5 is none, 1 is perfect; [Gathering validity evidence](validity-evidence.qmd) develops it).
+Separation is measured by the AUC: the chance that a randomly chosen flagged child has a higher count than a randomly chosen unflagged one, ties counting half (0.5 is none, 1 is perfect; [Gathering validity evidence](validity-evidence.qmd) develops it).
 
 ::: {.callout-note collapse="true"}
 ## What is the AUC?
 
-Take a score and a group label (case or non-case). Pick a cut: everyone at or above it is flagged. **Sensitivity** is the share of cases flagged; **specificity** is the share of non-cases not flagged. As the cut moves from the top of the scale to the bottom, both change, and plotting sensitivity against $1 - \text{specificity}$ traces the **ROC curve**, from (0, 0) to (1, 1).
+Take a score and a group label (case or non-case). Pick a cut: everyone at or above it is flagged. [Sensitivity](validity-evidence.qmd) is the share of cases flagged; specificity is the share of non-cases not flagged. As the cut moves from the top of the scale to the bottom, both change, and plotting sensitivity against $1 - \text{specificity}$ traces the **ROC curve**, from (0, 0) to (1, 1).
 
 The **AUC** is the area under that curve. It has a direct reading: for a randomly chosen case with score $S_1$ and a randomly chosen non-case with score $S_0$,
 $$\text{AUC} = \Pr(S_1 > S_0) + \tfrac{1}{2}\Pr(S_1 = S_0)$$
 ([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747)). An AUC of 0.5 means a case outscores a non-case only half the time, no better than a coin (a diagonal ROC curve gives 0.5, but so can a curve that crosses the diagonal). An AUC of 1 is perfect separation: every case scores above every non-case.
 
-What it doesn't tell you: which cut to use, since it averages over all of them, or how many flagged respondents are cases, which depends on the base rate (problem 1).
+What the AUC doesn't tell you: which cut to use, since it averages over all of them, or how many flagged respondents are cases, which depends on the base rate (problem 1).
 :::
 
 ```{ojs}
@@ -294,7 +294,7 @@ At *w* = 0 the screener's AUC is about 0.76. As the weight rises the AUC against
 
 Suppose an argument has been backed, link by link. Is the work done? Not for long. [Campbell (1979)](https://doi.org/10.1016/0149-7189(79)90048-X) proposed what is now called Campbell's law: an indicator used to make social decisions attracts pressure to corrupt it, and tends to distort the very processes it was meant to track. A test that measured what schools teach before it ranked them may measure test preparation after. Uses also shift as needs change, and the evidence has to follow ([Kane, 2013](https://doi.org/10.1111/jedm.12000)). Validation is a continuing activity, not a certificate.
 
-That leaves a tension, which we might call the validity paradox. The argument-based view asks a lot, for good reasons, but a complete argument for every use can be very hard to deliver. California's parent guide to its state tests lists four uses of the results, the first of which is to help parents and teachers talk about a student's performance ([California Department of Education, 2015, p. 5](https://web.archive.org/web/20150905090008/http://www.cde.ca.gov/ta/tg/ca/documents/sbparentgde11.pdf)). Backing the first would take a study of whether score reports start or improve conversations between parents and teachers, a different kind of study from any psychometric analysis (problem 4 asks you to design it). The paradox is one reason to consider a narrower account of validity, which [Validity as causation](validity-causal.qmd) takes up.
+That leaves a tension, which we might call the validity paradox. The argument-based view asks a lot, for good reasons, but a complete argument for every use can be very hard to deliver. California's parent guide to its state tests lists four uses of the results, the first of which is to help parents and teachers talk about a student's performance ([California Department of Education, 2015, p. 5](https://web.archive.org/web/20150905090008/http://www.cde.ca.gov/ta/tg/ca/documents/sbparentgde11.pdf)). Backing that first use would take a study of whether score reports start or improve conversations between parents and teachers, a different kind of study from any psychometric analysis (problem 4 asks you to design it). The paradox is one reason to consider a narrower account of validity, which [Validity as causation](validity-causal.qmd) takes up.
 
 ## Simulate
 
@@ -370,7 +370,7 @@ What is the AUC of 0.99 evidence for? Three claims are worth keeping apart:
 | The inattention count identifies impairing inattention, judged independently, in a new population. | Little: the count and the diagnosis share the same parent reports. |
 | Acting on the count improves outcomes at acceptable cost. | Nothing: the table compares no actions and records no consequences. |
 
-The result is close to the widget at *w* = 1, though not the same. There the label was a cut on the very count being scored. Here one domain's count is compared with a diagnosis that either domain can trigger, so the overlap explains much of the 0.99 without guaranteeing it. Imagine many more children qualifying through hyperactivity alone: would we still expect 0.99? The sample design adds a second reason for clean separation: children were chosen because parents and teachers both rated them high, or both low, so few from the middle are in the study. An extrapolation claim, that the count tracks inattention that impairs a child's life, needs a criterion the parent's symptom reports don't define, one *independently ascertained*, though it should still correlate with the count if the claim is true: a clinician's judgement made without the interview, or how the children are doing years later. [Silk et al. (2019)](https://doi.org/10.1371/journal.pone.0211053) related their symptom networks to clinical and cognitive outcomes, which aren't in the IRW tables.
+The result is close to the widget at *w* = 1, though not the same. There the label was a cut on the very count being scored. Here one domain's count is compared with a diagnosis that either domain can trigger, so the overlap explains much of the 0.99 without guaranteeing it. Imagine many more children qualifying through hyperactivity alone: would we still expect 0.99? The sample design adds a second reason for clean separation: children were chosen because parents and teachers both rated them high, or both low, so few from the middle are in the study. An extrapolation claim, that the count tracks inattention that impairs a child's life, needs a criterion the parent's symptom reports don't define, one independently ascertained, though it should still correlate with the count if the claim is true: a clinician's judgement made without the interview, or how the children are doing years later. [Silk et al. (2019)](https://doi.org/10.1371/journal.pone.0211053) related their symptom networks to clinical and cognitive outcomes, which aren't in the IRW tables.
 
 ## Problems
 
