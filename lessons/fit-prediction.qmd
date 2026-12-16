@@ -39,7 +39,7 @@ By the end of this lesson you should be able to:
 ### How far from 1 is too far?
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The Rasch model](rasch.qmd): outfit and infit are mean squared standardized residuals, near 1 if the model is right. Below 1 an item *overfits* (it is more predictable than the model expects, typically because it discriminates better than average); above 1 it *underfits*. Chess problem Y15 underfit, with outfit 2.2.
+**Recall** from [The Rasch model](rasch.qmd): outfit and infit are mean squared standardized residuals, near 1 if the model is right. Below 1 an item overfits (it is more predictable than the model expects, typically because it discriminates better than average); above 1 it underfits. Chess problem Y15 underfit, with outfit 2.2.
 :::
 
 The standardized residual is $z_{ij} = (x_{ij} - p_{ij})/\sqrt{p_{ij}(1 - p_{ij})}$, with $p_{ij}$ the model's probability of a correct response. **Outfit** is the mean of $z_{ij}^2$ over an item's $n$ respondents; **infit** weights each by $p_{ij}(1-p_{ij})$, so respondents far from the item count for less ([Wright & Masters, 1982](https://www.rasch.org/rsa.htm)). If the model is true, each $z_{ij}^2$ has mean 1. How closely does outfit hover around 1? Treating each $z^2$ as $\chi^2_1$, with variance 2, gives the rule of thumb that its SD is about $\sqrt{2/n}$. [Wu and Adams (2013)](https://pubmed.ncbi.nlm.nih.gov/24064576/) work through how these statistics depend on sample size, and show that for dichotomous items they measure the slope of the empirical item curve relative to the model's.

@@ -312,7 +312,7 @@ quiz({
 ::: {.callout-note collapse="true"}
 ## Go deeper: why the sum score is sufficient, and what follows
 
-**Assumptions:** one respondent answers $I$ dichotomous items; the Rasch model holds for every item; responses are locally independent given $\theta$; the difficulties $b_1, \dots, b_I$ are fixed. Write $\varepsilon_i = e^{-b_i}$ (the item's *easiness*) and $r = \sum_i x_i$.
+**Assumptions:** one respondent answers $I$ dichotomous items; the Rasch model holds for every item; responses are locally independent given $\theta$; the difficulties $b_1, \dots, b_I$ are fixed. Write $\varepsilon_i = e^{-b_i}$ (the item's easiness) and $r = \sum_i x_i$.
 
 **Factorize the likelihood.** Using $\Pr(x_i \mid \theta) = e^{x_i(\theta - b_i)}/(1 + e^{\theta - b_i})$ for $x_i \in \{0, 1\}$,
 $$\Pr(\mathbf{x} \mid \theta) = \prod_{i=1}^{I} \frac{e^{x_i(\theta - b_i)}}{1 + e^{\theta - b_i}} = \frac{e^{r\theta} \; \prod_i \varepsilon_i^{x_i}}{\prod_i \big(1 + e^{\theta - b_i}\big)}.$$
@@ -345,7 +345,7 @@ Try changing `np` to 50, then to 2000, and watch the scatter around the line. Wi
 {{< include code/rasch-sim.R >}}
 ```
 
-`mirt` writes the Rasch model as $\Pr(x = 1) = 1/(1 + \exp(-(\theta + d)))$, so its parameter `d` is an *easiness*. Our difficulty is $b = -d$, which is why the code negates it.
+`mirt` writes the Rasch model as $\Pr(x = 1) = 1/(1 + \exp(-(\theta + d)))$, so its parameter `d` is an easiness. Our difficulty is $b = -d$, which is why the code negates it.
 
 [Download this code](code/rasch-sim.R) to run it as large as you like in your own R session.
 
@@ -404,7 +404,7 @@ The rank correlation is −0.9998. That is sufficiency from the item side: with 
 
 The mean ability is 0.00, the constraint `mirt` imposes, and adding 1 to every ability and difficulty leaves every probability unchanged (`all.equal` returns `TRUE`). So the mean difficulty shows how hard the test is for this sample: 0.12, about a tenth of a logit, against an SD of ability of 1.22. The test is well targeted.
 
-Does the model fit? One first look is the infit and outfit statistics ([Wright & Masters, 1982](https://www.rasch.org/rsa.htm)): mean squared standardized residuals, which should be near 1 if the model is right. Values well below 1 mean an item is more predictable than the Rasch model expects (typically an item that discriminates better than average); values well above 1 mean it is noisier. How far from 1 is too far is the subject of [Model fit and out-of-sample prediction](fit-prediction.qmd).
+Does the model fit? One first look is the infit and outfit statistics ([Wright & Masters, 1982](https://www.rasch.org/rsa.htm)): mean squared standardized residuals, which should be near 1 if the model is right. An item with values well below 1 **overfits**: it is more predictable than the Rasch model expects (typically because it discriminates better than average). An item with values well above 1 **underfits**: it is noisier than the model expects. How far from 1 is too far is the subject of [Model fit and out-of-sample prediction](fit-prediction.qmd).
 
 ```{ojs}
 //| echo: false
@@ -423,7 +423,7 @@ predict({
 #| fig-height: 4.5
 ```
 
-Four of the five worst-fitting items by $|z|$ *overfit* (outfit from 0.64 to 0.73): they separate strong and weak players more sharply than a common slope allows. The exception is Y15, whose outfit of 2.2 is the largest of all 40 items under `mirt`'s default: by the size of its misfit, it is among the worst-fitting items on the test. It is the problem whose success barely moved with Elo in [The likelihood and logistic regression](likelihood.qmd). The empirical plot compares the model's curve with the proportions solved among players grouped by ability. Those proportions barely rise: below-average players solve Y15 more often than the model expects, and the strongest group less often. Why Y15 misfits is a question about the problem itself, which the responses alone can't answer. These outfits come from `mirt`'s default EAP abilities, which pull outfit below 1 even when the model is true ([Model fit and out-of-sample prediction](fit-prediction.qmd)). With maximum-likelihood abilities the median is 1.01 rather than 0.95, but the four overfitting items stay at 0.63 to 0.74, and Y15 (2.45) is second only to Y2 (2.46).
+Four of the five worst-fitting items by $|z|$ overfit (outfit from 0.64 to 0.73): they separate strong and weak players more sharply than a common slope allows. The exception is Y15, whose outfit of 2.2 is the largest of all 40 items under `mirt`'s default: by the size of its misfit, it is among the worst-fitting items on the test. It is the problem whose success barely moved with Elo in [The likelihood and logistic regression](likelihood.qmd). The empirical plot compares the model's curve with the proportions solved among players grouped by ability. Those proportions barely rise: below-average players solve Y15 more often than the model expects, and the strongest group less often. Why Y15 misfits is a question about the problem itself, which the responses alone can't answer. These outfits come from `mirt`'s default EAP abilities, which pull outfit below 1 even when the model is true ([Model fit and out-of-sample prediction](fit-prediction.qmd)). With maximum-likelihood abilities the median is 1.01 rather than 0.95, but the four overfitting items stay at 0.63 to 0.74, and Y15 (2.45) is second only to Y2 (2.46).
 
 For contrast, a table whose job is to show a setting where one ability and equal slopes describe the data less well: [wirs](https://itemresponsewarehouse.org/tables/wirs/), six items from the 1990 Workplace Industrial Relations Survey analysed by [Bartholomew (1998)](https://doi.org/10.1111/1467-9876.00094). Each item asks whether a kind of consultation took place about the most recent introduction of new equipment (1 = yes), from informal discussion with individual workers (item 1) through joint consultative committees (item 3) to paid union officials (wording from the `ltm` documentation, [Rizopoulos, 2006](https://doi.org/10.18637/jss.v017.i05)). Because the sum score is sufficient, the Rasch model predicts what proportion of respondents with each sum score should answer yes to each item, without estimating anyone's $\theta$ (the Go deeper callout gives the formula).
 
