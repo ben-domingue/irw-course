@@ -105,15 +105,15 @@ Parallel forms are expensive, and test-retest designs have their own problems (r
 $$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right).$$
 When items are scored 0/1, this is the same thing as the Kuder–Richardson formula 20, KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)); Guttman's $\lambda_3$ is alpha under another name ([Guttman, 1945](https://doi.org/10.1007/BF02288892)). The intuition: if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don't, the two are similar and alpha is small.
 
-Alpha rests on an assumption, though. Which one? Split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item's true score. Then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is *smaller*. Two cautions. If item errors are correlated, the bound can fail. And it is a statement about the population: alpha computed in a sample can land above the reliability by chance.
+Alpha rests on an assumption, though. Split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item's true score. Then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is *smaller*. Two cautions. If item errors are correlated, the bound can fail. And it is a statement about the population: alpha computed in a sample can land above the reliability by chance.
 
 #### Try it: when does alpha equal reliability?
 
-Six items, each an equally noisy measure of the same true score, but with loadings on it that you can pull apart.
+Six items, each scored as the same true score times a **loading**, plus an error of the same size. The loading says how strongly an item tracks the true score. The first slider spreads the six loadings apart: at 0 they are all 1; at 1.4 they run from −0.4 to 2.4.
 
 ```{ojs}
 //| echo: false
-viewof al_spread = Inputs.range([0, 1.4], {value: 0, step: 0.05, label: "How unequal the items are"})
+viewof al_spread = Inputs.range([0, 1.4], {value: 0, step: 0.05, label: "Spread of the loadings"})
 viewof al_err = Inputs.range([0.3, 2], {value: 1, step: 0.05, label: "Error SD per item"})
 ```
 
@@ -128,7 +128,7 @@ al_calc = (spread, err) => {
 al_now = al_calc(al_spread, al_err)
 al_curve = grid(0, 1.4, 71).flatMap(s => { const c = al_calc(s, al_err); return [{s, v: c.rel, what: "Reliability"}, {s, v: c.alpha, what: "Alpha"}]; })
 Plot.plot({
-  width: 700, height: 300, x: {label: "How unequal the items are"}, y: {label: null, domain: [0, 1]},
+  width: 700, height: 300, x: {label: "Spread of the loadings"}, y: {label: null, domain: [0, 1]},
   color: {legend: true, domain: ["Reliability", "Alpha"], range: [palette.main, palette.contrast]},
   marks: [Plot.line(al_curve, {x: "s", y: "v", stroke: "what", strokeWidth: 2.5}), Plot.ruleX([al_spread], {stroke: palette.guide, strokeDasharray: "4 3"})]
 })
@@ -139,7 +139,7 @@ Plot.plot({
 md`Item loadings: ${al_now.lam.map(l => l.toFixed(2)).join(", ")}. Reliability **${al_now.rel.toFixed(3)}**; alpha **${al_now.alpha.toFixed(3)}**${al_spread === 0 ? ", identical, because the items are equally good measures." : `, which understates reliability by ${(al_now.rel - al_now.alpha).toFixed(3)}.`}`
 ```
 
-With the error SD at 1, the gap stays under 0.01 until "How unequal" passes about 0.5, where the loadings already run from 0.8 to 1.2. Against a reliability near 0.86, that is small, which is part of why alpha has survived. Push the loadings much further apart (at the far right one of them turns negative, an item pointing the wrong way) and the gap grows. But it only ever goes one way.
+With the error SD at 1, the gap stays under 0.01 until the spread passes about 0.35, where the loadings already run from about 0.65 to 1.35. Against a reliability near 0.86, that is small, which is part of why alpha has survived. Push the loadings much further apart (at the far right one of them turns negative, an item pointing the wrong way) and the gap grows. But it only ever goes one way.
 
 ::: {.callout-note collapse="true"}
 ## Proof: alpha is a lower bound on reliability
@@ -162,7 +162,7 @@ $$\frac{k}{k-1}\left(\sigma^2_T - \sum_i\sigma^2_{T_i}\right) \le \sigma^2_T \qu
 $$\sigma^2_T = \sum_i\sum_j \text{Cov}(T_i, T_j) \le \sum_i\sum_j \sigma_i\sigma_j = \Big(\sum_i \sigma_i\Big)^2 \le k\sum_i\sigma_i^2,$$
 where the first inequality uses $|\text{Cov}(T_i,T_j)| \le \sigma_i\sigma_j$ and the second is the Cauchy–Schwarz inequality. Hence $\alpha \le \rho$. $\blacksquare$
 
-**When is it exact?** Both inequalities in step 3 are equalities only when every pair of item true scores is perfectly correlated *and* every $\sigma_i$ is the same, that is, when the items' true scores differ by at most a constant ($T_i = T_j + c_{ij}$). This is **essential tau-equivalence**, the case the widget shows at "How unequal = 0". The proof leans on the errors being uncorrelated; if they are correlated (items that share a passage, say), alpha can *overstate* reliability, and the lower-bound guarantee is gone ([Green & Hershberger, 2000](https://doi.org/10.1207/S15328007SEM0702_6)).
+**When is it exact?** Both inequalities in step 3 are equalities only when every pair of item true scores is perfectly correlated *and* every $\sigma_i$ is the same, that is, when the items' true scores differ by at most a constant ($T_i = T_j + c_{ij}$). This is **essential tau-equivalence**, the case the widget shows when the spread is 0. The proof leans on the errors being uncorrelated; if they are correlated (items that share a passage, say), alpha can *overstate* reliability, and the lower-bound guarantee is gone ([Green & Hershberger, 2000](https://doi.org/10.1207/S15328007SEM0702_6)).
 :::
 
 ```{ojs}
@@ -207,6 +207,8 @@ md`A test with reliability ${sb_rho.toFixed(2)}, made ${sb_m}× as long, would h
 ```
 
 Which split should you use? There are a great many ways to split a test in half, and they give different answers. Cronbach (1951) showed that alpha is the *average* split-half coefficient over all possible splits (for the Spearman–Brown version, strictly, when the halves have equal variances). We check this with real data below.
+
+So where a test has item scores, alpha has largely replaced the split half. The split half still earns its place when the score can't be built up from item scores. A Stroop effect, for example, is the difference between mean response times on two kinds of trials ([Trials as items](trials.qmd)); it isn't a sum over items, so there is nothing for alpha to work with. But the score can be computed separately on two halves of the trials (odd and even trials, say, or many random splits averaged), the two halves correlated, and the result stepped up with Spearman–Brown.
 
 ```{ojs}
 //| echo: false
