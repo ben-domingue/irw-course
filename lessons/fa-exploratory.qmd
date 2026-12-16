@@ -23,7 +23,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-How many things does a set of items measure? Classical test theory mostly assumes the answer is one, and a high alpha doesn't check that assumption. Many instruments are built to measure several things at once: a personality inventory with five domains, a quality-of-life scale with physical and emotional subscales. And an instrument meant to measure one thing may not, as the reverse-worded items in [the instrument-building lesson](instrument-building.qmd) showed. **Factor analysis** is the family of tools for asking what, and how many, underlying dimensions account for the correlations among a set of items. It is one of the oldest ideas in psychometrics. [Spearman (1904)](https://doi.org/10.2307/1412107) proposed it to explain why children who did well in one school subject tended to do well in others, and it remains the workhorse for studying the internal structure of a scale.
+How many things does a set of items measure? Summing items into a single score, and reading alpha as that score's reliability, both treat the answer as one: the items are assumed to be **unidimensional**. A high alpha doesn't check that assumption. Many instruments are built to measure several things at once: a personality inventory with five domains, a quality-of-life scale with physical and emotional subscales. And an instrument meant to measure one thing may not, as the reverse-worded items in [the instrument-building lesson](instrument-building.qmd) showed. **Factor analysis** is the family of tools for asking what, and how many, underlying dimensions account for the correlations among a set of items. It is one of the oldest ideas in psychometrics. [Spearman (1904)](https://doi.org/10.2307/1412107) proposed it to explain why children who did well in one school subject tended to do well in others, and it remains the workhorse for studying the internal structure of a scale.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [From construct map to items](instrument-building.qmd): reverse-worded items guard against acquiescence, but respondents don't always read them as plain opposites of the forward items. In the Rosenberg Self-Esteem Scale the items fell, with one exception, into two blocks by the direction they were worded in (average correlations of 0.71 and 0.61 within the blocks, 0.23 across), with a second eigenvalue of 2.32. Wording direction acted as a second dimension, and alpha didn't reveal it.
@@ -43,15 +43,17 @@ By the end of this lesson you should be able to:
 
 ## Core ideas
 
-### A model for correlations
+### The common factor model
 
-The data for factor analysis is a correlation matrix. The **common factor model** states that each standardized item $x_i$ is a weighted combination of a small number of common factors plus something unique to that item:
-$$x_i = \lambda_{i1} f_1 + \lambda_{i2} f_2 + \dots + \lambda_{im} f_m + u_i.$$
-The weights $\lambda$ are the **loadings**. The unique part $u_i$ bundles measurement error with anything specific to the item, and it is assumed to be uncorrelated with the factors and with the other items' unique parts. That last assumption carries the model: it implies that everything the items have *in common* runs through the factors. Spearman's version had one factor; [Thurstone (1931)](https://doi.org/10.1037/h0069792) extended it to several, and his *Multiple-factor analysis* (Thurstone, 1947; see the [review by Cattell, 1948](https://doi.org/10.1007/bf02289082)) set out most of what follows.
+The **common factor model** states that each person's standardized response to an item is a weighted combination of their standing on a small number of common factors plus something unique to that item:
+$$x_{ij} = \lambda_{i1} f_{j1} + \lambda_{i2} f_{j2} + \dots + \lambda_{im} f_{jm} + u_{ij}.$$
+As elsewhere in the course, $i$ indexes items and $j$ people; $k = 1, \dots, m$ indexes factors. The factor scores $f_{jk}$ and the unique parts $u_{ij}$ vary from person to person, and the loadings do not: they belong to the items. The factors are standardized (variance 1 across people), as are the items. The weights $\lambda_{ik}$ are the **loadings**: $\lambda_{ik}$ is item $i$'s loading on factor $k$. The unique part $u_{ij}$ bundles measurement error with anything specific to the item, and it is assumed to be uncorrelated with the factors and with the other items' unique parts. That last assumption carries the model: it implies that everything the items have *in common* runs through the factors. Spearman's version had one factor; [Thurstone (1931)](https://doi.org/10.1037/h0069792) extended it to several, and his *Multiple-factor analysis* ([Thurstone, 1947](https://openlibrary.org/works/OL1205816W)) set out most of what follows.
 
-With a single factor, the model makes a strong prediction. The correlation between items $i$ and $j$ is just the product of their loadings,
-$$\text{cor}(x_i, x_j) = \lambda_i \lambda_j,$$
-so an entire matrix of correlations is generated by one loading per item. Try it.
+With a single factor, the model makes a strong prediction. Write it as $x_{ij} = \lambda_i f_j + u_{ij}$. Correlations between items are taken across people, so from here we write $x_i$ for item $i$'s responses across people (column $i$ of the data), and likewise $f$ and $u_i$. The covariance of two different items $i$ and $i'$ splits into four terms:
+$$\text{cov}(x_i, x_{i'}) = \lambda_i\lambda_{i'}\,\text{var}(f) + \lambda_i\,\text{cov}(f, u_{i'}) + \lambda_{i'}\,\text{cov}(u_i, f) + \text{cov}(u_i, u_{i'}).$$
+The middle two are zero because the unique parts are uncorrelated with the factor, and the last is zero because they are uncorrelated with each other; that is the assumption doing the work. The factor has variance 1, and for standardized items a covariance is a correlation. What is left is the product of the two loadings:
+$$\text{cor}(x_i, x_{i'}) = \lambda_i \lambda_{i'},$$
+so an entire matrix of correlations is generated by one loading per item. This is why factor analysis works from the correlation matrix: the model's claims are about how items correlate, so the correlations, not the raw responses, are the data it fits. Try it.
 
 #### Try it: correlations from one factor
 
@@ -90,7 +92,7 @@ quiz({
 })
 ```
 
-A useful quantity falls out of this: an item's **communality**, $h_i^2$, is the share of its variance explained by the common factors. The remainder, $1 - h_i^2$, is its **uniqueness**. With one factor, or several uncorrelated ones, $h_i^2 = \sum_k \lambda_{ik}^2$. When the factors correlate, as they will after an oblique rotation (below), the correlation adds a cross term: in matrix form $h_i^2 = \lambda_i^\top \Phi \lambda_i$, where $\Phi$ holds the factor correlations. An item with loadings 0.6 and 0.3 on two factors that correlate 0.5 has $0.36 + 0.09 = 0.45$ from the squares and $2 \times 0.6 \times 0.3 \times 0.5 = 0.18$ from the cross term, a communality of 0.63. An item with loading 0.3 on a single factor has a communality of $0.3^2 = 0.09$; more than 90% of what it does is its own business.
+A useful quantity falls out of this: an item's **communality**, $h_i^2$, is the share of its variance explained by the common factors. The remainder, $1 - h_i^2$, is its **uniqueness**. With one factor, or several uncorrelated ones, $h_i^2 = \sum_k \lambda_{ik}^2$. When the factors correlate, as they will after an oblique rotation (below), the correlation adds a cross term: in matrix form $h_i^2 = \boldsymbol{\lambda}_i^\top \Phi \boldsymbol{\lambda}_i$, where $\boldsymbol{\lambda}_i$ is the vector of item $i$'s loadings and $\Phi$ holds the factor correlations. An item with loadings 0.6 and 0.3 on two factors that correlate 0.5 has $0.36 + 0.09 = 0.45$ from the squares and $2 \times 0.6 \times 0.3 \times 0.5 = 0.18$ from the cross term, a communality of 0.63. An item with loading 0.3 on a single factor has a communality of $0.3^2 = 0.09$; more than 90% of what it does is its own business.
 
 A one-factor model is what "the items are **unidimensional**" means in factor-analytic terms, and it is a claim the data can reject.
 
@@ -162,39 +164,63 @@ Once we have more than one factor, which set of loadings is the right one? The d
 
 #### Try it: rotating two factors
 
-Six items, with the true loadings shown when the angle is 0. Rotate the factors and watch the loadings change while the fit does not.
+Six items generated from two factors that correlate 0.4, three items on each. Each dot is an item, placed by its loadings in the frame a factor analysis first returns, where every item loads on the first factor. The items stay put; the lines are the factor axes, and rotation moves them. An item's loading on a factor is read off parallel to the other axis, as the dashed lines show for item 1. Under an **orthogonal** rotation the axes turn together at right angles. Under an **oblique** rotation the angle between them can change too, and its cosine is the factor correlation.
 
 ```{ojs}
 //| echo: false
-viewof rot_a = Inputs.range([-90, 90], {value: 35, step: 1, label: "Rotation angle (degrees)"})
+viewof rot_mode = Inputs.radio(["Orthogonal", "Oblique"], {value: "Orthogonal", label: "Rotation"})
+viewof rot_a = Inputs.range([-90, 90], {value: 0, step: 1, label: "Angle of factor 1's axis (degrees)"})
+viewof rot_b = {
+  const s = Inputs.range([30, 150], {value: 90, step: 1, label: "Angle between the axes (degrees)"});
+  if (rot_mode === "Orthogonal") s.style.display = "none";
+  return s;
+}
 ```
 
 ```{ojs}
 //| echo: false
 rot = {
-  const L0 = [[0.8, 0.1], [0.7, 0.0], [0.6, 0.15], [0.1, 0.75], [0.0, 0.7], [0.2, 0.6]];
-  const a = rot_a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-  const L = L0.map(([x, y]) => [c * x - s * y, s * x + c * y]);
-  const impl = M => M.map(r => M.map(q => r[0] * q[0] + r[1] * q[1]));
-  const d = Math.max(...impl(L).flat().map((v, i) => Math.abs(v - impl(L0).flat()[i])));
-  const simple = L.reduce((u, [x, y]) => u + Math.abs(Math.abs(x) - Math.abs(y)), 0) / L.length;
-  return {L, d, simple};
+  // Item positions in the unrotated frame: true pattern loadings, factor correlation 0.4,
+  // turned so that the first axis runs between the two groups (as an unrotated solution does).
+  const A = [[0.67, -0.44], [0.67, -0.33], [0.50, -0.33], [0.63, 0.41], [0.67, 0.33], [0.50, 0.33]];
+  const between = rot_mode === "Orthogonal" ? 90 : rot_b;
+  const a1 = rot_a * Math.PI / 180, a2 = (rot_a + between) * Math.PI / 180;
+  const t1 = [Math.cos(a1), Math.sin(a1)], t2 = [Math.cos(a2), Math.sin(a2)];
+  // Pattern loadings: solve a = l1 t1 + l2 t2 for each item.
+  const det = t1[0] * t2[1] - t2[0] * t1[1];
+  const L = A.map(([x, y]) => [(x * t2[1] - y * t2[0]) / det, (t1[0] * y - t1[1] * x) / det]);
+  const phi = t1[0] * t2[0] + t1[1] * t2[1];
+  const impl = (M, f) => M.map(r => M.map(q => r[0] * q[0] + r[1] * q[1] + f * (r[0] * q[1] + r[1] * q[0])));
+  const d = Math.max(...impl(L, phi).flat().map((v, i) => Math.abs(v - impl(A, 0).flat()[i])));
+  const cross = L.reduce((u, [x, y]) => u + Math.min(Math.abs(x), Math.abs(y)), 0) / L.length;
+  return {A, L, t1, t2, phi, d, cross};
 }
 Plot.plot({
-  width: 420, height: 420, x: {label: "Loading on factor 1", domain: [-1, 1]}, y: {label: "Loading on factor 2", domain: [-1, 1]},
-  marks: [Plot.ruleX([0]), Plot.ruleY([0]),
-          Plot.dot(rot.L.map(([x, y], i) => ({x, y, item: `${i + 1}`, g: i < 3 ? "Items 1–3" : "Items 4–6"})), {x: "x", y: "y", r: 7, fill: "g"}),
-          Plot.text(rot.L.map(([x, y], i) => ({x, y, t: `${i + 1}`})), {x: "x", y: "y", text: "t", dy: -12})],
-  color: {legend: true, range: [palette.main, palette.contrast]}
+  width: 440, height: 440,
+  x: {label: null, domain: [-1.05, 1.05], ticks: []}, y: {label: null, domain: [-1.05, 1.05], ticks: []},
+  color: {legend: true, range: [palette.main, palette.contrast]},
+  marks: [
+    Plot.line(d3.range(0, 361, 3).map(t => [Math.cos(t * Math.PI / 180), Math.sin(t * Math.PI / 180)]), {stroke: "#ddd"}),
+    Plot.link([rot.t1, rot.t2], {x1: t => -t[0], y1: t => -t[1], x2: t => t[0], y2: t => t[1], stroke: "#444", strokeWidth: 1.5}),
+    Plot.text([[...rot.t1, "Factor 1"], [...rot.t2, "Factor 2"]], {x: t => t[0], y: t => t[1], text: t => t[2], dx: 6, dy: -8, fontWeight: "bold"}),
+    Plot.link([[rot.L[0][0] * rot.t1[0], rot.L[0][0] * rot.t1[1]], [rot.L[0][1] * rot.t2[0], rot.L[0][1] * rot.t2[1]]],
+              {x1: p => p[0], y1: p => p[1], x2: () => rot.A[0][0], y2: () => rot.A[0][1], strokeDasharray: "4,3", stroke: "#888"}),
+    Plot.dot(rot.A.map(([x, y], i) => ({x, y, g: i < 3 ? "Items 1–3" : "Items 4–6"})), {x: "x", y: "y", r: 7, fill: "g"}),
+    Plot.text(rot.A.map(([x, y], i) => ({x, y, t: `${i + 1}`})), {x: "x", y: "y", text: "t", dy: -12})
+  ]
 })
 ```
 
 ```{ojs}
 //| echo: false
-md`Largest change in any implied correlation: **${rot.d.toExponential(1)}** (i.e., none). Simplicity of the loadings (average gap between each item's two loadings): **${rot.simple.toFixed(2)}**${Math.abs(rot_a) < 3 ? " — near its best: each item loads on one factor." : "."}`
+md`| Item | Factor 1 | Factor 2 |
+|:-:|:-:|:-:|
+${rot.L.map(([x, y], i) => `| ${i + 1} | ${x.toFixed(2)} | ${y.toFixed(2)} |`).join("\n")}
+
+Factor correlation: **${rot.phi.toFixed(2)}**. Average cross-loading (each item's smaller loading, in absolute value): **${rot.cross.toFixed(2)}**. Largest change in any implied correlation: **${rot.d.toExponential(1)}** (i.e., none).`
 ```
 
-The points swing around the origin as a rigid body, and the implied correlations never change. Only the simplicity score moves, and it is largest near an angle of 0, where each item sits close to one axis.
+At the start, every item loads 0.5 or more on factor 1, a frame that says little about the two groups. Turning the orthogonal axes helps, but the best it can do (an angle near −33°) leaves items 4–6 with cross-loadings around 0.3, because their axis is forced to stay at right angles to factor 1. Switch to oblique and narrow the angle between the axes to about 66°: both axes then run through their groups, the cross-loadings fall to near zero, and the factor correlation reads 0.4, the value the items were generated from. Through all of it the implied correlations never change.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: why the data can't choose a rotation
@@ -206,9 +232,9 @@ $$\text{cor}(x) = \Lambda \Phi \Lambda^\top + \Psi.$$
 
 **Orthogonal rotation.** Let $T$ be any orthogonal $m \times m$ matrix ($T T^\top = I$), and take new loadings $\Lambda^* = \Lambda T$ with $\Phi = I$. Then
 $$\Lambda^* \Lambda^{*\top} = \Lambda T T^\top \Lambda^\top = \Lambda \Lambda^\top,$$
-so every implied correlation is unchanged. The widget's $T$ is the $2 \times 2$ rotation by the slider's angle.
+so every implied correlation is unchanged. In the widget's orthogonal mode, $T$ is the $2 \times 2$ rotation by the slider's angle.
 
-**Oblique rotation.** Let $T$ be any invertible matrix, and take $\Lambda^* = \Lambda (T^{\top})^{-1}$ and $\Phi^* = T^\top \Phi T$. Then $\Lambda^* \Phi^* \Lambda^{*\top} = \Lambda (T^{\top})^{-1} T^\top \Phi T\, T^{-1} \Lambda^\top = \Lambda \Phi \Lambda^\top$. (With the factor variances held at 1, $T$ must keep the diagonal of $\Phi^*$ at 1.)
+**Oblique rotation.** Let $T$ be any invertible matrix, and take $\Lambda^* = \Lambda (T^{\top})^{-1}$ and $\Phi^* = T^\top \Phi T$. Then $\Lambda^* \Phi^* \Lambda^{*\top} = \Lambda (T^{\top})^{-1} T^\top \Phi T\, T^{-1} \Lambda^\top = \Lambda \Phi \Lambda^\top$. (With the factor variances held at 1, $T$ must keep the diagonal of $\Phi^*$ at 1.) In the widget's oblique mode, starting from $\Phi = I$, the columns of $T$ are unit vectors along the two axes, so $\Phi^* = T^\top T$ holds the cosine of the angle between them.
 
 **What it means.** The likelihood, the residuals and every fit statistic depend on the data only through the implied correlations, so they cannot prefer one $T$ over another. A rotation criterion (varimax, oblimin, …) is an extra rule for choosing $T$, and it is a choice about description. The same indeterminacy reappears when a confirmatory model has to fix loadings to be identified ([Factor analysis II](fa-confirmatory.qmd)) and in multidimensional item response models ([Dimensionality and multidimensional IRT](dimensionality.qmd)). If you've done [the Rasch lesson](rasch.qmd), it is a cousin of the scale's missing origin: the data fix differences, not the frame they are described in.
 :::
@@ -372,7 +398,7 @@ Identical root-mean-square residuals: the orthogonal and oblique solutions fit e
 
 ## Problems
 
-1. **One factor.** Show that under a one-factor model with standardized items and factor, $\text{cor}(x_i, x_j) = \lambda_i\lambda_j$ for $i \ne j$. Then show that, for any four items, $\text{cor}(x_1,x_3)\,\text{cor}(x_2,x_4) = \text{cor}(x_1,x_4)\,\text{cor}(x_2,x_3)$. (These "tetrad" constraints were Spearman's test for a single factor; Spearman & Holzinger, 1924.)
+1. **One factor, and more.** Extend the derivation in the text to $m$ uncorrelated factors: show that $\text{cor}(x_i, x_{i'}) = \sum_k \lambda_{ik}\lambda_{i'k}$ for $i \ne i'$. Then return to one factor and show that, for any four items, $\text{cor}(x_1,x_3)\,\text{cor}(x_2,x_4) = \text{cor}(x_1,x_4)\,\text{cor}(x_2,x_3)$. (These "tetrad" constraints were Spearman's test for a single factor; Spearman & Holzinger, 1924.)
 2. **Reliability, revisited.** In a one-factor model, what is the correlation between the sum of the items and the factor? Use your answer to explain why items with low loadings contribute little to reliability, and connect it to the proof that alpha is a lower bound in [the reliability lesson](ctt-reliability.qmd). What does tau-equivalence mean in terms of loadings?
 3. **Planning a pilot.** You are piloting a new 15-item scale written for three factors, and you expect loadings of about 0.5 and factor correlations of about 0.3. Using the simulation, find the smallest sample (to the nearest 50) at which parallel analysis finds three factors in at least 9 of 10 seeds. How does your answer change if the loadings are 0.4? What does this suggest about relying on one rule in a small pilot?
 4. **Formats.** The BFI-2 data come from four randomly assigned response formats (`itemcov_format`: Likert `L`, Expanded `E`, and two item-specific versions, `ISF` and `ISL`). Fit the five-factor model separately in each format. Factor order and sign are arbitrary in each fit, so match the factors up first (by which items load on them). Do the same items load on the same factors? Are the loadings noticeably stronger in any format? What would a difference tell you about the formats, and why does random assignment matter for that inference? (Zhang et al., 2025, is the place to compare notes; [Measurement invariance](measurement-invariance.qmd) gives the formal test of whether a structure holds across groups.)
