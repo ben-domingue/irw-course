@@ -374,11 +374,13 @@ Summarised as one number, this test's reliability is 0.81, which on a $\theta$ s
 | Score | Coefficient | What it assumes |
 |---|---|---|
 | Sum score | alpha ([Classical test theory and reliability](ctt-reliability.qmd)) | item errors uncorrelated; equals the reliability when the items are also essentially tau-equivalent, and is a lower bound otherwise |
-| Sum score | omega ([McDonald, 1999](https://doi.org/10.4324/9781410601087)) | a factor model for the items, which may load unequally; here, one factor and a straight line from factor to response |
+| Sum score | omega ([McDonald, 1999](https://doi.org/10.4324/9781410601087)) | a factor model for the items, which may load unequally; here, one factor and a straight line from factor to response. Computed from that model's loadings |
 | Factor score | its squared correlation with the factor ([Grice, 2001](https://doi.org/10.1037/1082-989X.6.4.430)) | the same factor model, with items weighted by it rather than equally |
 | $\hat\theta$ | marginal reliability ([Green, Bock, Humphreys, Linn & Reckase, 1984](https://doi.org/10.1111/j.1745-3984.1984.tb01039.x)), or its empirical version | the IRT model, and a distribution of $\theta$ to average the curve over |
 
-If you've done [Factor analysis II](fa-confirmatory.qmd), omega is the coefficient built there. Marginal reliability averages $I(\theta)/(I(\theta) + 1)$ over a standard normal $\theta$; the empirical version uses the respondents' estimates and standard errors instead, and is the 0.81 above.
+Omega and the factor score both rest on the factor model's loadings, but use them differently. Omega is computed from the loadings $\lambda_i$ and unique variances $\psi_i$,
+$$\omega = \frac{(\sum_i \lambda_i)^2}{(\sum_i \lambda_i)^2 + \sum_i \psi_i},$$
+so it uses them to judge how much of the sum score is signal, while the sum score itself still weights every item equally. The factor score uses the same loadings as weights. If you've done [Factor analysis II](fa-confirmatory.qmd), omega is the coefficient built there. Marginal reliability averages $I(\theta)/(I(\theta) + 1)$ over a standard normal $\theta$; the empirical version uses the respondents' estimates and standard errors instead, and is the 0.81 above.
 
 ```{r reliabilities-fl}
 #| echo: true
