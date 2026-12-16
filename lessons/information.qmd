@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-How precise is a score? Classical test theory gives one answer for everyone, yet a test measures well where its items are and poorly where they aren't, so a respondent in the middle of a well-built test and one far above it get very different precision from the same items. Item response models put this in numbers. The curvature of a respondent's likelihood becomes **information**, information adds up across items, and one over its square root is a standard error that changes along the scale. This lesson builds that machinery for the Rasch model, the 2PL and the 3PL, then uses it for two jobs: seeing where a real test is precise, and choosing a few items that are precise where a decision is made.
+How precise is a score? Classical test theory gives one answer for everyone, yet a test measures well where its items are and poorly where they aren't, so a respondent in the middle of a well-built test and one far above it get very different precision from the same items. Item response models put numbers on that difference. The curvature of a respondent's likelihood becomes **information**, information adds up across items, and one over its square root is a standard error that changes along the scale. This lesson builds that machinery for the Rasch model, the 2PL and the 3PL, then uses it for two jobs: seeing where a real test is precise, and choosing a few items that are precise where a decision is made.
 
 ## Goals
 
@@ -39,19 +39,19 @@ By the end of this lesson you should be able to:
 ### Information is the curvature of the likelihood
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The likelihood and logistic regression](likelihood.qmd): a sharper peak in the log likelihood means a more precise estimate. The negative of the second derivative at the peak is the **Fisher information**, and one over its square root is the standard error. Observations with a probability near 0 or 1 add almost nothing, because each contributes a term $p(1-p)$.
+**Recall** from [The likelihood and logistic regression](likelihood.qmd): a sharper peak in the log likelihood means a more precise estimate. The negative of the second derivative at the peak is the Fisher information, and one over its square root is the standard error. Observations with a probability near 0 or 1 add almost nothing, because each contributes a term $p(1-p)$.
 :::
 
-Nothing in that argument was specific to coins. Take one respondent, hold the item parameters fixed, and treat $\theta$ as the unknown: the observations are that respondent's answers, and the log likelihood for $\theta$ is a sum over items ([Birnbaum, 1968](https://openlibrary.org/works/OL6568286W); [Lord, 1980](https://doi.org/10.4324/9780203056615)). Its curvature says how sure we can be about this respondent's $\theta$. The general formula for that curvature, the **information function**, is in the Go deeper callout below; the rest of the lesson uses its special cases, one model at a time. What makes it sharper: more items, or better-placed ones?
+Nothing in that argument was specific to coins. Take one respondent, hold the item parameters fixed, and treat $\theta$ as the unknown: the observations are that respondent's answers, and the log likelihood for $\theta$ is a sum over items ([Birnbaum, 1968](https://openlibrary.org/works/OL6568286W); [Lord, 1980](https://doi.org/10.4324/9780203056615)). Its curvature shows how sure we can be about this respondent's $\theta$. The general formula for that curvature, the **information function**, is in the Go deeper callout below; the rest of the lesson uses its special cases, one model at a time. What makes the curve sharper: more items, or better-placed ones?
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: the information function in general
 
 **Assumptions:** one respondent answers $I$ dichotomous items; the item parameters are known; $P_i(\theta) = \Pr(x_i = 1 \mid \theta)$ is a smooth function of $\theta$, with derivative $P_i'(\theta)$; responses are locally independent given $\theta$. No particular item model is assumed until the last step.
 
-**Definition.** The log likelihood for $\theta$ is $\ell(\theta) = \sum_i \big[x_i \log P_i + (1 - x_i)\log(1 - P_i)\big]$, a sum because local independence makes the probability of the pattern a product. Its derivative, the **score**, is
+**Definition.** The log likelihood for $\theta$ is $\ell(\theta) = \sum_i \big[x_i \log P_i + (1 - x_i)\log(1 - P_i)\big]$, a sum because local independence makes the probability of the pattern a product. Its derivative, the score, is
 $$\frac{\partial \ell}{\partial \theta} = \sum_i \frac{P_i'\,(x_i - P_i)}{P_i(1 - P_i)}.$$
-The **Fisher information** for $\theta$ is the expected negative second derivative of $\ell$, which equals the variance of the score ([Fisher, 1925](https://doi.org/10.1017/S0305004100009580)):
+The Fisher information for $\theta$ is the expected negative second derivative of $\ell$, which equals the variance of the score ([Fisher, 1925](https://doi.org/10.1017/S0305004100009580)):
 $$I(\theta) = -\,E\!\left[\frac{\partial^2 \ell}{\partial \theta^2}\right] = \text{Var}\!\left[\frac{\partial \ell}{\partial \theta}\right].$$
 
 **One item.** Each term of the score has mean 0, and $x_i$ has variance $P_i(1 - P_i)$, so
@@ -113,9 +113,9 @@ At the defaults this respondent gets 3 of 10 right, and the estimate, −1.01, l
 
 Each item adds one term to the curvature. Under the Rasch model that term is
 $$I_i(\theta) = P_i(\theta)\,\big(1 - P_i(\theta)\big),$$
-the variance of a single 0/1 response. It is largest, 1/4, where $P_i = 1/2$, which under the Rasch model is at $\theta = b_i$, and it fades on either side: a respondent far above or below an item almost always gives the answer we'd have predicted, and a predictable answer carries little news. The Go deeper callout above gives the general formula it comes from.
+the variance of a single 0/1 response. It is largest, 1/4, where $P_i = 1/2$, which under the Rasch model is at $\theta = b_i$, and it fades on either side: a respondent far above or below an item almost always gives the answer we'd have predicted, and a predictable answer carries little news. The Go deeper callout above gives the general formula this term comes from.
 
-The 2PL multiplies it by the squared slope,
+The 2PL multiplies the Rasch term by the squared slope,
 $$I_i(\theta) = a_i^2\,P_i(\theta)\,\big(1 - P_i(\theta)\big),$$
 so an item with $a = 2$ carries four times the information of a Rasch item at its peak, over a narrower band.
 
@@ -127,7 +127,7 @@ Information is where that weighting shows up in precision. Each term of the scor
 
 The 3PL adds a lower asymptote $c$, and the information (the expected information; see the callout above) becomes
 $$I_i(\theta) = a_i^2\,\frac{\big(P_i - c_i\big)^2}{(1 - c_i)^2}\,\frac{1 - P_i}{P_i}.$$
-With $c > 0$ it falls, most of all below the item's difficulty, where a correct answer may be a guess and so says less about $\theta$; the peak moves above $b$ (problem 1 finds by how much). What fixing $c$ or giving it a prior does to information at the bottom of the scale is for [Guessing and priors](guessing-priors.qmd).
+With $c > 0$ the information falls, most of all below the item's difficulty, where a correct answer may be a guess and so tells us less about $\theta$; the peak moves above $b$ (problem 1 finds by how much). What fixing $c$ or giving it a prior does to information at the bottom of the scale is for [Guessing and priors](guessing-priors.qmd).
 
 #### Try it: an item's information curve
 
@@ -254,7 +254,7 @@ quiz({
 **Recall** from [The Rasch model](rasch.qmd): a Wright map puts respondents and item difficulties on one scale. Where they overlap, the test can tell people apart; where respondents sit beyond every item, it can't. That lesson handed the idea on by name: precision depends on where you are on the scale.
 :::
 
-The test information curve is the Wright map with error bars. Read against the distribution of respondents, it says for whom a test is precise, and the design question turns around: given the respondents we care about, where should the items go? [Lord (1977)](https://doi.org/10.1111/j.1745-3984.1977.tb00032.x) set out test construction this way: specify the information you need along the scale (a *target information function*), then add items until their sum reaches it. A test that must rank everyone wants its items spread across the population; a test that makes one pass/fail decision wants them bunched at the cut. What a CSEM means for a reported score, and for respondents near a cut score where information is low, is the subject of [What does a score mean?](score-meaning.qmd).
+The test information curve is the Wright map with error bars. Read against the distribution of respondents, the curve shows for whom a test is precise, and the design question turns around: given the respondents we care about, where should the items go? [Lord (1977)](https://doi.org/10.1111/j.1745-3984.1977.tb00032.x) set out test construction this way: specify the information you need along the scale (a target information function), then add items until their sum reaches it. A test that must rank everyone wants its items spread across the population; a test that makes one pass/fail decision wants them bunched at the cut. What a CSEM means for a reported score, and for respondents near a cut score where information is low, is the subject of [What does a score mean?](score-meaning.qmd).
 
 ```{ojs}
 //| echo: false
@@ -321,7 +321,7 @@ The default form (the first five items) gives 1.72 at $\theta = -1$, more than 3
 
 Does $1/\sqrt{I(\theta)}$ describe how far estimates actually fall from the truth? The code below simulates Rasch responses from 4,000 respondents spread evenly from $\theta = -3$ to 3, estimates each $\theta$ by maximum likelihood with the difficulties treated as known, and compares the SD of $\hat\theta - \theta$ within bins of true $\theta$ with the CSEM. It is base R and runs in a second or two.
 
-With the seed as written (20 items from $b = -2$ to 2), the two agree closely across the middle: 0.53 and 0.52 near $\theta = 0$, and 0.56 and 0.56 at $\theta = 1.25$. At the ends they part. In the bins at $\pm 2.75$, 34 and 38 respondents answered every item wrong or every item right and have no estimate at all, and the rest scatter *less* than the CSEM says (0.66 and 0.64 against 0.79): the respondents who would have had the largest errors are the ones who drop out. Change `b` to `rep(1, 20)`, all items at one difficulty. Now 202 respondents in the lowest bin have no estimate, and the CSEM there, 1.49, is more than three times the scatter of the rest (0.42). Then try five items, `seq(-2, 2, length.out = 5)`. The formula is a large-sample result; with few items it is a rough guide, and what to do about respondents with no finite estimate is for [Estimating abilities](ability-estimation.qmd).
+With the seed as written (20 items from $b = -2$ to 2), the two agree closely across the middle: 0.53 and 0.52 near $\theta = 0$, and 0.56 and 0.56 at $\theta = 1.25$. At the ends they part. In the bins at $\pm 2.75$, 34 and 38 respondents answered every item wrong or every item right and have no estimate at all, and the rest scatter less than the CSEM predicts (0.66 and 0.64 against 0.79): the respondents who would have had the largest errors are the ones who drop out. Change `b` to `rep(1, 20)`, all items at one difficulty. Now 202 respondents in the lowest bin have no estimate, and the CSEM there, 1.49, is more than three times the scatter of the rest (0.42). Then try five items, `seq(-2, 2, length.out = 5)`. The formula is a large-sample result; with few items it is a rough guide, and what to do about respondents with no finite estimate is for [Estimating abilities](ability-estimation.qmd).
 
 ```{webr}
 {{< include code/information-sim.R >}}
@@ -367,7 +367,27 @@ The test information peaks at 7.45 near $\theta = -0.77$, where the CSEM is 0.37
 #| code-fold: show
 ```
 
-Summarised as one number, this test's reliability is 0.81, which on a $\theta$ scale with SD 1 implies one SEM of 0.44 for everyone. The curve says otherwise: 0.50 at the 2.5th percentile of respondents, 0.81 at the 97.5th, and 0.37 at its best. The single number averages over a curve that varies by more than a factor of two across these respondents.
+Summarised as one number, this test's reliability is 0.81, which on a $\theta$ scale with SD 1 implies one SEM of 0.44 for everyone. The CSEM curve gives 0.50 at the 2.5th percentile of respondents, 0.81 at the 97.5th, and 0.37 at its best. The single number averages over a curve that varies by more than a factor of two across these respondents.
+
+**Which score is the reliability about?** That 0.81 belongs to $\hat\theta$. The same responses could be reported as a sum score or a factor score, and each has a reliability that rests on its own model.
+
+| Score | Coefficient | What it assumes |
+|---|---|---|
+| Sum score | alpha ([Classical test theory and reliability](ctt-reliability.qmd)) | item errors uncorrelated; equals the reliability when the items are also essentially tau-equivalent, and is a lower bound otherwise |
+| Sum score | omega ([McDonald, 1999](https://doi.org/10.4324/9781410601087)) | a factor model for the items, which may load unequally; here, one factor and a straight line from factor to response. Computed from that model's loadings |
+| Factor score | its squared correlation with the factor ([Grice, 2001](https://doi.org/10.1037/1082-989X.6.4.430)) | the same factor model, with items weighted by it rather than equally |
+| $\hat\theta$ | marginal reliability ([Green, Bock, Humphreys, Linn & Reckase, 1984](https://doi.org/10.1111/j.1745-3984.1984.tb01039.x)), or its empirical version | the IRT model, and a distribution of $\theta$ to average the curve over |
+
+Omega and the factor score both rest on the factor model's loadings, but use them differently. Omega is computed from the loadings $\lambda_i$ and unique variances $\psi_i$,
+$$\omega = \frac{(\sum_i \lambda_i)^2}{(\sum_i \lambda_i)^2 + \sum_i \psi_i},$$
+so it uses them to judge how much of the sum score is signal, while the sum score itself still weights every item equally. The factor score uses the same loadings as weights. If you've done [Factor analysis II](fa-confirmatory.qmd), omega is the coefficient built there. Marginal reliability averages $I(\theta)/(I(\theta) + 1)$ over a standard normal $\theta$; the empirical version uses the respondents' estimates and standard errors instead, and is the 0.81 above.
+
+```{r reliabilities-fl}
+#| echo: true
+#| code-fold: show
+```
+
+All five lie between 0.80 and 0.83, and the three scores order the respondents almost identically (rank correlations of 0.98 or more). So here the choice of coefficient changes little. Should we expect the coefficients to agree elsewhere? Not when loadings differ a lot or a test has few items, and not when the straight line fits 0/1 responses badly; [Béland and Falk (2022)](https://doi.org/10.1177/01466216221084210) compare ways of computing a sum score's reliability from dichotomous items. The factor score's 0.83 is a little higher because it gives the two flat items little weight, where the sum score counts them like any other. That gap compares two scores, not two estimates of one quantity: a reliability describes a score, under a model, in a population. And none of the five shows where on the scale the test is precise, which takes the curve.
 
 ```{r plot-fl}
 #| echo: true
@@ -376,7 +396,7 @@ Summarised as one number, this test's reliability is 0.81, which on a $\theta$ s
 #| fig-height: 4
 ```
 
-This is the Wright map with error bars that the Rasch lesson promised: the respondents' estimates (bars) with the CSEM (line) laid over them. The CSEM is lowest just below the middle of the respondents and rises faster to the right, because the test has few hard items: only three difficulties are above 0.5.
+The plot is the Wright map with error bars that the Rasch lesson promised: the respondents' estimates (bars) with the CSEM (line) laid over them. The CSEM is lowest just below the middle of the respondents and rises faster to the right, because the test has few hard items: only three difficulties are above 0.5.
 
 ### A short form for decisions near $\theta = -1$
 
@@ -431,9 +451,9 @@ predict({
 #| fig-height: 4
 ```
 
-The information peaks at 18.22 at $\theta = 1.83$, a CSEM of 0.23, lower than the financial-literacy test reaches anywhere. At $\theta = 0$ the CSEM is 0.88; at $\theta = -1$ it is 2.27. Everyone who endorsed nothing gets the same estimate, −0.55, where the CSEM is 1.49, and only 16% of respondents have a CSEM below 0.4. For most of these students, the scale says little more than "not high".
+The information peaks at 18.22 at $\theta = 1.83$, a CSEM of 0.23, lower than the financial-literacy test reaches anywhere. At $\theta = 0$ the CSEM is 0.88; at $\theta = -1$ it is 2.27. Everyone who endorsed nothing gets the same estimate, −0.55, where the CSEM is 1.49, and only 16% of respondents have a CSEM below 0.4. For most of these students, the scale tells us little more than "not high".
 
-That is what a screening scale is for. Its items are ones few people endorse, so that endorsing several picks out the few respondents high on the trait; its precision is spent at the high end, where a screen makes its decisions. The curve that would be a problem for ranking all 5,831 students is the right shape for finding the ones to invite for a follow-up interview. Whether a test is precise is always a question of where, and for which decision.
+Precision spent at the high end is what a screening scale is for. Its items are ones few people endorse, so that endorsing several picks out the few respondents high on the trait; its precision is spent at the high end, where a screen makes its decisions. The curve that would be a problem for ranking all 5,831 students is the right shape for finding the ones to invite for a follow-up interview. Whether a test is precise is always a question of where, and for which decision.
 
 ## Problems
 
@@ -454,6 +474,10 @@ ask_claude("information", "It covers item and test information in item response 
 - Lord, F. M., & Novick, M. R. (1968). *Statistical theories of mental test scores* (with contributions by A. Birnbaum). Addison-Wesley. <https://openlibrary.org/works/OL6568286W>. Birnbaum's chapters introduce the information of an item and of a test.
 - Lord, F. M. (1980). *Applications of item response theory to practical testing problems*. Erlbaum. <https://doi.org/10.4324/9780203056615>. Information functions put to work in test design.
 - Lord, F. M. (1977). Practical applications of item characteristic curve theory. *Journal of Educational Measurement*, 14(2), 117–138. <https://doi.org/10.1111/j.1745-3984.1977.tb00032.x>. Building a test to a target information curve.
+- Green, B. F., Bock, R. D., Humphreys, L. G., Linn, R. L., & Reckase, M. D. (1984). Technical guidelines for assessing computerized adaptive tests. *Journal of Educational Measurement*, 21(4), 347–360. <https://doi.org/10.1111/j.1745-3984.1984.tb01039.x>. Marginal reliability, for tests whose precision varies by respondent.
+- Kim, S. (2012). A note on the reliability coefficients for item response model-based ability estimates. *Psychometrika*, 77(1), 153–162. <https://doi.org/10.1007/s11336-011-9238-0>. Reliability coefficients for estimates of $\theta$.
+- Béland, S., & Falk, C. F. (2022). A comparison of modern and popular approaches to calculating reliability for dichotomously scored items. *Applied Psychological Measurement*, 46(4), 321–337. <https://doi.org/10.1177/01466216221084210>. Reliability when the items are right or wrong.
+- Grice, J. W. (2001). Computing and evaluating factor scores. *Psychological Methods*, 6(4), 430–450. <https://doi.org/10.1037/1082-989X.6.4.430>. How well factor scores stand in for the factor.
 - Samejima, F. (1977). A use of the information function in tailored testing. *Applied Psychological Measurement*, 1(2), 233–247. <https://doi.org/10.1177/014662167700100209>. The standard error, rather than reliability, as the index of a score's dependability.
 - Kolen, M. J., Zeng, L., & Hanson, B. A. (1996). Conditional standard errors of measurement for scale scores using IRT. *Journal of Educational Measurement*, 33(2), 129–140. <https://doi.org/10.1111/j.1745-3984.1996.tb00485.x>. The CSEM on the score scale a testing program reports.
 - Fisher, R. A. (1925). Theory of statistical estimation. *Mathematical Proceedings of the Cambridge Philosophical Society*, 22(5), 700–725. <https://doi.org/10.1017/S0305004100009580>. Where information as a property of an estimation problem comes from.
