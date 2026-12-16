@@ -139,7 +139,7 @@ where $\theta_j$ is respondent $j$'s usual speed (higher is slower), $c_t$ is 1 
 
 With $L$ trials of each kind (congruent and incongruent), a respondent's observed effect (mean incongruent RT minus mean congruent RT) has variance $\tau^2_\gamma + 2\sigma^2/L$ across respondents, so its reliability is
 $$\rho_\gamma = \frac{\tau^2_\gamma}{\tau^2_\gamma + 2\sigma^2/L}.$$
-The group test of the average effect, over $N$ respondents, is $t = \hat\delta \big/ \sqrt{(\tau^2_\gamma + 2\sigma^2/L)/N}$. The between-person variance $\tau^2_\gamma$ is in the numerator of the reliability and the denominator of $t$: the less people differ, the larger $t$ and the lower the reliability. [Hedge, Powell and Sumner (2018)](https://doi.org/10.3758/s13428-017-0935-1) draw the consequence: an effect becomes established, and the experiment that shows it popular, when people differ little in it, and the same small spread leaves the effect unreliable as a measure of individuals. This is the **reliability paradox**.
+The group test of the average effect, over $N$ respondents, is $t = \hat\delta \big/ \sqrt{(\tau^2_\gamma + 2\sigma^2/L)/N}$. The between-person variance $\tau^2_\gamma$ is in the numerator of the reliability and the denominator of $t$: the less people differ, the larger $t$ and the lower the reliability. [Hedge, Powell and Sumner (2018)](https://doi.org/10.3758/s13428-017-0935-1) draw the consequence: an effect becomes established, and the experiment that shows it popular, when people differ little in it, and the same small spread leaves the effect unreliable as a measure of individuals. This is the [reliability paradox](validity-evidence.qmd).
 
 #### Try it: where the variance lives
 
@@ -172,7 +172,7 @@ Plot.plot({
 md`Reliability of each respondent's effect: **${vp.relEffect.toFixed(2)}**; of their mean RT: **${vp.relMean.toFixed(2)}**. Group test of the effect: **t = ${vp.t.toFixed(1)}**.`
 ```
 
-Shrink the person SD toward 0. The t statistic *rises*, from 24 to 42, as the reliability of the effect falls to 0: the less people differ, the clearer the manipulation and the emptier the ranking. More trials help slowly, because a difference carries the noise of two means: at a person SD of 0.05 s it takes about 200 trials of each kind to reach 0.9. The reliability of mean RT stays near 0.97.
+Shrink the person SD toward 0. The t statistic rises, from 24 to 42, as the reliability of the effect falls to 0: the less people differ, the clearer the manipulation and the emptier the ranking. More trials help slowly, because a difference carries the noise of two means: at a person SD of 0.05 s it takes about 200 trials of each kind to reach 0.9. The reliability of mean RT stays near 0.97.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Validity as causation](validity-causal.qmd): a timed Stroop there had an effect retest correlation of 0.17, against 0.73 for congruent RT. The variance ratio here explains why trials help as they do.

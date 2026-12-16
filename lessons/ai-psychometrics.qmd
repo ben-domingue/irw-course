@@ -81,7 +81,7 @@ md`| | Exact agreement | Kappa | QWK | Mean score |
 
 As the widget loads, the engine agrees with human 1 about as well as human 2 does (QWK 0.70 against 0.65; the gap is sampling noise). Shift it up half a point: exact agreement falls from 0.54 to 0.47, QWK only to 0.65. Compress its scale to 0.6 and QWK drops to 0.55. Then cut its noise to 0.3 with the scale at 0.7: it matches the human baseline (0.66) while still hugging the middle. The same QWK can come from quite different engines.
 
-QWK depends on the margins of the table and the length of the scale ([Lewis & Casabianca, 2026](https://doi.org/10.1111/emip.70017)). The proportional reduction in mean squared error (PRMSE) judges an engine against the human raters' *true* scores, allowing for their unreliability, and can reach a different conclusion from QWK on the same data ([McCaffrey, Casabianca & Johnson, 2025](https://doi.org/10.1111/jedm.70011)). And agreement shows nothing about what the engine responds to: in 240,000 admission essays, content and style correlated more strongly with household income than SAT scores did ([Alvero et al., 2021](https://doi.org/10.1126/sciadv.abi9031)). An engine could agree with human raters and carry that signal too; Williamson et al.'s subgroup evidence is how you would find out.
+QWK depends on the margins of the table and the length of the scale ([Lewis & Casabianca, 2026](https://doi.org/10.1111/emip.70017)). The proportional reduction in mean squared error (PRMSE) judges an engine against the human raters' true scores, allowing for their unreliability, and can reach a different conclusion from QWK on the same data ([McCaffrey, Casabianca & Johnson, 2025](https://doi.org/10.1111/jedm.70011)). And agreement shows nothing about what the engine responds to: in 240,000 admission essays, content and style correlated more strongly with household income than SAT scores did ([Alvero et al., 2021](https://doi.org/10.1126/sciadv.abi9031)). An engine could agree with human raters and carry that signal too; Williamson et al.'s subgroup evidence is how you would find out.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Rater models](rater-models.qmd): an engine is one more rater, with a severity of its own. [Casabianca, Donoghue, Shin, Chao and Choi (2023)](https://doi.org/10.1111/jedm.12360) found that two human ratings connected raters better than one human rating plus an engine's, and that engine scores alone did not connect raters adequately.
@@ -104,7 +104,7 @@ quiz({
 
 **Assumptions:** two raters score the same $n$ responses on an integer scale; $p_{ik}$ is the observed share with scores $(i, k)$; the expected shares are the products of the margins, $p_{i\cdot}\,p_{\cdot k}$; weights are $(i - k)^2$; means, variances and the covariance are computed with divisor $n$.
 
-The numerator of the fraction in QWK is the mean squared difference between the two scores, $\sum_{i,k} (i-k)^2 p_{ik} = E[(X - Y)^2]$. The denominator is the same expectation for two *independent* raters with the same margins. Expanding the square,
+The numerator of the fraction in QWK is the mean squared difference between the two scores, $\sum_{i,k} (i-k)^2 p_{ik} = E[(X - Y)^2]$. The denominator is the same expectation for two independent raters with the same margins. Expanding the square,
 $$E[(X-Y)^2] = \sigma_X^2 + \sigma_Y^2 - 2\sigma_{XY} + (\mu_X - \mu_Y)^2,$$
 and under independence the covariance term is 0. So
 $$\text{QWK} = 1 - \frac{\sigma_X^2 + \sigma_Y^2 - 2\sigma_{XY} + (\mu_X - \mu_Y)^2}{\sigma_X^2 + \sigma_Y^2 + (\mu_X - \mu_Y)^2} = \frac{2\sigma_{XY}}{\sigma_X^2 + \sigma_Y^2 + (\mu_X - \mu_Y)^2}.$$
@@ -316,7 +316,7 @@ predict({
 #| code-fold: show
 ```
 
-Longer answerable questions are somewhat harder (r = −0.26). Across all 90 the correlation is −0.11, because the impossible questions are both shorter (7.5 words against 11.4) and much harder (0.34 correct against 0.70), which pulls the other way. What the text *states* matters more than its length: the flag for an impossible question explains 23% of the variance in logit proportion correct, word count 1%. Now the LLTM with an item residual, the text features as item predictors:
+Longer answerable questions are somewhat harder (r = −0.26). Across all 90 the correlation is −0.11, because the impossible questions are both shorter (7.5 words against 11.4) and much harder (0.34 correct against 0.70), which pulls the other way. What the text states matters more than its length: the flag for an impossible question explains 23% of the variance in logit proportion correct, word count 1%. Now the LLTM with an item residual, the text features as item predictors:
 
 ```{r lltm-iq}
 #| echo: true
@@ -380,7 +380,7 @@ Alpha is 0.89, yet 59 of the 190 students answered every item correctly. The alp
 #| code-fold: show
 ```
 
-We keep the 897 respondents who answered every item. Does each item go with its trait? Each item's correlation with the sum of the *other* items of each trait:
+We keep the 897 respondents who answered every item. Does each item go with its trait? Each item's correlation with the sum of the other items of each trait:
 
 ```{r itemrest-big5}
 #| echo: true
@@ -418,7 +418,7 @@ ask_claude("ai-psychometrics", "It covers how AI and psychometrics meet: judging
 
 ## Across the IRW
 
-Can item text predict difficulty across the IRW? [`compute.R`](https://github.com/ben-domingue/irw-course/blob/main/deepdives/ai-psychometrics/compute.R) takes each English dichotomous cognitive table with at least 200 respondents and item text in the IRW, and correlates word count and mean word length with the logit of proportion correct *within* the table. Pooling items across tables would confound an item's length with the test it came from. No feature from a language model is used yet.
+Can item text predict difficulty across the IRW? [`compute.R`](https://github.com/ben-domingue/irw-course/blob/main/deepdives/ai-psychometrics/compute.R) takes each English dichotomous cognitive table with at least 200 respondents and item text in the IRW, and correlates word count and mean word length with the logit of proportion correct within the table. Pooling items across tables would confound an item's length with the test it came from. No feature from a language model is used yet.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Constructs and construct maps](constructs.qmd): of the nine number-series items, NS_2 was solved by 84% of those who answered it and NS_6, whose key accepts 165 where tripling the steps gives 120, by 1.5%. The corpus run includes that table to check its own pipeline.

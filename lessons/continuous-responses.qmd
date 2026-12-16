@@ -158,7 +158,7 @@ dn_beta = betaUpper(0.99, dn.m, 10)
 md`Share of responses above 0.99: Samejima **${(100 * (1 - pnorm(Math.log(99) - dn.mu))).toFixed(1)}%**, beta **${(100 * dn_beta).toFixed(1)}%**, zero-one inflated beta **${(100 * (dn.w1 + (1 - dn.w0 - dn.w1) * dn_beta)).toFixed(1)}%**, of which **${(100 * dn.w1).toFixed(1)}%** is exactly 1 (and **${(100 * dn.w0).toFixed(1)}%** is exactly 0).`
 ```
 
-At $\theta = 1.5$ the Samejima and beta curves have the same median, 0.90, but different tails: Samejima's puts 1.0% of responses above 0.99, the beta 9.9%. Neither puts any response *exactly* at 1. The inflated model does, 16.2% of them, and 24.5% above 0.99 in all. Set both shares to 0 and the inflated curve becomes the beta.
+At $\theta = 1.5$ the Samejima and beta curves have the same median, 0.90, but different tails: Samejima's puts 1.0% of responses above 0.99, the beta 9.9%. Neither puts any response exactly at 1. The inflated model does, 16.2% of them, and 24.5% above 0.99 in all. Set both shares to 0 and the inflated curve becomes the beta.
 
 ### Responses at the ends
 

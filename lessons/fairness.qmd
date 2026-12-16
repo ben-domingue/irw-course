@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-On an online vocabulary checklist, respondents aged 40 and over check more words than respondents under 25, and native speakers of English check more than non-native speakers. Is the checklist unfair to the young, or to non-native speakers? The gaps alone can't settle the question. [Validity as an argument](validity-argument.qmd) called anything in a score that has nothing to do with the construct **construct-irrelevant variance**; when that variance lines up with group membership, it is a question of fairness. This lesson separates a difference in the construct (**impact**) from a difference in how the measure works (**bias**), asks what it means for a measure to be the same measure in two groups (**measurement invariance**), and looks at bias in what scores predict. By the end, the checklist gives two different answers for its two groupings.
+On an online vocabulary checklist, respondents aged 40 and over check more words than respondents under 25, and native speakers of English check more than non-native speakers. Is the checklist unfair to the young, or to non-native speakers? The gaps alone can't settle the question. [Validity as an argument](validity-argument.qmd) called anything in a score that has nothing to do with the construct "construct-irrelevant variance"; when that variance lines up with group membership, it is a question of fairness. This lesson separates a difference in the construct (impact) from a difference in how the measure works (bias), asks what it means for a measure to be the same measure in two groups (measurement invariance), and looks at bias in what scores predict. By the end, the checklist gives two different answers for its two groupings.
 
 ## Goals
 
@@ -110,7 +110,7 @@ md`True gap: **${ib_now.trueGap.toFixed(2)}**. Observed gap: **${ib_now.observed
 
 Set impact to 1 and bias to 0, then 0.5 and 0.5, then 0 and 1. The observed gap is −0.94 each time, and with the true standings hidden the three pictures are identical. Observed scores alone can't split a gap into impact and bias; that takes a comparison at the same level of the attribute, or a criterion outside the test.
 
-Where does bias come from? From the **instrument**: an item that leans on knowledge or language one group is less likely to have, as with the mathematics test that leans on reading. From **administration**: when respondents to the Health and Retirement Study were randomly assigned to answer its cognitive items on the web or by phone, those on the web scored higher, on every item ([Domingue et al., 2023](https://doi.org/10.1093/geronb/gbad068)). Random assignment made the two groups comparable in cognition, so the difference came from the mode. And from **culture**: [Kroupin et al. (2025)](https://doi.org/10.1073/pnas.2407955122) argue that standard tasks of executive function draw on skills that develop mainly with formal schooling, so they may not measure the same thing in children who haven't been to school.
+Where does bias come from? From the instrument: an item that leans on knowledge or language one group is less likely to have, as with the mathematics test that leans on reading. From administration: when respondents to the Health and Retirement Study were randomly assigned to answer its cognitive items on the web or by phone, those on the web scored higher, on every item ([Domingue et al., 2023](https://doi.org/10.1093/geronb/gbad068)). Random assignment made the two groups comparable in cognition, so the difference came from the mode. And from culture: [Kroupin et al. (2025)](https://doi.org/10.1073/pnas.2407955122) argue that standard tasks of executive function draw on skills that develop mainly with formal schooling, so they may not measure the same thing in children who haven't been to school.
 
 Comparisons are easiest to check when the people compared start in similar situations. The bigger the impact, the harder bias is to find, because our checks compare respondents at the same level of the attribute, and when groups barely overlap there are few respondents at the same level.
 
@@ -128,15 +128,15 @@ quiz({
 
 ### The same measure in different groups
 
-What does it take for a measure to be the same in two groups? **Measurement invariance**: the distribution of responses given the attribute doesn't depend on the group ([Meredith, 1993](https://doi.org/10.1007/BF02294825); [Millsap, 2011](https://doi.org/10.4324/9780203821961)). When it holds, a difference in scores between groups is impact. When it fails for the test as a whole, the *Standards* speak of **differential test functioning** (DTF): members of different groups with the same standing don't have the same expected score ([AERA, APA & NCME, 2014, p. 51](https://www.testingstandards.net/open-access-files.html)).
+What does it take for a measure to be the same in two groups? [Measurement invariance](measurement-invariance.qmd): the distribution of responses given the attribute doesn't depend on the group ([Meredith, 1993](https://doi.org/10.1007/BF02294825); [Millsap, 2011](https://doi.org/10.4324/9780203821961)). When it holds, a difference in scores between groups is impact. When it fails for the test as a whole, the *Standards* speak of **differential test functioning** (DTF): members of different groups with the same standing don't have the same expected score ([AERA, APA & NCME, 2014, p. 51](https://www.testingstandards.net/open-access-files.html)).
 
 In practice invariance is checked by fitting a model to both groups at once and adding constraints in steps ([Vandenberg & Lance, 2000](https://doi.org/10.1177/109442810031002); [Putnick & Bornstein, 2016](https://doi.org/10.1016/j.dr.2016.06.004)):
 
-- **configural:** the same items measure the same attribute in both groups, with every parameter free;
-- **metric:** each item's slope (or loading) is equal across groups, so a unit on the scale means the same thing in each; this is enough to compare correlations;
-- **scalar:** each item's intercept (or difficulty) is equal too, so respondents at the same level have the same expected response; this is what comparing means needs.
+- configural: the same items measure the same attribute in both groups, with every parameter free;
+- metric: each item's slope (or loading) is equal across groups, so a unit on the scale means the same thing in each; this is enough to compare correlations;
+- scalar: each item's intercept (or difficulty) is equal too, so respondents at the same level have the same expected response; this is what comparing means needs.
 
-When one or two items fail, **partial invariance** frees their parameters and keeps the rest equal.
+When one or two items fail, partial invariance frees their parameters and keeps the rest equal.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Measurement invariance](measurement-invariance.qmd): this is the multigroup ladder you fitted with `lavaan` to the DASS-21, where equal loadings and equal intercepts cost almost nothing across women and men, so their factor means could be compared. Here the same ladder is fitted with an item response model.
@@ -175,7 +175,7 @@ av = anchorView({nItems: 8, k: 3, one: av_one, all: av_all, impact: 0.5})
 md`True impact: **${av.trueImpact.toFixed(1)}**. Group difference a multigroup model would report: **${av.apparentImpact.toFixed(1)}**.`
 ```
 
-With item 4's slider at 0.8 and the shared shift at 0, item 4 stands out on the right and the reported difference is the true 0.5. Now move the shared shift to 0.5: every bar rises on the left, nothing changes on the right, and the reported group difference becomes 1.0. A bias shared by every item is absorbed into the group difference. Invariance is always invariance *relative to the other items*.
+With item 4's slider at 0.8 and the shared shift at 0, item 4 stands out on the right and the reported difference is the true 0.5. Now move the shared shift to 0.5: every bar rises on the left, nothing changes on the right, and the reported group difference becomes 1.0. A bias shared by every item is absorbed into the group difference. Invariance is always invariance relative to the other items.
 
 ```{ojs}
 //| echo: false
@@ -255,7 +255,7 @@ The outside criterion is what makes a shared shift visible: a test that understa
 
 ### Item by item
 
-The third way goes item by item: **differential item functioning** (DIF), when respondents at the same level of the attribute differ, by group, in their chance of a response to one item ([AERA, APA & NCME, 2014, p. 51](https://www.testingstandards.net/open-access-files.html)). It is the item-level case of invariance and inherits its limit: an item works differently only relative to the others. A flagged item is not yet a biased one; that takes an explanation. [Differential item functioning](dif.qmd) takes this up.
+The third way goes item by item: differential item functioning (DIF), when respondents at the same level of the attribute differ, by group, in their chance of a response to one item ([AERA, APA & NCME, 2014, p. 51](https://www.testingstandards.net/open-access-files.html)). It is the item-level case of invariance and inherits its limit: an item works differently only relative to the others. A flagged item is not yet a biased one; that takes an explanation. [Differential item functioning](dif.qmd) takes this up.
 
 ## Simulate
 

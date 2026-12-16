@@ -48,7 +48,7 @@ A latent class model assumes each respondent belongs to one of $C$ classes, clas
 $$\Pr(\mathbf{x}_j) = \sum_{c=1}^{C} \pi_c \prod_{i} p_{ic}^{\,x_{ij}}\,(1 - p_{ic})^{1 - x_{ij}}.$$
 The model comes from Lazarsfeld's latent structure analysis ([Lazarsfeld & Henry, 1968](https://openlibrary.org/works/OL3915958W)); [Goodman (1974)](https://doi.org/10.1093/biomet/61.2.215) took up its estimation and when its parameters are identified. With $I$ items it has $C - 1$ class shares and $C \times I$ item probabilities. It is fit by EM: from a guess at the item probabilities, compute each respondent's posterior probability of each class, re-estimate the item probabilities with responses weighted by those posteriors, and repeat. We use the `poLCA` package ([Linzer & Lewis, 2011](https://doi.org/10.18637/jss.v042.i10)).
 
-Read the formula from the inside out. Inside class $c$, each item contributes $p_{ic}$ if it was answered correctly and $1 - p_{ic}$ if not, and local independence lets us multiply those factors into the probability of the whole pattern *if the respondent were in class $c$*. We don't know the class, so each class's product is weighted by its share $\pi_c$ and the weighted products are added. Each term's part of the sum is the posterior probability that the respondent is in that class, which is how EM assigns respondents.
+Read the formula from the inside out. Inside class $c$, each item contributes $p_{ic}$ if it was answered correctly and $1 - p_{ic}$ if not, and local independence lets us multiply those factors into the probability of the whole pattern if the respondent were in class $c$. We don't know the class, so each class's product is weighted by its share $\pi_c$ and the weighted products are added. Each term's part of the sum is the posterior probability that the respondent is in that class, which is how EM assigns respondents.
 
 #### Try it: building the probability of a response pattern
 
@@ -114,7 +114,7 @@ quiz({
 
 A latent class model has no $\theta$. All it has is a set of classes, each a share of respondents and a row of success rates, one per item, like the rows of the table in the last widget. So the question "types or a continuum?" has to be asked of those rows. What pattern in them would a continuum leave behind?
 
-Draw each class's row as a line across the items, easiest to hardest: a **profile**. If the classes are really types, respondents who differ in *which* items they find hard, the profiles cross: one class beats another on some items and loses on others. If the classes are levels of one thing, each class does better than the class below it on every item, and the profiles stack without crossing.
+Draw each class's row as a line across the items, easiest to hardest: a **profile**. If the classes are really types, respondents who differ in which items they find hard, the profiles cross: one class beats another on some items and loses on others. If the classes are levels of one thing, each class does better than the class below it on every item, and the profiles stack without crossing.
 
 #### Try it: class profiles, stacked or crossing
 
@@ -156,7 +156,7 @@ Plot.plot({
 md`Items on which a class does worse than the class below it (classes ordered by their average): **${cc.outOfOrder} of 10**.`
 ```
 
-However many levels you choose, the profiles stack: 0 of 10 items are out of order. Add the type and its profile zigzags across the rest, putting all ten out of order. So a latent class model that finds stacked profiles has found what a continuum would give it, a continuum cut into a few levels, not evidence of types. The converse holds too: a Rasch model whose $\theta$ takes only a few values, ordered classes by another name, gives nearly the same item estimates as the Rasch model's conditional likelihood once it has at least $(I + 1)/2$ of them ([Lindsay, Clogg & Grego, 1991](https://doi.org/10.1080/01621459.1991.10475008)). Evidence for classes as something other than a continuum has to come from crossings, classes that differ in *which* items they find hard.
+However many levels you choose, the profiles stack: 0 of 10 items are out of order. Add the type and its profile zigzags across the rest, putting all ten out of order. So a latent class model that finds stacked profiles has found what a continuum would give it, a continuum cut into a few levels, not evidence of types. The converse holds too: a Rasch model whose $\theta$ takes only a few values, ordered classes by another name, gives nearly the same item estimates as the Rasch model's conditional likelihood once it has at least $(I + 1)/2$ of them ([Lindsay, Clogg & Grego, 1991](https://doi.org/10.1080/01621459.1991.10475008)). Evidence for classes as something other than a continuum has to come from crossings, classes that differ in which items they find hard.
 
 ### Cognitive diagnosis: classes built from attributes
 
@@ -204,7 +204,7 @@ A profile also describes a respondent, so it can be handed to a simulator. [Zhou
 
 ### DINA: all or nothing
 
-The DINA model ("deterministic inputs, noisy *and* gate"; [Junker & Sijtsma, 2001](https://doi.org/10.1177/01466210122032064)) asks one question per item: does the respondent have *every* attribute it needs? Write
+The DINA model ("deterministic inputs, noisy *and* gate"; [Junker & Sijtsma, 2001](https://doi.org/10.1177/01466210122032064)) asks one question per item: does the respondent have every attribute it needs? Write
 $$\eta_{ij} = \prod_{k} \alpha_{jk}^{\,q_{ik}},$$
 which is 1 if they do and 0 if they lack any. Then
 $$\Pr(x_{ij} = 1 \mid \boldsymbol\alpha_j) = (1 - s_i)^{\eta_{ij}}\, g_i^{\,1 - \eta_{ij}}.$$
@@ -410,7 +410,7 @@ Between 58% (A1) and 82% (A8) of students master each attribute, and 200 of 536 
 **Recall** from [The Rasch model](rasch.qmd): under the Rasch model the sum score is sufficient for $\theta$. Two respondents with the same number right get the same estimate, whichever items they got right.
 :::
 
-DINA reads *which* items. Among students with the same sum score, do the profiles differ?
+DINA reads which items. Among students with the same sum score, do the profiles differ?
 
 ```{r sumscore-frac}
 #| echo: true

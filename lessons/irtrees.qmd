@@ -264,7 +264,7 @@ Plot.plot({
 md`At content θ = ${ts_c.toFixed(1)}: expected sum **${ts_sum(ts_c, ts_as, ts_ae).toFixed(1)}** for A and **${ts_sum(ts_c, ts_bs, ts_be).toFixed(1)}** for B, a gap of ${(ts_sum(ts_c, ts_as, ts_ae) - ts_sum(ts_c, ts_bs, ts_be)).toFixed(1)} points from style alone.`
 ```
 
-At the defaults A expects 43.0 and B 35.1, from the same conscientiousness. The lines cross at $-0.9$, the direction node's difficulty, and below it A scores *lower* than B. Extreme responding stretches sums away from the middle in whichever direction the content points, so no constant can correct for it.
+At the defaults A expects 43.0 and B 35.1, from the same conscientiousness. The lines cross at $-0.9$, the direction node's difficulty, and below it A scores lower than B. Extreme responding stretches sums away from the middle in whichever direction the content points, so no constant can correct for it.
 
 ```{ojs}
 //| echo: false
@@ -286,7 +286,7 @@ quiz({
 
 A first node can record what the response doesn't show. A node for "answered in under $t$ seconds" gives every respondent a speed $\theta$, correlated with the content $\theta$, and the content node can then be fitted to slow responses only, or given separate item parameters for fast and slow ones ([Partchev & De Boeck, 2012](https://doi.org/10.1016/j.intell.2011.11.002); [DiTrapani, Jeon, De Boeck & Partchev, 2016](https://doi.org/10.1016/j.intell.2016.02.012)). Time as a continuous variable is the subject of [Response time and the speed-accuracy tradeoff](response-time.qmd).
 
-A skip is usually scored as wrong or left missing, both reasonable when skipping has nothing to do with ability. When lower-ability respondents skip more, skipping carries information about $\theta$, and the missing responses are *not ignorable* ([Holman & Glas, 2005](https://doi.org/10.1348/000711005X47168); [Glas & Pimentel, 2008](https://doi.org/10.1177/0013164408315262)). A tree whose first node is "answered?" and second "correct, given answered?" puts that information into the model: the correlation between the two node $\theta$s carries it to the content estimate ([Debeer, Janssen & De Boeck, 2017](https://doi.org/10.1111/jedm.12147)). None of the IRW tables with a tokenless download has enough skips to show this, so the simulation below does.
+A skip is usually scored as wrong or left missing, both reasonable when skipping has nothing to do with ability. When lower-ability respondents skip more, skipping carries information about $\theta$, and the missing responses are not ignorable ([Holman & Glas, 2005](https://doi.org/10.1348/000711005X47168); [Glas & Pimentel, 2008](https://doi.org/10.1177/0013164408315262)). A tree whose first node is "answered?" and second "correct, given answered?" puts that information into the model: the correlation between the two node $\theta$s carries it to the content estimate ([Debeer, Janssen & De Boeck, 2017](https://doi.org/10.1111/jedm.12147)). None of the IRW tables with a tokenless download has enough skips to show this, so the simulation below does.
 
 ## Simulate
 

@@ -47,7 +47,7 @@ By the end of this lesson you should be able to:
 
 The data for factor analysis is a correlation matrix. The **common factor model** states that each standardized item $x_i$ is a weighted combination of a small number of common factors plus something unique to that item:
 $$x_i = \lambda_{i1} f_1 + \lambda_{i2} f_2 + \dots + \lambda_{im} f_m + u_i.$$
-The weights $\lambda$ are the **loadings**. The unique part $u_i$ bundles measurement error with anything specific to the item, and it is assumed to be uncorrelated with the factors and with the other items' unique parts. That last assumption carries the model: it implies that everything the items have *in common* runs through the factors. Spearman's version had one factor; [Thurstone (1931)](https://doi.org/10.1037/h0069792) extended it to several, and his *Multiple-factor analysis* (Thurstone, 1947; see the [review by Cattell, 1948](https://doi.org/10.1007/bf02289082)) set out most of what follows.
+The weights $\lambda$ are the [loadings](ctt-reliability.qmd). The unique part $u_i$ bundles measurement error with anything specific to the item, and it is assumed to be uncorrelated with the factors and with the other items' unique parts. That last assumption carries the model: it implies that everything the items have in common runs through the factors. Spearman's version had one factor; [Thurstone (1931)](https://doi.org/10.1037/h0069792) extended it to several, and his *Multiple-factor analysis* (Thurstone, 1947; see the [review by Cattell, 1948](https://doi.org/10.1007/bf02289082)) set out most of what follows.
 
 With a single factor, the model makes a strong prediction. The correlation between items $i$ and $j$ is just the product of their loadings,
 $$\text{cor}(x_i, x_j) = \lambda_i \lambda_j,$$
@@ -92,7 +92,7 @@ quiz({
 
 A useful quantity falls out of this: an item's **communality**, $h_i^2$, is the share of its variance explained by the common factors. The remainder, $1 - h_i^2$, is its **uniqueness**. With one factor, or several uncorrelated ones, $h_i^2 = \sum_k \lambda_{ik}^2$. When the factors correlate, as they will after an oblique rotation (below), the correlation adds a cross term: in matrix form $h_i^2 = \lambda_i^\top \Phi \lambda_i$, where $\Phi$ holds the factor correlations. An item with loadings 0.6 and 0.3 on two factors that correlate 0.5 has $0.36 + 0.09 = 0.45$ from the squares and $2 \times 0.6 \times 0.3 \times 0.5 = 0.18$ from the cross term, a communality of 0.63. An item with loading 0.3 on a single factor has a communality of $0.3^2 = 0.09$; more than 90% of what it does is its own business.
 
-A one-factor model is what "the items are **unidimensional**" means in factor-analytic terms, and it is a claim the data can reject.
+A one-factor model is what "the items are unidimensional" means in factor-analytic terms, and it is a claim the data can reject.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): alpha is not a measure of unidimensionality, and it equals reliability only when the items are tau-equivalent. In the language of this lesson, tau-equivalence is a one-factor model with equal loadings (problem 2).
@@ -102,7 +102,7 @@ A one-factor model is what "the items are **unidimensional**" means in factor-an
 
 The number of factors is the question exploratory factor analysis is most often used to answer, and it has no single correct procedure. The usual starting point is the **eigenvalues** of the correlation matrix. Loosely, each eigenvalue measures how much of the total variance (which, for $p$ standardized items, is $p$) a dimension can account for, taken in decreasing order. A few large eigenvalues followed by a flat tail suggests a few factors.
 
-Two classic rules of thumb read the eigenvalues. The **Kaiser rule** keeps every factor with an eigenvalue above 1 ([Guttman, 1954](https://doi.org/10.1007/BF02289162); [Kaiser, 1960](https://doi.org/10.1177/001316446002000116)). The **scree plot** looks for the "elbow" where the eigenvalues level off ([Cattell, 1966](https://doi.org/10.1207/s15327906mbr0102_10)). Both have a problem: even data with *no* factor structure produce eigenvalues above 1, purely from sampling variability, and more so in small samples. **Parallel analysis** ([Horn, 1965](https://doi.org/10.1007/bf02289447)) fixes this by comparing the observed eigenvalues with those from random data of the same size, and keeping factors only while the observed ones are larger. It asks a narrower question than it may seem to: whether a dimension stands out from sampling noise, not whether it means anything.
+Two classic rules of thumb read the eigenvalues. The **Kaiser rule** keeps every factor with an eigenvalue above 1 ([Guttman, 1954](https://doi.org/10.1007/BF02289162); [Kaiser, 1960](https://doi.org/10.1177/001316446002000116)). The **scree plot** looks for the "elbow" where the eigenvalues level off ([Cattell, 1966](https://doi.org/10.1207/s15327906mbr0102_10)). Both have a problem: even data with no factor structure produce eigenvalues above 1, purely from sampling variability, and more so in small samples. **Parallel analysis** ([Horn, 1965](https://doi.org/10.1007/bf02289447)) fixes this by comparing the observed eigenvalues with those from random data of the same size, and keeping factors only while the observed ones are larger. It asks a narrower question than it may seem to: whether a dimension stands out from sampling noise, not whether it means anything.
 
 #### Try it: eigenvalues and parallel analysis
 
@@ -142,7 +142,7 @@ Plot.plot({
 md`True number of factors: **${pa_k}**. Parallel analysis suggests **${pa.nPA}**; the eigenvalue-greater-than-one rule suggests **${pa.nKaiser}**.`
 ```
 
-At the starting settings (two factors, loadings of 0.5, 150 people), parallel analysis finds two factors and the Kaiser rule four. Raise the sample to 500 and both find two: with loadings of 0.5 and 500 people, the Kaiser rule is a reasonable quick first look. Now drop the loadings to 0.3: the Kaiser rule suggests four or five even with 1,000 people, and with 100 people parallel analysis goes wrong too, in either direction depending on the number of factors. The number of factors is an *estimate*, with its own uncertainty, and the choice should also make substantive sense.
+At the starting settings (two factors, loadings of 0.5, 150 people), parallel analysis finds two factors and the Kaiser rule four. Raise the sample to 500 and both find two: with loadings of 0.5 and 500 people, the Kaiser rule is a reasonable quick first look. Now drop the loadings to 0.3: the Kaiser rule suggests four or five even with 1,000 people, and with 100 people parallel analysis goes wrong too, in either direction depending on the number of factors. The number of factors is an estimate, with its own uncertainty, and the choice should also make substantive sense.
 
 ```{ojs}
 //| echo: false
@@ -158,7 +158,7 @@ quiz({
 
 ### Rotation
 
-Once we have more than one factor, which set of loadings is the right one? The data cannot decide. With two or more factors the loadings are not unique: any rotation of the factors reproduces the correlation matrix *exactly* as well as any other. What rotation does is pick, from this infinite family of equally good solutions, one that is easy to interpret, ideally one with **simple structure** (Thurstone, 1947), where each item loads strongly on one factor and near zero on the rest.
+Once we have more than one factor, which set of loadings is the right one? The data cannot decide. With two or more factors the loadings are not unique: any rotation of the factors reproduces the correlation matrix exactly as well as any other. What rotation does is pick, from this infinite family of equally good solutions, one that is easy to interpret, ideally one with **simple structure** (Thurstone, 1947), where each item loads strongly on one factor and near zero on the rest.
 
 #### Try it: rotating two factors
 
@@ -274,7 +274,7 @@ Responses run from 1 to 5, and they arrive keyed: the BFI-2's reverse-worded ite
 ```
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): the Mach IV arrives *unkeyed*, and there the data couldn't tell us which items to reverse; we had to read them. Here the check is reassuring, but the published key (Soto & John, 2017) is what settles it.
+**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): the Mach IV arrives unkeyed, and there the data couldn't tell us which items to reverse; we had to read them. Here the check is reassuring, but the published key (Soto & John, 2017) is what settles it.
 :::
 
 ### The correlation matrix

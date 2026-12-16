@@ -129,7 +129,7 @@ quiz({
 
 ### Explaining difficulty is not fitting it
 
-How good is an LLTM? Two questions get mixed up. How much of the variation in difficulty do the features account for (the squared correlation of the LLTM's easinesses with the Rasch model's)? And do they account for *all* of it, which is what the likelihood-ratio test asks? With a few hundred respondents each easiness is estimated to within a tenth of a logit or so, so the test notices departures that barely dent the correlation.
+How good is an LLTM? Two questions get mixed up. How much of the variation in difficulty do the features account for (the squared correlation of the LLTM's easinesses with the Rasch model's)? And do they account for all of it, which is what the likelihood-ratio test asks? With a few hundred respondents each easiness is estimated to within a tenth of a logit or so, so the test notices departures that barely dent the correlation.
 
 #### Try it: explained, and still rejected
 
@@ -163,7 +163,7 @@ At an SD of 0 the dots sit on the line and the expected χ² equals its 19 df. A
 
 So what should we conclude when the features explain nearly everything and the test rejects? That items differ in ways the features don't capture, as items written by people almost always will. Rather than set those differences to zero, a model can give them a variance:
 $$\beta_i = \sum_k q_{ik}\,\eta_k + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma^2_\varepsilon).$$
-This is the LLTM with an **item residual** ([Janssen, Schepers & Peres, 2004](https://doi.org/10.1007/978-1-4757-3990-9_6)): the items are now random effects around the design's prediction, and $\sigma_\varepsilon$ measures how much the features leave unexplained. In `glmer` it is one more term, `(1 | item)`. Items and respondents are then both random, and **crossed**, since every respondent meets every item ([Van den Noortgate, De Boeck & Meulders, 2003](https://doi.org/10.3102/10769986028004369)).
+This is the LLTM with an **item residual** ([Janssen, Schepers & Peres, 2004](https://doi.org/10.1007/978-1-4757-3990-9_6)): the items are now random effects around the design's prediction, and $\sigma_\varepsilon$ measures how much the features leave unexplained. In `glmer` it is one more term, `(1 | item)`. Items and respondents are then both random, and [crossed](g-theory.qmd), since every respondent meets every item ([Van den Noortgate, De Boeck & Meulders, 2003](https://doi.org/10.3102/10769986028004369)).
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: the LLTM keeps the sum score sufficient
@@ -174,7 +174,7 @@ Write $r_j = \sum_i x_{ij}$ for respondent $j$'s sum score and $s_i = \sum_j x_{
 $$\Pr(\mathbf{X}) = \prod_{j,i} \frac{e^{x_{ij}(\theta_j + \beta_i)}}{1 + e^{\theta_j + \beta_i}} = \frac{\exp\big(\sum_j r_j \theta_j + \sum_i s_i \beta_i\big)}{\prod_{j,i}\big(1 + e^{\theta_j + \beta_i}\big)}.$$
 Substitute the constraint: $\sum_i s_i \beta_i = \sum_i s_i \sum_k q_{ik}\eta_k = \sum_k \eta_k t_k$, with $t_k = \sum_i q_{ik} s_i$ the number of 1s given to items with feature $k$. So
 $$\Pr(\mathbf{X}) = \frac{\exp\big(\sum_j r_j \theta_j + \sum_k t_k \eta_k\big)}{\prod_{j,i}\big(1 + e^{\theta_j + \beta_i}\big)}.$$
-Two things follow. The data meet $\theta_j$ only through $r_j$, so the sum score is still sufficient for $\theta$, and conditioning on it removes $\theta$ exactly as in [The Rasch model](rasch.qmd); conditional maximum likelihood for the $\eta_k$ follows ([Fischer, 1973](https://doi.org/10.1016/0001-6918(73)90003-6)). And the data meet the design effects only through the $K$ feature totals $t_k$: the LLTM uses the item totals only through their sums over the items that share a feature. That is the sense in which the LLTM is a Rasch model *with a linear constraint*, and why the likelihood-ratio test against the unconstrained Rasch model loses one degree of freedom for each item parameter the constraint removes ($I - K$ with this lesson's marginal fits, which estimate $\sigma_\theta$ in both models).
+Two things follow. The data meet $\theta_j$ only through $r_j$, so the sum score is still sufficient for $\theta$, and conditioning on it removes $\theta$ exactly as in [The Rasch model](rasch.qmd); conditional maximum likelihood for the $\eta_k$ follows ([Fischer, 1973](https://doi.org/10.1016/0001-6918(73)90003-6)). And the data meet the design effects only through the $K$ feature totals $t_k$: the LLTM uses the item totals only through their sums over the items that share a feature. That is the sense in which the LLTM is a Rasch model with a linear constraint, and why the likelihood-ratio test against the unconstrained Rasch model loses one degree of freedom for each item parameter the constraint removes ($I - K$ with this lesson's marginal fits, which estimate $\sigma_\theta$ in both models).
 
 Adding an item residual changes the second part and not the first. For the items actually drawn the model is still a Rasch model, so $r_j$ remains sufficient for $\theta_j$; but the $\varepsilon_i$ are random and integrated out of the likelihood, and the $t_k$ are no longer sufficient for $\eta$.
 :::
@@ -279,7 +279,7 @@ Random effects give local dependence a model. A respondent may do better on one 
 
 **Assumptions:** the Rasch model as a mixed model, $\text{logit}\Pr(x_{ij} = 1) = \theta_j + \beta_i$, with $\theta_j \sim N(0, \sigma^2_\theta)$ independent across respondents, and (for random items) $\beta_i = \mu + \varepsilon_i$ with $\varepsilon_i \sim N(0, \sigma^2_\varepsilon)$ independent of $\theta$.
 
-**Fixed items.** The random effects are integrated out, which leaves the *marginal* likelihood of the fixed parameters,
+**Fixed items.** The random effects are integrated out, which leaves the marginal likelihood of the fixed parameters,
 $$L(\beta, \sigma_\theta) = \prod_j \int \prod_i \Pr(x_{ij} \mid \theta, \beta_i)\, \phi(\theta; 0, \sigma^2_\theta)\, d\theta.$$
 It factors into one-dimensional integrals, one per respondent. `mirt` evaluates each by quadrature inside the EM algorithm ([Bock & Aitkin, 1981](https://doi.org/10.1007/BF02293801)). `glmer` instead uses the **Laplace approximation**: find the peak of each integrand and replace the integrand by a normal curve with the same peak and curvature (the curvature is the information of [The likelihood and logistic regression](likelihood.qmd)). With 24 responses per respondent the integrand is close to normal and the approximation is good. On the verbal aggression data the two routes agree closely:
 

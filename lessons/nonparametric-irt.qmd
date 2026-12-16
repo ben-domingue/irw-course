@@ -24,7 +24,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-The Rasch model assumes three things about each item: one latent variable drives it, responses are independent given that variable, and its curve is a logistic with slope 1. If the job is only to order respondents by their sum score, how much of the model do we need? Rather little. Drop the formula, keep only that the curve never falls, and the sum score still orders respondents on $\theta$. This is the **monotone homogeneity model** at the core of Mokken scaling ([Mokken, 1971](https://doi.org/10.1515/9783110813203)), and its checks need no fitted curve. This lesson is about those checks and what they can't see: a clinical inventory whose items all rise but whose curves cross, and balance-scale problems on which children who do better on the rest of the test do *worse*.
+The Rasch model assumes three things about each item: one latent variable drives it, responses are independent given that variable, and its curve is a logistic with slope 1. If the job is only to order respondents by their sum score, how much of the model do we need? Rather little. Drop the formula, keep only that the curve never falls, and the sum score still orders respondents on $\theta$. This is the monotone homogeneity model at the core of Mokken scaling ([Mokken, 1971](https://doi.org/10.1515/9783110813203)), and its checks need no fitted curve. This lesson is about those checks and what they can't see: a clinical inventory whose items all rise but whose curves cross, and balance-scale problems on which children who do better on the rest of the test do worse.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Where CTT breaks](ctt-limits.qmd): plotted against the sum score, the proportion correct on each fourth-grade mathematics item rose, at its own place and rate. That lesson noted that estimating these curves directly, without a model for their shape, is the business of nonparametric item response theory, and it showed two capital-punishment statements, DONTBELIEV and WISHNOTNEC, whose curves rose and then fell.
@@ -106,7 +106,7 @@ Inputs.table([
 md`Proportions: A ${h_sim.p1.toFixed(2)}, B ${h_sim.p2.toFixed(2)}, so item ${h_sim.hard === 1 ? "A" : "B"} is the harder. Guttman errors (harder right, easier wrong): **${h_sim.observed}** observed, **${h_sim.expected.toFixed(1)}** expected under independence. H = 1 − ${h_sim.observed}/${h_sim.expected.toFixed(1)} = **${h_sim.H.toFixed(2)}**; the covariance over its maximum, ${h_sim.cov.toFixed(3)}/${h_sim.covMax.toFixed(3)}, gives the same **${h_sim.Hcov.toFixed(2)}**.`
 ```
 
-At a slope of 0, $H$ hovers around 0; raise the slope and errors become rarer. Now move the difficulties apart: $H$ rises again, since an error needs a respondent between the two items. So $H$ depends on the slopes *and* the spacing of the items, which merits comment before comparing $H$ across scales. Turn on the toggle and errors outnumber chance: $H$ is negative, which the MHM forbids.
+At a slope of 0, $H$ hovers around 0; raise the slope and errors become rarer. Now move the difficulties apart: $H$ rises again, since an error needs a respondent between the two items. So $H$ depends on the slopes and the spacing of the items, which merits comment before comparing $H$ across scales. Turn on the toggle and errors outnumber chance: $H$ is negative, which the MHM forbids.
 
 If you've done [Unfolding models](unfolding.qmd): MUDFOLD's $H$ is this coefficient with a different definition of an error, one built for statements whose curves peak.
 
@@ -129,7 +129,7 @@ Which items in a pool form a scale? Mokken's **automated item selection procedur
 ### Checking monotonicity in rest-score groups
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Where CTT breaks](ctt-limits.qmd): the sum score contains the item, so at the extremes its proportion is fixed by construction (every curve ended at exactly 1), and problem 3 there swapped in the **rest score**, the sum of the other items. [The Rasch model](rasch.qmd) met the same fact in the `wirs` table, where observed and predicted proportions agreed at sum scores 0 and 6 by construction.
+**Recall** from [Where CTT breaks](ctt-limits.qmd): the sum score contains the item, so at the extremes its proportion is fixed by construction (every curve ended at exactly 1), and problem 3 there swapped in the rest score, the sum of the other items. [The Rasch model](rasch.qmd) met the same fact in the `wirs` table, where observed and predicted proportions agreed at sum scores 0 and 6 by construction.
 :::
 
 How do we check that a curve never falls when we never see $\theta$? Use the rest score $R_{(i)}$ in its place. Under the MHM, $\Pr(x_i = 1 \mid R_{(i)} = s)$ is nondecreasing in $s$ ([Junker & Sijtsma, 2001](https://doi.org/10.1177/01466210122032028); [Sijtsma & Molenaar, 2002, ch. 5](https://doi.org/10.4135/9781412984676)). Not the sum score, which contains the item and so builds part of the rise into the check. `mokken` pools adjacent rest scores into groups of a minimum size ($N/10$ by default when $N \ge 500$) and compares every pair of groups: a drop larger than 0.03 is a violation, and a one-sided test checks whether it is significant ([van der Ark, 2007](https://doi.org/10.18637/jss.v020.i11)).
@@ -380,7 +380,7 @@ The failure case is [balance_mokken](https://itemresponsewarehouse.org/tables/ba
 #| code-fold: show
 ```
 
-The scale $H$ is 0.10, and three conflict-weight items have $H_i$ from −0.24 to −0.31: children who do well on the rest of the test tend to do *worse* on them, which the MHM rules out. What does the curve look like? The rest-score groups below are `mokken`'s own, of at least 96 children each.
+The scale $H$ is 0.10, and three conflict-weight items have $H_i$ from −0.24 to −0.31: children who do well on the rest of the test tend to do worse on them, which the MHM rules out. What does the curve look like? The rest-score groups below are `mokken`'s own, of at least 96 children each.
 
 ```{ojs}
 //| echo: false
