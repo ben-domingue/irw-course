@@ -1,8 +1,8 @@
 # A wording factor: ten four-point items, five worded forward and five reverse-worded.
 # Every item reflects one trait (self-esteem, say); the reverse-worded items also share
 # a second, "method" factor that has nothing to do with the trait. The responses are
-# generated already keyed (higher = more of the trait). What do alpha, the
-# correlation matrix and its eigenvalues show? Base R only. New for this course
+# generated already keyed (higher = more of the trait). What do alpha and the
+# correlation matrix show? Base R only. New for this course
 # (EDUC 252 c2 describes the problem; the simulation is not in the 252 code).
 set.seed(56)
 n       <- 1000                 # respondents
@@ -32,7 +32,6 @@ across   <- mean(r[!rev, rev])
 round(r, 2)                                   # two blocks when gamma > 0
 round(c(alpha = alpha(x),
         mean_r_forward = same_fwd, mean_r_reversed = same_rev, mean_r_across = across), 2)
-round(eigen(r)$values[1:3], 2)                # a second eigenvalue above 1 when gamma is large
 # How well does the sum score track the trait itself? Squared correlation,
 # the share of the sum's variance the trait accounts for.
 round(cor(rowSums(x), trait)^2, 2)

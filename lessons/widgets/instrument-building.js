@@ -1,7 +1,7 @@
 // Widget helpers for the lesson "From construct map to items". Pure functions only;
 // colours and the seeded rng come from irt.js. Import with:
 //   import {alphaOf, simWording, simAcquiescence, spearmanBrown} from "./widgets/instrument-building.js"
-import {rng, cor, corMatrix, eigenSym} from "./irt.js";
+import {rng, cor, corMatrix} from "./irt.js";
 
 // Cut a continuous response into four ordered categories, 1 to 4, at -1, 0 and 1
 // (as cut(..., breaks = c(-Inf, -1, 0, 1, Inf)) does in the lesson's R code).
@@ -39,7 +39,7 @@ export function simWording({seed = 56, n = 600, lambda = 0.6, gamma = 0.6, gamma
   const avg = (a, b) => { const v = []; for (const i of a) for (const k of b) if (i < k || a !== b) v.push(R[i][k]); return mean(v); };
   const F = [0, 1, 2, 3, 4], V = [5, 6, 7, 8, 9];
   return {
-    R, alpha: alphaOf(X), eig: eigenSym(R),
+    R, alpha: alphaOf(X),
     withinF: avg(F, F), withinR: avg(V, V), across: avg(F, V),
     r2: cor(X.map(row => row.reduce((u, v) => u + v, 0)), trait) ** 2
   };

@@ -260,10 +260,10 @@ Plot.plot({
 
 ```{ojs}
 //| echo: false
-md`Average correlation among forward items **${wf.withinF.toFixed(2)}**, among reverse-worded items **${wf.withinR.toFixed(2)}**, across the two **${wf.across.toFixed(2)}**. Alpha **${wf.alpha.toFixed(2)}**. The trait's share of the sum score's variance **${wf.r2.toFixed(2)}**. Largest eigenvalues of the correlation matrix: ${wf.eig.slice(0, 3).map(v => v.toFixed(2)).join(", ")}.`
+md`Average correlation among forward items **${wf.withinF.toFixed(2)}**, among reverse-worded items **${wf.withinR.toFixed(2)}**, across the two **${wf.across.toFixed(2)}**. Alpha **${wf.alpha.toFixed(2)}**. The trait's share of the sum score's variance **${wf.r2.toFixed(2)}**.`
 ```
 
-With the reverse-worded items' wording loading at 0 the matrix is one even block, with alpha 0.83 and the trait accounting for 0.83 of the sum score's variance. At 0.6 the reverse-worded items form their own block (0.65 among themselves, 0.32 with the forward items), alpha *rises* to 0.87, and the trait's share falls to 0.69. Give the forward items a wording factor too and there are two blocks, alpha 0.90 and the trait's share 0.59. The wording factor acts like the correlated errors that [Classical test theory and reliability](ctt-reliability.qmd) warned can push alpha above reliability. The second eigenvalue passing 1 is a first hint of the extra dimension; [Factor analysis I](fa-exploratory.qmd) explains eigenvalues and how to count dimensions with them.
+With the reverse-worded items' wording loading at 0 the matrix is one even block, with alpha 0.83 and the trait accounting for 0.83 of the sum score's variance. At 0.6 the reverse-worded items form their own block (0.65 among themselves, 0.32 with the forward items), alpha *rises* to 0.87, and the trait's share falls to 0.69. Give the forward items a wording factor too and there are two blocks, alpha 0.90 and the trait's share 0.59. The wording factor acts like the correlated errors that [Classical test theory and reliability](ctt-reliability.qmd) warned can push alpha above reliability. How to tell from the data how many dimensions there are is the subject of [Factor analysis I](fa-exploratory.qmd).
 
 ```{ojs}
 //| echo: false
@@ -287,9 +287,9 @@ Two later lessons carry this further. Content review is the first kind of validi
 
 ## Simulate
 
-The code below generates ten four-point items from one trait, with a wording factor on the five reverse-worded items, and prints the correlation matrix, alpha, the block averages, the largest eigenvalues, and the trait's share of the sum score's variance. It is base R and runs in a second.
+The code below generates ten four-point items from one trait, with a wording factor on the five reverse-worded items, and prints the correlation matrix, alpha, the block averages, and the trait's share of the sum score's variance. It is base R and runs in a second.
 
-With the seed as written (`gamma <- 0.6`), alpha is 0.87, the reverse-worded items correlate 0.66 on average with each other and 0.33 with the forward items, the second eigenvalue is 1.17, and the trait accounts for 0.72 of the sum score's variance. Set `gamma <- 0` and alpha falls to 0.83 while the trait's share rises to 0.82. Then set `gamma <- 0.6` and `gamma_f <- 0.6`: alpha reaches 0.90, the second eigenvalue 1.95, and the trait's share falls to 0.63. Keep that last setting in mind for the real data. Then try `n <- 100`: how noisy are the block averages in a small pilot?
+With the seed as written (`gamma <- 0.6`), alpha is 0.87, the reverse-worded items correlate 0.66 on average with each other and 0.33 with the forward items, and the trait accounts for 0.72 of the sum score's variance. Set `gamma <- 0` and alpha falls to 0.83 while the trait's share rises to 0.82. Then set `gamma <- 0.6` and `gamma_f <- 0.6`: alpha reaches 0.90 and the trait's share falls to 0.63. Keep that last setting in mind for the real data. Then try `n <- 100`: how noisy are the block averages in a small pilot?
 
 ```{webr}
 {{< include code/instrument-building-sim.R >}}
@@ -349,7 +349,7 @@ predict({
 #| fig-height: 5.5
 ```
 
-Two blocks, as in the simulation with wording factors on both sets of items, but sharper: 0.71 and 0.61 within, 0.23 across, and a second eigenvalue of 2.32, above any of the simulation's settings. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't settle it; problem 6 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
+Two blocks, as in the simulation with wording factors on both sets of items, but sharper: 0.71 and 0.61 within, 0.23 across. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't settle it; problem 6 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
 
 Now item 8. Rosenberg wrote it against self-esteem: "I wish I could have more respect for myself" ([UMD Department of Sociology](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale)). In the heat map it sits with the positive items, not the negative ones.
 

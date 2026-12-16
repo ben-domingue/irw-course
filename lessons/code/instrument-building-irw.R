@@ -47,7 +47,6 @@ image(1:10, 1:10, r[ord, rev(ord)], zlim = c(0, 1), axes = FALSE, xlab = "", yla
 axis(1, 1:10, sub("RSES", "", ord)); axis(2, 1:10, sub("RSES", "", rev(ord)), las = 1)
 text(rep(1:10, 10), rep(1:10, each = 10), sprintf("%.2f", r[ord, rev(ord)]), cex = 0.6)
 abline(v = c(5.5, 6.5), h = c(4.5, 5.5), lty = 2, col = "grey40")
-round(eigen(r)$values[1:3], 2)
 
 ## ---- item8
 # Item 8 was written against self-esteem. Where does it sit?
