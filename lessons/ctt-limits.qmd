@@ -35,7 +35,7 @@ By the end of this lesson you should be able to:
 
 Suppose every response on a test were a coin flip. What would alpha be? Recall the formula: for $k$ items,
 $$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right)$$
-([Cronbach, 1951](https://doi.org/10.1007/BF02310555)), which for 0/1 items is KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)). If the flips are independent, the variance of the total is the sum of the item variances, and alpha is about 0, however long the test.
+([Cronbach, 1951](https://doi.org/10.1007/BF02310555)), which for 0/1 items is KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)). If the flips are independent, the variance of the total is the sum of the item variances, and alpha is about 0, no matter how long the test.
 
 What would it take for alpha to rise? The items would have to share something. So give each respondent a coin of their own. With the last slider at 0, every coin is fair. Move it up and the coins become biased by different amounts, so that some respondents come up "correct" more often than others. A respondent's coin is now a true score: every item they answer shares it, and it differs from one respondent to the next. The dashed line is the reliability that spread implies; each dot is alpha from one simulated test.
 
@@ -208,7 +208,7 @@ Plot.plot({
 })
 ```
 
-It doesn't. Against the total, every curve rises, apart from some sampling wobble. A respondent with 40 right has had more items picked than one with 20 right, so each item, hard ones included, is more likely to be among them. Part of that is built in, because the total contains the item. Coin flips do the same: among people with $s$ heads in $k$ fair flips, any given flip came up heads with probability $s/k$, a straight rising line from a test that measures nothing.
+The recipe passes this test: against the total, every item's curve rises, apart from some sampling wobble. A respondent with 40 right has had more items picked than one with 20 right, so each item, hard ones included, is more likely to be among them. Part of that is built in, because the total contains the item. Coin flips do the same: among people with $s$ heads in $k$ fair flips, any given flip came up heads with probability $s/k$, a straight rising line from a test that measures nothing.
 
 Now switch to the **rest score**, the sum of the other items. At the default variances (10 and 3, where KR-20 is near zero) the curves go nearly flat. Then set both variances to 25: the curves rise against the rest score too, and KR-20 is far above the built-in reliability of about 0.5. So rising curves are something we should want, but they don't show that alpha can be trusted.
 
