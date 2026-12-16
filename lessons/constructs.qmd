@@ -10,7 +10,7 @@ lesson_header("constructs")
 
 ```{ojs}
 //| echo: false
-import {grid, logistic, palette} from "./widgets/irt.js"
+import {grid, logistic, palette, rng} from "./widgets/irt.js"
 import {simTwo} from "./widgets/constructs.js"
 import {quiz, predict} from "./widgets/quiz.js"
 ```
@@ -223,41 +223,70 @@ Which account fits is an empirical question. Taxometric analysis, developed by M
 
 #### Try it: continuum or classes?
 
-Two samples of 1,000 respondents answer ten items. One comes from a continuum (locations drawn from a normal distribution with SD 1), the other from four ordered latent classes, with item locations set so that every item has the same expected proportion correct in both. Which is which? Decide before you reveal.
+Two samples of 1,000 respondents answer the same test. One comes from four ordered latent classes, the other from a continuum: locations drawn from a normal distribution with the same spread as the classes. Item locations are set so that every item has the same expected proportion correct in both. Each round hides two things: which sample is the classes, and how far apart the classes are (anywhere from 0.75 to 3). Guess, and the round tells you whether you were right and what the distance was. Play several rounds at ten items, then switch to 40.
 
 ```{ojs}
 //| echo: false
-viewof cc_sep = Inputs.range([0.5, 3], {value: 1, step: 0.25, label: "Distance between the classes"})
-viewof cc_seed = Inputs.range([1, 20], {value: 1, step: 1, label: "Sample (seed)"})
-viewof cc_show = Inputs.toggle({label: "Reveal which is which", value: false})
+viewof cc_items = Inputs.radio([10, 20, 40], {value: 10, label: "Items on the test"})
+viewof cc_round = Inputs.button("New pair", {value: 0, reduce: v => v + 1})
 ```
 
 ```{ojs}
 //| echo: false
-cc_sim = simTwo({seed: cc_seed, n: 1000, sep: cc_sep})
-cc_flip = cc_seed % 2 === 0
-cc_A = cc_flip ? cc_sim.classes : cc_sim.continuum
-cc_B = cc_flip ? cc_sim.continuum : cc_sim.classes
-cc_name = s => s === cc_sim.classes ? "four classes" : "continuum"
+cc_seps = [0.75, 1, 1.5, 2, 3]
+cc_hidden = {
+  const r = rng(7919 + 104729 * cc_round + cc_items);
+  return {sep: cc_seps[Math.floor(r.unif() * cc_seps.length)], flip: r.unif() < 0.5};
+}
+cc_sim = simTwo({seed: 1 + cc_round, n: 1000, sep: cc_hidden.sep, items: cc_items})
+cc_A = cc_hidden.flip ? cc_sim.classes : cc_sim.continuum
+cc_B = cc_hidden.flip ? cc_sim.continuum : cc_sim.classes
+cc_key = cc_hidden.flip ? "A" : "B"
+viewof cc_guess = (cc_round, cc_items, Inputs.button([["A is the classes", () => "A"], ["B is the classes", () => "B"]], {value: null, label: "Your guess"}))
+cc_done = cc_guess !== null
 cc_mean = a => a.reduce((u, v) => u + v, 0) / a.length
 cc_sd = a => { const m = cc_mean(a); return Math.sqrt(a.reduce((u, v) => u + (v - m) ** 2, 0) / (a.length - 1)); }
+cc_ymax = {
+  const t = s => { const c = Array(cc_items + 1).fill(0); s.sums.forEach(v => c[v]++); return Math.max(...c); };
+  return Math.ceil(Math.max(t(cc_A), t(cc_B)) * 1.1);
+}
 cc_panel = (s, label) => Plot.plot({
-  width: 340, height: 230, title: cc_show ? `${label}: ${cc_name(s)}` : label,
-  x: {label: "Sum score", domain: [-0.5, 10.5]}, y: {label: "Respondents", domain: [0, 260]},
+  width: 340, height: 230,
+  title: cc_done ? `${label}${label.endsWith(cc_guess) ? " (your guess)" : ""}: ${s === cc_sim.classes ? `four classes, ${cc_hidden.sep} apart` : "continuum"}` : label,
+  x: {label: "Sum score", domain: [-0.5, cc_items + 0.5]}, y: {label: "Respondents", domain: [0, cc_ymax]},
   marks: [
-    Plot.rectY(s.sums, Plot.binX({y: "count"}, {x: d => d, thresholds: grid(-0.5, 10.5, 12), fill: cc_show && s === cc_sim.classes ? palette.contrast : palette.main, inset: 1})),
+    Plot.rectY(s.sums, Plot.binX({y: "count"}, {x: d => d, thresholds: grid(-0.5, cc_items + 0.5, cc_items + 2), fill: cc_done && s === cc_sim.classes ? palette.contrast : palette.main, inset: cc_items > 20 ? 0.5 : 1})),
     Plot.ruleY([0])
   ]
 })
-htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${cc_panel(cc_A, "Sample A")}${cc_panel(cc_B, "Sample B")}</div>`
+htl.html`<p style="font-weight: 600; margin: 0.5rem 0;">${!cc_done ? "Which sample is the four classes? Click A or B above." : cc_guess === cc_key ? `✓ Right: ${cc_key} is the four classes, ${cc_hidden.sep} apart (orange). Press New pair for another round.` : `✗ Not this time: you picked ${cc_guess}, but ${cc_key} is the four classes, ${cc_hidden.sep} apart (orange). Press New pair for another round.`}</p>`
+cc_wrap = (panel, letter) => {
+  const picked = cc_done && letter === cc_guess, right = cc_guess === cc_key;
+  const col = right ? "#15803d" : "#b91c1c";
+  return htl.html`<div style="position: relative; padding: 0.4rem; border: 3px solid ${picked ? col : "transparent"}; border-radius: 8px; margin: 1rem 1rem 0 0;">
+    ${panel}
+    ${picked ? htl.html`<div aria-label="${right ? "correct" : "incorrect"}" style="position: absolute; top: -1rem; right: -1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: ${col}; color: white; font-size: 1.6rem; font-weight: 700; line-height: 2.4rem; text-align: center;">${right ? "✓" : "✗"}</div>` : ""}
+  </div>`;
+}
+htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${cc_wrap(cc_panel(cc_A, "Sample A"), "A")}${cc_wrap(cc_panel(cc_B, "Sample B"), "B")}</div>`
 ```
 
 ```{ojs}
 //| echo: false
-md`Sum-score SD: A ${cc_sd(cc_A.sums).toFixed(2)}, B ${cc_sd(cc_B.sums).toFixed(2)}. Average item-rest correlation: A ${cc_mean(cc_A.itemRest).toFixed(2)}, B ${cc_mean(cc_B.itemRest).toFixed(2)}.${cc_show ? ` Sample ${cc_flip ? "A" : "B"} is the four classes.` : ""}`
+mutable cc_log = []
+cc_record = {
+  if (!cc_done) return;
+  const id = `${cc_round}-${cc_items}`;
+  if (mutable cc_log.some(d => d.id === id)) return;
+  mutable cc_log = [...mutable cc_log, {id, items: cc_items, sep: cc_hidden.sep, right: cc_guess === cc_key}];
+}
+cc_tally = d3.rollups(cc_log, v => [d3.sum(v, d => d.right), v.length], d => d.items, d => d.sep <= 1 ? "close (0.75 or 1)" : d.sep <= 1.5 ? "middling (1.5)" : "far (2 or 3)")
+md`${cc_done ? `Sum-score SD: A ${cc_sd(cc_A.sums).toFixed(2)}, B ${cc_sd(cc_B.sums).toFixed(2)}. Average item-rest correlation: A ${cc_mean(cc_A.itemRest).toFixed(2)}, B ${cc_mean(cc_B.itemRest).toFixed(2)}.` : ""}
+
+${cc_log.length === 0 ? "" : "**Your rounds so far**\n\n" + cc_tally.sort((u, v) => u[0] - v[0]).map(([it, g]) => `- ${it} items: ` + ["close (0.75 or 1)", "middling (1.5)", "far (2 or 3)"].filter(band => g.some(d => d[0] === band)).map(band => { const [r, n] = g.find(d => d[0] === band)[1]; return `${band}, ${r} of ${n} right`; }).join("; ")).join("\n")}`
 ```
 
-With the classes one unit apart, which gives them about the spread of the continuum, the histograms, SDs and item-rest correlations are close to indistinguishable; try a few seeds. Only when the classes are pulled well apart, around 2.5 or 3, do they show, as a flatter sum-score distribution with more respondents at the extremes. Ordered classes close together behave very much like a continuum cut into pieces, so data that fit the continuum don't rule out the classes. Telling them apart takes models fit to the item responses and predictions that differ between the accounts; [Latent classes and cognitive diagnosis](cdm.qmd) takes this up.
+With ten items, no distance gives the classes away: the histograms, SDs and item-rest correlations nearly match, and guesses land near chance. With 40 items, classes 2 or 3 apart show as separate humps, and at 1.5 the humps begin to appear; at 1 or less, still nothing. More items make each respondent's sum score more precise relative to the gaps between classes, so whether the data can show classes depends on the test as well as on the construct. Ordered classes close together, seen through a short test, behave very much like a continuum cut into pieces, so data that fit the continuum don't rule out the classes. Telling them apart takes models fit to the item responses and predictions that differ between the accounts; [Latent classes and cognitive diagnosis](cdm.qmd) takes this up.
 
 ```{ojs}
 //| echo: false
@@ -279,9 +308,7 @@ A blueprint rests on different assumptions: that the domain can be laid out in f
 
 ## Simulate
 
-The code below simulates 2,000 respondents twice: on a continuum with ten items at five levels, and from four ordered latent classes whose item locations give every item the same expected proportion correct. It prints item means, item-rest correlations and sum-score distributions side by side, in base R, in about a second.
-
-With the seed as written and the classes one unit apart (`sep <- 1`), the item means agree to within 0.03, the item-rest correlations to within 0.04, and the sum-score SDs are 2.07 and 2.11. Now set `sep <- 3`. The item means still match (by construction), but the item-rest correlations under the classes run from 0.48 to 0.72, against 0.23 to 0.34 for the continuum, and the sum-score SD rises to 2.96. Try other class sizes in `share`, or two classes. How far apart must two classes be before you would bet on them from sum scores alone?
+The code below simulates 2,000 respondents twice: from four ordered latent classes, and from a continuum with the same spread, on ten items at five levels. The classes' item locations give every item the same expected proportion correct. It prints item means, item-rest correlations and sum-score distributions side by side, iWith the seed as written (ten items, classes one unit apart), the item means agree to within 0.04, the item-rest correlations to within 0.04, and the sum-score SDs are 2.10 and 2.12. Now set `items <- 40` and `sep <- 2`. The item means, item-rest correlations and SDs (11.28 and 11.38) still agree, but the classes' sum scores pile up in four humps, near 4, 14, 26 and 36. Try other class sizes in `share`, or two classes. How far apart must two classes be, and how long must the test be, before you would bet on them from sum scores alone?on them from sum scores alone?
 
 ```{webr}
 {{< include code/constructs-sim.R >}}
