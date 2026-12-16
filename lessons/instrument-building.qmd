@@ -193,7 +193,7 @@ The Mach IV's authors chose to word half its items this way. Why would anyone bu
 
 #### Try it: agreeing with everything
 
-Six hundred simulated respondents answer ten four-point items, each loading 0.6 on the trait. Each respondent also has a tendency to agree, added to their raw agreement with every item; the slider sets how much it varies between respondents. The two designs are an all-forward scale and a balanced one with five items reverse-worded (and then keyed).
+Six hundred simulated respondents answer ten four-point items, each loading 0.6 on the trait. Each respondent also has a tendency to agree, added to their raw agreement with every item; the slider sets how much it varies between respondents. The two designs are an all-forward scale and a balanced one with five items reverse-worded (and then keyed). For each design the bars show alpha, and how much of the sum score's variance comes from the trait and how much from acquiescence.
 
 ```{ojs}
 //| echo: false
@@ -203,14 +203,14 @@ viewof aq_sd = Inputs.range([0, 1.5], {value: 0.5, step: 0.1, label: "Spread of 
 ```{ojs}
 //| echo: false
 aq = simAcquiescence({seed: 7, n: 600, acq: aq_sd})
-aq_rows = [
-  {design: "All forward", what: "Alpha", v: aq.forward.alpha}, {design: "All forward", what: "Trait's share of the sum score", v: aq.forward.r2},
-  {design: "Balanced", what: "Alpha", v: aq.balanced.alpha}, {design: "Balanced", what: "Trait's share of the sum score", v: aq.balanced.r2}
-]
+aq_what = ["Alpha", "Trait's share of the sum score", "Acquiescence's share of the sum score"]
+aq_rows = [["All forward", aq.forward], ["Balanced", aq.balanced]].flatMap(([design, d]) => [
+  {design, what: aq_what[0], v: d.alpha}, {design, what: aq_what[1], v: d.r2}, {design, what: aq_what[2], v: d.r2acq}
+])
 Plot.plot({
-  width: 620, height: 220, marginLeft: 100, marginRight: 40,
+  width: 620, height: 260, marginLeft: 100, marginRight: 40,
   x: {domain: [0, 1], label: null, grid: true}, y: {label: null, axis: null}, fy: {label: null},
-  color: {legend: true, domain: ["Alpha", "Trait's share of the sum score"], range: [palette.contrast, palette.main]},
+  color: {legend: true, domain: aq_what, range: [palette.guide, palette.main, palette.contrast]},
   marks: [Plot.barX(aq_rows, {x: "v", y: "what", fy: "design", fill: "what"}),
           Plot.text(aq_rows, {x: "v", y: "what", fy: "design", text: d => d.v.toFixed(2), dx: 16})]
 })
@@ -218,10 +218,10 @@ Plot.plot({
 
 ```{ojs}
 //| echo: false
-md`All forward: alpha **${aq.forward.alpha.toFixed(2)}**, trait's share of the sum score's variance **${aq.forward.r2.toFixed(2)}**. Balanced: alpha **${aq.balanced.alpha.toFixed(2)}**, trait's share **${aq.balanced.r2.toFixed(2)}**.`
+md`All forward: alpha **${aq.forward.alpha.toFixed(2)}**; share of the sum score's variance from the trait **${aq.forward.r2.toFixed(2)}**, from acquiescence **${aq.forward.r2acq.toFixed(2)}**. Balanced: alpha **${aq.balanced.alpha.toFixed(2)}**; trait **${aq.balanced.r2.toFixed(2)}**, acquiescence **${aq.balanced.r2acq.toFixed(2)}**.`
 ```
 
-With no acquiescence the designs are alike (alpha 0.80 and 0.82). As the slider moves right, the all-forward scale's alpha *rises*, because acquiescence is shared by every item and alpha counts anything shared as signal, while the trait's share of the sum score falls, to 0.44 at the starting value. The balanced scale keeps the trait's share near 0.8 and its alpha falls instead. The simulation assumes respondents read a reverse-worded item as exactly the opposite of a forward one.
+With no acquiescence the designs are alike (alpha 0.80 and 0.82). As the slider moves right, the all-forward scale's sum score measures acquiescence more and the trait less. At the starting value the two account for about equal shares of its variance (0.43 for acquiescence, 0.44 for the trait); at an SD of 1, acquiescence accounts for 0.69 and the trait for 0.20. The all-forward score is then mostly a measure of how readily respondents agree, not of the trait the items were written for. Alpha gives no warning of this: it *rises*, to 0.94 at an SD of 1, because acquiescence is shared by every item and alpha counts anything shared as signal. In the balanced scale acquiescence cancels (its share stays at 0.00), the trait's share stays between 0.64 and 0.80, and alpha falls instead. The simulation assumes respondents read a reverse-worded item as exactly the opposite of a forward one.
 
 Do they? Not always. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810), analysing the Rosenberg Self-Esteem Scale in a large US longitudinal study of school students, found that the reverse-worded items shared a method effect beyond the general factor, and later studies modelled such effects for the same scale and others ([Tomás & Oliver, 1999](https://doi.org/10.1080/10705519909540120); [DiStefano & Motl, 2006](https://doi.org/10.1207/s15328007sem1303_6)). [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms that can produce such a method effect: acquiescence, careless responding, and confirmation bias (reading a reverse-worded item in the light of the items before it). [Swain, Weathers and Niedrich (2008)](https://doi.org/10.1509/jmkr.45.1.116) found about a fifth of responses to reverse-worded items landing on the same side of the scale as the forward items, and trace the pattern to the extra work of checking a reverse-worded statement against one's belief. Whatever the mechanism, reverse-worded items correlate more with each other than their content predicts, and wording direction becomes a second dimension.
 

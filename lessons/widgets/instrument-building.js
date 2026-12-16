@@ -48,14 +48,14 @@ export function simWording({seed = 56, n = 600, lambda = 0.6, gamma = 0.6, gamma
 // Acquiescence: every respondent adds their own tendency to agree (SD `acq`) to the
 // raw agreement with every item, whatever its direction. Ten four-point items loading
 // 0.6 on the trait. Returns alpha and the squared correlation of the keyed sum score
-// with the trait for an all-forward scale and a balanced one (five items reversed and
+// with the trait (r2) and with the acquiescence tendency (r2acq) for an all-forward scale and a balanced one (five items reversed and
 // then keyed, x -> 5 - x).
 export function simAcquiescence({seed = 7, n = 600, acq = 0.5, lambda = 0.6} = {}) {
-  const r = rng(seed), fwd = [], bal = [], trait = [];
+  const r = rng(seed), fwd = [], bal = [], trait = [], acqs = [];
   const e = Math.sqrt(1 - lambda ** 2);
   for (let j = 0; j < n; j++) {
     const t = r.norm(), a = acq * r.norm();
-    trait.push(t);
+    trait.push(t); acqs.push(a);
     const rowF = [], rowB = [];
     for (let i = 0; i < 10; i++) {
       const noise = e * r.norm();
@@ -67,7 +67,7 @@ export function simAcquiescence({seed = 7, n = 600, acq = 0.5, lambda = 0.6} = {
   }
   const sum = X => X.map(row => row.reduce((u, v) => u + v, 0));
   return {
-    forward: {alpha: alphaOf(fwd), r2: cor(sum(fwd), trait) ** 2},
-    balanced: {alpha: alphaOf(bal), r2: cor(sum(bal), trait) ** 2}
+    forward: {alpha: alphaOf(fwd), r2: cor(sum(fwd), trait) ** 2, r2acq: acq > 0 ? cor(sum(fwd), acqs) ** 2 : 0},
+    balanced: {alpha: alphaOf(bal), r2: cor(sum(bal), trait) ** 2, r2acq: acq > 0 ? cor(sum(bal), acqs) ** 2 : 0}
   };
 }
