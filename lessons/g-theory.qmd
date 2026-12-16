@@ -42,7 +42,7 @@ By the end of this lesson you should be able to:
 ### One error term, many sources
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): an observed score is $X = T + E$, reliability is $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$, alpha estimates it from the items of one administration, and the Spearman–Brown formula says what lengthening the test does.
+**Recall** from [Classical test theory and reliability](ctt-reliability.qmd): an observed score is $X = T + E$, reliability is $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$, alpha estimates it from the items of one administration, and the Spearman–Brown formula predicts what lengthening the test does.
 :::
 
 Where does $E$ come from? The items behind alpha are one source; [From construct map to items](instrument-building.qmd) added another, the rater who scores a constructed response; occasions and forms are more. G theory calls each such source a **facet**, and each of its values (this rater, that task) a **condition** ([Cronbach, Gleser, Nanda & Rajaratnam, 1972](https://doi.org/10.1126/science.178.4067.1275), a book with no DOI, linked here through Bock's review in *Science*).
@@ -61,7 +61,7 @@ Each $\nu$ is a random effect with mean zero and its own variance, and the effec
 
 Not every design is crossed. If each essay is read by its own teachers, raters are **nested** within essays ($r{:}p$), and a teacher seen with one essay can't show both how harsh they are and how they react to that essay: $\sigma^2_r$ and $\sigma^2_{pr}$ merge into $\sigma^2_{r:p}$ ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)).
 
-How do we estimate them? Classically, by setting the mean squares of an analysis of variance equal to their expected values, a reasonable choice for a balanced design ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)) and one the essay section uses as a check. This lesson fits each term as a random intercept in a mixed model, with `lme4` ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)) and a long table of one row per rating:
+How do we estimate the variance components? Classically, by setting the mean squares of an analysis of variance equal to their expected values, a reasonable choice for a balanced design ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)) and one the essay section uses as a check. This lesson fits each term as a random intercept in a mixed model, with `lme4` ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)) and a long table of one row per rating:
 
 ```r
 lmer(resp ~ 1 + (1 | id) + (1 | item) + (1 | rater) +
@@ -76,7 +76,7 @@ Why are some components error only some of the time? It depends on the decision.
 $$\sigma^2_\delta = \frac{\sigma^2_{pt}}{n_t} + \frac{\sigma^2_{pr}}{n_r} + \frac{\sigma^2_{ptr,e}}{n_t n_r}.$$
 For an **absolute** decision (is this score above 3? how clever is this list, on the rating scale?), a harsh rater or a hard task moves the score itself, so the main effects count too:
 $$\sigma^2_\Delta = \sigma^2_\delta + \frac{\sigma^2_t}{n_t} + \frac{\sigma^2_r}{n_r} + \frac{\sigma^2_{tr}}{n_t n_r}.$$
-Each coefficient sets the universe-score variance against one of them ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)): the **generalizability coefficient** $E\rho^2 = \sigma^2_p/(\sigma^2_p + \sigma^2_\delta)$ and the **dependability coefficient** $\Phi = \sigma^2_p/(\sigma^2_p + \sigma^2_\Delta)$. Since $\sigma^2_\Delta \ge \sigma^2_\delta$, $\Phi$ is never the larger. Error near a cut score is taken up in [What does a score mean?](score-meaning.qmd).
+Each coefficient sets the universe-score variance against one of these error variances ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)): the **generalizability coefficient** $E\rho^2 = \sigma^2_p/(\sigma^2_p + \sigma^2_\delta)$ and the **dependability coefficient** $\Phi = \sigma^2_p/(\sigma^2_p + \sigma^2_\Delta)$. Since $\sigma^2_\Delta \ge \sigma^2_\delta$, $\Phi$ is never the larger. Error near a cut score is taken up in [What does a score mean?](score-meaning.qmd).
 
 Both have the form of reliability in [Classical test theory and reliability](ctt-reliability.qmd), $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$: the "true" variance is universe-score variance, $\sigma^2_p$, what stays with a person across the conditions we generalize over, and the error is what changes from one sample of conditions to another. Fix a facet and the split moves (the interrater section shows how).
 
@@ -126,7 +126,7 @@ Plot.plot({
 md`Averaged over ${wn.nt} task${wn.nt > 1 ? "s" : ""} and ${wn.nr} rater${wn.nr > 1 ? "s" : ""}: relative error **${cb.g.rel.toFixed(3)}**, absolute error **${cb.g.abs.toFixed(3)}**; Eρ² **${cb.g.erho2.toFixed(2)}**, Φ **${cb.g.phi.toFixed(2)}**.`
 ```
 
-The coefficients agree when raters and tasks don't differ in harshness or difficulty (cleverness: 0.71 and 0.71) and part when they do (essays, one teacher: 0.47 and 0.40). The interrater section takes up which design each one describes.
+The coefficients agree when raters and tasks don't differ in harshness or difficulty (cleverness: 0.71 and 0.71) and part when they do (essays, one teacher: 0.47 and 0.40). The interrater section takes up which design each coefficient describes.
 
 ```{ojs}
 //| echo: false
@@ -174,7 +174,7 @@ quiz({
 
 ### D studies: what would another design buy?
 
-A **decision study** (D study) uses the G study's components to ask what a different design would give for the universe of generalization: which facets are random, and how many conditions of each are averaged over. Change $n_t$ and $n_r$ in the formulas and recompute. With one facet this is Spearman–Brown (problem 1); with two, the components say which lever moves the coefficient more.
+A **decision study** (D study) uses the G study's components to ask what a different design would give for the universe of generalization: which facets are random, and how many conditions of each are averaged over. Change $n_t$ and $n_r$ in the formulas and recompute. With one facet this is Spearman–Brown (problem 1); with two, the components show which lever moves the coefficient more.
 
 #### Try it: a D study
 
@@ -297,7 +297,7 @@ Ten ratings are missing, all for one respondent; `lmer` handles the imbalance.
 #| code-fold: show
 ```
 
-People differ (person, 32.1% of the variance of one rating), but person × task is nearly as large (29.4%): being clever with a rope says only so much about being clever with a paperclip. Raters account for little: 2.1% for severity and 5.5% for disagreement about who is cleverer. The task component is estimated at zero, so the three objects are about equally hard to be clever with. How much did REML matter? Refit by plain maximum likelihood:
+People differ (person, 32.1% of the variance of one rating), but person × task is nearly as large (29.4%): being clever with a rope reveals only so much about being clever with a paperclip. Raters account for little: 2.1% for severity and 5.5% for disagreement about who is cleverer. The task component is estimated at zero, so the three objects are about equally hard to be clever with. How much did REML matter? Refit by plain maximum likelihood:
 
 ```{r reml-ml}
 #| echo: true
@@ -337,7 +337,7 @@ If the tasks are fixed instead, as in the interrater coefficient of [Brennan (20
 #| code-fold: show
 ```
 
-A second rater would score the same list much as the first did (0.64), but a respondent's cleverness with one object says much less about their cleverness in general (0.33). Same ratings, two universes.
+A second rater would score the same list much as the first did (0.64), but a respondent's cleverness with one object reveals much less about their cleverness in general (0.33). Same ratings, two universes.
 
 ### Essays: when raters matter
 
@@ -348,7 +348,7 @@ The contrast is [teacherjudgements_lohmann_2026_essayratings](https://itemrespon
 #| code-fold: show
 ```
 
-This design is sparse. Every teacher rated 5 essays, but 435 of the 881 essays were rated by a single teacher, and only 50 by four or more. This is neither fully crossed nor nested. Two essays may share a teacher, but most pairs don't; it is an *incomplete crossing*, and each teacher's five essays link the teachers to one another. Treating raters as nested within essays is a simplification that ignores those links.
+This design is sparse. Every teacher rated 5 essays, but 435 of the 881 essays were rated by a single teacher, and only 50 by four or more. The design is neither fully crossed nor nested. Two essays may share a teacher, but most pairs don't; it is an *incomplete crossing*, and each teacher's five essays link the teachers to one another. Treating raters as nested within essays is a simplification that ignores those links.
 
 How does the fit handle the essay–teacher pairs never observed? Nothing is filled in. REML uses only the ratings that exist and learns each component where ratings overlap: a teacher's severity from how their five essays fare against other ratings of those essays, essay × rater from essays that two or more teachers read, essay × criterion from the four criteria of every rating. An essay read by one teacher informs the essay and criterion components but can't, alone, separate that teacher's view of it from the essay itself.
 
@@ -424,7 +424,7 @@ Now the same design by REML, next to the full sparse fit with its components com
 
 ANOVA and REML agree to the third decimal: in a balanced design with no negative estimate, REML is the ANOVA solution. The full sparse fit is close: essay 0.754 against 0.775, rater within essay 0.886 against 0.902, residual 0.648 against 0.597. The gaps have three sources: a different set of essays (126 of 881, picked by how many teachers they got); a small sample, so noisy estimates (criterion, from four levels, most of all: 0.010 against 0.023); and a design that can't split rater within essay into severity and essay × rater, as the full fit can. Where the data allow the classical estimate, REML on the sparse design gives much the same answer. That checks the calculation under a simplified design. It doesn't show that the full model is right, or that teachers were assigned to essays in a way unrelated to the essays' quality.
 
-The two tables call for different designs, and only their variance components could say so.
+The two tables call for different designs, and only their variance components could show it.
 
 ## Problems
 

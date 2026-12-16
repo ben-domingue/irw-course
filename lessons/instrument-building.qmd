@@ -46,7 +46,7 @@ That lesson took probes as given. Where do they come from? [Wilson (2005)](https
 5. **Pilot.** A larger sample answers the draft instrument, and we run an item analysis.
 6. **Revise**, and go round again.
 
-The pilot gives us a response matrix, and every later lesson works on one. The earlier steps produce evidence too: reviews say whether an item belongs, and interviews say how respondents arrived at their answers. Why bother with those, if the pilot has the numbers? [Tourangeau, Rips and Rasinski (2000)](https://doi.org/10.1017/CBO9780511819322) break answering a question into understanding the item, recalling what is relevant, forming a judgment, and fitting it to the response options. A pilot sees only the result. If everyone misreads an item in the same way, it can correlate well with the rest and still ask something we didn't mean; a cognitive interview is where that shows up. And the blueprint fixes something no pilot can change: how many items each part of the domain gets.
+The pilot gives us a response matrix, and every later lesson works on one. The earlier steps produce evidence too: reviews show whether an item belongs, and interviews show how respondents arrived at their answers. Why bother with reviews and interviews, if the pilot has the numbers? [Tourangeau, Rips and Rasinski (2000)](https://doi.org/10.1017/CBO9780511819322) break answering a question into understanding the item, recalling what is relevant, forming a judgment, and fitting it to the response options. A pilot sees only the result. If everyone misreads an item in the same way, it can correlate well with the rest and still ask something we didn't mean; a cognitive interview is where that shows up. And the blueprint fixes something no pilot can change: how many items each part of the domain gets.
 
 Here is one item going once round the cycle. The example is made up.
 
@@ -106,7 +106,7 @@ Plot.plot({
 //| echo: false
 bp_filled = bp_cells.filter(d => d.n > 0)
 bp_min = bp_filled.reduce((a, b) => (b.rel < a.rel ? b : a))
-md`Whole test: ${bp_len} items, reliability **${spearmanBrown(bp_rel1, bp_len).toFixed(2)}**. The least reliable cell score is ${bp_min.area.toLowerCase()} × ${bp_min.task.toLowerCase()}, with ${bp_min.n} item${bp_min.n === 1 ? "" : "s"} and reliability **${bp_min.rel.toFixed(2)}**.${bp_cells.some(d => d.n === 0) ? " Some cells have no items at all, so the test can say nothing about them." : ""}`
+md`Whole test: ${bp_len} items, reliability **${spearmanBrown(bp_rel1, bp_len).toFixed(2)}**. The least reliable cell score is ${bp_min.area.toLowerCase()} × ${bp_min.task.toLowerCase()}, with ${bp_min.n} item${bp_min.n === 1 ? "" : "s"} and reliability **${bp_min.rel.toFixed(2)}**.${bp_cells.some(d => d.n === 0) ? " Some cells have no items at all, so the test gives no information about them." : ""}`
 ```
 
 At the starting values the whole test reaches 0.84 while the three-item cells sit at 0.35. A blueprint can guarantee coverage without supporting a score for each cell; a subscore needs enough items in its cell, and that is settled before any item is written.
@@ -176,7 +176,7 @@ Each fault puts something between the respondent and the construct, and none nee
 quiz({
   q: "A job-satisfaction scale includes \"My manager is supportive and I am paid fairly.\" In the pilot its item-rest correlation is 0.55, in line with the others. What does the 0.55 tell you?",
   options: [
-    {text: "That the item goes along with the total, not which half a respondent was answering", correct: true, why: "The item is double-barrelled. A respondent with a supportive manager and low pay can't answer it cleanly, and the score can't say which half they were answering. The statistic says nothing about that; reading the item does."},
+    {text: "That the item goes along with the total, not which half a respondent was answering", correct: true, why: "The item is double-barrelled. A respondent with a supportive manager and low pay can't answer it cleanly, and the score can't show which half they were answering. The statistic shows nothing about that; reading the item does."},
     {text: "That the item works, so its wording doesn't matter", correct: false, why: "It shows the item goes along with the total. Support and pay are both parts of job satisfaction, so the item correlates with the rest whichever half a respondent answers."},
     {text: "Nothing: double-barrelled items always have low item-rest correlations, so this one must be fine", correct: false, why: "They needn't have low correlations. This one doesn't, which is why the fault has to be caught by reading the item."}
   ]
@@ -189,7 +189,7 @@ quiz({
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): half the Mach IV's items are worded so that agreeing is the *less* Machiavellian answer, and they must be reverse-keyed before sums, alpha or item-rest correlations mean anything. Keying had to be checked: automated keying found all ten published reversals and added m19, the one item the data couldn't settle.
 :::
 
-Here we write reversed items on purpose. Why? The usual answer is **acquiescence**, a respondent's tendency to agree with statements whatever they say ([Paulhus, 1991](https://doi.org/10.1016/B978-0-12-590241-0.50006-X); [Baumgartner & Steenkamp, 2001](https://doi.org/10.1509/jmkr.38.2.143.18840)). If every item is worded so that agreeing means more of the construct, a respondent who agrees easily gets a higher score for reasons unrelated to the construct. If half the items are reversed, the extra agreement raises the forward items and, once keyed, lowers the reversed ones, and the two cancel in the sum.
+Here we write reversed items on purpose. Why? The usual answer is **acquiescence**, a respondent's tendency to agree with statements whatever their content ([Paulhus, 1991](https://doi.org/10.1016/B978-0-12-590241-0.50006-X); [Baumgartner & Steenkamp, 2001](https://doi.org/10.1509/jmkr.38.2.143.18840)). If every item is worded so that agreeing means more of the construct, a respondent who agrees easily gets a higher score for reasons unrelated to the construct. If half the items are reversed, the extra agreement raises the forward items and, once keyed, lowers the reversed ones, and the two cancel in the sum.
 
 #### Try it: agreeing with everything
 
@@ -223,14 +223,14 @@ md`All forward: alpha **${aq.forward.alpha.toFixed(2)}**, trait's share of the s
 
 With no acquiescence the designs are alike (alpha 0.80 and 0.82). As the slider moves right, the all-forward scale's alpha *rises*, because acquiescence is shared by every item and alpha counts anything shared as signal, while the trait's share of the sum score falls, to 0.44 at the starting value. The balanced scale keeps the trait's share near 0.8 and its alpha falls instead. The simulation assumes respondents read a reversed item as exactly the opposite of a forward one.
 
-Do they? Not always. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810), analysing the Rosenberg Self-Esteem Scale in a large US longitudinal study of school students, found that the negatively worded items shared a method effect beyond the general factor, and later studies modelled such effects for the same scale and others ([Tomás & Oliver, 1999](https://doi.org/10.1080/10705519909540120); [DiStefano & Motl, 2006](https://doi.org/10.1207/s15328007sem1303_6)). [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms that can produce one: acquiescence, careless responding, and confirmation bias (reading a reversed item in the light of the items before it). [Swain, Weathers and Niedrich (2008)](https://doi.org/10.1509/jmkr.45.1.116) found about a fifth of responses to reversed items landing on the same side of the scale as the forward items, and trace it to the extra work of checking a reversed statement against one's belief. Whatever the mechanism, reversed items correlate more with each other than their content predicts, and wording direction becomes a second dimension.
+Do they? Not always. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810), analysing the Rosenberg Self-Esteem Scale in a large US longitudinal study of school students, found that the negatively worded items shared a method effect beyond the general factor, and later studies modelled such effects for the same scale and others ([Tomás & Oliver, 1999](https://doi.org/10.1080/10705519909540120); [DiStefano & Motl, 2006](https://doi.org/10.1207/s15328007sem1303_6)). [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms that can produce such a method effect: acquiescence, careless responding, and confirmation bias (reading a reversed item in the light of the items before it). [Swain, Weathers and Niedrich (2008)](https://doi.org/10.1509/jmkr.45.1.116) found about a fifth of responses to reversed items landing on the same side of the scale as the forward items, and trace the pattern to the extra work of checking a reversed statement against one's belief. Whatever the mechanism, reversed items correlate more with each other than their content predicts, and wording direction becomes a second dimension.
 
 ```{ojs}
 //| echo: false
 predict({
   q: "Three simulated ten-item scales aim at the same trait. Scale 1 has alpha 0.83, scale 2 has 0.87, scale 3 has 0.90. Going by alpha alone, which would you use? Then check how much of each sum score's variance comes from the trait.",
-  choices: ["Scale 1 (0.83)", "Scale 2 (0.87)", "Scale 3 (0.90)", "Alpha alone can't say"],
-  answer: "Alpha alone can't say",
+  choices: ["Scale 1 (0.83)", "Scale 2 (0.87)", "Scale 3 (0.90)", "Alpha alone can't settle it"],
+  answer: "Alpha alone can't settle it",
   reveal: "The trait's share of the sum score's variance is 0.83 for scale 1, 0.69 for scale 2 and 0.59 for scale 3: the order is reversed. All ten items load equally on the trait in all three. Scale 2 adds a wording factor to its reversed items, and scale 3 adds one to each set. Alpha counts whatever the items share, and here that includes how they are worded. The widget below builds all three."
 })
 ```
@@ -268,7 +268,7 @@ At a reversed loading of 0 the matrix is one even block, with alpha 0.83 and the
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A ten-item scale with five reversed items has alpha 0.90. A colleague concludes that wording effects can't be a concern, since they would have lowered alpha. What does the widget say?",
+  q: "A ten-item scale with five reversed items has alpha 0.90. A colleague concludes that wording effects can't be a concern, since they would have lowered alpha. What does the widget show?",
   options: [
     {text: "That doesn't follow: a wording factor shared by the reversed items can raise alpha", correct: true, why: "In the widget alpha went from 0.83 to 0.87 as the reversed items' wording loading rose from 0 to 0.6, while the trait's share of the sum score fell from 0.83 to 0.69. Alpha counts shared wording variance as if it were signal."},
     {text: "It's right: wording effects always lower alpha", correct: false, why: "Only when they work against the trait. A shared wording factor adds covariance within the reversed block, and alpha goes up."},
@@ -277,7 +277,7 @@ quiz({
 })
 ```
 
-Should a scale include reversed items, then? Including them assumes acquiescence is a large enough source of variance, for this population and format, to guard against; the first widget shows its cost. Treating them as plain opposites of the forward items assumes respondents read them that way; the second widget shows what happens when they don't. [Suárez-Álvarez et al. (2018)](https://doi.org/10.7334/psicothema2018.33), giving a self-efficacy test in forward, reversed and mixed forms, found lower reliability and extra variance in the mixed form. [Weijters and Baumgartner (2012)](https://doi.org/10.1509/jmr.11.0368) review both sides, distinguish items reversed in meaning from items reversed by a negation, and recommend using reversed items with care. The choice turns on how large a risk acquiescence is (larger with agree–disagree formats and respondents who may answer quickly), on whether the reversals are opposites in meaning ("I am often bored") or negations ("I am not often interested"), and on whether the analysis plans for a wording factor or assumes there is none; the RSES below shows what that last assumption can miss.
+Should a scale include reversed items, then? Including them assumes acquiescence is a large enough source of variance, for this population and format, to guard against; the first widget shows what acquiescence does to an all-forward scale. Treating them as plain opposites of the forward items assumes respondents read them that way; the second widget shows what happens when they don't. [Suárez-Álvarez et al. (2018)](https://doi.org/10.7334/psicothema2018.33), giving a self-efficacy test in forward, reversed and mixed forms, found lower reliability and extra variance in the mixed form. [Weijters and Baumgartner (2012)](https://doi.org/10.1509/jmr.11.0368) review both sides, distinguish items reversed in meaning from items reversed by a negation, and recommend using reversed items with care. The choice turns on how large a risk acquiescence is (larger with agree–disagree formats and respondents who may answer quickly), on whether the reversals are opposites in meaning ("I am often bored") or negations ("I am not often interested"), and on whether the analysis plans for a wording factor or assumes there is none; the RSES below shows what that last assumption can miss.
 
 ### The pilot, and reading the items
 
@@ -349,7 +349,7 @@ predict({
 #| fig-height: 5.5
 ```
 
-Two blocks, as in the simulation with wording factors on both sets of items, but sharper: 0.71 and 0.61 within, 0.23 across, and a second eigenvalue of 2.32, above any of the simulation's settings. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't say; problem 6 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
+Two blocks, as in the simulation with wording factors on both sets of items, but sharper: 0.71 and 0.61 within, 0.23 across, and a second eigenvalue of 2.32, above any of the simulation's settings. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't settle it; problem 6 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
 
 Now item 8. Rosenberg wrote it against self-esteem: "I wish I could have more respect for myself" ([UMD Department of Sociology](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale)). In the heat map it sits with the positive items, not the negative ones.
 
@@ -360,7 +360,7 @@ Now item 8. Rosenberg wrote it against self-esteem: "I wish I could have more re
 
 Item 8 correlates 0.54 to 0.59 with the positively worded items and 0.01 to 0.16 with the other negatively worded ones. Its stored values rise with self-esteem, so it points the right way for the sum: reversing it would drop alpha from 0.863 to 0.793. But it doesn't share the wording factor the other four negatively worded items share. Why not?
 
-The likeliest answer is the translation. [Peng et al. (2024)](https://doi.org/10.2147/PRBM.S494452) report that in the Chinese version of the scale item 8 is understood in a positive sense, and so is scored as a positively worded item. Read that way the item isn't reversed at all, and respondents who think well of themselves agree with it; here 798 + 330 = 1,128 of the 1,238 stored responses are 3 or 4. The IRW's own check of this table's item text reaches the same reading ([`verify_song_2023_rses.R`](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_177/verify_song_2023_rses.R)). Song et al. list item 8 among the negatively rated items, following Rosenberg, while the stored scores appear to follow the Chinese version. That is a question of documentation, not a fault in the data, which reproduce the published results exactly. And the data can't settle it: whether a stored 4 means "strongly agree" or "strongly disagree", every correlation is the same, and only the wording respondents read says which. The respondent answers the item they read, not the item we wrote.
+The likeliest answer is the translation. [Peng et al. (2024)](https://doi.org/10.2147/PRBM.S494452) report that in the Chinese version of the scale item 8 is understood in a positive sense, and so is scored as a positively worded item. Read that way the item isn't reversed at all, and respondents who think well of themselves agree with it; here 798 + 330 = 1,128 of the 1,238 stored responses are 3 or 4. The IRW's own check of this table's item text reaches the same reading ([`verify_song_2023_rses.R`](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_177/verify_song_2023_rses.R)). Song et al. list item 8 among the negatively rated items, following Rosenberg, while the stored scores appear to follow the Chinese version. That is a question of documentation, not a fault in the data, which reproduce the published results exactly. And the data can't settle it: whether a stored 4 means "strongly agree" or "strongly disagree", every correlation is the same, and only the wording respondents read settles which. The respondent answers the item they read, not the item we wrote.
 
 ## Problems
 

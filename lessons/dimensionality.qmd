@@ -84,7 +84,7 @@ md`The respondent's probability of success (the orange dot): **${rs_p.toFixed(3)
     : `However high the respondent's θ2 goes, the probability can't pass **${(1 / (1 + Math.exp(-rs_a1 * (rs_t1 - rs_b)))).toFixed(3)}**, the θ1 part alone.`}`
 ```
 
-What should you have seen? In the compensatory model the contours are straight parallel lines, so moving along one trades $\theta_1$ for $\theta_2$ at a fixed rate, $a_1/a_2$. Set $a_2$ to 0 and the lines stand upright: the surface is a 2PL curve pulled out sideways. Switch to the partially compensatory model and the contours bend into corners. A respondent with $\theta_1 = 1$ and $\theta_2 = -1$ has a probability of 0.622 under the compensatory model and 0.220 under the other, and no amount of $\theta_2$ lifts the second above 0.818.
+What should you have seen? In the compensatory model the contours are straight parallel lines, so moving along a contour trades $\theta_1$ for $\theta_2$ at a fixed rate, $a_1/a_2$. Set $a_2$ to 0 and the lines stand upright: the surface is a 2PL curve pulled out sideways. Switch to the partially compensatory model and the contours bend into corners. A respondent with $\theta_1 = 1$ and $\theta_2 = -1$ has a probability of 0.622 under the compensatory model and 0.220 under the other, and no amount of $\theta_2$ lifts the partially compensatory probability above 0.818.
 
 Which form is right is a question about the item. `mirt` fits both (`itemtype = "PC2PL"`); the rest of this lesson uses the compensatory form, the one that follows from factor analysis.
 
@@ -193,7 +193,7 @@ If you've done [Model fit and out-of-sample prediction](fit-prediction.qmd), you
 **Recall** from [The Rasch model](rasch.qmd): responses are assumed locally independent. Once we know $\theta$, how someone answered item 3 tells us nothing more about item 4. Items that share a reading passage were the example of how it can fail.
 :::
 
-A second dimension is one way to see local dependence. Items built around a shared stimulus (a passage, a graph, a scenario) form a **testlet** ([Wainer & Kiely, 1987](https://doi.org/10.1111/j.1745-3984.1987.tb00274.x)), and items worded the same way can behave like one. Each group shares something beyond $\theta$, so their residuals correlate once $\theta$ is accounted for. [Yen (1984)](https://doi.org/10.1177/014662168400800201) proposed that residual correlation, $Q_3$, as a check, and [Chen and Thissen (1997)](https://doi.org/10.3102/10769986022003265) gave χ² indexes for pairs of items. A model can give each testlet a dimension of its own ([Bradlow, Wainer & Wang, 1999](https://doi.org/10.1007/BF02294533)), a case of the bifactor model below.
+A second dimension is one way to see local dependence. Items built around a shared stimulus (a passage, a graph, a scenario) form a **testlet** ([Wainer & Kiely, 1987](https://doi.org/10.1111/j.1745-3984.1987.tb00274.x)), and items worded the same way can behave like a testlet. Each group shares something beyond $\theta$, so their residuals correlate once $\theta$ is accounted for. [Yen (1984)](https://doi.org/10.1177/014662168400800201) proposed that residual correlation, $Q_3$, as a check, and [Chen and Thissen (1997)](https://doi.org/10.3102/10769986022003265) gave χ² indexes for pairs of items. A model can give each testlet a dimension of its own ([Bradlow, Wainer & Wang, 1999](https://doi.org/10.1007/BF02294533)), a case of the bifactor model below.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): alpha is a lower bound on reliability *if the item errors are uncorrelated*, and the proof leans on that assumption. **Omega** ([Factor analysis II](fa-confirmatory.qmd)) comes in two versions for a bifactor model: omega total counts the general and specific factors as signal, and omega hierarchical counts only the general factor.
@@ -257,7 +257,7 @@ knitr::read_chunk("code/dimensionality-bifactor.R")
 #| code-fold: true
 ```
 
-The bifactor model fits as well as the true model (CFI 0.998 for both; AIC 29,597 against 29,596), and reports a general factor with loadings from 0.20 to 0.73 and an omega hierarchical of 0.59. A bifactor fit says the data can be described with a general factor, not that one is there.
+The bifactor model fits as well as the true model (CFI 0.998 for both; AIC 29,597 against 29,596), and reports a general factor with loadings from 0.20 to 0.73 and an omega hierarchical of 0.59. A bifactor fit shows that the data can be described with a general factor, not that a general factor is there.
 
 ## Simulate
 
@@ -296,7 +296,7 @@ Our two tables come from the same young people. [florida_twins_grit](https://ite
 #| code-fold: show
 ```
 
-Grit was asked only in the second wave, so we keep wave 2 of the mindset items too: 777 respondents answered both. They come from 386 families with both twins in the sample, plus 5 with one. Nothing below rests on a standard error, but one would need to account for the families.
+Grit was asked only in the second wave, so we keep wave 2 of the mindset items too: 777 respondents answered both. They come from 386 families with both twins in the sample, plus 5 with one. Nothing below rests on a standard error, but any standard error would need to account for the families.
 
 On keying: both tables arrive as answered, with 1 meaning "Very much like me" (grit) or "Strongly agree" (mindset), per the option text in the IRW. We reverse the six grit items worded toward grit and the four mindset items worded toward an incremental view, so that higher means more grit and more of a "growth" view of intelligence.
 
@@ -343,7 +343,7 @@ Does the split survive when every item is free to load on both dimensions?
 #| code-fold: show
 ```
 
-It does. After an oblimin rotation every mindset item loads 0.65 to 0.87 on one factor, and the grit items load on the other, which correlates 0.19 with it. Varimax gives other numbers with the same log likelihood; the last two outputs show the slope `mirt` fixed and the rotated abilities from `fscores()`.
+The split survives. After an oblimin rotation every mindset item loads 0.65 to 0.87 on one factor, and the grit items load on the other, which correlates 0.19 with it. Varimax gives other numbers with the same log likelihood; the last two outputs show the slope `mirt` fixed and the rotated abilities from `fscores()`.
 
 qgrit11 loads −0.37 here, and its item-rest correlation is −0.10. It reads "I become very interested in new pursuits every few months" (the IRW's item text for the Grit-O; Duckworth et al., 2007). The scale treats agreement as low consistency of interest, but here it correlates negatively with every keyed perseverance item. Becoming very interested in new things may simply read as a good trait at 13. It is an item worth reading closely (problem 2).
 
@@ -380,16 +380,16 @@ Five of the eight largest residual correlations are among mindset items, and the
 **Recall** from [From construct map to items](instrument-building.qmd): in the Rosenberg Self-Esteem Scale the items fell into two blocks by the direction they were worded in, and [Factor analysis I](fa-exploratory.qmd) found at most a trace of the same thing in the BFI-2.
 :::
 
-Four mindset items say intelligence is fixed and four say it can change. Is that one dimension or two?
+Four mindset items state that intelligence is fixed and four that it can change. Are the mindset items one dimension or two?
 
 ```{r method}
 #| echo: true
 #| code-fold: show
 ```
 
-Two correlated dimensions, one per wording, fit far better than one (AIC 17,460 against 16,960), and correlate 0.68. A model with a method factor for the incremental-worded items, uncorrelated with a general mindset dimension, says the same thing another way: those four items load 0.51 to 0.68 on the method factor, and it fits a little better than the two correlated dimensions (AIC 16,943 against 16,960), which is the bifactor model's flexibility at work as much as evidence for either story. These omegas use the standardized loadings of the latent responses behind the ratings, so they describe a sum of those continuous responses, not the raw rating sum; for a decision about the rating sum, its reliability would be estimated on that metric. On that footing, omega hierarchical is 0.80, the share of the mindset score's variance that the general dimension accounts for, against an omega total of 0.94. Alpha, 0.87, sits between them, as it did in the testlet widget. (The comparison is rough, since alpha is on the observed ratings.)
+Two correlated dimensions, one per wording, fit far better than one (AIC 17,460 against 16,960), and correlate 0.68. A model with a method factor for the incremental-worded items, uncorrelated with a general mindset dimension, makes the same point another way: those four items load 0.51 to 0.68 on the method factor, and it fits a little better than the two correlated dimensions (AIC 16,943 against 16,960), which is the bifactor model's flexibility at work as much as evidence for either story. These omegas use the standardized loadings of the latent responses behind the ratings, so they describe a sum of those continuous responses, not the raw rating sum; for a decision about the rating sum, its reliability would be estimated on that metric. On that footing, omega hierarchical is 0.80, the share of the mindset score's variance that the general dimension accounts for, against an omega total of 0.94. Alpha, 0.87, sits between them, as it did in the testlet widget. (The comparison is rough, since alpha is on the observed ratings.)
 
-So, one score or two? Two assumptions sit under the answer. One grit-and-mindset score assumes a single construct; the two correlate 0.26, and a second dimension predicts held-out responses about as much better as a 2PL does over the Rasch model. Two mindset scores assume the entity and incremental items tap different beliefs, rather than one belief seen through two wordings; they correlate 0.68, and the general factor carries most of the score. The held-out comparison speaks to the first split: separating grit from mindset gains 0.0116, positive in every fold. For the wording split this lesson has only AIC, and the bifactor model's flexibility makes that weak evidence on its own; the held-out comparison for it is problem 3. Every extra dimension fits; the question is which predict well enough to earn a score.
+So, one score or two? Two assumptions sit under the answer. One grit-and-mindset score assumes a single construct; the two correlate 0.26, and a second dimension predicts held-out responses about as much better as a 2PL does over the Rasch model. Two mindset scores assume the entity and incremental items tap different beliefs, rather than one belief seen through two wordings; they correlate 0.68, and the general factor carries most of the score. The held-out comparison speaks to the first split: separating grit from mindset gains 0.0116, positive in every fold. For the wording split this lesson has only AIC, and the bifactor model's flexibility makes that weak evidence on its own; the held-out comparison for the wording split is problem 3. Every extra dimension fits; the question is which predict well enough to earn a score.
 
 ## Problems
 
@@ -407,7 +407,7 @@ ask_claude("dimensionality", "It covers multidimensional item response theory: c
 
 ## Across the IRW
 
-How often does one dimension hold? The IRW's [dimensionality vignette](https://itemresponsewarehouse.org/vignettes/dimensionality.html) answers with parallel analysis, and [Factor analysis I](fa-exploratory.qmd) quoted it: one factor in only 3% of 810 tables. That criterion, like AIC, says *whether*. [`compute.R`](https://github.com/ben-domingue/irw-course/blob/main/deepdives/dimensionality/compute.R) asks *how much*, with this lesson's tool. For IRW tables with 6 to 40 items and at least 500 respondents (at most 1,000 sampled per table), it splits each item near its median, fits one- and two-dimensional (exploratory) 2PL models in five-fold cross-validation, and records the IMV of the second dimension, with the ratio of the first two eigenvalues of the item correlations as the vignette's index for comparison.
+How often does one dimension hold? The IRW's [dimensionality vignette](https://itemresponsewarehouse.org/vignettes/dimensionality.html) answers with parallel analysis, and [Factor analysis I](fa-exploratory.qmd) quoted it: one factor in only 3% of 810 tables. That criterion, like AIC, answers *whether*. [`compute.R`](https://github.com/ben-domingue/irw-course/blob/main/deepdives/dimensionality/compute.R) asks *how much*, with this lesson's tool. For IRW tables with 6 to 40 items and at least 500 respondents (at most 1,000 sampled per table), it splits each item near its median, fits one- and two-dimensional (exploratory) 2PL models in five-fold cross-validation, and records the IMV of the second dimension, with the ratio of the first two eigenvalues of the item correlations as the vignette's index for comparison.
 
 ```{r across}
 #| echo: true
@@ -444,7 +444,7 @@ if (is.null(dd)) {
 }
 ```
 
-The pilot checks the pipeline. `psychtools_bfi`, built for five traits, gains 0.032 from a second dimension, and the reading test loses a little, as it should when there is nothing for a second dimension to find. The three random tables lose more, down to −0.117 for a seven-item anxiety scale with 544 respondents, where an unconstrained second dimension adds seven slopes to estimate from little data. A negative IMV here is a fact about fitting an exploratory model to a small table, not about the scale. The full run will say how often a second dimension pays across the warehouse, and whether the eigenvalue ratio predicts when.
+The pilot checks the pipeline. `psychtools_bfi`, built for five traits, gains 0.032 from a second dimension, and the reading test loses a little, as it should when there is nothing for a second dimension to find. The three random tables lose more, down to −0.117 for a seven-item anxiety scale with 544 respondents, where an unconstrained second dimension adds seven slopes to estimate from little data. A negative IMV here is a fact about fitting an exploratory model to a small table, not about the scale. The full run will show how often a second dimension pays across the warehouse, and whether the eigenvalue ratio predicts when.
 
 ## Going further
 

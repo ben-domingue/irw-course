@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-[Classical test theory and reliability](ctt-reliability.qmd) ended on a caveat: CTT is a model for the test score, $X = T + E$, and says nothing about how anyone answers a single item. For many jobs that is all we need. This lesson looks at two places where it isn't. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys $X = T + E$ exactly can put alpha far from the reliability built into it. The second is the items themselves. Plot the proportion correct on each item against the sum score and the curves differ: they rise at different points and at different rates, they bend, and a few don't rise at all. Swap the sum score in that picture for an unobserved ability and you have the item response model of [the next lesson](rasch.qmd).
+[Classical test theory and reliability](ctt-reliability.qmd) ended on a caveat: CTT is a model for the test score, $X = T + E$, and is silent on how anyone answers a single item. For many jobs a model for the test score is all we need. This lesson looks at two places where it isn't. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys $X = T + E$ exactly can put alpha far from the reliability built into it. The second is the items themselves. Plot the proportion correct on each item against the sum score and the curves differ: they rise at different points and at different rates, they bend, and a few don't rise at all. Swap the sum score in that picture for an unobserved ability and you have the item response model of [the next lesson](rasch.qmd).
 
 ## Goals
 
@@ -80,7 +80,7 @@ Plot.plot({
 md`${cf_s === 0 ? "Every coin is fair." : `Coins come up correct anywhere from ${(100 * (0.5 - cf_s / 2)).toFixed(0)}% to ${(100 * (0.5 + cf_s / 2)).toFixed(0)}% of the time, depending on the respondent.`} Reliability built in (dashed line): **${cf_rel.toFixed(2)}**. Alpha averaged over the 40 tests: **${(cf_sim.reduce((u, d) => u + d.alpha, 0) / 40).toFixed(2)}**, ranging from ${Math.min(...cf_sim.map(d => d.alpha)).toFixed(2)} to ${Math.max(...cf_sim.map(d => d.alpha)).toFixed(2)}.`
 ```
 
-With every coin fair, alpha scatters around zero, and some tests come out negative. More items don't move it off zero; more respondents only narrow the scatter. Now spread the coins. The items share something, each respondent's bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown says they should. Reliability needs something shared across items: in a coin test, the respondent's coin; in a mathematics test, what the student knows.
+With every coin fair, alpha scatters around zero, and some tests come out negative. More items don't move it off zero; more respondents only narrow the scatter. Now spread the coins. The items share something, each respondent's bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown predicts. Reliability needs something shared across items: in a coin test, the respondent's coin; in a mathematics test, what the student knows.
 
 ```{ojs}
 //| echo: false
@@ -94,7 +94,7 @@ quiz({
 })
 ```
 
-### CTT doesn't say how item responses arise
+### CTT is silent on how item responses arise
 
 If I asked you to simulate item responses that conform to CTT, what would you do? The model tells you how to make totals: draw a true score $T$, draw an error $E$, add them. It doesn't tell you how a total of 20 on a 50-item test comes about: which 20 items, or why those. Nothing in $X = T + E$ refers to an item (Lord & Novick, 1968; see [Guttman's 1969 review](https://doi.org/10.1017/s0033312300004622)).
 
@@ -103,7 +103,7 @@ So take the model literally. Here is a recipe for a 50-item test that obeys $X =
 1. For each respondent, draw a true score $T$ (mean 25, variance $\sigma^2_T$) and an error $E$ (mean 0, variance $\sigma^2_E$), and add them to get the total $X$. The reliability, $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$, is whatever we chose.
 2. Give the respondent $X$ correct answers on items picked at random, with easier items more likely to be picked, so that the items' proportions correct spread out as they do on a real test.
 
-Step 1 is the classical model. Step 2 is one way of turning a total into item responses, and CTT has nothing to say against it. What does KR-20 make of the result?
+Step 1 is the classical model. Step 2 is one way of turning a total into item responses, and CTT offers no objection to it. What does KR-20 make of the result?
 
 #### Try it: the recipe
 
@@ -155,7 +155,7 @@ md`Reliability built in: **${dv_now.rel.toFixed(2)}**. KR-20: **${dv_now.kr.toFi
 
 At the defaults, a true-score variance of 10 and an error variance of 3, the reliability is about 0.75 and KR-20 is close to zero (0.05). Swap them (3 and 10) and the reliability drops to about 0.23 while KR-20 hardly moves (0.11). Now raise both: KR-20 climbs toward 0.9 whatever the reliability, and with a large error variance it lands well above the diagonal (5 and 25: reliability 0.23, KR-20 0.65). Push both variances very low and KR-20 goes far below zero, since the total then varies less than the items do. KR-20 is tracking the *sum* of the two variances; reliability is their *ratio*.
 
-The formula says why. KR-20 needs only the item variances and the variance of the total. The recipe fixes the first (the item variances add up to about 12 whatever the settings), and the second is $\sigma^2_T + \sigma^2_E$. So, roughly,
+The formula shows why. KR-20 needs only the item variances and the variance of the total. The recipe fixes the first (the item variances add up to about 12 whatever the settings), and the second is $\sigma^2_T + \sigma^2_E$. So, roughly,
 $$\text{KR-20} \approx \frac{50}{49}\left(1 - \frac{12}{\sigma^2_T + \sigma^2_E}\right), \qquad \rho = \frac{\sigma^2_T}{\sigma^2_T + \sigma^2_E}.$$
 Nothing in the first expression can see how the total splits into true score and error.
 
@@ -163,9 +163,9 @@ Nothing in the first expression can see how the total splits into true score and
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): alpha is a lower bound on reliability. The proof wrote each item as $X_i = T_i + E_i$ with errors uncorrelated with each other and with every true score, and showed $\alpha \le \rho$, with equality for essentially tau-equivalent items ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). It also noted that with correlated errors alpha can exceed reliability ([Green & Hershberger, 2000](https://doi.org/10.1207/S15328007SEM0702_6)).
 :::
 
-How does that square with the lower bound? The proof assumed that item errors are uncorrelated, and the recipe breaks that in two directions. A respondent's error $E$ adds or removes correct answers all over the test, so the items share it: positively correlated errors, which push alpha up. And once the total is fixed, a correct answer on one item is one fewer for the others: negatively correlated errors, which push alpha down. With little error variance the second effect wins, and the bound holds but is loose by 0.7 or so. With a lot of error variance the first wins, and alpha is no longer a lower bound at all. $X = T + E$ allows both, since it makes no claim about items. [Sijtsma (2009)](https://doi.org/10.1007/s11336-008-9101-0) argues along related lines that alpha tells us little about how a test's items hang together.
+How does the recipe's KR-20 square with the lower bound? The proof assumed that item errors are uncorrelated, and the recipe breaks that assumption in two directions. A respondent's error $E$ adds or removes correct answers all over the test, so the items share it: positively correlated errors, which push alpha up. And once the total is fixed, a correct answer on one item is one fewer for the others: negatively correlated errors, which push alpha down. With little error variance the second effect wins, and the bound holds but is loose by 0.7 or so. With a lot of error variance the first wins, and alpha is no longer a lower bound at all. $X = T + E$ allows both, since it makes no claim about items. [Sijtsma (2009)](https://doi.org/10.1007/s11336-008-9101-0) argues along related lines that alpha tells us little about how a test's items hang together.
 
-No student answers a test this way, but CTT doesn't rule it out. What would? One thing we might ask is that respondents who score higher be more likely to get *each item* right. Does the recipe fail that test?
+No student answers a test this way, but CTT doesn't rule it out. What would rule the recipe out? One thing we might ask is that respondents who score higher be more likely to get *each item* right. Does the recipe fail that test?
 
 #### Try it: the recipe's items
 
@@ -208,7 +208,7 @@ Plot.plot({
 })
 ```
 
-The recipe passes this test: against the total, every item's curve rises, apart from some sampling wobble. A respondent with 40 right has had more items picked than one with 20 right, so each item, hard ones included, is more likely to be among them. Part of that is built in, because the total contains the item. Coin flips do the same: among people with $s$ heads in $k$ fair flips, any given flip came up heads with probability $s/k$, a straight rising line from a test that measures nothing.
+The recipe passes this test: against the total, every item's curve rises, apart from some sampling wobble. A respondent with 40 right has had more items picked than one with 20 right, so each item, hard ones included, is more likely to be among them. Part of the rise is built in, because the total contains the item. Coin flips do the same: among people with $s$ heads in $k$ fair flips, any given flip came up heads with probability $s/k$, a straight rising line from a test that measures nothing.
 
 Now switch to the **rest score**, the sum of the other items. At the default variances (10 and 3, where KR-20 is near zero) the curves go nearly flat. Then set both variances to 25: the curves rise against the rest score too, and KR-20 is far above the built-in reliability of about 0.5. So rising curves are something we should want, but they don't show that alpha can be trusted.
 
@@ -285,9 +285,9 @@ Two more features matter later. First, a student with all 30 right got every ite
 
 The fitted curve in the widget is that logistic regression, with the sum score where Elo was:
 $$\Pr(x_{ij} = 1) = \frac{\exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}{1 + \exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}.$$
-Centring the sum score at its mean, $\bar r$, makes the intercept $\beta_{0i}$ the log odds of success for a student of average score. Easy items have large intercepts and hard items small ones, so the intercept tracks difficulty. The slope $\beta_{1i}$ says how sharply the item separates students with lower sum scores from those with higher ones: its discrimination.
+Centring the sum score at its mean, $\bar r$, makes the intercept $\beta_{0i}$ the log odds of success for a student of average score. Easy items have large intercepts and hard items small ones, so the intercept tracks difficulty. The slope $\beta_{1i}$ measures how sharply the item separates students with lower sum scores from those with higher ones: its discrimination.
 
-That is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replace it with an unknown ability $\theta_j$ for each respondent, fix every slope at 1, and you have [the Rasch model](rasch.qmd); let the slopes differ and you have the 2PL of [From the 1PL to the 4PL](1pl-to-4pl.qmd).
+This regression is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replace it with an unknown ability $\theta_j$ for each respondent, fix every slope at 1, and you have [the Rasch model](rasch.qmd); let the slopes differ and you have the 2PL of [From the 1PL to the 4PL](1pl-to-4pl.qmd).
 
 ```{ojs}
 //| echo: false
@@ -398,7 +398,7 @@ The contrast is [andrich_mudfold](https://itemresponsewarehouse.org/tables/andri
 #| code-fold: show
 ```
 
-Unkeyed, a higher total means agreeing with more statements, whatever they say, and KR-20 reflects that:
+Unkeyed, a higher total means agreeing with more statements, whatever they state, and KR-20 reflects that:
 
 ```{r mud-raw}
 #| echo: true
@@ -428,14 +428,14 @@ predict({
 #| code-fold: show
 ```
 
-Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can't say which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? Score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.
+Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can't settle which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? Score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.
 
 ```{r mud-curves}
 #| echo: true
 #| code-fold: show
 ```
 
-Neighbouring scores are pooled where respondents are thin. DONTBELIEV rises from 0.44 among the most opposed to 0.75 in the 2–3 group, then falls back to 0.33 and 0.38: highest in the middle, though the peak rests on four respondents. WISHNOTNEC, the statement on the "in favour" side of the middle, rises from 0 to 1.00 at a score of 4 and then drops to 0.85 among the most in favour. A squared term in a logistic regression is negative (−0.42, standard error 0.18): the fitted curve turns over inside the range. Two respondents out of 13 make that dip, so WISHNOTNEC alone wouldn't settle it; together with DONTBELIEV and what the statements say, it is what an unfolding process looks like with 54 respondents. A sum score, keyed or not, treats each statement as pointing one way. [Unfolding models](unfolding.qmd) returns to these data with a model built for them.
+Neighbouring scores are pooled where respondents are thin. DONTBELIEV rises from 0.44 among the most opposed to 0.75 in the 2–3 group, then falls back to 0.33 and 0.38: highest in the middle, though the peak rests on four respondents. WISHNOTNEC, the statement on the "in favour" side of the middle, rises from 0 to 1.00 at a score of 4 and then drops to 0.85 among the most in favour. A squared term in a logistic regression is negative (−0.42, standard error 0.18): the fitted curve turns over inside the range. Two respondents out of 13 make that dip, so WISHNOTNEC alone wouldn't settle the question; together with DONTBELIEV and what the statements mean, the dip is what an unfolding process looks like with 54 respondents. A sum score, keyed or not, treats each statement as pointing one way. [Unfolding models](unfolding.qmd) returns to these data with a model built for them.
 
 ## Problems
 
@@ -454,7 +454,7 @@ ask_claude("ctt-limits", "It covers where classical test theory stops being enou
 ## Going further
 
 - Lord, F. M., & Novick, M. R. (1968). *Statistical theories of mental test scores*. Addison-Wesley. The classical model in full, including what it assumes about items and what it doesn't. Guttman's review: <https://doi.org/10.1017/s0033312300004622>.
-- Sijtsma, K. (2009). On the use, the misuse, and the very limited usefulness of Cronbach's alpha. *Psychometrika*, 74(1), 107–120. <https://doi.org/10.1007/s11336-008-9101-0>. Argues that alpha says little about a test's internal structure, and proposes the greatest lower bound instead.
+- Sijtsma, K. (2009). On the use, the misuse, and the very limited usefulness of Cronbach's alpha. *Psychometrika*, 74(1), 107–120. <https://doi.org/10.1007/s11336-008-9101-0>. Argues that alpha reveals little about a test's internal structure, and proposes the greatest lower bound instead.
 - Green, S. B., & Hershberger, S. L. (2000). Correlated errors in true score models and their effect on coefficient alpha. *Structural Equation Modeling*, 7(2), 251–270. <https://doi.org/10.1207/S15328007SEM0702_6>. What correlated item errors, like the recipe's, do to alpha.
 - Ramsay, J. O. (1991). Kernel smoothing approaches to nonparametric item characteristic curve estimation. *Psychometrika*, 56(4), 611–630. <https://doi.org/10.1007/BF02294494>. Smooth item curves estimated without a parametric form, a more careful version of this lesson's plots.
 - Sijtsma, K., & Molenaar, I. W. (2002). *Introduction to nonparametric item response theory*. Sage. <https://doi.org/10.4135/9781412984676>. Rising item curves as an assumption you can test, following Mokken (1971).

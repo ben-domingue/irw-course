@@ -26,7 +26,7 @@ By the end of this lesson you should be able to:
 - state Borsboom et al.'s definition of validity and the two claims it makes;
 - say how it differs from the argument-based view, and what each assumes;
 - derive the predictions of a theory of response behaviour, including an item on which respondents using a less advanced strategy should do better;
-- distinguish an effect that a manipulation causes within each person from an attribute on which people differ, and check which one a score tracks;
+- distinguish an effect that a manipulation causes within each person from an attribute on which people differ, and check which of the two a score tracks;
 - set out three ways the causal definition might relate to the argument-based view.
 
 ## Core ideas
@@ -43,10 +43,10 @@ Should every measure of length first reckon with every use it might be put to? A
 
 Their definition has two parts. A test is valid for measuring an attribute if and only if the attribute exists and "variations in the attribute causally produce variations in the outcomes of the measurement procedure" ([Borsboom et al., 2004, p. 1061](https://doi.org/10.1037/0033-295X.111.4.1061)). They present this as a return to an older idea, which they trace to [Kelley (1927, p. 14)](https://openlibrary.org/works/OL22124924W): a test is valid if it measures what it claims to measure (as cited by Borsboom et al., 2004, p. 1061).
 
-Three features set it apart from the argument-based view.
+Three features set the definition apart from the argument-based view.
 
 - **Validity is a property of the test.** *Validation* is the research that finds out whether a test has it (p. 1063). A test can have the property while some use of its scores is unwise.
-- **It is yes or no**, as truth is: the attribute exists and affects the responses, or not (p. 1070). Reliability, bias and usefulness still matter, under their own names.
+- **Validity is yes or no**, as truth is: the attribute exists and affects the responses, or not (p. 1070). Reliability, bias and usefulness still matter, under their own names.
 - **The evidence is about response processes.** A pattern of correlations with other measures, the nomological network of [Cronbach and Meehl (1955)](https://doi.org/10.1037/h0040957), can corroborate a theory, they argue, but networks in psychology are loose enough that many attributes besides the intended one would fit them (pp. 1064–1065). What needs testing is a theory of how the attribute produces the answers (p. 1061): construct representation ahead of nomothetic span, in the terms of [Whitely (1983)](https://doi.org/10.1037/0033-2909.93.1.179), now Embretson (Borsboom et al., 2004, p. 1067).
 
 ::: {.callout-tip appearance="simple"}
@@ -76,7 +76,7 @@ What does a theory of response behaviour look like? Borsboom et al.'s example is
 - **Rule III:** consider weights and distances, and when they point opposite ways, guess.
 - **Rule IV:** compare weight times distance on each side (the torque), which is always right.
 
-The theory says what each rule answers on every item, so it predicts whole response patterns, not only totals.
+The theory specifies what each rule answers on every item, so it predicts whole response patterns, not only totals.
 
 #### Try it: four rules, one beam
 
@@ -128,7 +128,7 @@ viewof bs_dr = Inputs.range([1, 5], {value: 3, step: 1, label: "Right peg (dista
 
 The starting item puts four weights on peg 2 against two on peg 3; the heavier side has more torque (8 against 6) and goes down. Rules I and II get it right from the weights alone; Rule III sees the cues disagree and guesses. On such items, children using an earlier rule should outscore those using a later one. Move the right-hand stack to peg 5 and only Rule IV is sure to be right.
 
-A theory that predicts a *drop* in performance as children develop is a theory the data can break. It says what must happen between showing the item and hearing the answer for the task to measure the child's stage (Borsboom et al., 2004, p. 1068).
+A theory that predicts a *drop* in performance as children develop is a theory the data can break. It specifies what must happen between showing the item and hearing the answer for the task to measure the child's stage (Borsboom et al., 2004, p. 1068).
 
 #### Try it: rule classes to response patterns
 
@@ -182,7 +182,7 @@ The heavier-side conflict line starts at 1, falls to about 0.56 when most childr
 quiz({
   q: "Which item separates a Rule II child from a Rule III child?",
   options: [
-    {text: "Three weights on peg 2 against two on peg 4 (the farther side wins, 8 against 6)", correct: true, why: "Weights and distances conflict. Rule II goes by the weights and says the left side goes down, which is wrong; Rule III guesses and is right a third of the time. Here the Rule III child is expected to do better."},
+    {text: "Three weights on peg 2 against two on peg 4 (the farther side wins, 8 against 6)", correct: true, why: "Weights and distances conflict. Rule II goes by the weights and predicts that the left side goes down, which is wrong; Rule III guesses and is right a third of the time. Here the Rule III child is expected to do better."},
     {text: "Three weights on peg 2 against two on peg 2", correct: false, why: "The distances are equal, so both rules go by the weights and both are right."},
     {text: "Two weights on peg 3 against two on peg 1", correct: false, why: "The weights are equal, so both rules look at distance and both are right. This item separates Rule I from the rest."}
   ]
@@ -280,7 +280,7 @@ oREV is a receptive vocabulary task for German-speaking children aged 3 to 8 ([B
 
 The theory is simple. Before any response is seen, here is what it commits to:
 
-| The theory says | So it predicts |
+| The theory claims | So it predicts |
 |---|---|
 | Children learn words at about the ages adults rate | Later-acquired words are harder |
 | Vocabulary grows over these ages | Older children get more words right |
@@ -321,14 +321,14 @@ The theory's other prediction, that older children know more words, holds too:
 #| code-fold: show
 ```
 
-Age correlates 0.63 with the number of words a child got right. And the wrong answers? The theory as stated says a child who doesn't know a word guesses, so wrong answers should split evenly across the three distractors.
+Age correlates 0.63 with the number of words a child got right. And the wrong answers? The theory as stated holds that a child who doesn't know a word guesses, so wrong answers should split evenly across the three distractors.
 
 ```{r orev-wrong}
 #| echo: true
 #| code-fold: show
 ```
 
-They don't: 47% go to the semantic distractor, 31% to the phonological one and 22% to the unrelated one. Is that a few words with one very tempting picture, or most words? The last lines count each word once instead of each wrong answer. The semantic share falls only a little, to 0.42, still above a third, and 20 of the 28 words with at least five errors have it above a third. But words differ widely: 90% of the wrong answers to *jaguar* go to its semantic distractor, 11% for *kayak*. (We report shares, not a test: a child answers many words and a word is answered by many children, so the wrong answers aren't independent draws.) One reading is that children who miss a word often know something about it. Another is that some pictures simply draw the eye; varying which picture plays which role would separate the two. This part of the theory is broken by the data, which is what a theory of response behaviour is for; the repair is partial knowledge, and a model for which option a respondent picks ([Nominal response and multiple-choice models](nominal.qmd)) can write it down.
+They don't: 47% go to the semantic distractor, 31% to the phonological one and 22% to the unrelated one. Is that a few words with one very tempting picture, or most words? The last lines count each word once instead of each wrong answer. The semantic share falls only a little, to 0.42, still above a third, and 20 of the 28 words with at least five errors have a semantic share above a third. But words differ widely: 90% of the wrong answers to *jaguar* go to its semantic distractor, 11% for *kayak*. (We report shares, not a test: a child answers many words and a word is answered by many children, so the wrong answers aren't independent draws.) One reading is that children who miss a word often know something about it. Another is that some pictures simply draw the eye; varying which picture plays which role would separate the two. This part of the theory is broken by the data, which is what a theory of response behaviour is for; the repair is partial knowledge, and a model for which option a respondent picks ([Nominal response and multiple-choice models](nominal.qmd)) can write it down.
 
 ### A Stroop task given twice
 
@@ -353,7 +353,7 @@ We get 0.81. Now the effect: each respondent's mean response time on correct con
 #| code-fold: show
 ```
 
-At session 1, conflict slows respondents by 0.11 s on average ($d_z = 0.37$, $t = 5.7$ over 244 respondents), and 70% show a positive effect. The manipulation works. Does each respondent's effect say something stable about them?
+At session 1, conflict slows respondents by 0.11 s on average ($d_z = 0.37$, $t = 5.7$ over 244 respondents), and 70% show a positive effect. The manipulation works. Does each respondent's effect reveal something stable about them?
 
 ```{ojs}
 //| echo: false
@@ -370,7 +370,7 @@ predict({
 #| code-fold: show
 ```
 
-The effect's retest correlation is 0.17, against 0.73 for congruent and 0.64 for conflicting response time. Each effect rests on a median of 25 correct trials per condition and session, and the widget shows what more trials would buy. What does 0.17 say? A retest correlation is a ratio: stable differences between people over everything that varies. It can be low because people differ little in their slowing, because each person's slowing is estimated noisily from about 25 trials, or because it changes from one session to the next. These data can't separate the three. What they do show: on average, conflict slows people clearly enough to detect in 244 of them (an average doesn't say every individual is slowed); people differ stably in speed; and at this many trials, the observed effect scores do a poor job of reproducing people's relative positions two weeks later. The widget gives a conditional answer to how much more trials would help: with a true person SD of 0.10 s and trial SD of 0.8 s, about 0.16 with 25 trials per condition and 0.65 with 240, *if* each person's true effect stays put. For the causal view, that last condition matters. A momentary state could cause today's responses even if people change rank next week; poor retest correlation threatens a stable-trait reading, not the claim that conflict causes slowing. [Trials as items](trials.qmd) takes the reliability paradox further.
+The effect's retest correlation is 0.17, against 0.73 for congruent and 0.64 for conflicting response time. Each effect rests on a median of 25 correct trials per condition and session, and the widget shows what more trials would buy. What does 0.17 mean? A retest correlation is a ratio: stable differences between people over everything that varies. It can be low because people differ little in their slowing, because each person's slowing is estimated noisily from about 25 trials, or because it changes from one session to the next. These data can't separate the three. What they do show: on average, conflict slows people clearly enough to detect in 244 of them (an average doesn't show that every individual is slowed); people differ stably in speed; and at this many trials, the observed effect scores do a poor job of reproducing people's relative positions two weeks later. The widget gives a conditional answer to how much more trials would help: with a true person SD of 0.10 s and trial SD of 0.8 s, about 0.16 with 25 trials per condition and 0.65 with 240, *if* each person's true effect stays put. For the causal view, that last condition matters. A momentary state could cause today's responses even if people change rank next week; poor retest correlation threatens a stable-trait reading, not the claim that conflict causes slowing. [Trials as items](trials.qmd) takes the reliability paradox further.
 
 Where does that leave a practitioner? On this view, reading a score as a measure of an attribute rests on two assumptions that data can check. First, that a theory of how people answer the items holds, tested by a prediction the data could have broken: which items should be harder, or an item that lower scorers should get right more often. Second, that people differ stably on the attribute, not only that a manipulation moves the group mean. In this lesson's data, oREV's theory survived its main prediction (and showed where it needs repair); the Stroop effect is clear at the group level but barely ranks people, which puts the second assumption in doubt for it.
 

@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Almost every model in this course is fit the same way: write down the probability of the responses we saw, as a function of unknown parameters, and find the parameter values that make those responses most probable. That function is the **likelihood**, and it will be an object of keen interest from here on. It gives us estimates, it tells us how precise they are, and it lets us compare models. This lesson builds it up from coin flips, uses it to fit a logistic regression, and then points it at real item responses: 40 chess problems and the Elo ratings of the players who tried them. By the end, one small change to that logistic regression leaves us looking at the Rasch model.
+Almost every model in this course is fit the same way: write down the probability of the responses we saw, as a function of unknown parameters, and find the parameter values that make those responses most probable. That function is the **likelihood**, and it will be an object of keen interest from here on. It gives us estimates, it tells us how precise they are, and it lets us compare models. This lesson builds the likelihood up from coin flips, uses it to fit a logistic regression, and then points it at real item responses: 40 chess problems and the Elo ratings of the players who tried them. By the end, one small change to that logistic regression leaves us looking at the Rasch model.
 
 ## Goals
 
@@ -308,7 +308,7 @@ It does, clearly. A player one SD above the mean in Elo has log odds of solving 
 #| code-fold: show
 ```
 
-The slope has an SD of about 0.028 across resamples, roughly a third more than 0.021. The conclusion that Elo predicts success doesn't change, but the number of players matters here as well as the number of responses. (This asks about new players on the same 40 problems; new problems would be another question.)
+The slope has an SD of about 0.028 across resamples, roughly a third more than 0.021. The conclusion that Elo predicts success doesn't change, but the number of players matters here as well as the number of responses. (Resampling players asks about new players on the same 40 problems; new problems would be another question.)
 
 The same slope falls out of the likelihood directly:
 

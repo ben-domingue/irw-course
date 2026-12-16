@@ -24,7 +24,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-[What is an item?](explanatory-irt.qmd) explained item difficulty with a matrix of item features and kept every respondent on one continuum. This lesson keeps the matrix and drops the continuum. Suppose respondents differ not in how much of something they have but in *which* skills they have: a student who can find a common denominator but can't borrow from a whole number needs different teaching from one with the opposite gap, even if both get half the items right. Latent class analysis puts respondents in a few unobserved groups; cognitive diagnosis builds the groups from profiles of skills, with a matrix saying which skills each item needs. [Constructs and construct maps](constructs.qmd) asked whether a construct is a continuum or a set of classes, and summary statistics couldn't tell. Here we fit both and see which the data prefer.
+[What is an item?](explanatory-irt.qmd) explained item difficulty with a matrix of item features and kept every respondent on one continuum. This lesson keeps the matrix and drops the continuum. Suppose respondents differ not in how much of something they have but in *which* skills they have: a student who can find a common denominator but can't borrow from a whole number needs different teaching from one with the opposite gap, even if both get half the items right. Latent class analysis puts respondents in a few unobserved groups; cognitive diagnosis builds the groups from profiles of skills, with a matrix recording which skills each item needs. [Constructs and construct maps](constructs.qmd) asked whether a construct is a continuum or a set of classes, and summary statistics couldn't tell. Here we fit both and see which the data prefer.
 
 ## Goals
 
@@ -44,7 +44,7 @@ By the end of this lesson you should be able to:
 **Recall** from [Constructs and construct maps](constructs.qmd): latent classes are unobserved groups inside each of which people are alike. Ordered classes close together gave nearly the same sum scores and item-rest correlations as a continuum, and telling them apart was left to models fit to the responses.
 :::
 
-A latent class model says each respondent belongs to one of $C$ classes, class $c$ holding a share $\pi_c$ of the population, and that within a class each item has its own probability of success, $p_{ic}$. Given the class, responses are independent: local independence, with a class in place of $\theta$. The probability of respondent $j$'s responses is a mixture over the classes,
+A latent class model assumes each respondent belongs to one of $C$ classes, class $c$ holding a share $\pi_c$ of the population, and that within a class each item has its own probability of success, $p_{ic}$. Given the class, responses are independent: local independence, with a class in place of $\theta$. The probability of respondent $j$'s responses is a mixture over the classes,
 $$\Pr(\mathbf{x}_j) = \sum_{c=1}^{C} \pi_c \prod_{i} p_{ic}^{\,x_{ij}}\,(1 - p_{ic})^{1 - x_{ij}}.$$
 The model comes from Lazarsfeld's latent structure analysis ([Lazarsfeld & Henry, 1968](https://openlibrary.org/works/OL3915958W)); [Goodman (1974)](https://doi.org/10.1093/biomet/61.2.215) took up its estimation and when its parameters are identified. With $I$ items it has $C - 1$ class shares and $C \times I$ item probabilities. It is fit by EM: from a guess at the item probabilities, compute each respondent's posterior probability of each class, re-estimate the item probabilities with responses weighted by those posteriors, and repeat. We use the `poLCA` package ([Linzer & Lewis, 2011](https://doi.org/10.18637/jss.v042.i10)).
 
@@ -92,7 +92,7 @@ With the default pattern, items 1 and 2 right and 3 and 4 wrong, *Uneven* suppli
 **If you've done** [Estimating item parameters](item-estimation.qmd): the two biased coins that introduced EM were a two-class latent class model, with the ten tosses in a set as its items.
 :::
 
-Another class always raises the log likelihood, so the number of classes is chosen by a criterion that charges for parameters, such as BIC, and by whether the classes mean anything. A latent class model makes no assumption of a continuum, which is what a theory of types, such as Moffitt's account of antisocial behaviour, calls for; it can also describe how responses hang together without one.
+Another class always raises the log likelihood, so the number of classes is chosen by a criterion that charges for parameters, such as BIC, and by whether the classes mean anything. A latent class model makes no assumption of a continuum, which is what a theory of types, such as Moffitt's account of antisocial behaviour, calls for; it can also describe how responses hang together without a continuum.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Model fit and out-of-sample prediction](fit-prediction.qmd): AIC and BIC, which charge for each parameter, also compare models that aren't nested, such as a latent class model and a 2PL.
@@ -164,7 +164,7 @@ However many levels you choose, the profiles stack: 0 of 10 items are out of ord
 **Recall** from [What is an item?](explanatory-irt.qmd): the LLTM wrote each item's easiness as $\beta_i = \sum_k q_{ik}\eta_k$, where $q_{ik}$ is 1 if item $i$ has feature $k$. The matrix of $q_{ik}$ described the items, and respondents stayed on one continuum.
 :::
 
-Cognitive diagnosis uses such a matrix differently. Each respondent has a profile $\boldsymbol\alpha_j = (\alpha_{j1}, \dots, \alpha_{jK})$ of binary **attributes**, skills they have ($\alpha_{jk} = 1$) or lack. $K$ attributes give $2^K$ profiles, and each profile is a latent class. The **Q-matrix** says which attributes each item requires: $q_{ik} = 1$ if item $i$ needs attribute $k$. In the LLTM the matrix explained how hard an item is; here it decides which classes an item can tell apart. A cognitive diagnosis model (CDM) is therefore a *restricted* latent class model ([Haertel, 1989](https://doi.org/10.1111/j.1745-3984.1989.tb00336.x)): the classes are fixed in advance by the attributes, and the Q-matrix ties their item probabilities together ([Rupp, Templin & Henson, 2010](https://openlibrary.org/works/OL15026394W)).
+Cognitive diagnosis uses such a matrix differently. Each respondent has a profile $\boldsymbol\alpha_j = (\alpha_{j1}, \dots, \alpha_{jK})$ of binary **attributes**, skills they have ($\alpha_{jk} = 1$) or lack. $K$ attributes give $2^K$ profiles, and each profile is a latent class. The **Q-matrix** records which attributes each item requires: $q_{ik} = 1$ if item $i$ needs attribute $k$. In the LLTM the matrix explained how hard an item is; here it decides which classes an item can tell apart. A cognitive diagnosis model (CDM) is therefore a *restricted* latent class model ([Haertel, 1989](https://doi.org/10.1111/j.1745-3984.1989.tb00336.x)): the classes are fixed in advance by the attributes, and the Q-matrix ties their item probabilities together ([Rupp, Templin & Henson, 2010](https://openlibrary.org/works/OL15026394W)).
 
 The classic example is fraction subtraction, from Kikumi Tatsuoka's work on diagnosing students' errors ([Tatsuoka, 1983](https://doi.org/10.1111/j.1745-3984.1983.tb00212.x); the data as analysed by [Tatsuoka, 2002](https://doi.org/10.1111/1467-9876.00272)). Twenty items are coded on eight attributes, giving $2^8 = 256$ profiles. The attribute labels are those of the `CDM` package documentation, which takes the Q-matrix from [DeCarlo (2011)](https://doi.org/10.1177/0146621610377081) and [de la Torre and Douglas (2004)](https://doi.org/10.1007/bf02295640).
 
@@ -208,13 +208,13 @@ The DINA model ("deterministic inputs, noisy *and* gate"; [Junker & Sijtsma, 200
 $$\eta_{ij} = \prod_{k} \alpha_{jk}^{\,q_{ik}},$$
 which is 1 if they do and 0 if they lack any. Then
 $$\Pr(x_{ij} = 1 \mid \boldsymbol\alpha_j) = (1 - s_i)^{\eta_{ij}}\, g_i^{\,1 - \eta_{ij}}.$$
-The **slip** $s_i$ is the chance that a respondent with everything the item needs still gets it wrong; the **guess** $g_i$ is the chance that one without gets it right. Each item has two parameters, because the model splits the $2^K$ classes into two groups per item. Having some of the required attributes counts for nothing.
+The **slip** $s_i$ is the chance that a respondent with everything the item needs still gets it wrong; the **guess** $g_i$ is the chance that a respondent without them gets it right. Each item has two parameters, because the model splits the $2^K$ classes into two groups per item. Having some of the required attributes counts for nothing.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [From the 1PL to the 4PL](1pl-to-4pl.qmd): its section on ceilings and slips pointed here. DINA's $1 - s$ and $g$ are an upper and a lower asymptote, like the 4PL's $u$ and $c$, with nothing in between.
 :::
 
-Other models relax the rule. In DINO, any one required attribute is enough ([Templin & Henson, 2006](https://doi.org/10.1037/1082-989X.11.3.287)), which suits a symptom that several conditions can produce. G-DINA ([de la Torre, 2011](https://doi.org/10.1007/s11336-011-9207-7)) gives each combination of an item's $K_i$ required attributes its own probability, $2^{K_i}$ of them, and contains DINA and DINO; the log-linear CDM ([Henson, Templin & Willse, 2009](https://doi.org/10.1007/s11336-008-9089-5)) is an equivalent family written as a logistic regression on the attributes and their interactions. DINA assumes an item is solved by a chain of steps that must all succeed, as fraction subtraction may be, and spends two parameters per item; G-DINA lets the data say how partial mastery counts, at the price of $2^{K_i}$ parameters per item, which a small sample may not support. How well each predicts held-out responses says which trade pays in a given dataset (problem 3).
+Other models relax the rule. In DINO, any one required attribute is enough ([Templin & Henson, 2006](https://doi.org/10.1037/1082-989X.11.3.287)), which suits a symptom that several conditions can produce. G-DINA ([de la Torre, 2011](https://doi.org/10.1007/s11336-011-9207-7)) gives each combination of an item's $K_i$ required attributes its own probability, $2^{K_i}$ of them, and contains DINA and DINO; the log-linear CDM ([Henson, Templin & Willse, 2009](https://doi.org/10.1007/s11336-008-9089-5)) is an equivalent family written as a logistic regression on the attributes and their interactions. DINA assumes an item is solved by a chain of steps that must all succeed, as fraction subtraction may be, and spends two parameters per item; G-DINA lets the data decide how partial mastery counts, at the price of $2^{K_i}$ parameters per item, which a small sample may not support. How well each predicts held-out responses shows which trade is worth making in a given dataset (problem 3).
 
 ```{ojs}
 //| echo: false
@@ -222,7 +222,7 @@ quiz({
   q: "Under DINA, an item needs attributes A2 and A5 and has $g = 0.2$, $s = 0.1$. What is P(correct) for a student with A2, A3 and A7 but not A5?",
   options: [
     {text: "0.2", correct: true, why: "The student lacks A5, so $\\eta = 0$ and the probability is the guess, $g$. Having A2 earns nothing under DINA."},
-    {text: "0.55", correct: false, why: "That is halfway between $g$ and $1 - s$, as if having one of the two attributes earned half the credit. G-DINA could say that; DINA can't."},
+    {text: "0.55", correct: false, why: "That is halfway between $g$ and $1 - s$, as if having one of the two attributes earned half the credit. G-DINA could allow that; DINA can't."},
     {text: "0.9", correct: false, why: "That is $1 - s$, for students with *every* required attribute. A3 and A7 aren't needed by this item, so they don't make up for A5."}
   ]
 })
@@ -230,9 +230,9 @@ quiz({
 
 ### Tying the attributes to a continuum: the higher-order model
 
-DINA says how an item depends on a profile, but not how profiles are spread among respondents. Left free, that spread is a share $\pi$ for every one of the $2^K$ profiles, with nothing linking them. Do respondents who have one attribute tend to have the others? The **higher-order** model ([de la Torre & Douglas, 2004](https://doi.org/10.1007/bf02295640)) answers yes, through one continuous trait. Each respondent has a $\theta_j$, normally distributed, and given $\theta_j$ the attributes are independent, with
+DINA specifies how an item depends on a profile, but not how profiles are spread among respondents. Left free, that spread is a share $\pi$ for every one of the $2^K$ profiles, with nothing linking them. Do respondents who have one attribute tend to have the others? The **higher-order** model ([de la Torre & Douglas, 2004](https://doi.org/10.1007/bf02295640)) answers yes, through one continuous trait. Each respondent has a $\theta_j$, normally distributed, and given $\theta_j$ the attributes are independent, with
 $$\Pr(\alpha_{jk} = 1 \mid \theta_j) = \frac{\exp(\lambda(\theta_j - \delta_k))}{1 + \exp(\lambda(\theta_j - \delta_k))}.$$
-Each attribute has a threshold $\delta_k$, the point on $\theta$ where it is as likely mastered as not, and $\lambda$ says how sharply mastery rises around it. This is a Rasch-type model with the attributes in place of the items, except that the attributes are never observed. The share of a profile is the product of these probabilities, averaged over $\theta$, so the $2^K - 1$ free shares become $K$ thresholds (and $\lambda$). With $\lambda$ fixed at 1, as `GDINA` does by default, that is one parameter per attribute.
+Each attribute has a threshold $\delta_k$, the point on $\theta$ where it is as likely mastered as not, and $\lambda$ sets how sharply mastery rises around it. This is a Rasch-type model with the attributes in place of the items, except that the attributes are never observed. The share of a profile is the product of these probabilities, averaged over $\theta$, so the $2^K - 1$ free shares become $K$ thresholds (and $\lambda$). With $\lambda$ fixed at 1, as `GDINA` does by default, that is one parameter per attribute.
 
 What does an item look like against $\theta$ now? Below the attributes' thresholds a respondent probably lacks something the item needs and sits near the guess; above them they probably have it all and sit near $1 - s$.
 
@@ -307,7 +307,7 @@ quiz({
   options: [
     {text: "Much of what distinguishes respondents' profiles lies along one continuum", correct: true, why: "The higher-order model spends one parameter per attribute because it ties the attributes to a single $\\theta$. If that fits better than hundreds of free class shares, the profiles are mostly ordered along that $\\theta$."},
     {text: "The Q-matrix is wrong", correct: false, why: "Both models use the same Q-matrix. They differ only in how respondents are spread over the profiles."},
-    {text: "The attributes are unrelated to one another", correct: false, why: "The opposite: the higher-order model says every attribute depends on the same $\\theta$, so attributes go together."}
+    {text: "The attributes are unrelated to one another", correct: false, why: "The opposite: the higher-order model assumes every attribute depends on the same $\\theta$, so attributes go together."}
   ]
 })
 ```
@@ -417,21 +417,21 @@ DINA reads *which* items. Among students with the same sum score, do the profile
 #| code-fold: show
 ```
 
-At a sum score of 10, 16 students fall into 10 different profiles, with five to seven attributes; at 0 and at 20 everyone shares a profile. The number of attributes mastered correlates 0.95 with the sum score and 0.93 with the Rasch $\theta$. The count of attributes mostly says what the sum score says; the profile adds which skills lie behind it, and that addition rests on the Q-matrix. How do the models compare?
+At a sum score of 10, 16 students fall into 10 different profiles, with five to seven attributes; at 0 and at 20 everyone shares a profile. The number of attributes mastered correlates 0.95 with the sum score and 0.93 with the Rasch $\theta$. The count of attributes mostly carries the same information as the sum score; the profile adds which skills lie behind it, and that addition rests on the Q-matrix. How do the models compare?
 
 ```{r compare-frac}
 #| echo: true
 #| code-fold: show
 ```
 
-DINA beats the Rasch model by AIC (9,395 against 9,635) but not the 2PL (9,360), and by BIC trails both: 255 of its 295 parameters are class shares. G-DINA's extra parameters don't pay (AIC 9,422). The higher-order DINA wins on both criteria (AIC 9,115, BIC 9,321, 48 parameters), with all its attributes riding on one $\theta$. The Q-matrix carries information: with attributes 5 to 8 redrawn at random, the AIC rises to 9,769. Do the data suggest a better one?
+DINA beats the Rasch model by AIC (9,395 against 9,635) but not the 2PL (9,360), and by BIC trails both: 255 of its 295 parameters are class shares. G-DINA's extra parameters don't pay (AIC 9,422). The higher-order DINA wins on both criteria (AIC 9,115, BIC 9,321, 48 parameters), with all its attributes riding on one $\theta$. The Q-matrix carries information: with attributes 5 to 8 redrawn at random, the AIC rises to 9,769. Do the data suggest a better Q-matrix?
 
 ```{r qval-frac}
 #| echo: true
 #| code-fold: show
 ```
 
-Starting from the DINA fit, PVAF suggests changing 10 of the 20 items, and DINA refit with the suggested matrix is worse (AIC 9,527 against 9,395). Starting from G-DINA, the model the method is defined under, it suggests 8, and G-DINA with the suggested matrix improves (9,340 against 9,422). The suggestions depend on the starting model; a refit and a look at the item are what test each one (problem 3).
+Starting from the DINA fit, PVAF suggests changing 10 of the 20 items, and DINA refit with the suggested matrix is worse (AIC 9,527 against 9,395). Starting from G-DINA, the model the method is defined under, it suggests 8, and G-DINA with the suggested matrix improves (9,340 against 9,422). The suggestions depend on the starting model; a refit and a look at the item are what test each suggestion (problem 3).
 
 ### ECPE with its Q-matrix
 

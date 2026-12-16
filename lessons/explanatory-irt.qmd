@@ -23,7 +23,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-The Rasch model gives every item a difficulty and stops there. It says *that* shouting at a bus driver is harder to endorse than cursing, not *why*. Yet items are usually built from a design: a situation, a behaviour, a grammatical construct, a stimulus shown after another stimulus. If the design explains the difficulties, we have learned something about the construct and can say how hard an item will be before anyone answers it. This lesson writes the Rasch model as a regression, so that explaining becomes a change of formula: item features in place of item difficulties, respondent covariates, items as draws from a family. Along the way it asks what, exactly, an item is.
+The Rasch model gives every item a difficulty and stops there. It shows *that* shouting at a bus driver is harder to endorse than cursing, not *why*. Yet items are usually built from a design: a situation, a behaviour, a grammatical construct, a stimulus shown after another stimulus. If the design explains the difficulties, we have learned something about the construct and can say how hard an item will be before anyone answers it. This lesson writes the Rasch model as a regression, so that explaining becomes a change of formula: item features in place of item difficulties, respondent covariates, items as draws from a family. Along the way it asks what, exactly, an item is.
 
 ## Goals
 
@@ -109,7 +109,7 @@ where $q_{ik}$ is 1 if item $i$ has feature $k$ and $\eta_k$ is that feature's e
 glmer(resp ~ behav + situ + mode + (1 | id), family = binomial, data = long_table)
 ```
 
-The LLTM is a Rasch model with a constraint on the difficulties, so it keeps the Rasch model's properties (first Go deeper callout). And a feature means something that 24 difficulties don't: if *want* adds 0.7 logits whatever the situation or behaviour, that is a testable claim about how people report aggression. Written the other way round, with items built from the features, it becomes a tool for designing tests ([Embretson, 1998](https://doi.org/10.1037/1082-989X.3.3.380)).
+The LLTM is a Rasch model with a constraint on the difficulties, so it keeps the Rasch model's properties (first Go deeper callout). And a feature means something that 24 difficulties don't: if *want* adds 0.7 logits whatever the situation or behaviour, that is a testable claim about how people report aggression. Written the other way round, with items built from the features, the LLTM becomes a tool for designing tests ([Embretson, 1998](https://doi.org/10.1037/1082-989X.3.3.380)).
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Differential item functioning](dif.qmd): DIF flags items one at a time. A group × feature interaction asks whether the flagged items share a feature.
@@ -161,9 +161,9 @@ md`The features explain **${(100 * lw.r2).toFixed(0)}%** of the variance in easi
 
 At an SD of 0 the dots sit on the line and the expected χ² equals its 19 df. At 0.3 the features still explain more than nine tenths of the variance, and with 316 respondents the test rejects the LLTM overwhelmingly. More respondents raise the χ² and leave the share explained alone: the test weighs the distance from the line against the precision of each estimate. (The widget's χ² is its expected value: the df plus the squared residuals weighted by each item's information.)
 
-So what should we conclude when the features explain nearly everything and the test says no? That items differ in ways the features don't capture, as items written by people almost always will. Rather than set those differences to zero, a model can give them a variance:
+So what should we conclude when the features explain nearly everything and the test rejects? That items differ in ways the features don't capture, as items written by people almost always will. Rather than set those differences to zero, a model can give them a variance:
 $$\beta_i = \sum_k q_{ik}\,\eta_k + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma^2_\varepsilon).$$
-This is the LLTM with an **item residual** ([Janssen, Schepers & Peres, 2004](https://doi.org/10.1007/978-1-4757-3990-9_6)): the items are now random effects around the design's prediction, and $\sigma_\varepsilon$ says how much the features leave unexplained. In `glmer` it is one more term, `(1 | item)`. Items and respondents are then both random, and **crossed**, since every respondent meets every item ([Van den Noortgate, De Boeck & Meulders, 2003](https://doi.org/10.3102/10769986028004369)).
+This is the LLTM with an **item residual** ([Janssen, Schepers & Peres, 2004](https://doi.org/10.1007/978-1-4757-3990-9_6)): the items are now random effects around the design's prediction, and $\sigma_\varepsilon$ measures how much the features leave unexplained. In `glmer` it is one more term, `(1 | item)`. Items and respondents are then both random, and **crossed**, since every respondent meets every item ([Van den Noortgate, De Boeck & Meulders, 2003](https://doi.org/10.3102/10769986028004369)).
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: the LLTM keeps the sum score sufficient
@@ -174,7 +174,7 @@ Write $r_j = \sum_i x_{ij}$ for respondent $j$'s sum score and $s_i = \sum_j x_{
 $$\Pr(\mathbf{X}) = \prod_{j,i} \frac{e^{x_{ij}(\theta_j + \beta_i)}}{1 + e^{\theta_j + \beta_i}} = \frac{\exp\big(\sum_j r_j \theta_j + \sum_i s_i \beta_i\big)}{\prod_{j,i}\big(1 + e^{\theta_j + \beta_i}\big)}.$$
 Substitute the constraint: $\sum_i s_i \beta_i = \sum_i s_i \sum_k q_{ik}\eta_k = \sum_k \eta_k t_k$, with $t_k = \sum_i q_{ik} s_i$ the number of 1s given to items with feature $k$. So
 $$\Pr(\mathbf{X}) = \frac{\exp\big(\sum_j r_j \theta_j + \sum_k t_k \eta_k\big)}{\prod_{j,i}\big(1 + e^{\theta_j + \beta_i}\big)}.$$
-Two things follow. The data meet $\theta_j$ only through $r_j$, so the sum score is still sufficient for $\theta$, and conditioning on it removes $\theta$ exactly as in [The Rasch model](rasch.qmd); conditional maximum likelihood for the $\eta_k$ follows ([Fischer, 1973](https://doi.org/10.1016/0001-6918(73)90003-6)). And the data meet the design effects only through the $K$ feature totals $t_k$: the LLTM uses the item totals only through their sums over the items that share a feature. That is the sense in which it is a Rasch model *with a linear constraint*, and why the likelihood-ratio test against the unconstrained Rasch model loses one degree of freedom for each item parameter the constraint removes ($I - K$ with this lesson's marginal fits, which estimate $\sigma_\theta$ in both models).
+Two things follow. The data meet $\theta_j$ only through $r_j$, so the sum score is still sufficient for $\theta$, and conditioning on it removes $\theta$ exactly as in [The Rasch model](rasch.qmd); conditional maximum likelihood for the $\eta_k$ follows ([Fischer, 1973](https://doi.org/10.1016/0001-6918(73)90003-6)). And the data meet the design effects only through the $K$ feature totals $t_k$: the LLTM uses the item totals only through their sums over the items that share a feature. That is the sense in which the LLTM is a Rasch model *with a linear constraint*, and why the likelihood-ratio test against the unconstrained Rasch model loses one degree of freedom for each item parameter the constraint removes ($I - K$ with this lesson's marginal fits, which estimate $\sigma_\theta$ in both models).
 
 Adding an item residual changes the second part and not the first. For the items actually drawn the model is still a Rasch model, so $r_j$ remains sufficient for $\theta_j$; but the $\varepsilon_i$ are random and integrated out of the likelihood, and the $t_k$ are no longer sufficient for $\eta$.
 :::
@@ -216,7 +216,7 @@ quiz({
   options: [
     {text: "The features capture most of what makes items differ, but not all, and the data are precise enough to see the rest", correct: true, why: "Each easiness is estimated precisely, so small departures from the design add up to a large χ². An item residual puts a size on what is left."},
     {text: "The features are unrelated to difficulty", correct: false, why: "89% is most of the variance. The test rejects the claim that the features explain *all* of it."},
-    {text: "The Rasch model doesn't fit", correct: false, why: "The test compares the LLTM with the Rasch model; it says nothing about whether the Rasch model itself fits."}
+    {text: "The Rasch model doesn't fit", correct: false, why: "The test compares the LLTM with the Rasch model; it doesn't test whether the Rasch model itself fits."}
   ]
 })
 ```
@@ -229,7 +229,7 @@ The $\gamma_m$ are differences in $\theta$, estimated inside the measurement mod
 
 ### What is an item? Trials and local dependence
 
-In a cognitive task, what counts as an item is less clear. In the hearts and flowers task ([Davidson, Amso, Anderson & Diamond, 2006](https://doi.org/10.1016/j.neuropsychologia.2006.02.006)), a child presses a key on the same side as a heart, or the side opposite a flower. The obvious items are shape × side, four of them, each met dozens of times. But a flower right after a heart means switching rules, which carries a cost ([Monsell, 2003](https://doi.org/10.1016/S1364-6613(03)00028-7)). Is it the same item as a flower after a flower?
+In a cognitive task, what counts as an item is less clear. In the hearts and flowers task ([Davidson, Amso, Anderson & Diamond, 2006](https://doi.org/10.1016/j.neuropsychologia.2006.02.006)), a child presses a key on the same side as a heart, or the side opposite a flower. The obvious items are shape × side, four of them, each met dozens of times. But a flower right after a heart means switching rules, which carries a cost ([Monsell, 2003](https://doi.org/10.1016/S1364-6613(03)00028-7)). Is a flower after a heart the same item as a flower after a flower?
 
 #### Try it: the switch cost
 
@@ -268,7 +268,7 @@ A switch cost shifts the curve to the right. The gap in probability shrinks towa
 **Recall** from [The Rasch model](rasch.qmd): responses are assumed locally independent given $\theta$. Two items that share a reading passage were the example of how this can fail.
 :::
 
-Random effects give local dependence a model. A respondent may do better on one family than their $\theta$ predicts, and all its items move together. A random effect for each respondent × family, `(1 | id:family)`, captures the shift: given $\theta$ alone a family's items are dependent; given $\theta$ and the family effect, independent again. This is the testlet model ([Bradlow, Wainer & Wang, 1999](https://doi.org/10.1007/BF02294533)) in a Rasch form, and its SD against the SD of $\theta$ says how much of a respondent's standing is specific to a family.
+Random effects give local dependence a model. A respondent may do better on one family than their $\theta$ predicts, and all its items move together. A random effect for each respondent × family, `(1 | id:family)`, captures the shift: given $\theta$ alone a family's items are dependent; given $\theta$ and the family effect, independent again. This is the testlet model ([Bradlow, Wainer & Wang, 1999](https://doi.org/10.1007/BF02294533)) in a Rasch form, and the SD of the family effect against the SD of $\theta$ measures how much of a respondent's standing is specific to a family.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Generalizability theory](g-theory.qmd): each facet and interaction was a random intercept in `lme4`. With a logit link the same formulas give the models here; `id:family` plays the part of person × task.
@@ -377,7 +377,7 @@ predict({
 
 The residual SD is 0.34, against 1.37 for $\theta$: items scatter around the design's prediction by about a quarter of the spread of respondents. The feature effects barely move, and the AIC (8,164, with 7 parameters) falls between the LLTM's and the Rasch model's.
 
-Which of the three to fit turns on one assumption: that the features are all there is to an item, which holds only when items were generated from the features by rule. Here it doesn't (χ² = 159 on 19 df), and the residual SD, 0.34, says how much is left over. The Rasch model describes these 24 items best by AIC; the LLTM with a residual says what makes them differ, and how far that account falls short. How well each predicts held-out responses, including responses to items the model hasn't seen, would say how much the features buy ([Model fit and out-of-sample prediction](fit-prediction.qmd)).
+Which of the three to fit turns on one assumption: that the features are all there is to an item, which holds only when items were generated from the features by rule. Here the assumption fails (χ² = 159 on 19 df), and the residual SD, 0.34, measures how much is left over. The Rasch model describes these 24 items best by AIC; the LLTM with a residual explains what makes them differ, and how far that account falls short. How well each predicts held-out responses, including responses to items the model hasn't seen, would show how much the features add ([Model fit and out-of-sample prediction](fit-prediction.qmd)).
 
 ::: {.callout-note collapse="true"}
 ## Wanting, doing and inhibition: an interaction
@@ -417,7 +417,7 @@ Are a block's four items independent given $\theta$? Add a child × block effect
 #| code-fold: show
 ```
 
-The AIC falls from 12,042 to 11,800 (χ² = 244 on 1 df), and the child × block SD is 1.07, against 2.21 for $\theta$: some children understand a construct better or worse than their overall level predicts, and the block's four items move together. Local independence given $\theta$ doesn't hold, and the model says by how much.
+The AIC falls from 12,042 to 11,800 (χ² = 244 on 1 df), and the child × block SD is 1.07, against 2.21 for $\theta$: some children understand a construct better or worse than their overall level predicts, and the block's four items move together. Local independence given $\theta$ doesn't hold, and the model estimates by how much.
 
 ### Hearts and flowers: what is an item?
 
@@ -442,7 +442,7 @@ A gentle note: trials with no response inside the time limit were dropped in pro
 #| code-fold: show
 ```
 
-A switch costs 0.59 logits, more than twice the whole spread among the four shape × side items (2.22 to 1.98), and the AIC falls from 18,109 to 17,872. Grade alone takes it only to 18,092, so nearly all of that fall is the switch. Grade 4 is 0.20 logits above grade 3 and grade 5 is 0.48, estimated in the same model as the items. What came before moves the probability more than shape or side does: the item is the stimulus in its context. [Trials as items](trials.qmd) takes this further.
+A switch costs 0.59 logits, more than twice the whole spread among the four shape × side items (2.22 to 1.98), and the AIC falls from 18,109 to 17,872. Grade alone takes the AIC only to 18,092, so nearly all of that fall is the switch. Grade 4 is 0.20 logits above grade 3 and grade 5 is 0.48, estimated in the same model as the items. What came before moves the probability more than shape or side does: the item is the stimulus in its context. [Trials as items](trials.qmd) takes this further.
 
 Features coded by people are one way to explain difficulty. Could an item's text alone predict it? That is deep dive #25, which [AI and psychometrics](ai-psychometrics.qmd) takes across the IRW, with this lesson's LLTM as the human-coded baseline.
 

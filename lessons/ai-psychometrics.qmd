@@ -17,7 +17,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Language models now score essays, write items, predict item difficulty, and answer questionnaires in place of people. Each is a claim about measurement that the tools of this course can check. The lesson starts from the question [What is an item?](explanatory-irt.qmd) handed on: that lesson explained difficulty with features that people coded, so can an item's text alone predict it? The answer depends on the yardstick. Judged by how many respondents a difficulty prediction is worth, the best text features for the general-knowledge items below are worth about three.
+Language models now score essays, write items, predict item difficulty, and answer questionnaires in place of people. Each is a claim about measurement that the tools of this course can check. The lesson starts from the question [What is an item?](explanatory-irt.qmd) handed on: that lesson explained difficulty with features that people coded, so can an item's text alone predict its difficulty? The answer depends on the yardstick. Judged by how many respondents a difficulty prediction is worth, the best text features for the general-knowledge items below are worth about three.
 
 ## Goals
 
@@ -33,7 +33,7 @@ By the end of this lesson you should be able to:
 
 ### Two intersections
 
-AI and psychometrics meet in two directions. One uses AI to measure people. The other uses psychometrics to measure AI: a benchmark is a set of items and a model is a respondent, and [Martínez-Plumed, Prudêncio, Martínez-Usó and Hernández-Orallo (2019)](https://doi.org/10.1016/j.artint.2018.09.004) fit item response models to machine-learning classifiers, one item per test instance. The IRW holds no table of models answering questions yet, so that direction gets problem 6; the rest of the lesson is about the first.
+AI and psychometrics meet in two directions. One uses AI to measure people. The other uses psychometrics to measure AI: a benchmark is a set of items and a model is a respondent, and [Martínez-Plumed, Prudêncio, Martínez-Usó and Hernández-Orallo (2019)](https://doi.org/10.1016/j.artint.2018.09.004) fit item response models to machine-learning classifiers, one item per test instance. The IRW holds no table of models answering questions yet, so that direction gets problem 6; the rest of the lesson is about using AI to measure people.
 
 ### Automated scoring is an agreement problem
 
@@ -48,7 +48,7 @@ Agreement with what? The baseline is the agreement of two human raters scoring t
 
 #### Try it: agreement by hand
 
-Five hundred essays have a true quality. Two human raters score it on a scale from 1 to 4 with the same noise; an engine adds noise of its own, may shift, and may compress its scores toward the middle.
+Five hundred essays have a true quality. Two human raters score each essay on a scale from 1 to 4 with the same noise; an engine adds noise of its own, may shift, and may compress its scores toward the middle.
 
 ```{ojs}
 //| echo: false
@@ -81,7 +81,7 @@ md`| | Exact agreement | Kappa | QWK | Mean score |
 
 As the widget loads, the engine agrees with human 1 about as well as human 2 does (QWK 0.70 against 0.65; the gap is sampling noise). Shift it up half a point: exact agreement falls from 0.54 to 0.47, QWK only to 0.65. Compress its scale to 0.6 and QWK drops to 0.55. Then cut its noise to 0.3 with the scale at 0.7: it matches the human baseline (0.66) while still hugging the middle. The same QWK can come from quite different engines.
 
-QWK depends on the margins of the table and the length of the scale ([Lewis & Casabianca, 2026](https://doi.org/10.1111/emip.70017)). The proportional reduction in mean squared error (PRMSE) judges an engine against the human raters' *true* scores, allowing for their unreliability, and can reach a different conclusion from QWK on the same data ([McCaffrey, Casabianca & Johnson, 2025](https://doi.org/10.1111/jedm.70011)). And agreement says nothing about what the engine responds to: in 240,000 admission essays, content and style correlated more strongly with household income than SAT scores did ([Alvero et al., 2021](https://doi.org/10.1126/sciadv.abi9031)). An engine could agree with human raters and carry that signal too; Williamson et al.'s subgroup evidence is how you would find out.
+QWK depends on the margins of the table and the length of the scale ([Lewis & Casabianca, 2026](https://doi.org/10.1111/emip.70017)). The proportional reduction in mean squared error (PRMSE) judges an engine against the human raters' *true* scores, allowing for their unreliability, and can reach a different conclusion from QWK on the same data ([McCaffrey, Casabianca & Johnson, 2025](https://doi.org/10.1111/jedm.70011)). And agreement shows nothing about what the engine responds to: in 240,000 admission essays, content and style correlated more strongly with household income than SAT scores did ([Alvero et al., 2021](https://doi.org/10.1126/sciadv.abi9031)). An engine could agree with human raters and carry that signal too; Williamson et al.'s subgroup evidence is how you would find out.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Rater models](rater-models.qmd): an engine is one more rater, with a severity of its own. [Casabianca, Donoghue, Shin, Chao and Choi (2023)](https://doi.org/10.1111/jedm.12360) found that two human ratings connected raters better than one human rating plus an engine's, and that engine scores alone did not connect raters adequately.
@@ -123,7 +123,7 @@ Is a correlation of 0.77 good? Two yardsticks assume different uses. **Accuracy*
 $$n^* = \frac{1}{\sigma^2\,E[p(1-p)]}$$
 respondents.
 
-This lesson uses the second yardstick, because the use it has in mind is skipping or shrinking the field test, and for that use the question is how many respondents a prediction is worth; accuracy statistics don't say. Where the prediction itself is the product, the first yardstick answers the question asked.
+This lesson uses the second yardstick, because the use it has in mind is skipping or shrinking the field test, and for that use the question is how many respondents a prediction is worth; accuracy statistics don't answer that question. Where the prediction itself is the product, the first yardstick answers the question asked.
 
 #### Try it: what a prediction is worth
 
@@ -173,7 +173,7 @@ quiz({
 
 ### Language models as simulated respondents
 
-[Argyle et al. (2023)](https://doi.org/10.1017/pan.2023.2) conditioned GPT-3 on the backgrounds of real survey participants and found that it reproduced the response patterns of many subgroups. For items, [Liu et al. (2025)](https://doi.org/10.1111/bjet.13570) had six models answer college algebra items: each model's abilities were narrowly spread, an ensemble of models came closer to students, and the item parameters correlated above 0.8 with those from students for GPT-3.5. [Zhou, Liu, Tang and Wilson (2026)](https://arxiv.org/abs/2607.26317), a preprint, address that narrow spread by telling the model which student to be: each prompt describes a profile of fraction-subtraction skills from a cognitive diagnosis model. With profiles, the models' scores spread more like students', and the item difficulties from their answers came closer to the students' (in the strongest case, a rank correlation of about 0.9 against 0.24 without profiles; see [Latent classes and cognitive diagnosis](cdm.qmd)). [Scarlatos, Fernandez, Ormerod, Lottridge and Lan (2025)](https://arxiv.org/abs/2507.05129) train a model so that simulated students at an instructed ability answer as an item response model says they should, and use the simulated answers to predict the difficulty of open-ended items.
+[Argyle et al. (2023)](https://doi.org/10.1017/pan.2023.2) conditioned GPT-3 on the backgrounds of real survey participants and found that it reproduced the response patterns of many subgroups. For items, [Liu et al. (2025)](https://doi.org/10.1111/bjet.13570) had six models answer college algebra items: each model's abilities were narrowly spread, an ensemble of models came closer to students, and the item parameters correlated above 0.8 with those from students for GPT-3.5. [Zhou, Liu, Tang and Wilson (2026)](https://arxiv.org/abs/2607.26317), a preprint, address that narrow spread by telling the model which student to be: each prompt describes a profile of fraction-subtraction skills from a cognitive diagnosis model. With profiles, the models' scores spread more like students', and the item difficulties from their answers came closer to the students' (in the strongest case, a rank correlation of about 0.9 against 0.24 without profiles; see [Latent classes and cognitive diagnosis](cdm.qmd)). [Scarlatos, Fernandez, Ormerod, Lottridge and Lan (2025)](https://arxiv.org/abs/2507.05129) train a model so that simulated students at an instructed ability answer as an item response model predicts they should, and use the simulated answers to predict the difficulty of open-ended items.
 
 Does simulation beat the simpler route of the last section? A simulator is a difficulty predictor, so it answers to the same yardstick, and it has to get each item right: a model may find an item easy or hard for reasons of its own.
 
@@ -256,7 +256,7 @@ At the defaults distractor A draws 38% of the group and B and C draw 3% each: tw
 quiz({
   q: "A language model writes a four-option item. Of 190 students, 93% choose the key and the distractors draw 3%, 2% and 2%. What does this show?",
   options: [
-    {text: "The item is easy for this group, and these data say little about its distractors", correct: true, why: "With only 7% choosing any distractor, there are too few wrong answers to tell a dead distractor from a working one. In a weaker group the same distractors might draw many."},
+    {text: "The item is easy for this group, and these data show little about its distractors", correct: true, why: "With only 7% choosing any distractor, there are too few wrong answers to tell a dead distractor from a working one. In a weaker group the same distractors might draw many."},
     {text: "The distractors are badly written", correct: false, why: "They may be, but an easy item leaves little for any distractor to draw, as the widget's easy key showed. Try the item on a group for whom it is harder, or look at who chooses each option."},
     {text: "The key is ambiguous", correct: false, why: "An ambiguous key would split strong respondents between the key and a distractor. Here nearly everyone agrees on the key."}
   ]
@@ -287,7 +287,7 @@ Our main example is [himmelstein-impossible_question-2025](https://itemresponsew
 
 ### Impossible questions: does the text predict difficulty?
 
-The Forecasting Proficiency Test ([Himmelstein et al., 2025](https://doi.org/10.31234/osf.io/a7kdx_v8); materials and data at [forecastingresearch/fpt](https://github.com/forecastingresearch/fpt)) includes an impossible-question task adapted from [Bennett and Steyvers (2022)](https://doi.org/10.1037/dec0000165). Each question offers two answers and an opt-out. Most have a right answer; some ask about things that don't exist, and the right response is to opt out. Two examples from the study's [data file](https://github.com/forecastingresearch/fpt/blob/main/data_cognitive_tasks/task_datasets/data_impossible_question.csv) are "Not all metals are attracted to magnets" (true or false) and "What's the habitat of a Rojixon bird?" (deserts or tropical rainforests). Keying: 1 is the keyed answer, or an opt-out on an impossible question. A gentle note from the IRW's item-text notes: the instructions said opt-outs weren't scored, but on answerable questions they count as wrong.
+The Forecasting Proficiency Test ([Himmelstein et al., 2025](https://doi.org/10.31234/osf.io/a7kdx_v8); materials and data at [forecastingresearch/fpt](https://github.com/forecastingresearch/fpt)) includes an impossible-question task adapted from [Bennett and Steyvers (2022)](https://doi.org/10.1037/dec0000165). Each question offers two answers and an opt-out. Most have a right answer; some ask about things that don't exist, and the right response is to opt out. Two examples from the study's [data file](https://github.com/forecastingresearch/fpt/blob/main/data_cognitive_tasks/task_datasets/data_impossible_question.csv) are "Not all metals are attracted to magnets" (true or false) and "What's the habitat of a Rojixon bird?" (deserts or tropical rainforests). Keying: 1 is the keyed answer, or an opt-out on an impossible question. A gentle note from the IRW's item-text notes: the instructions stated that opt-outs weren't scored, but on answerable questions they count as wrong.
 
 ```{r fetch-iq}
 #| echo: true
@@ -316,7 +316,7 @@ predict({
 #| code-fold: show
 ```
 
-Longer answerable questions are somewhat harder (r = −0.26). Across all 90 the correlation is −0.11, because the impossible questions are both shorter (7.5 words against 11.4) and much harder (0.34 correct against 0.70), which pulls the other way. What the text *says* matters more than its length: the flag for an impossible question explains 23% of the variance in logit proportion correct, word count 1%. Now the LLTM with an item residual, the text features as item predictors:
+Longer answerable questions are somewhat harder (r = −0.26). Across all 90 the correlation is −0.11, because the impossible questions are both shorter (7.5 words against 11.4) and much harder (0.34 correct against 0.70), which pulls the other way. What the text *states* matters more than its length: the flag for an impossible question explains 23% of the variance in logit proportion correct, word count 1%. Now the LLTM with an item residual, the text features as item predictors:
 
 ```{r lltm-iq}
 #| echo: true
@@ -330,7 +330,7 @@ Items differ far more than respondents (SD 1.71 against 0.47 for $\theta$). Word
 #| code-fold: show
 ```
 
-Knowing only that an item belongs to this test is worth about 1.7 respondents: that is the prior. Word count adds nothing; with the impossible flag, the prediction is worth 2.9 (each item counted once in the average). On the respondents yardstick, what the text says about these items is worth about one respondent. Questions of the same kind still differ by 1.42 logits for reasons these features don't see.
+Knowing only that an item belongs to this test is worth about 1.7 respondents: that is the prior. Word count adds nothing; with the impossible flag, the prediction is worth 2.9 (each item counted once in the average). On the respondents yardstick, the content of these items' text is worth about one respondent. Questions of the same kind still differ by 1.42 logits for reasons these features don't see.
 
 The table holds one more check. Twelve of the impossible questions, on the two generated forms, were written by ChatGPT for this study; the six on the anchor form come from the original bank ([Himmelstein et al., 2025](https://doi.org/10.31234/osf.io/a7kdx_v8)).
 
@@ -339,7 +339,7 @@ The table holds one more check. Twelve of the impossible questions, on the two g
 #| code-fold: show
 ```
 
-ChatGPT's impossible questions are opted out of 34% of the time, the originals 32%, with similar lengths: the generated items behave like the ones they were written to match, the anchor-form check the study used for exchangeability.
+ChatGPT's impossible questions are opted out of 34% of the time, the originals 32%, with similar lengths: the generated items behave like the original questions they were written to match, the anchor-form check the study used for exchangeability.
 
 ### GPT-4's multiple-choice items
 

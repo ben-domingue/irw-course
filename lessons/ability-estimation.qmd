@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-A respondent answers all ten items of a vocabulary test correctly. What is their ability? The likelihood, which has given us every estimate so far, says it is larger than any number you care to name. Abilities come to us only through an estimator, and the estimators disagree most for the respondents a test measures worst, at the top and the bottom. With the item parameters known, this lesson starts from maximum likelihood, shows where it has no answer, brings in a prior to get the expected a posteriori (EAP) estimate, and fits four estimators to the Wordsum vocabulary test, where 12% of respondents have no maximum-likelihood estimate at all.
+A respondent answers all ten items of a vocabulary test correctly. What is their ability? The likelihood, which has given us every estimate so far, puts it above any number you care to name. Abilities come to us only through an estimator, and the estimators disagree most for the respondents a test measures worst, at the top and the bottom. With the item parameters known, this lesson starts from maximum likelihood, shows where it has no answer, brings in a prior to get the expected a posteriori (EAP) estimate, and fits four estimators to the Wordsum vocabulary test, where 12% of respondents have no maximum-likelihood estimate at all.
 
 ## Goals
 
@@ -39,7 +39,7 @@ By the end of this lesson you should be able to:
 ### One respondent, one unknown
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The Rasch model](rasch.qmd): `mirt` estimates the item parameters first, then abilities treating them as known.
+**Recall** from [The Rasch model](rasch.qmd): `mirt` estimates the item parameters first, then abilities with the item parameters treated as known.
 :::
 
 This lesson is the second step. With the item parameters known, a respondent's answers are independent Bernoulli trials whose probabilities depend on one unknown, $\theta$: a logistic regression with the respondent's items as the observations ([Lord, 1980](https://doi.org/10.4324/9780203056615)). For the 2PL,
@@ -47,7 +47,7 @@ $$\ell(\theta) = \sum_{i} \Big[x_i \log P_i(\theta) + (1 - x_i)\log\big(1 - P_i(
 and the Rasch model sets every $a_i = 1$.
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The likelihood and logistic regression](likelihood.qmd): at the maximum the derivative of the log likelihood (the score equation) is zero, and the curvature gives the standard error. With an intercept, the score equation says the predicted number of successes equals the observed number.
+**Recall** from [The likelihood and logistic regression](likelihood.qmd): at the maximum the derivative of the log likelihood (the score equation) is zero, and the curvature gives the standard error. With an intercept, the score equation makes the predicted number of successes equal the observed number.
 :::
 
 Here $\theta$ is that intercept. Under the Rasch model the maximum-likelihood estimate (MLE) solves $\sum_i P_i(\hat\theta) = r$: the expected number correct equals the observed number. Software solves it by Newton–Raphson, stepping from a guess by the ratio of the derivative to the curvature ([Baker & Kim, 2004](https://doi.org/10.1201/9781482276725)).
@@ -103,10 +103,10 @@ The default pattern, 1-1-0, peaks at 1.02, with a standard error of 1.37: three 
 Why does the all-correct pattern never peak? Each item's probability of a correct answer rises with $\theta$, so their product does too. The score equation asks the expected number correct to equal the number of items, which it approaches but never reaches. The MLE is $+\infty$, and for an all-wrong pattern $-\infty$.
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The likelihood and logistic regression](likelihood.qmd), its Go deeper callout: if a predictor perfectly separates successes from failures, the logistic regression MLE doesn't exist ([Albert & Anderson, 1984](https://doi.org/10.1093/biomet/71.1.1)). It named a respondent who answers every item correctly as the item-response version.
+**Recall** from [The likelihood and logistic regression](likelihood.qmd), its Go deeper callout: if a predictor perfectly separates successes from failures, the logistic regression MLE doesn't exist ([Albert & Anderson, 1984](https://doi.org/10.1093/biomet/71.1.1)). That callout named a respondent who answers every item correctly as the item-response version.
 :::
 
-It is the coin with ten heads in ten flips: $\hat p = 1$, whose log odds is infinite. `mirt` reports $\pm$`Inf`; `optimize()` on $[-10, 10]$ returns the bound, a number that looks like an estimate (the simulation below shows it). One fix that needs no prior is the weighted likelihood estimate (WLE), which is finite for every pattern under the Rasch model, the 2PL and even the 3PL and 4PL ([Magis & Verhelst, 2017](https://doi.org/10.1007/s11336-016-9518-9)); it has its own subsection below.
+A perfect pattern is the coin with ten heads in ten flips: $\hat p = 1$, whose log odds is infinite. `mirt` reports $\pm$`Inf`; `optimize()` on $[-10, 10]$ returns the bound, a number that looks like an estimate (the simulation below shows it). One fix that needs no prior is the weighted likelihood estimate (WLE), which is finite for every pattern under the Rasch model, the 2PL and even the 3PL and 4PL ([Magis & Verhelst, 2017](https://doi.org/10.1007/s11336-016-9518-9)); it has its own subsection below.
 
 ```{ojs}
 //| echo: false
@@ -135,7 +135,7 @@ For a perfect score the first term is $\sum_i (1 - P_i)$, which falls to 0 as $\
 
 **The EAP and MAP stay finite.** With a normal prior, the log posterior is $\ell(\theta) - (\theta - \mu)^2/(2\sigma^2)$ plus a constant. The first term is bounded above by 0 and the second falls without limit, so the log posterior has a maximum (the MAP). The posterior is a bounded function times a normal density, so it has a finite mean (the EAP).
 
-**Why it matters later.** Joint maximum likelihood, which estimates items and respondents together, has to set perfect patterns aside before it starts ([Estimating item parameters](item-estimation.qmd)). An adaptive test estimates $\theta$ after one or two items, when all-correct patterns are the rule ([Item banks and adaptive testing](item-banks-cat.qmd)). And a reported score has to say something about everyone at the ceiling ([What does a score mean?](score-meaning.qmd)).
+**Why it matters later.** Joint maximum likelihood, which estimates items and respondents together, has to set perfect patterns aside before it starts ([Estimating item parameters](item-estimation.qmd)). An adaptive test estimates $\theta$ after one or two items, when all-correct patterns are the rule ([Item banks and adaptive testing](item-banks-cat.qmd)). And a reported score has to mean something for everyone at the ceiling ([What does a score mean?](score-meaning.qmd)).
 :::
 
 ### Bring in a prior: the EAP estimate
@@ -245,7 +245,7 @@ No individual estimate carries the spread of $\theta$ itself (EAPs vary too litt
 
 ### The weighted likelihood estimate
 
-What if we want an estimate that borrows nothing from the population but exists for every pattern? [Warm (1989)](https://doi.org/10.1007/bf02294627) weights the likelihood by a function of $\theta$ chosen to cancel the leading term of the MLE's bias, the bias that [Lord (1983)](https://doi.org/10.1007/BF02294018) derives. This adds $J(\theta)/2I(\theta)$ to the score equation (the Go deeper callout writes it out). The WLE has the MLE's large-sample variance, less bias, and a finite value for every pattern ([Magis & Verhelst, 2017](https://doi.org/10.1007/s11336-016-9518-9)). It is [Firth's (1993)](https://doi.org/10.1093/biomet/80.1.27) bias reduction, which penalizes the likelihood by the Jeffreys prior and also gives finite logistic regressions under separation ([Heinze & Schemper, 2002](https://doi.org/10.1002/sim.1047)); for the Rasch model and 2PL the WLE is the peak of the likelihood times that prior, while under the 3PL the two part ([Magis & Raîche, 2012](https://doi.org/10.1007/s11336-011-9233-5)).
+What if we want an estimate that borrows nothing from the population but exists for every pattern? [Warm (1989)](https://doi.org/10.1007/bf02294627) weights the likelihood by a function of $\theta$ chosen to cancel the leading term of the MLE's bias, the bias that [Lord (1983)](https://doi.org/10.1007/BF02294018) derives. The weight adds $J(\theta)/2I(\theta)$ to the score equation (the Go deeper callout writes it out). The WLE has the MLE's large-sample variance, less bias, and a finite value for every pattern ([Magis & Verhelst, 2017](https://doi.org/10.1007/s11336-016-9518-9)). It is [Firth's (1993)](https://doi.org/10.1093/biomet/80.1.27) bias reduction, which penalizes the likelihood by the Jeffreys prior and also gives finite logistic regressions under separation ([Heinze & Schemper, 2002](https://doi.org/10.1002/sim.1047)); for the Rasch model and 2PL the WLE is the peak of the likelihood times that prior, while under the 3PL the two part ([Magis & Raîche, 2012](https://doi.org/10.1007/s11336-011-9233-5)).
 
 How does it compare? Warm's Monte Carlo studies favoured it over the MLE and Bayes modal estimates on several criteria across a wide range of abilities, and [Kim and Nicewander (1993)](https://doi.org/10.1007/bf02294829) found the WLE, MAP and EAP all close to unbiased where the test's items are. That is the evidence: less bias than the MLE at the same variance, and finiteness, not optimality in general. The cost is the EAP's lower error. The WLE doesn't shrink, so in the simulation below its RMSE is 0.77 against the EAP's 0.61, and its SD 1.28 against a true 1. What it offers is independence from a population prior, which matters when respondents come from different populations.
 
@@ -255,7 +255,7 @@ How does it compare? Warm's Monte Carlo studies favoured it over the MLE and Bay
 **Recall** from [The Rasch model](rasch.qmd): under the Rasch model the sum score $r$ is sufficient for $\theta$. The likelihood factorizes into $e^{r\theta}$, times a term free of $\theta$, over a term free of the pattern.
 :::
 
-Every estimator here uses the responses only through the likelihood, so under the Rasch model every one depends on them only through $r$: the score equations contain the data only as $r$, and in the posterior the pattern's own factor cancels. Ten Wordsum items give eleven possible EAPs, which is how the widgets above could list every estimate.
+Every estimator here uses the responses only through the likelihood, so under the Rasch model every estimator depends on the responses only through $r$: the score equations contain the data only as $r$, and in the posterior the pattern's own factor cancels. Ten Wordsum items give eleven possible EAPs, which is how the widgets above could list every estimate.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [From the 1PL to the 4PL](1pl-to-4pl.qmd): under the 2PL the likelihood depends on the pattern only through the weighted score $\sum_i a_i x_i$, which is therefore sufficient; the score equation is $\sum_i a_i (x_i - P_i) = 0$.

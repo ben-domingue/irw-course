@@ -32,7 +32,7 @@ A collection of calibrated items is an **item bank**, and its most demanding use
 
 By the end of this lesson you should be able to:
 
-- say what an item bank holds and what keeping one up involves;
+- say what an item bank holds and what maintaining a bank involves;
 - run the adaptive loop: start, choose by information, score by EAP, stop;
 - compare fixed-length, standard-error and classification stopping rules;
 - explain what maximum information does to item exposure, and what the fixes cost;
@@ -61,7 +61,7 @@ How do we choose items for someone whose $\theta$ we don't yet know? One at a ti
 1. **Start** at the population mean.
 2. **Choose** the unused item most informative at the current estimate, and give it.
 3. **Update** the estimate from every response so far.
-4. **Stop** when a rule says so; otherwise go back to 2.
+4. **Stop** when a stopping rule is met; otherwise go back to 2.
 
 Step 3 has a problem at the start.
 
@@ -69,7 +69,7 @@ Step 3 has a problem at the start.
 **Recall** from [Estimating abilities](ability-estimation.qmd): an all-right or all-wrong pattern has no maximum-likelihood estimate; the EAP, the posterior mean under a normal prior, exists for every pattern.
 :::
 
-After one item every pattern is all-right or all-wrong, so there is no MLE until the respondent has one of each; the EAP exists throughout, and adaptive testing and Bayesian scoring grew up together ([Owen, 1975](https://doi.org/10.2307/2285821); [Bock & Mislevy, 1982](https://doi.org/10.1177/014662168200600405)). Adapting is older than computers: [Binet and Simon (1904)](https://doi.org/10.3406/psy.1904.3675) graded their tasks by the age at which children pass them, and individually given tests still start at a basal level and stop at a ceiling.
+After one item every pattern is all-right or all-wrong, so there is no MLE until the respondent has both a right and a wrong answer; the EAP exists throughout, and adaptive testing and Bayesian scoring grew up together ([Owen, 1975](https://doi.org/10.2307/2285821); [Bock & Mislevy, 1982](https://doi.org/10.1177/014662168200600405)). Adapting is older than computers: [Binet and Simon (1904)](https://doi.org/10.3406/psy.1904.3675) graded their tasks by the age at which children pass them, and individually given tests still start at a basal level and stop at a ceiling.
 
 #### Try it: one CAT, step by step
 
@@ -294,7 +294,7 @@ quiz({
 
 A CAT puts every respondent's different test on one scale, which works only if the bank's parameters, estimated from particular respondents taking a particular form, hold for other respondents and other combinations of items. If you've done [Parameter invariance](parameter-invariance.qmd), that lesson tested this property. The ROAR-CAT project checked it before going live ([Ma et al., 2025](https://doi.org/10.3758/s13428-024-02578-y)): it calibrated a reading bank in four groups of students, removed six items that functioned differently across them, and then randomly assigned students to random or CAT order. To reach a reliability of 0.9, 75 CAT items did the work of 125 random ones.
 
-A cheaper check uses data already in hand: a **post-hoc CAT**. Calibrate on some respondents who answered every item, and let a CAT choose items for the others, revealing only the responses it asks for; then compare its estimate with the whole bank's, respondent by respondent. The unchosen items are missing by design, which is ignorable given the model ([Mislevy & Wu, 1996](https://doi.org/10.1002/j.2333-8504.1996.tb01708.x)). What it can't show is whether respondents answer an item the same way inside a CAT as inside the fixed form.
+A cheaper check uses data already in hand: a **post-hoc CAT**. Calibrate on some respondents who answered every item, and let a CAT choose items for the others, revealing only the responses it asks for; then compare its estimate with the whole bank's, respondent by respondent. The unchosen items are missing by design, which is ignorable given the model ([Mislevy & Wu, 1996](https://doi.org/10.1002/j.2333-8504.1996.tb01708.x)). What a post-hoc CAT can't show is whether respondents answer an item the same way inside a CAT as inside the fixed form.
 
 ## Simulate
 
@@ -332,7 +332,7 @@ Every student answered every item. We calibrate a 2PL on a random half and keep 
 #| code-fold: show
 ```
 
-Thirty-three items with slopes below 0.3 stay out, leaving 271. Eleven of the 33 have negative slopes, which in a working bank would send them to content review; the scored responses alone can't say why. The bank's median difficulty is −1.25, and only a tenth of its items are harder than 0.20: most are easy for these students.
+Thirty-three items with slopes below 0.3 stay out, leaving 271. Eleven of the 33 have negative slopes, which in a working bank would send them to content review; the scored responses alone can't explain why. The bank's median difficulty is −1.25, and only a tenth of its items are harder than 0.20: most are easy for these students.
 
 ```{r engine}
 #| echo: true
@@ -358,7 +358,7 @@ The bank's information peaks at $\theta = -1.41$ (CSEM 0.12); the CSEM is 0.31 a
 #| code-fold: show
 ```
 
-It does, to rounding error. The first items for one student:
+The whole-bank run matches `mirt`, to rounding error. The first items for one student:
 
 ```{r first-steps-cm}
 #| echo: true
@@ -406,7 +406,7 @@ if (is.null(cat600)) {
 }
 ```
 
-Twenty items by information correlate 0.957 with the full bank (RMSE 0.29), against 0.869 (0.50) at random; forty reach 0.975. Under a target SE of 0.3, 93% reach it, in a mean of 33.5 items but a median of 21. The last two columns show the cost: twenty items by information use only 66 of the 271, and one goes to every student (86% under randomesque selection). The benchmark throughout is the full bank's EAP, not the true $\theta$, and it includes the CAT's own responses: these numbers say how closely a short test reproduces a longer estimate. A correlation of 0.957 also hides where the short test falls short, which the bands below show.
+Twenty items by information correlate 0.957 with the full bank (RMSE 0.29), against 0.869 (0.50) at random; forty reach 0.975. Under a target SE of 0.3, 93% reach it, in a mean of 33.5 items but a median of 21. The last two columns show the cost: twenty items by information use only 66 of the 271, and one goes to every student (86% under randomesque selection). The benchmark throughout is the full bank's EAP, not the true $\theta$, and it includes the CAT's own responses: these numbers show how closely a short test reproduces a longer estimate. A correlation of 0.957 also hides where the short test falls short, which the bands below show.
 
 ```{ojs}
 //| echo: false
@@ -428,9 +428,9 @@ if (!is.null(cat600)) {
 }
 ```
 
-Students below $\theta = -1$ need 12.6 items on average; between 1 and 2 they need 75.8, with 22% at the cap, and all 20 above 2 stop at 100 items with a posterior SD of 0.37. [Choi et al. (2025)](https://doi.org/10.3352/jeehp.2025.22.29) saw the same in their live CAT, where students at the extremes reached its 50-item maximum, and they call for more hard items. The post-hoc CAT finds this before anyone is tested. (Their bank pooled six sittings whose IRW tables share no items; how those were put on one scale is a question for [Linking and equating](equating.qmd).)
+Students below $\theta = -1$ need 12.6 items on average; between 1 and 2 they need 75.8, with 22% at the cap, and all 20 above 2 stop at 100 items with a posterior SD of 0.37. [Choi et al. (2025)](https://doi.org/10.3352/jeehp.2025.22.29) saw the same in their live CAT, where students at the extremes reached its 50-item maximum, and they call for more hard items. The post-hoc CAT finds this shortage of hard items before anyone is tested. (Their bank pooled six sittings whose IRW tables share no items; how those were put on one scale is a question for [Linking and equating](equating.qmd).)
 
-What does the choice of stopping rule rest on? Two assumptions: whether scores must be compared at equal precision, and whether everyone must get the same testing time. A target standard error with a cap takes the first and gives up the second; a fixed length does the reverse. A post-hoc CAT on real responses, as here, shows what each rule costs for a given bank, and where the bank runs out before any respondent does. For this bank, the students above $\theta = 2$ reach the 100-item cap with a posterior SD of 0.37, which says that new hard items would buy more than a higher cap.
+What does the choice of stopping rule rest on? Two assumptions: whether scores must be compared at equal precision, and whether everyone must get the same testing time. A target standard error with a cap takes the first and gives up the second; a fixed length does the reverse. A post-hoc CAT on real responses, as here, shows what each rule costs for a given bank, and where the bank runs out before any respondent does. For this bank, the students above $\theta = 2$ reach the 100-item cap with a posterior SD of 0.37, which suggests that new hard items would help more than a higher cap.
 
 ### PROMIS depression: a bank built for symptoms
 

@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-On the Reading the Mind in the Eyes Test, where chance is one in four, the 3PL's median lower asymptote was 0.01. Yet respondents do guess. What to do about it turns on what we assume about who guesses and how: estimate $c$ for each item, fix it at the chance rate, leave it out, or give guessing to respondents. Each is an assumption, and held-out responses can compare them. This lesson does so on a two-button reading task and a vocabulary test.
+On the Reading the Mind in the Eyes Test, where chance is one in four, the 3PL's median lower asymptote was 0.01. Yet respondents do guess. What to do about it turns on what we assume about who guesses and how: estimate $c$ for each item, fix it at the chance rate, leave it out, or give guessing to respondents. Each is an assumption, and held-out responses can compare them. This lesson makes that comparison on a two-button reading task and a vocabulary test.
 
 ## Goals
 
@@ -77,13 +77,13 @@ Plot.plot({
 md`${(100 * lc_share).toFixed(1)}% of respondents sit where the item's logistic part is below 0.1, so that their correct answers are mostly chance. The standard error of ĉ is **${lc_now.c.toFixed(3)}**, so a 95% interval runs from ${Math.max(0, lc_c - 1.96 * lc_now.c).toFixed(2)} to ${Math.min(1, lc_c + 1.96 * lc_now.c).toFixed(2)}. For comparison, the slope's standard error is ${lc_now.a.toFixed(2)}.`
 ```
 
-The opening setting, 1.5, is an easy test like the RMET: almost nobody is near the floor, and with 1,000 respondents the standard error of $\hat c$ is 0.27. At −1 the test is hard for its takers, like the two hardest ENEM forms in the IRW's [guessing vignette](https://itemresponsewarehouse.org/vignettes/guessing.html), where about two-fifths of the items are answered correctly less often than chance; a fifth of the respondents are near the floor and the standard error falls to 0.05. Back at 1.5, even 20,000 respondents leave it at 0.06.
+The opening setting, 1.5, is an easy test like the RMET: almost nobody is near the floor, and with 1,000 respondents the standard error of $\hat c$ is 0.27. At −1 the test is hard for its takers, like the two hardest ENEM forms in the IRW's [guessing vignette](https://itemresponsewarehouse.org/vignettes/guessing.html), where about two-fifths of the items are answered correctly less often than chance; a fifth of the respondents are near the floor and the standard error falls to 0.05. Back at 1.5, even 20,000 respondents leave the standard error at 0.06.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Model fit and out-of-sample prediction](fit-prediction.qmd): the IMV turns two sets of predictions of held-out responses into the expected return on a fair bet, which makes predictive gains comparable across datasets. On a reading comprehension test, the 3PL's IMV over the 2PL was 0.0001 out of sample and 0.0035 in-sample.
 :::
 
-[Domingue et al. (2024, §3)](https://doi.org/10.1007/s11336-024-09977-2) asked the question by simulation. With data generated from a 3PL whose lower asymptotes ran up to 0.3, the average IMV of the 3PL over the 2PL on held-out responses never exceeded 0.001, while the 2PL gained 0.01 or more over the 1PL when slopes varied substantially. They relate this to difficulties in identifying the 3PL ([Maris & Bechger, 2009](https://doi.org/10.1080/15366360903070385); [Haberman, 2005](https://doi.org/10.1002/j.2333-8504.2005.tb02001.x); [von Davier, 2009](https://doi.org/10.1080/15366360903117079)). The widget suggests why: a curve that differs from a 2PL only where few respondents are changes few predictions. Where many respondents sit near chance, or calibration samples are large, the data have more to say about $c$, and the same comparison can come out differently.
+[Domingue et al. (2024, §3)](https://doi.org/10.1007/s11336-024-09977-2) asked the question by simulation. With data generated from a 3PL whose lower asymptotes ran up to 0.3, the average IMV of the 3PL over the 2PL on held-out responses never exceeded 0.001, while the 2PL gained 0.01 or more over the 1PL when slopes varied substantially. They relate the small gain to difficulties in identifying the 3PL ([Maris & Bechger, 2009](https://doi.org/10.1080/15366360903070385); [Haberman, 2005](https://doi.org/10.1002/j.2333-8504.2005.tb02001.x); [von Davier, 2009](https://doi.org/10.1080/15366360903117079)). The widget suggests why: a curve that differs from a 2PL only where few respondents are changes few predictions. Where many respondents sit near chance, or calibration samples are large, the data carry more information about $c$, and the same comparison can come out differently.
 
 ```{ojs}
 //| echo: false
@@ -137,7 +137,7 @@ fg_r1 = p4pl(0, 0, 1, fg_c) / p4pl(-fg_gap, 0, 1, fg_c)
 md`A correct answer is **${fg_r0.toFixed(1)}** times as likely at θ = 0 as at θ = −${fg_gap.toFixed(1)} under the Rasch model, but only **${fg_r1.toFixed(2)}** times as likely with the floor at ${fg_c}. That likelihood ratio is how strongly one correct answer favours the higher ability.`
 ```
 
-With two options and a gap of 3, one correct answer favours the higher ability by a factor of 10.5 under the Rasch model and by 1.43 with the floor at 0.5. With a floor of 0.25 its worth falls less (a factor of 2.2). Wrong answers lose nothing: the floor multiplies their probability by the same $1 - c$ at every ability (problem 1).
+With two options and a gap of 3, one correct answer favours the higher ability by a factor of 10.5 under the Rasch model and by 1.43 with the floor at 0.5. With a floor of 0.25 a correct answer's worth falls less (a factor of 2.2). Wrong answers lose nothing: the floor multiplies their probability by the same $1 - c$ at every ability (problem 1).
 
 ```{ojs}
 //| echo: false
@@ -203,7 +203,7 @@ gc_hi = gc.at(gc_b + 3)
 md`Three logits below the item: fixed floor **${gc_lo.floor.toFixed(2)}**, 1PL-AG **${gc_lo.ag.toFixed(2)}**, mixture **${gc_lo.mix.toFixed(2)}** (Rasch ${gc_lo.rasch.toFixed(2)}). Three logits above: fixed floor **${gc_hi.floor.toFixed(2)}**, 1PL-AG **${gc_hi.ag.toFixed(2)}**, mixture **${gc_hi.mix.toFixed(2)}** (Rasch ${gc_hi.rasch.toFixed(2)}). The mixture's ceiling (dashed) is π + (1 − π)c = **${gc.ceiling.toFixed(3)}**.`
 ```
 
-The curves part company at the two ends. At the bottom, the fixed floor lifts every respondent to $c$, while the mixture lifts them only to $(1 - \pi)c$, 0.04 at the defaults, because only the guessing class guesses. At the top, the mixture never reaches 1: a guesser misses easy items too, so its ceiling is $\pi + (1 - \pi)c$, 0.89 at the defaults. The 1PL-AG has no fixed floor at all: guessing fades for weak respondents and helps strong ones. Set $\alpha$ to 0 and it becomes the fixed floor; set $\pi$ to 1 and the mixture becomes the Rasch model.
+The curves part company at the two ends. At the bottom, the fixed floor lifts every respondent to $c$, while the mixture lifts them only to $(1 - \pi)c$, 0.04 at the defaults, because only the guessing class guesses. At the top, the mixture never reaches 1: a guesser misses easy items too, so the mixture's ceiling is $\pi + (1 - \pi)c$, 0.89 at the defaults. The 1PL-AG has no fixed floor at all: guessing fades for weak respondents and helps strong ones. Set $\alpha$ to 0 and it becomes the fixed floor; set $\pi$ to 1 and the mixture becomes the Rasch model.
 
 ```{ojs}
 //| echo: false
@@ -223,7 +223,7 @@ quiz({
 **Recall** from [Estimating abilities](ability-estimation.qmd): with a prior $g(\theta)$, the posterior is proportional to the likelihood times the prior. The EAP estimate, the posterior mean, is pulled toward the prior's mean (shrinkage), most where the likelihood is flattest: at the ends of the scale and on short tests.
 :::
 
-Nothing in that argument needs $\theta$ to be an ability. An item parameter can have a prior too, and its posterior is again likelihood times prior ([Mislevy, 1986](https://doi.org/10.1007/bf02293979); [Swaminathan & Gifford, 1986](https://doi.org/10.1007/BF02295598); [Harwell & Baker, 1991](https://doi.org/10.1177/014662169101500409)). A slope is positive, so $\log a$ gets a normal prior (a **lognormal** on $a$); a lower asymptote lies between 0 and 1, so it gets a **beta** prior; beta($\alpha$, $\beta$) has mean $\alpha/(\alpha + \beta)$, mode $(\alpha - 1)/(\alpha + \beta - 2)$, and counts for roughly $\alpha + \beta$ responses, so beta(2, 18) says "about 0.1, worth about 20 responses". Since `mirt` finds the posterior mode, a lower asymptote the data say little about settles near the prior's mode, 0.056 for beta(2, 18). Where data are thin, which for $c$ is nearly always, the estimate sits near the prior; priors do the most when a sample is small for the number of item parameters, and where a prior sits is itself an assumption. A full Bayesian treatment is in [Johnson and Sinharay (2017)](https://doi.org/10.1201/b19166-13).
+Nothing in that argument needs $\theta$ to be an ability. An item parameter can have a prior too, and its posterior is again likelihood times prior ([Mislevy, 1986](https://doi.org/10.1007/bf02293979); [Swaminathan & Gifford, 1986](https://doi.org/10.1007/BF02295598); [Harwell & Baker, 1991](https://doi.org/10.1177/014662169101500409)). A slope is positive, so $\log a$ gets a normal prior (a **lognormal** on $a$); a lower asymptote lies between 0 and 1, so it gets a **beta** prior; beta($\alpha$, $\beta$) has mean $\alpha/(\alpha + \beta)$, mode $(\alpha - 1)/(\alpha + \beta - 2)$, and counts for roughly $\alpha + \beta$ responses, so beta(2, 18) means "about 0.1, worth about 20 responses". Since `mirt` finds the posterior mode, a lower asymptote the data barely inform settles near the prior's mode, 0.056 for beta(2, 18). Where data are thin, which for $c$ is nearly always, the estimate sits near the prior; priors do the most when a sample is small for the number of item parameters, and where a prior sits is itself an assumption. A full Bayesian treatment is in [Johnson and Sinharay (2017)](https://doi.org/10.1201/b19166-13).
 
 #### Try it: prior × likelihood = posterior for a slope
 
@@ -343,7 +343,7 @@ Out of sample, the fixed floor beats the Rasch model in all five folds, by an IM
 #| code-fold: show
 ```
 
-The response times say who those respondents are. Of all responses, 3.1% came in under 0.3 seconds, at an accuracy of 0.51 against 0.81 for the rest. Eleven of the 123 respondents gave more than 10% of their responses that fast; the four with the most gave 40–47%, at overall accuracies of 0.50 to 0.55. On this task, guessing looks more like something a handful of respondents did than something every item invites.
+The response times show who those respondents are. Of all responses, 3.1% came in under 0.3 seconds, at an accuracy of 0.51 against 0.81 for the rest. Eleven of the 123 respondents gave more than 10% of their responses that fast; the four with the most gave 40–47%, at overall accuracies of 0.50 to 0.55. On this task, guessing looks more like something a handful of respondents did than something every item invites.
 
 Can the responses alone find those respondents? [Xiao, Ulitzsch, Zhang, Frank and Domingue (2026)](https://doi.org/10.31234/osf.io/7gtwd_v1) study the two-class mixture of *Guessing may belong to respondents*. As $\hat\pi$ approaches 1 it becomes the Rasch model, the "safety valve" of their title. They leave two-option tasks out of scope, since at a chance rate of 0.5 a guessing class is hard to tell from engaged respondents on hard items. The code below fits it anyway, from responses alone.
 
@@ -354,11 +354,11 @@ Can the responses alone find those respondents? [Xiao, Ulitzsch, Zhang, Frank an
 
 On `roar_lexical` the classes separate: $\hat\pi$ is 0.87, 9 of the 11 heavy rapid responders land in the guessing class, and the 16 respondents there have accuracies of 0.49 to 0.63. The mixture's log likelihood is 298 above the Rasch model's, against 199 for the fixed floor, for one extra parameter. That is in-sample; the wide spread of difficulties here may be what lets the classes come apart.
 
-On this test, then, with a known chance rate, the fixed floor costs no parameters and predicts held-out responses better than the Rasch model, almost all of the gain coming from the least accurate quarter of respondents. The response times and the mixture both suggest it describes a few respondents rather than every item. Problem 6 asks whether the mixture holds up on held-out responses too.
+On this test, then, with a known chance rate, the fixed floor costs no parameters and predicts held-out responses better than the Rasch model, almost all of the gain coming from the least accurate quarter of respondents. The response times and the mixture both suggest that guessing describes a few respondents rather than every item. Problem 6 asks whether the mixture holds up on held-out responses too.
 
 ### Priors when the sample is small
 
-Our contrast table is [vocabulary_iq](https://itemresponsewarehouse.org/tables/vocabulary_iq/), the Vocabulary IQ Test from Open Psychometrics ([Open Psychometrics, 2018](http://openpsychometrics.org/_rawdata/)). Each of its 45 items lists five words, and the respondent picks the two with the same meaning, so a random pair is right one time in ten. Its codebook says respondents were told not to guess, that a wrong answer cost 0.35 points, and that they could answer "don't know". Its job is to show what priors do for a 3PL fitted to a small sample. We drop items 46–75, a personality survey, and keep the respondents who never chose "don't know" (missing in the table).
+Our contrast table is [vocabulary_iq](https://itemresponsewarehouse.org/tables/vocabulary_iq/), the Vocabulary IQ Test from Open Psychometrics ([Open Psychometrics, 2018](http://openpsychometrics.org/_rawdata/)). Each of its 45 items lists five words, and the respondent picks the two with the same meaning, so a random pair is right one time in ten. Its codebook states that respondents were told not to guess, that a wrong answer cost 0.35 points, and that they could answer "don't know". Its job is to show what priors do for a 3PL fitted to a small sample. We drop items 46–75, a personality survey, and keep the respondents who never chose "don't know" (missing in the table).
 
 ```{r fetch-viqt}
 #| echo: true
@@ -379,7 +379,7 @@ Fitted to the 2,724, the 3PL puts the lower asymptotes between 0.001 and 0.47 (m
 #| code-fold: show
 ```
 
-A warning about syntax: `mirt` estimates $c$ on the logit scale, and `expbeta` applies the beta prior to the probability. A plain `beta` applies it to the logit, which it then confines between 0 and 1, so every $c$ is pushed to at least 0.5: here, 0.50 to 0.51.
+A warning about syntax: `mirt` estimates $c$ on the logit scale, and `expbeta` applies the beta prior to the probability. A plain `beta` applies the prior to the logit, which the prior then confines between 0 and 1, so every $c$ is pushed to at least 0.5: here, 0.50 to 0.51.
 
 ```{r sub-viqt}
 #| echo: true

@@ -66,7 +66,7 @@ The Dutch Author Recognition Test shows respondents 132 names and asks which are
 #| fig-height: 2.6
 ```
 
-At the same total, men recognize J.R.R. Tolkien 23 percentage points more often than women and Tom Clancy 20 points more often; women recognize Jane Austen 41 points more often, and Emily Brontë 22. Matching matters: men recognize a few more authors overall (34 of 90 on average, against 31), and Clancy's raw gap of 30 points shrinks to 20 once totals are equal. How firm is this? Nine of the 90 authors differ at $p < .05$ (a test built below), about twice the 4.5 expected by chance, but after a Holm correction for 90 tests only Austen remains. Read it as a picture of what DIF is (an item that works differently for people equal on the construct), not as a finding about these authors.
+At the same total, men recognize J.R.R. Tolkien 23 percentage points more often than women and Tom Clancy 20 points more often; women recognize Jane Austen 41 points more often, and Emily Brontë 22. Matching matters: men recognize a few more authors overall (34 of 90 on average, against 31), and Clancy's raw gap of 30 points shrinks to 20 once totals are equal. How firm are these differences? Nine of the 90 authors differ at $p < .05$ (a test built below), about twice the 4.5 expected by chance, but after a Holm correction for 90 tests only Austen remains. Read the example as a picture of what DIF is (an item that works differently for people equal on the construct), not as a finding about these authors.
 
 The widget shows why raw proportions won't do: the raw gap mixes impact with DIF.
 
@@ -162,7 +162,7 @@ Add DIF items and the blue (clean) dots rise together: on a contaminated total, 
 
 **Assumptions:** two groups; a unidimensional item response model (here the 2PL) fitted in each group; some unknown subset of items has DIF.
 
-**Why an anchor is unavoidable.** Fit the 2PL separately in each group and each fit fixes its own scale (mean 0, SD 1 for $\theta$). To compare the groups we need the difference between their means, and each item gives an estimate of it: if item $i$ has no DIF, the shift in its intercept between groups, divided by its slope, is the difference in means. If *every* item shifted by the same amount, the data could not say whether the groups differ or the items do. Some items have to be assumed free of DIF (the anchor), or some other assumption has to pin down the scale. The matching score does this implicitly: it treats the whole test as the anchor. Purification refines the choice iteratively, but it starts from a contaminated total, and simulations disagree about when it helps ([Zwick, 2012, pp. 16–22](https://doi.org/10.1002/j.2333-8504.2012.tb02290.x)).
+**Why an anchor is unavoidable.** Fit the 2PL separately in each group and each fit fixes its own scale (mean 0, SD 1 for $\theta$). To compare the groups we need the difference between their means, and each item gives an estimate of it: if item $i$ has no DIF, the shift in its intercept between groups, divided by its slope, is the difference in means. If *every* item shifted by the same amount, the data could not show whether the groups differ or the items do. Some items have to be assumed free of DIF (the anchor), or some other assumption has to pin down the scale. The matching score makes this assumption implicitly: it treats the whole test as the anchor. Purification refines the choice iteratively, but it starts from a contaminated total, and simulations disagree about when it helps ([Zwick, 2012, pp. 16–22](https://doi.org/10.1002/j.2333-8504.2012.tb02290.x)).
 
 **Robust scaling.** [Halpin (2024)](https://doi.org/10.1007/s11336-024-09957-6) recasts DIF as outlier detection. Each item's implied estimate of the group difference is one data point; items without DIF cluster around the true difference, and DIF items are outliers. A robust estimator of the centre (a redescending M-estimator, which gives far-out items zero weight) estimates the group difference without choosing anchors in advance, and it is tuned so that items without DIF are flagged at a chosen false-positive rate. Wald tests then compare each item with that robust centre. The paper develops it for the 2PL in two independent groups. The `robustDIF` package ([Halpin, 2026](https://doi.org/10.32614/CRAN.package.robustDIF)) implements it with Tukey's bisquare, taking separate `mirt` fits as input, and also tests whether ignoring DIF changes the estimated difference between groups. In place of a trusted anchor it assumes that items without DIF are the majority and cluster together, which matters in a trial where the program may have moved any item. *With real data* runs it on the vocabulary test.
 :::
@@ -195,7 +195,7 @@ negative when the item is harder for the focal group. ETS sorts items into three
 - **C** (moderate to large): $|\Delta_{MH}| \ge 1.5$ and significantly greater than 1;
 - **B** (slight to moderate): everything else.
 
-It needs only a matching score and counts, and it is built for uniform DIF: it pools over score levels. A relative standardizes the difference in proportions correct across score levels ([Dorans & Kulick, 1986](https://doi.org/10.1111/j.1745-3984.1986.tb00255.x)).
+The Mantel–Haenszel procedure needs only a matching score and counts, and it is built for uniform DIF: it pools over score levels. A relative standardizes the difference in proportions correct across score levels ([Dorans & Kulick, 1986](https://doi.org/10.1111/j.1745-3984.1986.tb00255.x)).
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: when the Mantel–Haenszel null is exact
@@ -224,7 +224,7 @@ quiz({
   options: [
     {text: "A: the difference is probably real but small, below the size ETS flags", correct: true, why: "Category A covers items that are not significant *or* have $|\\Delta| < 1$. With 20,000 respondents small differences are significant; the size rule keeps them from being flagged."},
     {text: "C, because the p-value is tiny", correct: false, why: "C needs $|\\Delta| \\ge 1.5$ as well as significance. The p-value reflects the sample size as much as the size of the DIF."},
-    {text: "B, because it is significant and negative", correct: false, why: "B needs $|\\Delta| \\ge 1$. The sign says which group the item favours (here the reference group), not the category."}
+    {text: "B, because it is significant and negative", correct: false, why: "B needs $|\\Delta| \\ge 1$. The sign shows which group the item favours (here the reference group), not the category."}
   ]
 })
 ```
@@ -293,7 +293,7 @@ quiz({
 
 ### Treatment as a grouping variable
 
-In a randomized trial, treatment assignment is a grouping too: among children with the same total, is an item easier for treated children? It is if the program raises some items much more than others. DIF by treatment is variation in the treatment effect from item to item ([Gilbert, Kim & Miratrix, 2023](https://doi.org/10.3102/10769986231171710); [Ahmed et al., 2025](https://doi.org/10.1080/19345747.2024.2361337)). It says what the effect on the total is made of.
+In a randomized trial, treatment assignment is a grouping too: among children with the same total, is an item easier for treated children? It is if the program raises some items much more than others. DIF by treatment is variation in the treatment effect from item to item ([Gilbert, Kim & Miratrix, 2023](https://doi.org/10.3102/10769986231171710); [Ahmed et al., 2025](https://doi.org/10.1080/19345747.2024.2361337)). It shows what the effect on the total is made of.
 
 ## Simulate
 
@@ -419,9 +419,9 @@ Purification still starts from the whole test. Robust scaling (Go deeper, above)
 #| code-fold: show
 ```
 
-It gives *expedition* the largest departure by far (2.84 SDs of $\theta$) and, at the 5% level, flags 14 of the 24 items, all given zero weight. That is a warning about the centre. The method assumes the items without DIF are the majority, and when 14 of 24 are flagged, the remaining 10 define the treatment effect; the procedure hasn't shown on its own that they are the clean ones. (These 14 are also not the same list as the 14 items with significant interactions above, and the shared count means nothing.) It also answers a question the item statistics don't: counting every item equally, treated children are 0.48 SD ahead on $\theta$; downweighting the DIF items, 0.30 SD ($p < .001$ for the difference). How large the program's effect on vocabulary is depends on which items we let define vocabulary. Which words would you have chosen, before seeing these statistics, to represent vocabulary growth beyond the taught material? Which to represent mastery of the curriculum? Which estimate, if either, answers each question?
+It gives *expedition* the largest departure by far (2.84 SDs of $\theta$) and, at the 5% level, flags 14 of the 24 items, all given zero weight. That is a warning about the centre. The method assumes the items without DIF are the majority, and when 14 of 24 are flagged, the remaining 10 define the treatment effect; the procedure hasn't shown on its own that they are the clean ones. (These 14 are also not the same list as the 14 items with significant interactions above, and the shared count means nothing.) Robust scaling also answers a question the item statistics don't: counting every item equally, treated children are 0.48 SD ahead on $\theta$; downweighting the DIF items, 0.30 SD ($p < .001$ for the difference). How large the program's effect on vocabulary is depends on which items we let define vocabulary. Which words would you have chosen, before seeing these statistics, to represent vocabulary growth beyond the taught material? Which to represent mastery of the curriculum? Which estimate, if either, answers each question?
 
-What should a trialist take from this? Two assumptions first: that the total is meant to measure vocabulary broadly, and that an effect concentrated in a few items means something different from one spread across many. Given those, a DIF analysis by treatment says what the effect on the total is made of. Here it says that over a quarter of the raw effect is one word, which the curriculum materials may explain and a reader of the effect size would want to know, and robust scaling puts the effect at 0.48 or 0.30 SD depending on which items define vocabulary. [Measurement invariance under treatment and life events](invariance-experience.qmd) takes this further.
+What should a trialist take from this? Two assumptions first: that the total is meant to measure vocabulary broadly, and that an effect concentrated in a few items means something different from one spread across many. Given those, a DIF analysis by treatment shows what the effect on the total is made of. Here it shows that over a quarter of the raw effect is one word, which the curriculum materials may explain and a reader of the effect size would want to know, and robust scaling puts the effect at 0.48 or 0.30 SD depending on which items define vocabulary. [Measurement invariance under treatment and life events](invariance-experience.qmd) takes DIF by treatment further.
 
 ## Problems
 
@@ -471,7 +471,7 @@ if (is.null(dd)) {
 }
 ```
 
-The pilot checks the pipeline: `gilbert_meta_11` reproduces this lesson's gender result, and on the CES-D the crying item is the one C, as problem 3 finds by another method. In `c19prc_uk_mcbride_2021_eu_identity` every item is significant and none reaches B. The full run will say how often gender DIF of a size ETS would review turns up.
+The pilot checks the pipeline: `gilbert_meta_11` reproduces this lesson's gender result, and on the CES-D the crying item is the one C, as problem 3 finds by another method. In `c19prc_uk_mcbride_2021_eu_identity` every item is significant and none reaches B. The full run will show how often gender DIF of a size ETS would review turns up.
 
 ## Going further
 

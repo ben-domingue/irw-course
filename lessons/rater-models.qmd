@@ -44,7 +44,7 @@ By the end of this lesson you should be able to:
 
 ### Which rater, and by how much?
 
-G theory and a rater model can be fitted to the same ratings ([Sudweeks, Reeve & Bradshaw, 2004](https://doi.org/10.1016/j.asw.2004.11.001)), and G theory can itself be written as an item response model ([Briggs & Wilson, 2007](https://doi.org/10.1111/j.1745-3984.2007.00031.x)). They report different things. G theory says how large the rater component is, which is what you need to choose a design. A rater model says that rater 5 is 0.37 logits harsher than average, with a standard error, which is what you need to fix one respondent's score. When every respondent has the same raters, severity shifts everyone alike and the two agree on ranking; when raters vary across respondents, they part.
+G theory and a rater model can be fitted to the same ratings ([Sudweeks, Reeve & Bradshaw, 2004](https://doi.org/10.1016/j.asw.2004.11.001)), and G theory can itself be written as an item response model ([Briggs & Wilson, 2007](https://doi.org/10.1111/j.1745-3984.2007.00031.x)). They report different things. G theory estimates how large the rater component is, which is what you need to choose a design. A rater model estimates that rater 5 is 0.37 logits harsher than average, with a standard error, which is what you need to fix one respondent's score. When every respondent has the same raters, severity shifts everyone alike and the two agree on ranking; when raters vary across respondents, the two part.
 
 ### The many-facet Rasch model
 
@@ -100,7 +100,7 @@ quiz({
 })
 ```
 
-Should you adjust? That rests on three assumptions: the design is linked, severities differ by more than their standard errors, and a rater's severity is the same for every respondent. In the case that scores go to individuals, raters vary across respondents, and those assumptions hold, the adjusted score estimates what an average rater would have given; the essays below come with an expert benchmark that lets us check how much closer it gets. When every respondent had the same raters, the adjustment can't change the order, so for ranking the raw mean may be sufficient.
+Should you adjust? The answer rests on three assumptions: the design is linked, severities differ by more than their standard errors, and a rater's severity is the same for every respondent. In the case that scores go to individuals, raters vary across respondents, and those assumptions hold, the adjusted score estimates what an average rater would have given; the essays below come with an expert benchmark that lets us check how much closer it gets. When every respondent had the same raters, the adjustment can't change the order, so for ranking the raw mean may be sufficient.
 
 ### Beyond severity: centrality and halo
 
@@ -136,7 +136,7 @@ With the steps spread by 1.6, the rater gives a 3 to 48% of respondents (against
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A rater gives nearly every essay a 3 or a 4 on a 1–6 scale, and their average matches the other raters'. What does a many-facet Rasch model with one severity per rater and shared steps say about this rater?",
+  q: "A rater gives nearly every essay a 3 or a 4 on a 1–6 scale, and their average matches the other raters'. What does a many-facet Rasch model with one severity per rater and shared steps imply about this rater?",
   options: [
     {text: "Average severity; the pattern needs rater-specific steps to show", correct: true, why: "A shared-steps model has only a location for each rater, and this rater's location is average. Giving each rater their own steps shows this rater's outer steps far apart."},
     {text: "Harsh, because they never give a 6", correct: false, why: "They never give a 1 either. Severity is a shift of the whole scale, and this rater's average isn't shifted."},
@@ -148,7 +148,7 @@ quiz({
 ### The hierarchical rater model: raters rate the response
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The Rasch model](rasch.qmd): responses are assumed **locally independent**, so once we know $\theta$, one response says nothing more about another.
+**Recall** from [The Rasch model](rasch.qmd): responses are assumed **locally independent**, so once we know $\theta$, one response carries no further information about another.
 :::
 
 The many-facet model applies that assumption to ratings: five ratings of one response count as five items, and each extra rater shrinks the standard error of $\hat\theta$ as an extra item would. But the five raters read the same response. If the respondent had an off day on the rope task, all five see a weaker list.
@@ -200,7 +200,7 @@ for any number of raters. Equality needs $\text{Var}(S \mid \mathbf{x}) = 0$: th
 Under local independence the information from $R$ raters is instead $R$ times the information from one, which grows without bound. The two agree at $R = 1$ and part as $R$ grows, as in the widget. With several items, sum over items: the bound is the information in the ideal ratings, the test a perfect rater would have scored.
 :::
 
-The hierarchical model's item response layer can be multidimensional ([Nieto & Casabianca, 2019](https://doi.org/10.1111/jedm.12225)) or longitudinal ([Casabianca, Junker, Nieto & Bond, 2017](https://doi.org/10.1080/00273171.2017.1342202)). With one rating per response the two models agree (the widget above); with several, they rest on different assumptions about whether ratings of one response are independent given $\theta$, and that is something the data can speak to, as in the cleverness ratings below. The many-facet model's parameters are simple to read and it fits in seconds, which matters when the raters are the object of study (monitoring a scoring session).
+The hierarchical model's item response layer can be multidimensional ([Nieto & Casabianca, 2019](https://doi.org/10.1111/jedm.12225)) or longitudinal ([Casabianca, Junker, Nieto & Bond, 2017](https://doi.org/10.1080/00273171.2017.1342202)). With one rating per response the two models agree (the widget above); with several, they rest on different assumptions about whether ratings of one response are independent given $\theta$, and whether they are is something the data can speak to, as in the cleverness ratings below. The many-facet model's parameters are simple to read and it fits in seconds, which matters when the raters are the object of study (monitoring a scoring session).
 
 ```{ojs}
 //| echo: false
@@ -208,7 +208,7 @@ quiz({
   q: "A program has 100 raters score every response on a 20-item constructed-response test. Under the hierarchical rater model, what is the standard error of a respondent's $\\hat\\theta$ close to?",
   options: [
     {text: "The SE the test would have if a perfect rater had scored it", correct: true, why: "With 100 raters each ideal rating is nearly known, so the information is nearly that of the 20 ideal ratings. The raters can't add information the responses don't carry."},
-    {text: "Close to zero: 2,000 ratings is a lot of data", correct: false, why: "That is what local independence would say. Under the hierarchical model the 100 ratings of one response are 100 looks at one ideal rating."},
+    {text: "Close to zero: 2,000 ratings is a lot of data", correct: false, why: "That is what local independence would imply. Under the hierarchical model the 100 ratings of one response are 100 looks at one ideal rating."},
     {text: "About the SE with one rater per response", correct: false, why: "One fallible rater leaves each ideal rating uncertain, so the SE is larger than the floor. More raters help until the ideal ratings are pinned down, and then stop helping."}
   ]
 })
