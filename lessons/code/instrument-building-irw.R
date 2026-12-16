@@ -33,7 +33,7 @@ data.frame(mean = round(colMeans(x), 2), item_rest = round(item_rest, 2),
 ## ---- blocks
 r <- cor(x)
 pos  <- paste0("RSES", c(1, 2, 4, 6, 7))
-neg4 <- paste0("RSES", c(3, 5, 9, 10))     # the negatively worded items other than 8
+neg4 <- paste0("RSES", c(3, 5, 9, 10))     # the reverse-worded items other than 8
 mean_r <- function(a, b) { v <- r[a, b]; if (identical(a, b)) mean(v[upper.tri(v)]) else mean(v) }
 round(c(within_positive = mean_r(pos, pos), within_negative = mean_r(neg4, neg4),
         across = mean_r(pos, neg4)), 2)
@@ -47,7 +47,6 @@ image(1:10, 1:10, r[ord, rev(ord)], zlim = c(0, 1), axes = FALSE, xlab = "", yla
 axis(1, 1:10, sub("RSES", "", ord)); axis(2, 1:10, sub("RSES", "", rev(ord)), las = 1)
 text(rep(1:10, 10), rep(1:10, each = 10), sprintf("%.2f", r[ord, rev(ord)]), cex = 0.6)
 abline(v = c(5.5, 6.5), h = c(4.5, 5.5), lty = 2, col = "grey40")
-round(eigen(r)$values[1:3], 2)
 
 ## ---- item8
 # Item 8 was written against self-esteem. Where does it sit?
