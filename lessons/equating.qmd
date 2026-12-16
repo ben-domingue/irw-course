@@ -22,17 +22,17 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Give one 25-item form to the students on the left side of a classroom and another to those on the right. The left side averages two points higher. Are they better at the subject, or was their form easier? From the scores alone we can't tell. Putting scores from different forms on one scale is **linking**; its strictest form, **equating**, makes them interchangeable. Whether either is possible is settled mostly by the design: how forms and respondents were brought together. We start with equivalent groups, where the forms are the only difference, then let the groups differ and lean on items the forms share. The lesson ends with TIMSS 2011, whose 14 booklets let us check the assumption linking rests on: it is off by a small amount per link, and fourteen links add it up.
+Give one 25-item form to the students on the left side of a classroom and another to those on the right. The left side averages two points higher. Are they better at the subject, or was their form easier? From the scores alone we can't tell. Putting scores from different forms on one scale is linking; its strictest form, equating, makes them interchangeable. Whether either is possible is settled mostly by the design: how forms and respondents were brought together. We start with equivalent groups, where the forms are the only difference, then let the groups differ and lean on items the forms share. The lesson ends with TIMSS 2011, whose 14 booklets let us check the assumption linking rests on: each link is off by a small amount, and fourteen links add the small amounts up.
 
 ## Goals
 
 By the end of this lesson you should be able to:
 
-- separate a difference between forms from a difference between groups, and say which designs make that possible;
+- separate a difference between forms from a difference between groups, and say which designs make the separation possible;
 - say what equating requires (symmetry, equity, population invariance), and tell it from the looser kinds of linking: vertical scaling and concordance;
 - equate two forms by mean, linear and equipercentile equating, and say what each assumes and how much data it needs;
 - put two IRT calibrations on one scale (saying first whether any linking is needed) with mean-mean, mean-sigma, Haebara or Stocking–Lord linking, or with one concurrent fit, and convert raw scores by IRT true-score equating;
-- say what linking assumes about the common items, and check it in data (position effects, items that behave differently across groups).
+- say what linking assumes about the common items, and check that assumption in data (position effects, items that behave differently across groups).
 
 ## Core ideas
 
@@ -81,9 +81,9 @@ Plot.plot({
 md`The left side averages **${tr_mL.toFixed(1)}** on form A, the right side **${tr_mR.toFixed(1)}** on form B: a gap of **${(tr_mL - tr_mR).toFixed(1)}** points. ${tr_anchor ? `On the 10 items both sides answer, the left averages **${tr_aL.toFixed(1)}** and the right **${tr_aR.toFixed(1)}**.` : ""}`
 ```
 
-As the widget loads, form B is half a logit harder and the two sides are alike: a gap of 2.3 points. Now set form B's difficulty to 0 and the right side's mean to −0.5: the same gap, and the same curves. The responses depend on ability and difficulty only through their difference ([The Rasch model](rasch.qmd)), so the scores can't say which of the two moved. Turn on the 10 shared items: their averages differ when the groups differ and not when the forms do. Separating the two takes something outside the forms' own scores: how students were assigned, or items they all answered.
+As the widget loads, form B is half a logit harder and the two sides are alike: a gap of 2.3 points. Now set form B's difficulty to 0 and the right side's mean to −0.5: the same gap, and the same curves. The responses depend on ability and difficulty only through their difference ([The Rasch model](rasch.qmd)), so the scores can't tell us which of the two moved. Turn on the 10 shared items: their averages differ when the groups differ and not when the forms do. Separating the two takes something outside the forms' own scores: how students were assigned, or items they all answered.
 
-Which way of collecting the data does that, and what can it support? It depends on whether the groups are equivalent and on whether the forms were built to be alike ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1):
+Which way of collecting the data separates the two, and what can it support? It depends on whether the groups are equivalent and on whether the forms were built to be alike ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1):
 
 | | Forms built to be parallel | Forms built to differ in difficulty |
 |---|---|---|
@@ -95,7 +95,7 @@ Three designs fill the cells: **random groups**; a **single group** taking both 
 ::: {.callout-note collapse="true"}
 ## Linking, equating, scaling: the terms
 
-**Linking** is the family: any method that puts scores from two tests on one scale ([Linn, 1993](https://doi.org/10.1207/s15324818ame0601_5); [Dorans, Pommerich & Holland, 2007](https://doi.org/10.1007/978-0-387-49771-6)). **Equating** is the strictest member: forms written to one blueprint, scores made interchangeable, so that which form a respondent took shouldn't matter. **Vertical scaling** links tests built to differ, a grade 3 test and a grade 4 test with some items in common, to talk about growth; what growth on such a scale means is a question for [Scale properties](scale-properties.qmd). Looser still, a **concordance** pairs scores with the same percentile rank on tests built by different programs, such as the SAT and the ACT, without claiming the scores are interchangeable ([Dorans, 2004](https://doi.org/10.1177/0146621604265031)). And choosing the reported scale itself (200 to 800, say) is **scaling**.
+**Linking** is the family: any method that puts scores from two tests on one scale ([Linn, 1993](https://doi.org/10.1207/s15324818ame0601_5); [Dorans, Pommerich & Holland, 2007](https://doi.org/10.1007/978-0-387-49771-6)). **Equating** is the strictest member: forms written to one blueprint, scores made interchangeable, so that which form a respondent took shouldn't matter. Vertical scaling links tests built to differ, a grade 3 test and a grade 4 test with some items in common, to talk about growth; what growth on such a scale means is a question for [Scale properties](scale-properties.qmd). Looser still, a **concordance** pairs scores with the same percentile rank on tests built by different programs, such as the SAT and the ACT, without claiming the scores are interchangeable ([Dorans, 2004](https://doi.org/10.1177/0146621604265031)). And choosing the reported scale itself (200 to 800, say) is **scaling**.
 :::
 
 ```{ojs}
@@ -124,7 +124,7 @@ With equivalent groups, the two score distributions estimate how one population 
 
 - **Mean equating** adds a constant: $y = x - \mu_X + \mu_Y$. It assumes the forms differ only in difficulty, so that their score distributions have the same SD and shape.
 - **Linear equating** matches means and SDs: $y = \mu_Y + \frac{\sigma_Y}{\sigma_X}(x - \mu_X)$. It allows the forms to differ in spread too, and assumes the distributions have similar shapes.
-- **Equipercentile equating** sends a score on X to the score on Y with the same **percentile rank** ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 2). It doesn't assume similar shapes, which matters when they differ, for instance when one form has a ceiling. In small samples the distributions are bumpy, so they are usually smoothed first, for instance by log-linear models that keep their first few moments ([Holland & Thayer, 2000](https://doi.org/10.3102/10769986025002133)).
+- **Equipercentile equating** sends a score on X to the score on Y with the same [percentile rank](score-meaning.qmd) ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 2). It doesn't assume similar shapes, which matters when they differ, for instance when one form has a ceiling. In small samples the distributions are bumpy, so they are usually smoothed first, for instance by log-linear models that keep their first few moments ([Holland & Thayer, 2000](https://doi.org/10.3102/10769986025002133)).
 
 The `equate` package ([Albano, 2016](https://doi.org/10.18637/jss.v074.i08)) does all three.
 
@@ -252,7 +252,7 @@ md`A score of ${ep_x} on X has percentile rank **${ep_pr.toFixed(2)}**. Equiperc
 
 The right panel draws the whole conversion against the identity line (dashed). As the widget loads, form Y is two logits easier and many respondents are near its top. Linear equating sends 20 on X to 27.0, more than form Y has; equipercentile equating sends it to 24.7, and the curve bends to stay under 25. Equal difficulties put the curve on the identity line.
 
-How much data does it need? At 200 respondents per form the conversion turns jagged, and smoothing helps. At 2,000 the unsmoothed conversion is closer, because a cubic can't quite follow the pile-up at form Y's ceiling: smoothing trades noise for a small bias. Linear equating is off by more than a point at every size, since its error here comes from the shapes, not from sampling. One rule of thumb from operational practice is about 1,500 to 2,000 respondents per form for unsmoothed equipercentile equating, and 400 to 500 with smoothing. With fewer, the simpler methods' assumptions may cost less than the noise.
+How much data does equipercentile equating need? At 200 respondents per form the conversion turns jagged, and smoothing helps. At 2,000 the unsmoothed conversion is closer, because a cubic can't quite follow the pile-up at form Y's ceiling: smoothing trades noise for a small bias. Linear equating is off by more than a point at every size, since its error here comes from the shapes, not from sampling. One rule of thumb from operational practice is about 1,500 to 2,000 respondents per form for unsmoothed equipercentile equating, and 400 to 500 with smoothing. With fewer, the simpler methods' assumptions may cost less than the noise.
 
 ```{ojs}
 //| echo: false
@@ -268,7 +268,7 @@ quiz({
 
 ### Groups that differ: the anchor
 
-When the groups may differ, the anchor carries the link. An **internal** anchor's items count toward the score on each form; an **external** anchor is a separate set that doesn't ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1). The rest of each form, its unique items, is tied to the anchor within each group, where nothing differs but the items. That works when the anchor is a small version of the whole test, and its scores correlate highly with each form's unique items, so what it says about the groups carries over to them. Observed-score methods built on this idea include chained and post-stratification equipercentile equating ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), chs. 4–5). IRT does the same job through the common items' parameters.
+When the groups may differ, the anchor carries the link. An internal anchor's items count toward the score on each form; an external anchor is a separate set that doesn't ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), ch. 1). The rest of each form, its unique items, is tied to the anchor within each group, where nothing differs but the items. The tie holds when the anchor is a small version of the whole test, and its scores correlate highly with each form's unique items, so what the anchor shows about the groups carries over to them. Observed-score methods built on this idea include chained and post-stratification equipercentile equating ([Kolen & Brennan, 2014](https://doi.org/10.1007/978-1-4939-0317-7), chs. 4–5). IRT does the same job through the common items' parameters.
 
 ### IRT linking: one scale or two?
 
@@ -291,7 +291,7 @@ quiz({
 })
 ```
 
-With equivalent groups, no common items are needed; the TIMSS ring below rests on exactly this. When the groups may differ, the two constraints set different scales, and the same item gets parameters in the two fits related by a linear map. With $\theta_Y = A\,\theta_X + B$,
+With equivalent groups, no common items are needed; the TIMSS ring below rests on this property of equivalent groups. When the groups may differ, the two constraints set different scales, and the same item gets parameters in the two fits related by a linear map. With $\theta_Y = A\,\theta_X + B$,
 $$b_Y = A\,b_X + B, \qquad a_Y = a_X / A,$$
 which leaves every $a(\theta - b)$, and so every probability, unchanged. The same map moves the respondents: transformed, the second group's ability distribution has mean $B$ and SD $A$ on the first scale, where its own fit had set them to 0 and 1. Where did the group's spread go before linking? Into the slopes: fixing the SD at 1 makes the slopes carry it. Under the Rasch model the slopes are fixed instead, the group's SD is estimated, $A = 1$, and only the shift $B$ is needed. Linking estimates what each fit's constraint held fixed. The common items give two sets of estimates of the same parameters, from which to find $A$ and $B$:
 
@@ -392,7 +392,7 @@ quiz({
 
 ### Concurrent calibration, and TIMSS
 
-**Or skip the linking.** IRT handles responses missing by design, so we can stack every form's data, leave each respondent's unseen items empty and fit once: **concurrent calibration**. Both routes assume a common item's parameters are the same in every group. A concurrent fit builds that in; separate calibrations let you compare.
+Or skip the linking. IRT handles responses missing by design, so we can stack every form's data, leave each respondent's unseen items empty and fit once: **concurrent calibration**. Both routes assume a common item's parameters are the same in every group. A concurrent fit builds that in; separate calibrations let you compare.
 
 ::: {.callout-note collapse="true"}
 ## Concurrent calibration when the groups differ
@@ -400,11 +400,11 @@ quiz({
 When the groups differ, a concurrent fit needs a **multiple-group** model ([Bock & Zimowski, 1997](https://doi.org/10.1007/978-1-4757-2691-6_25)): every group shares the item parameters and has its own ability distribution, with one group's fixed at mean 0 and SD 1 to set the scale. Which group informs an item's curve where? In estimation, each respondent's answers are spread over the $\theta$ values their posterior allows, so at a given $\theta$ each group contributes in proportion to how many of its respondents sit there. A strong group pins down the top of the curve, a weak one the bottom, and the common items join the two. And each respondent's EAP uses their own group's distribution as its prior, so the same answers can give different estimates in different groups.
 :::
 
-That is the setting for our main example, TIMSS. In 2011, Austrian fourth graders each took one of 14 mathematics booklets. The booklets were spiralled through classrooms (random groups), and each shares a block of items with the next (common items). Most pairs of items are never answered by the same student ([Item response data and the IRW](irw-data.qmd) counted them), and one fit copes. In simulations, concurrent calibration generally gave smaller errors than separate calibration and linking, though not always ([Kim & Cohen, 1998](https://doi.org/10.1177/01466216980222003); [Hanson & Béguin, 2002](https://doi.org/10.1177/0146621602026001001)). When the aim is to describe countries rather than score students, TIMSS adds a population model with background variables and reports plausible values ([Mislevy, 1991](https://doi.org/10.1007/BF02294457)); we don't go there.
+Concurrent calibration is the setting for our main example, TIMSS. In 2011, Austrian fourth graders each took one of 14 mathematics booklets. The booklets were spiralled through classrooms (random groups), and each shares a block of items with the next (common items). Most pairs of items are never answered by the same student ([Item response data and the IRW](irw-data.qmd) counted them), and one fit copes. In simulations, concurrent calibration generally gave smaller errors than separate calibration and linking, though not always ([Kim & Cohen, 1998](https://doi.org/10.1177/01466216980222003); [Hanson & Béguin, 2002](https://doi.org/10.1177/0146621602026001001)). When the aim is to describe countries rather than score students, TIMSS adds a population model with background variables and reports plausible values ([Mislevy, 1991](https://doi.org/10.1007/BF02294457)); this lesson leaves population models aside.
 
 ### How linking breaks
 
-Every method above assumes that a common item is the same item in both places. What can make it not so? Its position or context: an item late in a long test, or next to different items, can be harder there ([Leary & Dorans, 1985](https://doi.org/10.2307/1170392); [Debeer & Janssen, 2013](https://doi.org/10.1111/jedm.12009)). Drift: an item reused over years can become easier as it is taught to or exposed. Translation: an item in another language is, strictly, another item. [Michaelides (2010)](https://doi.org/10.3389/fpsyg.2010.00167) reviews what such items do to linking. Each is a form of differential item functioning, an item working differently in two groups matched on the construct ([Differential item functioning](dif.qmd)). And links chain: link C to B and B to A, and each link's error, and any bias it carries, is passed along. [Haberman (2009)](https://doi.org/10.1002/j.2333-8504.2009.tb02197.x) develops a regression that links many separately calibrated forms at once rather than pair by pair.
+Every method above assumes that a common item is the same item in both places. What can make a common item change between them? Its position or context: an item late in a long test, or next to different items, can be harder there ([Leary & Dorans, 1985](https://doi.org/10.2307/1170392); [Debeer & Janssen, 2013](https://doi.org/10.1111/jedm.12009)). Drift: an item reused over years can become easier as it is taught to or exposed. Translation: an item in another language is, strictly, another item. [Michaelides (2010)](https://doi.org/10.3389/fpsyg.2010.00167) reviews what such items do to linking. Each is a form of differential item functioning, an item working differently in two groups matched on the construct ([Differential item functioning](dif.qmd)). And links chain: link C to B and B to A, and each link's error, and any bias it carries, is passed along. [Haberman (2009)](https://doi.org/10.1002/j.2333-8504.2009.tb02197.x) develops a regression that links many separately calibrated forms at once rather than pair by pair.
 
 #### Try it: a ring of links
 
@@ -437,7 +437,7 @@ md`After 14 links form 1 is **${rw_path[14].position.toFixed(2)}** logits from w
 
 With no bias the path wanders and the gap is modest (0.15 with the first seed). Random errors grow with the square root of the number of links, so they partly cancel. A bias doesn't: set it to 0.05 and the path climbs, whatever the seed. A ring is useful because it tells us where we should end up.
 
-A link is an assumption about the common items, and the design decides whether you can check it.
+A link is an assumption about the common items, and the design decides whether you can check that assumption.
 
 ## Simulate
 
@@ -505,14 +505,14 @@ predict({
 #| code-fold: show
 ```
 
-The ring misses by 1.08 logits, an average of 1.08 / 14 ≈ 0.077 per link. Why? Each link's common block is the second mathematics block of one booklet and the first of the next, so if an item is harder when it comes second, every link picks up the same bias. A Rasch model with a term for the second block, fit as a mixed logistic regression ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)), estimates it directly:
+The ring misses by 1.08 logits, an average of 1.08 / 14 ≈ 0.077 per link. Why? Each link's common block is the second mathematics block of one booklet and the first of the next, so if an item is harder when it comes second, every link picks up the same bias. A Rasch model with a term for the second block, fit as a mixed logistic regression ([Bates, Mächler, Bolker & Walker, 2015](https://doi.org/10.18637/jss.v067.i01)), estimates the position effect directly:
 
 ```{r position}
 #| echo: true
 #| code-fold: show
 ```
 
-An item is 0.077 logits harder in the second block (SE 0.014), and 14 × 0.077 = 1.08: the position effect accounts for the gap. The agreement is informative but not independent, since the ring and the model use the same responses and design. And a position contrast alone can't say whether the cause is fatigue, practice or the material that came before. Most of it is at the end. An item costs 0.12 logits more in position 4, the last block of the test, than in position 1 (SE 0.034); between positions 2 and 3, either side of the break, the difference is 0.035, within its error. Per item the effect is small; fourteen links make it large.
+An item is 0.077 logits harder in the second block (SE 0.014), and 14 × 0.077 = 1.08: the position effect accounts for the gap. The agreement is informative but not independent, since the ring and the model use the same responses and design. And a position contrast alone can't show whether the cause is fatigue, practice or the material that came before. Most of the effect is at the end. An item costs 0.12 logits more in position 4, the last block of the test, than in position 1 (SE 0.034); between positions 2 and 3, either side of the break, the difference is 0.035, within its error. Per item the effect is small; fourteen links make it large.
 
 What does each route show for booklets like these? Both assume a common item has one set of parameters wherever it appears. The concurrent fit builds that in, giving each item one difficulty averaged over its two positions, and uses all the data at once; separate calibrations show whether the common items agree, which is how the ring turned up this position effect. A joint model with position terms, like the mixed model above, can estimate such an effect directly once someone thinks to include it; then the assumption becomes a term in a model, and the data can speak to it.
 
