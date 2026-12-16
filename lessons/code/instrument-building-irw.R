@@ -33,7 +33,7 @@ data.frame(mean = round(colMeans(x), 2), item_rest = round(item_rest, 2),
 ## ---- blocks
 r <- cor(x)
 pos  <- paste0("RSES", c(1, 2, 4, 6, 7))
-neg4 <- paste0("RSES", c(3, 5, 9, 10))     # the negatively worded items other than 8
+neg4 <- paste0("RSES", c(3, 5, 9, 10))     # the reverse-worded items other than 8
 mean_r <- function(a, b) { v <- r[a, b]; if (identical(a, b)) mean(v[upper.tri(v)]) else mean(v) }
 round(c(within_positive = mean_r(pos, pos), within_negative = mean_r(neg4, neg4),
         across = mean_r(pos, neg4)), 2)

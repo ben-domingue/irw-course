@@ -1,5 +1,5 @@
-# A wording factor: ten four-point items, five worded forward and five reversed.
-# Every item reflects one trait (self-esteem, say); the reversed items also share
+# A wording factor: ten four-point items, five worded forward and five reverse-worded.
+# Every item reflects one trait (self-esteem, say); the reverse-worded items also share
 # a second, "method" factor that has nothing to do with the trait. The responses are
 # generated already keyed (higher = more of the trait). What do alpha, the
 # correlation matrix and its eigenvalues show? Base R only. New for this course
@@ -7,7 +7,7 @@
 set.seed(56)
 n       <- 1000                 # respondents
 lambda  <- 0.6                  # loading of every item on the trait
-gamma   <- 0.6                  # loading of the reversed items on the wording factor (try 0)
+gamma   <- 0.6                  # loading of the reverse-worded items on the wording factor (try 0)
 gamma_f <- 0                    # a wording factor of the forward items' own (try 0.6)
 rev     <- rep(c(FALSE, TRUE), each = 5)   # items 6 to 10 are reverse-worded
 
