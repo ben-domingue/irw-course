@@ -313,7 +313,7 @@ quiz({
 **Recall** from [From the 1PL to the 4PL](1pl-to-4pl.qmd): the 2PL gives each item a slope $a$ and a difficulty $b$; `mirt` writes $a\theta + d$, so $b = -d/a$.
 :::
 
-[Factor analysis I](fa-exploratory.qmd) treated an ordered response as a coarsened continuous one and factored polychoric correlations. Write that down for one item: a latent response $y^* = \lambda\eta + \varepsilon$, with $\text{var}(y^*) = 1$, and $x = 1$ when $y^*$ passes a threshold $\tau$. Then
+[Factor analysis I](fa-exploratory.qmd) treated an ordered response as a coarsened continuous one and factored polychoric correlations. For one item, we can write that idea down as a latent response $y^* = \lambda\eta + \varepsilon$, with $\text{var}(y^*) = 1$, and $x = 1$ when $y^*$ passes a threshold $\tau$. Then
 $$\Pr(x = 1 \mid \eta) = \Phi\!\left(\frac{\lambda\eta - \tau}{\sqrt{1 - \lambda^2}}\right) = \Phi\big(a(\eta - b)\big), \quad a = \frac{\lambda}{\sqrt{1-\lambda^2}},\; b = \frac{\tau}{\lambda}.$$
 That is the normal-ogive 2PL. The factor model for dichotomous items is an item response model ([Takane & de Leeuw, 1987](https://doi.org/10.1007/bf02294363)), and with more categories each threshold becomes a category boundary of the graded response model ([Samejima, 1969](https://doi.org/10.1007/BF03372160); [Kamata & Bauer, 2008](https://doi.org/10.1080/10705510701758406)). For the logistic metric of `mirt` ([Chalmers, 2012](https://doi.org/10.18637/jss.v048.i06)) and this course, multiply the slope by about 1.7 ([Camilli, 1994](https://doi.org/10.3102/10769986019003293), on where the constant comes from); this is the only place in the course the constant appears.
 
