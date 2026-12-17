@@ -50,7 +50,7 @@ By the end of this lesson you should be able to:
 
 ### Stating the structure first
 
-A confirmatory model is the common factor model with most loadings fixed at zero before the data are seen. For grit, perseverance items load on one factor and consistency items on the other, with each item's other loading fixed at 0. [Jöreskog (1969)](https://doi.org/10.1007/bf02289343) showed how to fit such a model by maximum likelihood and test it. We use the `lavaan` package ([Rosseel, 2012](https://doi.org/10.18637/jss.v048.i02)), whose syntax reads almost like a path diagram. `=~` means "is measured by", and an item left off a line has its loading on that factor fixed at zero:
+A confirmatory model is the common factor model with most loadings fixed at zero before the data are seen. For grit, perseverance items load on one factor and consistency items on the other, with each item's other loading fixed at 0. [Jöreskog (1969)](https://doi.org/10.1007/bf02289343) showed how to fit such a model by maximum likelihood and test it. We use the `lavaan` package ([Rosseel, 2012](https://doi.org/10.18637/jss.v048.i02)), whose model syntax lists each factor with the items that measure it. `=~` means "is measured by", and an item left off a line has its loading on that factor fixed at zero:
 
 ```r
 two <- "per =~ g1 + g4 + g6 + g9 + g10 + g12
