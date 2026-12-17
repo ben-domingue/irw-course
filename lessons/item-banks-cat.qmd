@@ -138,7 +138,7 @@ quiz({
 ::: {.callout-note collapse="true"}
 ## Go deeper: maximum information and the posterior
 
-**Assumptions:** known item parameters; local independence; EAP scoring with a normal prior. Write $p_k(\theta)$ for the posterior after $k$ items, with mean $\hat\theta_k$ and variance $\sigma_k^2$.
+**Assumptions:** known item parameters; local independence; EAP scoring with a normal prior. We write $p_k(\theta)$ for the posterior after $k$ items, with mean $\hat\theta_k$ and variance $\sigma_k^2$.
 
 **What we would like to minimize.** If a CAT stops on the posterior SD, a natural choice of next item $j$ is the one that leaves the smallest posterior variance after its response, averaged over the responses it might get:
 $$\text{EPV}_j = \sum_{x} \Pr(x_j = x \mid \text{responses so far})\; \text{Var}(\theta \mid \text{responses so far},\, x_j = x),$$
@@ -156,15 +156,15 @@ The right-hand side increases with $I_j(\hat\theta_k)$, so the item with the mos
 When should a CAT stop? Three answers are standard ([Weiss & Kingsbury, 1984](https://doi.org/10.1111/j.1745-3984.1984.tb01040.x)).
 
 - **Fixed length.** Everyone gets, say, 20 items: predictable time, easy content balance, precision that varies along the scale.
-- **Target standard error.** Stop when the posterior SD reaches, say, 0.3, with a cap on length: equal precision wherever the bank can deliver it, and varying length.
-- **Classification.** For a pass/fail decision, stop once the responses favour one side of the cut clearly enough (callout below). If you've done [What does a score mean?](score-meaning.qmd), this spends the items near the cut, where classification is uncertain.
+- **Target standard error.** The test stops when the posterior SD reaches, say, 0.3, with a cap on length: equal precision wherever the bank can deliver it, and varying length.
+- **Classification.** For a pass/fail decision, the test stops once the responses favour one side of the cut clearly enough (callout below). If you've done [What does a score mean?](score-meaning.qmd), this spends the items near the cut, where classification is uncertain.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: stopping for a pass/fail decision
 
 **Assumptions:** known item parameters; local independence; one cut $\theta_c$ and an indifference region $\theta_c \pm \delta$ within which either decision is acceptable; tolerated error rates $\alpha$ (failing someone at $\theta_c + \delta$) and $\beta$ (passing someone at $\theta_c - \delta$).
 
-**The test.** After $k$ items, compare the likelihood of the responses at the two edges of the region,
+**The test.** After $k$ items, we compare the likelihood of the responses at the two edges of the region,
 $$\Lambda_k = \frac{L(\theta_c + \delta \mid x_1, \dots, x_k)}{L(\theta_c - \delta \mid x_1, \dots, x_k)}.$$
 [Wald's (1945)](https://doi.org/10.1214/aoms/1177731118) sequential probability ratio test stops and passes the respondent once $\Lambda_k \ge (1 - \beta)/\alpha$, stops and fails them once $\Lambda_k \le \beta/(1 - \alpha)$, and otherwise gives another item. With $\alpha = \beta = 0.05$ the bounds are 19 and 1/19.
 
@@ -294,7 +294,7 @@ quiz({
 
 A CAT puts every respondent's different test on one scale, which works only if the bank's parameters, estimated from particular respondents taking a particular form, hold for other respondents and other combinations of items. If you've done [Parameter invariance](parameter-invariance.qmd), that lesson tested this property. The ROAR-CAT project checked it before going live ([Ma et al., 2025](https://doi.org/10.3758/s13428-024-02578-y)): it calibrated a reading bank in four groups of students, removed six items that functioned differently across them, and then randomly assigned students to random or CAT order. To reach a reliability of 0.9, 75 CAT items did the work of 125 random ones.
 
-A cheaper check uses data already in hand: a **post-hoc CAT**. Calibrate on some respondents who answered every item, and let a CAT choose items for the others, revealing only the responses it asks for; then compare its estimate with the whole bank's, respondent by respondent. The unchosen items are missing by design, which is ignorable given the model ([Mislevy & Wu, 1996](https://doi.org/10.1002/j.2333-8504.1996.tb01708.x)). What a post-hoc CAT can't show is whether respondents answer an item the same way inside a CAT as inside the fixed form.
+A cheaper check uses data already in hand: a **post-hoc CAT**. We calibrate on some respondents who answered every item, and let a CAT choose items for the others, revealing only the responses it asks for; then we compare its estimate with the whole bank's, respondent by respondent. The unchosen items are missing by design, which is ignorable given the model ([Mislevy & Wu, 1996](https://doi.org/10.1002/j.2333-8504.1996.tb01708.x)). What a post-hoc CAT can't show is whether respondents answer an item the same way inside a CAT as inside the fixed form.
 
 ## Simulate
 

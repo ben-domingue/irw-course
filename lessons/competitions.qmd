@@ -17,7 +17,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Two basketball teams play; one wins. A survey respondent is shown two risks and picks the one that did more harm. Neither setting has items, only pairs set against each other, yet the model we need is one we already have. The Rasch model compares a person with an item. Replace the item with a second person and you have the **Bradley-Terry model** ([Bradley & Terry, 1952](https://doi.org/10.1093/biomet/39.3-4.324)), a model for games, tournaments and paired-comparison judgments alike. Its online cousin, the **Elo rating**, produced the chess ratings in [The likelihood and logistic regression](likelihood.qmd). This lesson builds both from the Rasch model, then asks a question item response data rarely force on us: what if the thing measured changes while we measure it?
+Two basketball teams play; one wins. A survey respondent is shown two risks and picks the one that did more harm. Neither setting has items, only pairs set against each other, yet the model we need is one we already have. The Rasch model compares a person with an item. Replacing the item with a second person gives the **Bradley-Terry model** ([Bradley & Terry, 1952](https://doi.org/10.1093/biomet/39.3-4.324)), a model for games, tournaments and paired-comparison judgments alike. Its online cousin, the **Elo rating**, produced the chess ratings in [The likelihood and logistic regression](likelihood.qmd). This lesson builds both from the Rasch model, then asks a question item response data rarely force on us: what if the thing measured changes while we measure it?
 
 ## Goals
 
@@ -38,12 +38,12 @@ In a competition each row pairs two **agents**, and the outcome records which ca
 ### The Bradley-Terry model is a Rasch model in which the item is another agent
 
 ::: {.callout-tip appearance="simple"}
-**Recall** from [The Rasch model](rasch.qmd) (Go deeper: sufficiency): take two items and condition on a respondent getting exactly one of them right. The probability that it was item $i$ is $1/(1 + e^{b_i - b_k})$, whatever the respondent's $\theta$. Swap the roles and compare two respondents on one item, and the comparison depends only on $\theta_j - \theta_l$.
+**Recall** from [The Rasch model](rasch.qmd) (Go deeper: sufficiency): take two items and condition on a respondent getting exactly one of them right. The probability that it was item $i$ is $1/(1 + e^{b_i - b_k})$, whatever the respondent's $\theta$. Swapping the roles to compare two respondents on one item, the comparison depends only on $\theta_j - \theta_l$.
 :::
 
-That comparison of two respondents is already a model for a competition. Write $\theta_j$ for the strength of agent $j$. The Bradley-Terry model states that when $j$ meets $k$,
+That comparison of two respondents is already a model for a competition. We write $\theta_j$ for the strength of agent $j$. The Bradley-Terry model states that when $j$ meets $k$,
 $$\Pr(j \text{ beats } k) = \frac{\exp(\theta_j - \theta_k)}{1 + \exp(\theta_j - \theta_k)}.$$
-Set it beside the Rasch model: the opponent's strength $\theta_k$ sits exactly where the item difficulty $b_i$ sat. [Zermelo (1929)](https://doi.org/10.1007/BF01180541) proposed this model for tournament results; [Bradley & Terry (1952)](https://doi.org/10.1093/biomet/39.3-4.324) arrived at it for paired comparisons in experiments, and [Luce (1959)](https://openlibrary.org/works/OL4319279W) reached the same form from a theory of choice behaviour. [Andrich (1978)](https://doi.org/10.1177/014662167800200319) set out its relation to the Rasch model.
+Beside the Rasch model, the opponent's strength $\theta_k$ sits exactly where the item difficulty $b_i$ sat. [Zermelo (1929)](https://doi.org/10.1007/BF01180541) proposed this model for tournament results; [Bradley & Terry (1952)](https://doi.org/10.1093/biomet/39.3-4.324) arrived at it for paired comparisons in experiments, and [Luce (1959)](https://openlibrary.org/works/OL4319279W) reached the same form from a theory of choice behaviour. [Andrich (1978)](https://doi.org/10.1177/014662167800200319) set out its relation to the Rasch model.
 
 Anything else that tilts a game goes into the exponent. A home team has an advantage $h$, so $\Pr(\text{home } j \text{ beats } k) = \text{logistic}(h + \theta_j - \theta_k)$. In a judgment task, the same term captures a preference for whichever option is shown first.
 
@@ -87,7 +87,7 @@ Two facts carry over from the Rasch model unchanged. The first is identification
 
 Only differences $\theta_j - \theta_k$ appear, so we fix one agent at 0 or make the strengths average 0. The second fact is that the model is a logistic regression: one row per game, outcome 1 if the first-listed agent won, and one column per agent, $+1$ for the first agent, $-1$ for the second and 0 otherwise. The intercept is $h$. `glm()` fits it, as does the `BradleyTerry2` package ([Turner & Firth, 2012](https://doi.org/10.18637/jss.v048.i09)).
 
-When does the maximum exist? [Zermelo (1929)](https://doi.org/10.1007/BF01180541) and [Ford (1957)](https://doi.org/10.1080/00029890.1957.11989117) give the condition. Split the agents into any two groups; somebody in each group must have beaten somebody in the other. An agent who never loses fails it, and so does a league split into two halves that never meet.
+When does the maximum exist? [Zermelo (1929)](https://doi.org/10.1007/BF01180541) and [Ford (1957)](https://doi.org/10.1080/00029890.1957.11989117) give the condition. For any split of the agents into two groups, somebody in each group must have beaten somebody in the other. An agent who never loses fails it, and so does a league split into two halves that never meet.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [The likelihood and logistic regression](likelihood.qmd) (Go deeper): if a predictor perfectly separates successes from failures, the log likelihood keeps rising as the slope grows and the MLE doesn't exist ([Albert & Anderson, 1984](https://doi.org/10.1093/biomet/71.1.1)).
@@ -281,7 +281,7 @@ Bradley-Terry assumes each agent has one strength for the whole period the data 
 
 [Thurstone (1927)](https://doi.org/10.1037/h0070288) used paired comparisons to scale things with no natural unit. His law of comparative judgment, in its simplest form (Case V), is Bradley-Terry with the normal curve in place of the logistic. [Andrich (1978)](https://doi.org/10.1177/014662167800200319) showed that with the logistic it gives the same equations for the scale values as the Rasch model, except that the judge's own level drops out by design, because both options go to the same judge.
 
-What is measured here is the stimuli, not the people; the judges are instruments, and the question they were asked defines the scale. Ask "which is more harmful?" and "which could cause a bigger disaster?" of the same pairs and nothing obliges the two scales to agree. The same holds when teachers judge which of two essays is better ([Pollitt, 2012](https://doi.org/10.1080/0969594X.2012.665354)): the question put to the judges plays the part of the rubric.
+What is measured here is the stimuli, not the people; the judges are instruments, and the question they were asked defines the scale. If we ask "which is more harmful?" and "which could cause a bigger disaster?" of the same pairs, nothing obliges the two scales to agree. The same holds when teachers judge which of two essays is better ([Pollitt, 2012](https://doi.org/10.1080/0969594X.2012.665354)): the question put to the judges plays the part of the rubric.
 
 ## Simulate
 
@@ -376,7 +376,7 @@ There are 21,390 judgments by 1,194 raters, 15 for the median rater. Since the c
 #| code-fold: show
 ```
 
-Alcohol use (2.05), cancer (1.96) and obesity (1.85) are judged most harmful; asteroid collisions (−3.09) and extraterrestrials (−2.99) least. Nuclear war (−1.97) is near the bottom, consistent with a question about harm in the past year. How repeatable is the scale? Split the raters at random and fit each half.
+Alcohol use (2.05), cancer (1.96) and obesity (1.85) are judged most harmful; asteroid collisions (−3.09) and extraterrestrials (−2.99) least. Nuclear war (−1.97) is near the bottom, consistent with a question about harm in the past year. How repeatable is the scale? We split the raters at random and fit each half.
 
 ```{r split-half}
 #| echo: true

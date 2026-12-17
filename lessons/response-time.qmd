@@ -166,7 +166,7 @@ quiz({
 
 **Assumptions:** the hierarchical model with conditional independence: $\text{logit}\Pr(x_{ij} = 1) = \theta_j - b_i$ and $\log t_{ij} = \kappa_i - \tau_j + \varepsilon_{ij}$, with $\varepsilon_{ij} \sim N(0, \sigma^2)$ independent of everything else; $(\theta_j, \tau_j)$ bivariate normal with correlation $\rho$ and SDs $\sigma_\theta, \sigma_\tau$; $(b_i, \kappa_i)$ bivariate normal with correlation $\rho_I$ and SDs $\sigma_b, \sigma_\kappa$; persons and items independent.
 
-Condition on respondent $j$ and item $i$. Then $\log t_{ij}$ varies only through $\varepsilon_{ij}$, and $\Pr(x_{ij} = 1 \mid \varepsilon_{ij}, j, i) = \text{logistic}(\theta_j - b_i)$ doesn't involve $\varepsilon_{ij}$. So a regression of $x$ on the residual $\varepsilon$ with person and item effects has slope zero. The within-person slope is identified, and conditional independence implies it is 0.
+We condition on respondent $j$ and item $i$. Then $\log t_{ij}$ varies only through $\varepsilon_{ij}$, and $\Pr(x_{ij} = 1 \mid \varepsilon_{ij}, j, i) = \text{logistic}(\theta_j - b_i)$ doesn't involve $\varepsilon_{ij}$. So a regression of $x$ on the residual $\varepsilon$ with person and item effects has slope zero. The within-person slope is identified, and conditional independence implies it is 0.
 
 Now pool. Across all responses, log time and the logit of accuracy covary through the random effects:
 $$\text{Cov}(\log t_{ij},\ \theta_j - b_i) = \text{Cov}(-\tau_j, \theta_j) + \text{Cov}(\kappa_i, -b_i) = -\rho\,\sigma_\tau\sigma_\theta - \rho_I\,\sigma_\kappa\sigma_b.$$
@@ -177,7 +177,7 @@ What $\rho$ is not: the effect of speed on accuracy. It describes a population o
 
 ### Does conditional independence hold? The conditional accuracy function
 
-To see the within-person relation, keep the lognormal model's residual, $\hat\varepsilon_{ij} = \log t_{ij} - \hat\kappa_i + \hat\tau_j$: how much slower (positive) or faster (negative) than expected this respondent was on this item. Plot accuracy against it, by deciles. This is a **conditional accuracy function** ([Heitz, 2014](https://doi.org/10.3389/fnins.2014.00150)). Under conditional independence it is flat. [Domingue et al. (2022)](https://doi.org/10.3102/10769986221099906) asked the question of 29 datasets from cognitive tasks and found no single shape: a respondent's marginal increases in time went with higher accuracy in some and lower in others. They also found time a weak predictor of accuracy.
+To see the within-person relation, we keep the lognormal model's residual, $\hat\varepsilon_{ij} = \log t_{ij} - \hat\kappa_i + \hat\tau_j$: how much slower (positive) or faster (negative) than expected this respondent was on this item. We plot accuracy against it, by deciles. This is a **conditional accuracy function** ([Heitz, 2014](https://doi.org/10.3389/fnins.2014.00150)). Under conditional independence it is flat. [Domingue et al. (2022)](https://doi.org/10.3102/10769986221099906) asked the question of 29 datasets from cognitive tasks and found no single shape: a respondent's marginal increases in time went with higher accuracy in some and lower in others. They also found time a weak predictor of accuracy.
 
 #### Try it: shapes of the conditional accuracy function
 

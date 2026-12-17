@@ -170,7 +170,7 @@ Plot.plot({
 md`Sample correlation ${rg_r.toFixed(2)}. A score of 20 on X becomes **${rg_lines[0].f(20).toFixed(1)}** by predicting Y from X, **${rg_lines[1].f(20).toFixed(1)}** by inverting the prediction of X from Y, and **${rg_lines[2].f(20).toFixed(1)}** by linear equating.`
 ```
 
-The two regression lines disagree, each pulling toward the mean from its own side. Linear equating sits between them. Compare the formulas: the regression of Y on X has slope $\rho\,\sigma_Y/\sigma_X$, and linear equating has slope $\sigma_Y/\sigma_X$. Equating is regression with the correlation set to 1. Why throw the correlation away? Because the conversion has to run both ways: only with $\rho = 1$ does predicting Y from X invert predicting X from Y, which is what symmetry asks for (problem 1). At a correlation of 1 the three lines meet.
+The two regression lines disagree, each pulling toward the mean from its own side. Linear equating sits between them. Comparing the formulas, the regression of Y on X has slope $\rho\,\sigma_Y/\sigma_X$, and linear equating has slope $\sigma_Y/\sigma_X$. Equating is regression with the correlation set to 1. Why throw the correlation away? Because the conversion has to run both ways: only with $\rho = 1$ does predicting Y from X invert predicting X from Y, which is what symmetry asks for (problem 1). At a correlation of 1 the three lines meet.
 
 #### Try it: equipercentile by hand
 
@@ -276,7 +276,7 @@ When the groups may differ, the anchor carries the link. An internal anchor's it
 **Recall** from [The Rasch model](rasch.qmd): only $\theta - b$ is identified, so the scale has no origin, and `mirt` sets one by fixing the mean ability at 0. [From the 1PL to the 4PL](1pl-to-4pl.qmd) added the unit: the 2PL sees only $a(\theta - b)$, so software fixes the SD of ability at 1.
 :::
 
-Calibrate form X in one group and form Y in another, each with the usual constraint: the group's ability distribution has mean 0 and SD 1. Each fit has set its scale by its own group. When do the two scales agree?
+Suppose we calibrate form X in one group and form Y in another, each with the usual constraint: the group's ability distribution has mean 0 and SD 1. Each fit has set its scale by its own group. When do the two scales agree?
 
 ```{ojs}
 //| echo: false
@@ -297,7 +297,7 @@ which leaves every $a(\theta - b)$, and so every probability, unchanged. The sam
 
 - **Mean-mean** ([Loyd & Hoover, 1980](https://doi.org/10.1111/j.1745-3984.1980.tb00825.x)): $A = \bar a_X / \bar a_Y$, then $B = \bar b_Y - A\,\bar b_X$.
 - **Mean-sigma** ([Marco, 1977](https://doi.org/10.1111/j.1745-3984.1977.tb00033.x)): $A = s(b_Y)/s(b_X)$, then $B$ as before.
-- **Haebara** ([1980](https://doi.org/10.4992/psycholres1954.22.144)): choose $A$ and $B$ to bring each common item's transformed curve close to its curve in the other calibration, over a grid of $\theta$.
+- **Haebara** ([1980](https://doi.org/10.4992/psycholres1954.22.144)): the $A$ and $B$ that bring each common item's transformed curve close to its curve in the other calibration, over a grid of $\theta$.
 - **Stocking–Lord** ([Stocking & Lord, 1983](https://doi.org/10.1177/014662168300700208)): the same for the sum of the curves, the common items' test characteristic curve (TCC).
 
 ::: {.callout-tip appearance="simple"}
@@ -369,7 +369,7 @@ The small panels show nine of the items: each one's second-calibration curve bef
 
 **Characteristic-curve methods.** Stocking–Lord minimizes
 $$F(A, B) = \sum_{q=1}^{Q} w(\theta_q)\, D_q^2, \qquad D_q = \sum_i P_i(\theta_q;\, \hat a_{iY}, \hat b_{iY}) - \sum_i P_i\big(\theta_q;\, \hat a_{iX}/A,\, A \hat b_{iX} + B\big).$$
-Write $P^*_{iq}$ for the transformed curve, $\text{logit}^{-1}\big((\hat a_{iX}/A)(\theta_q - A\hat b_{iX} - B)\big)$. Since $\partial P^*_{iq}/\partial B = -(\hat a_{iX}/A)\, P^*_{iq}(1 - P^*_{iq})$,
+We write $P^*_{iq}$ for the transformed curve, $\text{logit}^{-1}\big((\hat a_{iX}/A)(\theta_q - A\hat b_{iX} - B)\big)$. Since $\partial P^*_{iq}/\partial B = -(\hat a_{iX}/A)\, P^*_{iq}(1 - P^*_{iq})$,
 $$\frac{\partial F}{\partial B} = 2\sum_q w(\theta_q)\, D_q \sum_i \frac{\hat a_{iX}}{A}\, P^*_{iq}(1 - P^*_{iq}),$$
 and $\partial F/\partial A$ has the same form, with a further factor $(\theta_q - B)/A$ inside the sum over items. An item enters in proportion to $a\,P(1-P)$, its information ([Information, precision, and short forms](information.qmd)), at the $\theta$ values that carry weight. A flat item, or one far from the respondents, barely moves the answer, however extreme its $\hat b$. Haebara's criterion squares each item's difference before summing over items, so each item's curve must match on its own; Stocking–Lord lets errors in different items cancel.
 
@@ -392,7 +392,7 @@ quiz({
 
 ### Concurrent calibration, and TIMSS
 
-Or skip the linking. IRT handles responses missing by design, so we can stack every form's data, leave each respondent's unseen items empty and fit once: **concurrent calibration**. Both routes assume a common item's parameters are the same in every group. A concurrent fit builds that in; separate calibrations let you compare.
+Or we can skip the linking. IRT handles responses missing by design, so we can stack every form's data, leave each respondent's unseen items empty and fit once: **concurrent calibration**. Both routes assume a common item's parameters are the same in every group. A concurrent fit builds that in; separate calibrations let you compare.
 
 ::: {.callout-note collapse="true"}
 ## Concurrent calibration when the groups differ
@@ -479,7 +479,7 @@ Each booklet shares 9 to 14 items with the next.
 
 A score of 12 on booklet 11 converts to 15.4 by mean equating, 15.3 by linear and 15.5 by smoothed equipercentile equating. At the top they part: 24 converts to 27.4 and 26.2 by the first two, more than booklet 13's 26 items allow, and to 25.0 by the third. A published conversion would need a rule for the top. Capping at 26 is one, but then several booklet-11 scores share a conversion, and converting back can't recover them.
 
-**Through the common items, and one population.** Now fit all 14 booklets at once (a concurrent 2PL) and convert booklet 11 to 13 by IRT true-score equating. The fit shares item parameters wherever a block recurs, and it also assumes one ability distribution for every booklet group: a single-group `mirt` fit has no way to let the groups differ. Random assignment makes that second assumption reasonable here. If stronger students had systematically received some booklets, it wouldn't be; a multiple-group fit could let the groups' means and variances differ, with one group fixing the scale and the common items carrying the rest.
+**Through the common items, and one population.** Now we fit all 14 booklets at once (a concurrent 2PL) and convert booklet 11 to 13 by IRT true-score equating. The fit shares item parameters wherever a block recurs, and it also assumes one ability distribution for every booklet group: a single-group `mirt` fit has no way to let the groups differ. Random assignment makes that second assumption reasonable here. If stronger students had systematically received some booklets, it wouldn't be; a multiple-group fit could let the groups' means and variances differ, with one group fixing the scale and the common items carrying the rest.
 
 ```{r concurrent}
 #| echo: true
@@ -488,7 +488,7 @@ A score of 12 on booklet 11 converts to 15.4 by mean equating, 15.3 by linear an
 
 A score of 12 converts to 15.3, against 15.5. Two routes with different assumptions agree within 0.65 of a point from scores 6 to 18, where most students are, and differ more low down, where few are (by 2.3 at a score of 2).
 
-**The ring.** The design also lets us check the common items. Calibrate each booklet on its own (Rasch), so each fit centres its own group at 0. With equivalent groups those origins should agree (the quiz in *IRT linking* above), and mean-mean linking from each booklet to the next should find shifts near zero. Chain the links from booklet 1 through 14 and back to 1.
+**The ring.** The design also lets us check the common items. We calibrate each booklet on its own (Rasch), so each fit centres its own group at 0. With equivalent groups those origins should agree (the quiz in *IRT linking* above), and mean-mean linking from each booklet to the next should find shifts near zero. Then we chain the links from booklet 1 through 14 and back to 1.
 
 ```{ojs}
 //| echo: false

@@ -157,7 +157,7 @@ quiz({
 knitr::read_chunk("code/irtrees-irw.R")
 ```
 
-How does a rating become pseudo-items? Take three respondents from the conscientiousness data in [With real data](#with-real-data) and their answers to the first two items, C1 and C2. (C2 is worded against conscientiousness, so its responses are reversed first, and higher means more conscientious on both.) Böckenholt's tree can be written as a map with one row per category and one column per node. Each row is that category's path, with NA where the path doesn't reach a node, and recoding is looking each response up in the map:
+How does a rating become pseudo-items? Consider three respondents from the conscientiousness data in [With real data](#with-real-data) and their answers to the first two items, C1 and C2. (C2 is worded against conscientiousness, so its responses are reversed first, and higher means more conscientious on both.) Böckenholt's tree can be written as a map with one row per category and one column per node. Each row is that category's path, with NA where the path doesn't reach a node, and recoding is looking each response up in the map:
 
 ```{r recode-example}
 #| echo: true
@@ -211,7 +211,7 @@ gives every item an easiness at every node (`item:node`) and every respondent a 
 
 **Assumptions:** a tree with nodes $n = 1, \dots, N$; each response category corresponds to exactly one path; at each node, the probability of a 1 depends only on the respondent's node ability and the item's node parameters; given the node abilities, the node outcomes are independent, within and across items.
 
-**One response.** Write $y_{ijn} \in \{0, 1\}$ for the pseudo-item of respondent $j$, item $i$ and node $n$, and $r_{ijn} = 1$ if the response reaches node $n$ (0 otherwise). The path of $x_{ij}$ fixes both, so
+**One response.** We write $y_{ijn} \in \{0, 1\}$ for the pseudo-item of respondent $j$, item $i$ and node $n$, and $r_{ijn} = 1$ if the response reaches node $n$ (0 otherwise). The path of $x_{ij}$ fixes both, so
 $$\Pr(x_{ij} \mid \boldsymbol\theta_j) = \prod_{n} \Big[\big(p^{(n)}_{ij}\big)^{y_{ijn}} \big(1 - p^{(n)}_{ij}\big)^{1 - y_{ijn}}\Big]^{r_{ijn}},$$
 where a node the response doesn't reach contributes a factor of 1.
 

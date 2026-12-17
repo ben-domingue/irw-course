@@ -101,7 +101,7 @@ quiz({
 
 ### The scale has no origin
 
-Where is zero on this scale? Nowhere in particular. Add the same constant $C$ to every ability and every difficulty: the model only ever sees $\theta - b$, so no predicted response changes.
+Where is zero on this scale? Nowhere in particular. If we add the same constant $C$ to every ability and every difficulty, the model only ever sees $\theta - b$, so no predicted response changes.
 
 #### Try it: shift everything
 
@@ -312,22 +312,22 @@ quiz({
 ::: {.callout-note collapse="true"}
 ## Go deeper: why the sum score is sufficient, and what follows
 
-**Assumptions:** one respondent answers $I$ dichotomous items; the Rasch model holds for every item; responses are locally independent given $\theta$; the difficulties $b_1, \dots, b_I$ are fixed. Write $\varepsilon_i = e^{-b_i}$ (the item's easiness) and $r = \sum_i x_i$.
+**Assumptions:** one respondent answers $I$ dichotomous items; the Rasch model holds for every item; responses are locally independent given $\theta$; the difficulties $b_1, \dots, b_I$ are fixed. We write $\varepsilon_i = e^{-b_i}$ (the item's easiness) and $r = \sum_i x_i$.
 
 **Factorize the likelihood.** Using $\Pr(x_i \mid \theta) = e^{x_i(\theta - b_i)}/(1 + e^{\theta - b_i})$ for $x_i \in \{0, 1\}$,
 $$\Pr(\mathbf{x} \mid \theta) = \prod_{i=1}^{I} \frac{e^{x_i(\theta - b_i)}}{1 + e^{\theta - b_i}} = \frac{e^{r\theta} \; \prod_i \varepsilon_i^{x_i}}{\prod_i \big(1 + e^{\theta - b_i}\big)}.$$
 The data meet $\theta$ in one place only, $e^{r\theta}$. The product $\prod_i \varepsilon_i^{x_i}$ depends on which items were right but not on $\theta$, and the denominator depends on $\theta$ but not on the data. Taking logs and differentiating gives $r - \sum_i \Pr(x_i = 1 \mid \theta)$, the score equation from the main text.
 
-**Condition on $r$.** Add up the probabilities of all the patterns with the same sum score:
+**Condition on $r$.** Adding up the probabilities of all the patterns with the same sum score gives
 $$\Pr(r \mid \theta) = \frac{e^{r\theta}\,\gamma_r(\boldsymbol\varepsilon)}{\prod_i \big(1 + e^{\theta - b_i}\big)}, \qquad \gamma_r(\boldsymbol\varepsilon) = \sum_{\mathbf{y}:\, \sum_i y_i = r} \; \prod_i \varepsilon_i^{y_i},$$
-where $\gamma_r$, the *elementary symmetric function* of order $r$, is a sum over patterns and contains no $\theta$. Divide:
+where $\gamma_r$, the *elementary symmetric function* of order $r$, is a sum over patterns and contains no $\theta$. Dividing gives
 $$\Pr(\mathbf{x} \mid r, \theta) = \frac{\prod_i \varepsilon_i^{x_i}}{\gamma_r(\boldsymbol\varepsilon)}.$$
 $\theta$ has cancelled. Given $r$, the pattern carries no further information about $\theta$; that is the definition of a sufficient statistic. Three things follow.
 
-1. **Conditional maximum likelihood.** Multiply $\Pr(\mathbf{x}_j \mid r_j)$ over respondents and you have a likelihood for the difficulties with no $\theta$ in it. Maximizing it is conditional maximum likelihood (CML). It needs no assumption about how $\theta$ is distributed, and it gives consistent estimates of the $b_i$ as the number of respondents grows ([Andersen, 1970](https://doi.org/10.1111/j.2517-6161.1970.tb00842.x)). Estimating every $\theta_j$ jointly with the $b_i$ does not, because the number of person parameters grows with the data ([Neyman & Scott, 1948](https://doi.org/10.2307/1914288)). The `wirs` analysis below uses $\Pr(x_i = 1 \mid r)$ to compare the model with the data without estimating anyone's $\theta$.
-2. **Specific objectivity is a theorem.** Take two items, $i$ and $k$, and condition on the respondent getting exactly one of them right. The same cancellation, with two items, gives
+1. **Conditional maximum likelihood.** Multiplying $\Pr(\mathbf{x}_j \mid r_j)$ over respondents gives a likelihood for the difficulties with no $\theta$ in it. Maximizing it is conditional maximum likelihood (CML). It needs no assumption about how $\theta$ is distributed, and it gives consistent estimates of the $b_i$ as the number of respondents grows ([Andersen, 1970](https://doi.org/10.1111/j.2517-6161.1970.tb00842.x)). Estimating every $\theta_j$ jointly with the $b_i$ does not, because the number of person parameters grows with the data ([Neyman & Scott, 1948](https://doi.org/10.2307/1914288)). The `wirs` analysis below uses $\Pr(x_i = 1 \mid r)$ to compare the model with the data without estimating anyone's $\theta$.
+2. **Specific objectivity is a theorem.** Consider two items, $i$ and $k$, and condition on the respondent getting exactly one of them right. The same cancellation, with two items, gives
 $$\Pr(x_i = 1 \mid x_i + x_k = 1, \theta) = \frac{\varepsilon_i}{\varepsilon_i + \varepsilon_k} = \frac{1}{1 + e^{b_i - b_k}},$$
-which contains no $\theta$. Whoever the respondents are, strong or weak, the comparison of the two items comes out the same. Swap the roles of people and items (two respondents, one item, exactly one of them right) and the comparison depends on $\theta_j - \theta_l$ and not on $b$. This is Rasch's specific objectivity, derived rather than assumed. When the model fails, it fails in a checkable way: CML estimates of the difficulties from high and low scorers should agree, and [Andersen (1973)](https://doi.org/10.1007/BF02291180) turned that comparison into a likelihood-ratio test. Problem 3 tries the two-item version on the chess data.
+which contains no $\theta$. Whoever the respondents are, strong or weak, the comparison of the two items comes out the same. Swapping the roles of people and items (two respondents, one item, exactly one of them right), the comparison depends on $\theta_j - \theta_l$ and not on $b$. This is Rasch's specific objectivity, derived rather than assumed. When the model fails, it fails in a checkable way: CML estimates of the difficulties from high and low scorers should agree, and [Andersen (1973)](https://doi.org/10.1007/BF02291180) turned that comparison into a likelihood-ratio test. Problem 3 tries the two-item version on the chess data.
 3. **The converse.** For dichotomous items, if some statistic is sufficient for $\theta$ and is the same statistic whatever the item parameters, it is the sum score, and the model must be the Rasch model: logistic curves with equal slopes ([Andersen, 1977](https://doi.org/10.1007/BF02293746)). [Fischer (1995)](https://doi.org/10.1007/978-1-4612-4230-7_2) collects this and other derivations of the Rasch model. Under the 2PL, the weighted score $\sum_i a_i x_i$ plays the part of $r$, but its weights are item parameters, which is where [From the 1PL to the 4PL](1pl-to-4pl.qmd) picks up.
 :::
 

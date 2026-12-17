@@ -135,7 +135,7 @@ quiz({
 **Recall** from [The Rasch model](rasch.qmd): under the Rasch model the sum score $r$ is sufficient for $\theta$: patterns with the same sum score share an ability estimate. That lesson's widget broke this sufficiency by switching to a 2PL.
 :::
 
-What takes the sum score's place under the 2PL? Write out one person's likelihood, as the Rasch lesson's Go deeper callout did:
+What takes the sum score's place under the 2PL? We can write out one person's likelihood, as the Rasch lesson's Go deeper callout did:
 $$\Pr(\mathbf{x} \mid \theta) = \prod_i \frac{\exp\big(x_i a_i(\theta - b_i)\big)}{1 + \exp\big(a_i(\theta - b_i)\big)} = \frac{\exp\big(\theta \sum_i a_i x_i\big)\,\exp\big(-\sum_i a_i b_i x_i\big)}{\prod_i \big(1 + \exp(a_i(\theta - b_i))\big)}.$$
 The data meet $\theta$ only through the **weighted score** $\sum_i a_i x_i$, so under the 2PL it is sufficient ([Birnbaum, 1968](https://openlibrary.org/works/OL6568286W)). A correct answer counts in proportion to its item's slope. The weights are estimated item parameters, though; [Andersen (1977)](https://doi.org/10.1007/BF02293746) showed that a sufficient statistic free of the item parameters exists only under the Rasch model. Under the 3PL the lower asymptote spoils the factorization, and no simple statistic is sufficient.
 
@@ -173,7 +173,7 @@ With the default pattern (only item 2 right) and the 2PL, five patterns have a w
 **Recall** from [The Rasch model](rasch.qmd): specific objectivity asks that comparisons between items not depend on who takes them. With equal slopes, curves never cross, so one item is easier than another for everyone.
 :::
 
-Give two items different slopes and their curves cross where $a_1(\theta - b_1) = a_2(\theta - b_2)$: below that point one item is easier, above it the other. The 2PL buys its better description of items by giving up specific objectivity, and the chess data below show a crossing where most players sit.
+Two items with different slopes have curves that cross where $a_1(\theta - b_1) = a_2(\theta - b_2)$: below that point one item is easier, above it the other. The 2PL buys its better description of items by giving up specific objectivity, and the chess data below show a crossing where most players sit.
 
 ```{ojs}
 //| echo: false
@@ -190,7 +190,7 @@ quiz({
 ::: {.callout-note collapse="true"}
 ## Go deeper: the weighted score under the 2PL, and why the 3PL has none
 
-**Assumptions:** one respondent answers $I$ dichotomous items; responses are locally independent given $\theta$; the item parameters are known. Write $L_i = \text{logit}^{-1}(a_i(\theta - b_i))$.
+**Assumptions:** one respondent answers $I$ dichotomous items; responses are locally independent given $\theta$; the item parameters are known. We write $L_i = \text{logit}^{-1}(a_i(\theta - b_i))$.
 
 **2PL.** The factorization in the main text puts $\theta$ and the data together only in $\exp(\theta \sum_i a_i x_i)$, so by the factorization theorem $t = \sum_i a_i x_i$ is sufficient. The score equation shows the same thing: differentiating the log likelihood,
 $$\frac{\partial \ell}{\partial \theta} = \sum_i a_i\,(x_i - L_i) = t - \sum_i a_i L_i,$$

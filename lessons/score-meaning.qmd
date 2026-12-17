@@ -295,7 +295,7 @@ Either way, the *Standards* ask that a cut's rationale be documented and, where 
 
 **Assumptions:** an item response model holds with known item parameters; responses are locally independent given $\theta$; two administrations are independent given $\theta$ (parallel forms, or the same form with no memory of the first); respondents are classified by their sum score $X$ against a cut $C$.
 
-**Given $\theta$.** Local independence lets us compute the sum score's distribution at each $\theta$ exactly, by adding items one at a time ([Lord & Wingersky, 1984](https://doi.org/10.1177/014662168400800409)). Start with $f_0(0) = 1$; after item $i$, with category probabilities $P_{ik}(\theta)$ for scores $k = 0, 1, \dots$,
+**Given $\theta$.** Local independence lets us compute the sum score's distribution at each $\theta$ exactly, by adding items one at a time ([Lord & Wingersky, 1984](https://doi.org/10.1177/014662168400800409)). We start with $f_0(0) = 1$; after item $i$, with category probabilities $P_{ik}(\theta)$ for scores $k = 0, 1, \dots$,
 $$f_i(s) = \sum_k f_{i-1}(s - k)\,P_{ik}(\theta).$$
 Then $p(\theta) = \Pr(X \ge C \mid \theta) = \sum_{s \ge C} f_I(s)$, and two independent administrations agree with probability
 $$\kappa(\theta) = p(\theta)^2 + \big(1 - p(\theta)\big)^2,$$
@@ -318,7 +318,7 @@ Reports about groups differ: the best estimate for each respondent is not the be
 
 ## Simulate
 
-5,000 respondents take a PHQ-like graded test twice, with a cut at 10. How often does a respondent land on the same side both times? Compare the model's prediction (the Go deeper callout) and CTT's, which treats the two scores as normal with correlation alpha. Base R; seconds.
+5,000 respondents take a PHQ-like graded test twice, with a cut at 10. How often does a respondent land on the same side both times? We compare the model's prediction (the Go deeper callout) and CTT's, which treats the two scores as normal with correlation alpha. Base R; seconds.
 
 With the seed as written, 92.7% are classified the same way twice; the model predicts 93.1% and CTT's normal approximation 90.4%, because the scores pile up at the floor, where a normal curve puts too few. Among the 10.4% whose chance of screening positive is between 0.2 and 0.8, only 55.6% are classified the same way twice. Try `cut <- 5` and `cut <- 20`.
 
