@@ -118,16 +118,18 @@ fs_plot = Plot.plot({
           Plot.text(fs_res, {x: "col", y: "row", text: d => d.res.toFixed(2), fontSize: 12, fill: palette.ink})]
 })
 fs_cell = "padding:0.25rem 0.7rem;border-bottom:1px solid " + palette.rule + ";text-align:right"
+// Fourth entry: whether the value passes its cutoff (null: no cutoff). Blue passes, red fails.
 fs_rows = [
-  ["Expected χ²", fs.idx.chisq.toFixed(1), `below 15.5 (5% critical value, ${fs.idx.df} df)`],
-  ["CFI", fs.idx.cfi.toFixed(3), "0.95 or above"],
-  ["RMSEA", fs.idx.rmsea.toFixed(3), "0.06 or below"],
-  ["SRMR", fs.idx.srmr.toFixed(3), "0.08 or below"],
-  ["Factor correlation", fs.fit.Phi[0][1].toFixed(2), "true value 0.3"]
+  ["Expected χ²", fs.idx.chisq.toFixed(1), `below 15.5 (5% critical value, ${fs.idx.df} df)`, fs.idx.chisq < 15.5],
+  ["CFI", fs.idx.cfi.toFixed(3), "0.95 or above", fs.idx.cfi >= 0.95],
+  ["RMSEA", fs.idx.rmsea.toFixed(3), "0.06 or below", fs.idx.rmsea <= 0.06],
+  ["SRMR", fs.idx.srmr.toFixed(3), "0.08 or below", fs.idx.srmr <= 0.08],
+  ["Factor correlation", fs.fit.Phi[0][1].toFixed(2), "true value 0.3", null]
 ]
+fs_ink = ok => ok === null ? palette.ink : ok ? palette.main : "#b91c1c"
 fs_table = htl.html`<table style="font-size:0.9rem;border-collapse:collapse">
   <thead><tr><th style=${fs_cell + ";text-align:left"}>Index</th><th style=${fs_cell}>Value</th><th style=${fs_cell + ";text-align:left"}>Conventional cutoff</th></tr></thead>
-  <tbody>${fs_rows.map(r => htl.html`<tr><td style=${fs_cell + ";text-align:left"}>${r[0]}</td><td style=${fs_cell}><b>${r[1]}</b></td><td style=${fs_cell + ";text-align:left"}>${r[2]}</td></tr>`)}</tbody></table>`
+  <tbody>${fs_rows.map(r => htl.html`<tr><td style=${fs_cell + ";text-align:left"}>${r[0]}</td><td style=${fs_cell + ";color:" + fs_ink(r[3])}><b>${r[1]}</b></td><td style=${fs_cell + ";text-align:left"}>${r[2]}</td></tr>`)}</tbody></table>`
 fs_how = {
   const x = fs.idx, m = x.N - 1, nc = m * x.F, chi0 = x.df0 + m * x.F0;
   const box = (title, body) => htl.html`<details style="margin:0.3rem 0;font-size:0.88rem"><summary style="cursor:pointer">${title}</summary><div style="padding:0.3rem 0 0.3rem 1rem">${body}</div></details>`;
