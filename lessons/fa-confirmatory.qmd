@@ -92,8 +92,6 @@ Six items, two factors correlated 0.3. The population also has things the model 
 
 A **path diagram** draws a factor model. Circles are latent variables and squares are observed items. A single-headed arrow from a factor to an item is a loading. Each item also has a unique part (the small circle δ below it), with its own variance. A curved two-headed arrow is a covariance: between the factors, or between two unique parts when two items share something the factors don't explain. An arrow that isn't drawn is a parameter fixed at zero, so a CFA's constraints are the arrows it leaves out.
 
-Below, the model that generates the data is on the left and the model we fit is on the right. The parts the fitted model leaves out are in orange, and they appear as you move their sliders away from 0. The fitted model's numbers are its estimates.
-
 ```{ojs}
 //| echo: false
 viewof fs_cross = Inputs.range([0, 0.5], {value: 0.3, step: 0.05, label: "Item 3's loading on factor 2 (not in the model)"})
@@ -146,6 +144,12 @@ htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1
   <figure style="margin:0"><figcaption style="font-weight:600;margin-bottom:0.2rem">Model that generates the data</figcaption>${fs_gen}</figure>
   <figure style="margin:0"><figcaption style="font-weight:600;margin-bottom:0.2rem">Model we fit, with its estimates</figcaption>${fs_est}</figure>
 </div>`
+```
+
+Above, the model that generates the data is on the left and the model we fit is on the right. The parts the fitted model leaves out are in orange, and they appear as you move their sliders away from 0. The fitted model's numbers are its estimates.
+
+```{ojs}
+//| echo: false
 fs_res = fs.S.flatMap((r, i) => r.map((v, j) => ({row: `Item ${i + 1}`, col: `Item ${j + 1}`, res: v - fs.fit.Sigma[i][j]})))
 fs_plot = Plot.plot({
   width: 400, height: 380, padding: 0.04, x: {label: null, axis: "top"}, y: {label: null},
