@@ -94,9 +94,10 @@ A **path diagram** draws a factor model. Circles are latent variables and square
 
 ```{ojs}
 //| echo: false
-viewof fs_cross = Inputs.range([0, 0.5], {value: 0.3, step: 0.05, label: "Item 3's loading on factor 2 (not in the model)"})
-viewof fs_cerr = Inputs.range([0, 0.3], {value: 0, step: 0.05, label: "Error covariance, items 5 and 6 (not in the model)"})
-viewof fs_n = Inputs.range([100, 5000], {value: 500, step: 100, label: "Sample size N"})
+// Shown beside the path diagrams below, not here.
+viewof fs_cross = Inputs.range([0, 0.5], {value: 0.3, step: 0.05, label: "Item 3 on F2 (omitted)", width: 300})
+viewof fs_cerr = Inputs.range([0, 0.3], {value: 0, step: 0.05, label: "δ5–δ6 covariance (omitted)", width: 300})
+viewof fs_n = Inputs.range([100, 5000], {value: 500, step: 100, label: "Sample size N", width: 300})
 ```
 
 ```{ojs}
@@ -125,7 +126,7 @@ fs_path = ({lam, phi, cross = 0, cerr = 0, id}) => {
   if (Math.abs(cross) > 1e-9) arrows.push(load(1, 2, cross, palette.contrast));
   const twoHead = (d, col) => htl.svg`<path d=${d} fill="none" stroke=${col} stroke-width="2" marker-start=${`url(#${id}-${col === palette.contrast ? "c" : "m"})`} marker-end=${`url(#${id}-${col === palette.contrast ? "c" : "m"})`} />`;
   const head = (k, col) => htl.svg`<marker id=${`${id}-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill=${col} /></marker>`;
-  return htl.svg`<svg width="450" height="300" viewBox="0 0 450 300" style="max-width:100%;height:auto">
+  return htl.svg`<svg width="390" height="260" viewBox="0 0 450 300" style="max-width:100%;height:auto">
     <defs>${head("m", palette.main)}${head("c", palette.contrast)}</defs>
     ${twoHead(`M ${fx[0] + 12} ${fy - R + 3} Q 225 -12 ${fx[1] - 12} ${fy - R + 3}`, palette.main)}
     ${lab(225, 22, phi.toFixed(2), palette.main)}
@@ -140,7 +141,8 @@ fs_path = ({lam, phi, cross = 0, cerr = 0, id}) => {
 }
 fs_gen = fs_path({lam: [0.7, 0.6, 0.5, 0.7, 0.6, 0.5], phi: 0.3, cross: fs_cross, cerr: fs_cerr, id: "fsg"})
 fs_est = fs_path({lam: fs.fit.Lambda.map((r, i) => r[i < 3 ? 0 : 1]), phi: fs.fit.Phi[0][1], id: "fse"})
-htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; align-items: center;">
+  <div style="width: 300px">${viewof fs_cross}${viewof fs_cerr}${viewof fs_n}</div>
   <figure style="margin:0"><figcaption style="font-weight:600;margin-bottom:0.2rem">Model that generates the data</figcaption>${fs_gen}</figure>
   <figure style="margin:0"><figcaption style="font-weight:600;margin-bottom:0.2rem">Model we fit, with its estimates</figcaption>${fs_est}</figure>
 </div>`
