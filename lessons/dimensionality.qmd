@@ -106,7 +106,7 @@ quiz({
 **Recall** from [Factor analysis I](fa-exploratory.qmd): with two or more factors, any rotation of the loadings reproduces the correlations exactly as well as any other. The data fix the correlations, not the frame of the factors.
 :::
 
-The same holds here, for the same reason. The model sees the abilities only through $a_1\theta_1 + a_2\theta_2$. Rotate the slopes and the abilities by the same angle and every probability is unchanged, much as [The Rasch model](rasch.qmd) found for shifts of the origin. So a multidimensional model is identified only once a frame is fixed: each $\theta$ gets mean 0 and variance 1, and for an exploratory model with two dimensions `mirt` also fixes one slope at 0 before estimating. Rotation (varimax, oblimin) comes afterwards, as a choice about description.
+The same holds here, for the same reason. The model sees the abilities only through $a_1\theta_1 + a_2\theta_2$. Rotating the slopes and the abilities by the same angle leaves every probability unchanged, much as [The Rasch model](rasch.qmd) found for shifts of the origin. So a multidimensional model is identified only once a frame is fixed: each $\theta$ gets mean 0 and variance 1, and for an exploratory model with two dimensions `mirt` also fixes one slope at 0 before estimating. Rotation (varimax, oblimin) comes afterwards, as a choice about description.
 
 #### Try it: rotate the frame
 
@@ -185,7 +185,7 @@ fit <- mirt(resp, spec, itemtype = "graded")
 
 AIC and BIC charge a second dimension for its extra parameters and say *whether* the gain is worth them, not *how much* better it is on a scale that means the same thing from test to test.
 
-If you've done [Model fit and out-of-sample prediction](fit-prediction.qmd), you've met the answer used here. Hold out a random fifth of the responses (not respondents), fit both models to the rest, and predict the held-out ones ([Stenhaug & Domingue, 2022](https://doi.org/10.1177/01466216211066603)). The InterModel Vigorish ([Domingue et al., 2025](https://doi.org/10.1371/journal.pone.0316491); for item response models, [Domingue et al., 2024](https://doi.org/10.1007/s11336-024-09977-2)) turns each model's predictive accuracy into the weight of an equivalent coin, $w_0$ and $w_1$, and reports $(w_1 - w_0)/w_0$, the expected return on a fair bet placed with the better predictions. For scale: in their simulations the 2PL gained about 0.01 over the Rasch model when slopes varied substantially.
+If you've done [Model fit and out-of-sample prediction](fit-prediction.qmd), you've met the answer used here. We hold out a random fifth of the responses (not respondents), fit both models to the rest, and predict the held-out ones ([Stenhaug & Domingue, 2022](https://doi.org/10.1177/01466216211066603)). The InterModel Vigorish ([Domingue et al., 2025](https://doi.org/10.1371/journal.pone.0316491); for item response models, [Domingue et al., 2024](https://doi.org/10.1007/s11336-024-09977-2)) turns each model's predictive accuracy into the weight of an equivalent coin, $w_0$ and $w_1$, and reports $(w_1 - w_0)/w_0$, the expected return on a fair bet placed with the better predictions. For scale: in their simulations the 2PL gained about 0.01 over the Rasch model when slopes varied substantially.
 
 ### Local dependence
 

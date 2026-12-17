@@ -42,7 +42,7 @@ A response is [polytomous](irw-data.qmd) when it can fall in more than two categ
 
 ### Three ways to split a response
 
-How can models for 0/1 responses handle four categories? Split the response into binary questions, each with its own curve. [Tutz (2022)](https://doi.org/10.1002/wics.1545) builds a taxonomy of ordinal models on this view. Three standard splits give three families: cumulative, sequential and adjacent-category ([Tutz, 1990](https://doi.org/10.1111/j.2044-8317.1990.tb00925.x), [1997](https://doi.org/10.1007/978-1-4757-2691-6_8); [Mellenbergh, 1995](https://doi.org/10.1177/014662169501900110)).
+How can models for 0/1 responses handle four categories? We split the response into binary questions, each with its own curve. [Tutz (2022)](https://doi.org/10.1002/wics.1545) builds a taxonomy of ordinal models on this view. Three standard splits give three families: cumulative, sequential and adjacent-category ([Tutz, 1990](https://doi.org/10.1111/j.2044-8317.1990.tb00925.x), [1997](https://doi.org/10.1007/978-1-4757-2691-6_8); [Mellenbergh, 1995](https://doi.org/10.1177/014662169501900110)).
 
 - **Cumulative** splits ask "is $x$ at least $k$?" for each $k$. The **graded response model** (GRM; [Samejima, 1969](https://doi.org/10.1007/BF03372160)) gives each a 2PL with the item's slope:
 $$\Pr(x \ge k) = \frac{\exp\big(a(\theta - b_k)\big)}{1 + \exp\big(a(\theta - b_k)\big)}, \qquad \Pr(x = k) = \Pr(x \ge k) - \Pr(x \ge k + 1).$$
@@ -221,7 +221,7 @@ quiz({
 
 **Assumptions:** one respondent answers $I$ items with categories $0, \dots, K_i$; the PCM holds for every item; responses are locally independent given $\theta$; the step difficulties $b_{iv}$ are known.
 
-**One item.** Write $\beta_{ik} = \sum_{v=1}^{k} b_{iv}$ (with $\beta_{i0} = 0$; these are sums of step difficulties, not regression coefficients). The PCM is
+**One item.** We write $\beta_{ik} = \sum_{v=1}^{k} b_{iv}$ (with $\beta_{i0} = 0$; these are sums of step difficulties, not regression coefficients). The PCM is
 $$\Pr(x_i = k \mid \theta) = \frac{\exp(k\theta - \beta_{ik})}{D_i(\theta)}, \qquad D_i(\theta) = \sum_{h=0}^{K_i} \exp(h\theta - \beta_{ih}).$$
 Dividing two neighbouring categories gives $\Pr(x_i = k)/\Pr(x_i = k-1) = \exp(\theta - b_{ik})$: the Rasch model for the adjacent pair.
 
@@ -246,7 +246,7 @@ $$I(\theta) = \sum_{k=0}^{K} \frac{\big(\partial \Pr(x = k)/\partial\theta\big)^
 
 #### Try it: what collapsing costs
 
-A GRM item scored 0–3. Compare its information with the item collapsed to 0/1 at one of its boundaries. The shading is where respondents are (a standard normal).
+A GRM item scored 0–3: its information, against the item collapsed to 0/1 at one of its boundaries. The shading is where respondents are (a standard normal).
 
 ```{ojs}
 //| echo: false

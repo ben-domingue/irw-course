@@ -170,9 +170,9 @@ This is the LLTM with an **item residual** ([Janssen, Schepers & Peres, 2004](ht
 
 **Assumptions:** respondents $j = 1, \dots, J$ answer dichotomous items $i = 1, \dots, I$; the Rasch model holds with easiness $\beta_i = \sum_{k=1}^K q_{ik}\eta_k$ for a known $I \times K$ matrix $Q$ of full column rank, $K < I$; responses are locally independent given $\theta$; $\eta$ and the $\theta_j$ are fixed.
 
-Write $r_j = \sum_i x_{ij}$ for respondent $j$'s sum score and $s_i = \sum_j x_{ij}$ for item $i$'s total. The probability of the whole data matrix is
+We write $r_j = \sum_i x_{ij}$ for respondent $j$'s sum score and $s_i = \sum_j x_{ij}$ for item $i$'s total. The probability of the whole data matrix is
 $$\Pr(\mathbf{X}) = \prod_{j,i} \frac{e^{x_{ij}(\theta_j + \beta_i)}}{1 + e^{\theta_j + \beta_i}} = \frac{\exp\big(\sum_j r_j \theta_j + \sum_i s_i \beta_i\big)}{\prod_{j,i}\big(1 + e^{\theta_j + \beta_i}\big)}.$$
-Substitute the constraint: $\sum_i s_i \beta_i = \sum_i s_i \sum_k q_{ik}\eta_k = \sum_k \eta_k t_k$, with $t_k = \sum_i q_{ik} s_i$ the number of 1s given to items with feature $k$. So
+Substituting the constraint, $\sum_i s_i \beta_i = \sum_i s_i \sum_k q_{ik}\eta_k = \sum_k \eta_k t_k$, with $t_k = \sum_i q_{ik} s_i$ the number of 1s given to items with feature $k$. So
 $$\Pr(\mathbf{X}) = \frac{\exp\big(\sum_j r_j \theta_j + \sum_k t_k \eta_k\big)}{\prod_{j,i}\big(1 + e^{\theta_j + \beta_i}\big)}.$$
 Two things follow. The data meet $\theta_j$ only through $r_j$, so the sum score is still sufficient for $\theta$, and conditioning on it removes $\theta$ exactly as in [The Rasch model](rasch.qmd); conditional maximum likelihood for the $\eta_k$ follows ([Fischer, 1973](https://doi.org/10.1016/0001-6918(73)90003-6)). And the data meet the design effects only through the $K$ feature totals $t_k$: the LLTM uses the item totals only through their sums over the items that share a feature. That is the sense in which the LLTM is a Rasch model with a linear constraint, and why the likelihood-ratio test against the unconstrained Rasch model loses one degree of freedom for each item parameter the constraint removes ($I - K$ with this lesson's marginal fits, which estimate $\sigma_\theta$ in both models).
 
@@ -223,7 +223,7 @@ quiz({
 
 ### Person predictors
 
-Add a respondent covariate and the random intercept becomes a residual around a regression:
+With a respondent covariate added, the random intercept becomes a residual around a regression:
 $$\theta_j = \sum_m \gamma_m z_{jm} + \delta_j, \qquad \delta_j \sim N(0, \sigma^2_\delta).$$
 The $\gamma_m$ are differences in $\theta$, estimated inside the measurement model rather than by scoring everyone and then regressing the scores, which carries each score's error into the regression (a cost that shrinks as scores become precise, as on a long test). This is **latent regression** ([Mislevy, 1987](https://doi.org/10.1177/014662168701100106); [Zwinderman, 1991](https://doi.org/10.1007/BF02294492)); in `glmer`, `resp ~ 0 + item + grade + (1 | id)`.
 
@@ -401,7 +401,7 @@ The Test for Reception of Grammar ([Bishop, 1979](https://doi.org/10.1111/j.1469
 #| code-fold: show
 ```
 
-Nothing is missing; the blocks run roughly from easy (a, 0.95 correct) to hard. Treat items and blocks as random:
+Nothing is missing; the blocks run roughly from easy (a, 0.95 correct) to hard. We treat items and blocks as random:
 
 ```{r trog-families}
 #| echo: true
@@ -410,7 +410,7 @@ Nothing is missing; the blocks run roughly from easy (a, 0.95 correct) to hard. 
 
 The variance of difficulty is 5.90 between blocks and 0.35 within them: 94% lies between blocks, as a test built from constructs should show. For new items written for the same constructs, the within-block SD of about 0.6 (the square root of 0.35) is the uncertainty about each.
 
-Are a block's four items independent given $\theta$? Add a child × block effect:
+Are a block's four items independent given $\theta$? We add a child × block effect:
 
 ```{r trog-dependence}
 #| echo: true

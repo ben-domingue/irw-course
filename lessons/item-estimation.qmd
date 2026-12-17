@@ -83,7 +83,7 @@ k1_hide ?
 md`${k1_hide ? "This is all the data contain: which items each respondent got right. The θ column is empty, so there is nothing to put on the horizontal axis." : `Item ${k1_item}: fitted a = **${k1_a.toFixed(2)}**, b = **${k1_b.toFixed(2)}**; true a = ${demoA[k1_i]}, b = ${demoB[k1_i]}.`}`
 ```
 
-With $\theta$ in hand the fit lands close to the truth (item 3: $a$ = 1.53 against 1.6, $b$ = 0.32 against 0.2), and it's ordinary logistic regression. Hide $\theta$ and the problem is circular: the items need $\theta$, and $\theta$ needs the items. Each method below breaks the circle differently.
+With $\theta$ in hand the fit lands close to the truth (item 3: $a$ = 1.53 against 1.6, $b$ = 0.32 against 0.2), and it's ordinary logistic regression. Without $\theta$ the problem is circular: the items need $\theta$, and $\theta$ needs the items. Each method below breaks the circle differently.
 
 ```{ojs}
 //| echo: false
@@ -149,7 +149,7 @@ So CML never estimates a $\theta$ at all, and it assumes nothing about how abili
 ::: {.callout-note collapse="true"}
 ## Go deeper: with two items, JML exactly doubles the difference
 
-**Assumptions:** the Rasch model; two items with difficulties $b_1 < b_2$; responses from many respondents. Write $\delta = b_2 - b_1$.
+**Assumptions:** the Rasch model; two items with difficulties $b_1 < b_2$; responses from many respondents. We write $\delta = b_2 - b_1$.
 
 Respondents who got both items or neither right have no finite $\hat\theta$ and are set aside. Each of the $n$ who remain got exactly one right, so their score equation is $P_1(\hat\theta_j) + P_2(\hat\theta_j) = 1$. By the symmetry of the logistic curve the solution is the midpoint, $\hat\theta_j = (b_1 + b_2)/2$, the same for everyone. Let $n_1$ of them get item 1 right. Item 1's score equation sets its expected number correct equal to $n_1$:
 $$n \cdot \text{logit}^{-1}\Big(\tfrac{b_1 + b_2}{2} - b_1\Big) = n_1 \quad\Longrightarrow\quad \hat\delta_{\text{JML}} = 2\,\text{logit}\Big(\frac{n_1}{n}\Big).$$
@@ -354,7 +354,7 @@ quiz({
 ::: {.callout-note collapse="true"}
 ## Go deeper: one EM cycle for the Rasch model, by hand
 
-**Assumptions:** the Rasch model, $P_i(t) = \text{logit}^{-1}(t - b_i)$; abilities drawn from a known distribution with weights $w_q$ at nodes $t_q$; every respondent answers all $I$ items. Write $\varepsilon_i = e^{-b_i}$.
+**Assumptions:** the Rasch model, $P_i(t) = \text{logit}^{-1}(t - b_i)$; abilities drawn from a known distribution with weights $w_q$ at nodes $t_q$; every respondent answers all $I$ items. We write $\varepsilon_i = e^{-b_i}$.
 
 **E step.** For respondent $j$ with sum score $r_j$, the likelihood at node $q$ factorizes as in the Rasch lesson's Go deeper callout: $L(\mathbf{x}_j \mid t_q) = e^{r_j t_q}\prod_i \varepsilon_i^{x_{ij}} / \prod_i (1 + e^{t_q - b_i})$. The factor $\prod_i \varepsilon_i^{x_{ij}}$ doesn't depend on $q$, so it cancels from $W_{jq}$:
 $$W_{jq} = \frac{e^{r_j t_q}\, w_q \big/ \prod_i (1 + e^{t_q - b_i})}{\sum_{q'} e^{r_j t_{q'}}\, w_{q'} \big/ \prod_i (1 + e^{t_{q'} - b_i})}.$$

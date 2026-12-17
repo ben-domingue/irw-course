@@ -37,7 +37,7 @@ By the end of this lesson you should be able to:
 **Recall** from [Response time and the speed-accuracy tradeoff](response-time.qmd): the hierarchical model assumes conditional independence. Given ability, speed and the item parameters, a response's time carries no further information about whether it was right. In all four tables the conditional accuracy function showed otherwise, in a different shape each time.
 :::
 
-A respondent is deciding whether a string of letters is a word. Keep a running total of the evidence, $x$, that starts at $z$ and moves upward on average when the string is a word. When it reaches an upper boundary at $\alpha$ the respondent says "word"; when it falls to 0 they say "nonword". The time to get there plus a **non-decision time** $T_{er}$, for seeing the string and pressing the key, is the response time. Formally, over each small interval $dt$ the total moves by $v\,dt$ plus normal noise with SD $s\sqrt{dt}$. This is the diffusion model ([Ratcliff, 1978](https://doi.org/10.1037/0033-295X.85.2.59); [Ratcliff & McKoon, 2008](https://doi.org/10.1162/neco.2008.12-06-420)), with four parameters:
+A respondent is deciding whether a string of letters is a word. They keep a running total of the evidence, $x$, that starts at $z$ and moves upward on average when the string is a word. When it reaches an upper boundary at $\alpha$ the respondent says "word"; when it falls to 0 they say "nonword". The time to get there plus a **non-decision time** $T_{er}$, for seeing the string and pressing the key, is the response time. Formally, over each small interval $dt$ the total moves by $v\,dt$ plus normal noise with SD $s\sqrt{dt}$. This is the diffusion model ([Ratcliff, 1978](https://doi.org/10.1037/0033-295X.85.2.59); [Ratcliff & McKoon, 2008](https://doi.org/10.1162/neco.2008.12-06-420)), with four parameters:
 
 - the **drift** $v$: the quality of the evidence, how fast the total moves toward the correct boundary;
 - the **boundary separation** $\alpha$: how much evidence the respondent requires, their caution;
@@ -141,7 +141,7 @@ The closed forms can be run backwards. **EZ-diffusion** ([Wagenmakers, van der M
 
 Accuracy gives the product: $L = \text{logit}(P_c) = \alpha v$. The variance of the decision time (which is also the variance of the response time, since $T_{er}$ is constant) is a second function of $\alpha$ and $v$; eliminating $\alpha$ gives
 $$v = \text{sign}\!\left(P_c - \tfrac12\right)\left[\frac{L\left(P_c^2 L - P_c L + P_c - \tfrac12\right)}{V}\right]^{1/4}, \qquad \alpha = \frac{L}{v}.$$
-The mean decision time then follows from the closed form in the main text, and $T_{er} = M - \frac{\alpha}{2v}\,\frac{1 - e^{-\alpha v}}{1 + e^{-\alpha v}}$ ([Wagenmakers et al., 2007](https://doi.org/10.3758/BF03194023)). With $s = 0.1$, multiply $v$ and $\alpha$ by 0.1.
+The mean decision time then follows from the closed form in the main text, and $T_{er} = M - \frac{\alpha}{2v}\,\frac{1 - e^{-\alpha v}}{1 + e^{-\alpha v}}$ ([Wagenmakers et al., 2007](https://doi.org/10.3758/BF03194023)). With $s = 0.1$, $v$ and $\alpha$ are both multiplied by 0.1.
 
 Two edge cases need care. At $P_c = 1$ the logit is infinite; the code replaces $P_c$ with $1 - 1/(2n)$ for $n$ trials, counting half an error. At $P_c = 0.5$ the drift is zero and $\alpha$ is undefined. The Simulate section checks the equations by recovery: data generated with known parameters give them back.
 :::
@@ -164,7 +164,7 @@ quiz({
 **Recall** from [From the 1PL to the 4PL](1pl-to-4pl.qmd): the 2PL is $\Pr(x_{ij} = 1) = \text{logit}^{-1}\big(a_i(\theta_j - b_i)\big)$, where the slope or discrimination $a_i$ sets how quickly the probability rises as $\theta$ passes $b_i$.
 :::
 
-Now let the drift depend on who meets which item: $v_{ij} = \theta_j - b_i$, the respondent's ability minus the item's difficulty. Put that into the accuracy formula:
+Now let the drift depend on who meets which item: $v_{ij} = \theta_j - b_i$, the respondent's ability minus the item's difficulty. Putting that into the accuracy formula gives
 $$\Pr(x_{ij} = 1) = \frac{1}{1 + e^{-\alpha(\theta_j - b_i)}}.$$
 That is a 2PL whose slope is the boundary separation. [Tuerlinckx and De Boeck (2005)](https://doi.org/10.1007/s11336-000-0810-3) read discrimination this way: the amount of information collected before responding. Whose boundary is it? If it belongs to the item (a time limit, a format that invites care), $\alpha_i$ is an ordinary item slope. If it belongs to the respondent, a cautious respondent's answers discriminate more: a slope that varies by person, which the 2PL doesn't have. [Van der Maas et al. (2011)](https://doi.org/10.1037/a0022749) follow this line to a new model for accuracy and speed, and `diffIRT` fits diffusion item response models ([Molenaar, Tuerlinckx & van der Maas, 2015](https://doi.org/10.18637/jss.v066.i04)).
 
@@ -316,7 +316,7 @@ Roughly. Errors take 0.633 s and correct responses 0.639 s; within a respondent,
 #| code-fold: show
 ```
 
-The median respondent has drift 1.98, boundary 1.13 and non-decision time 0.44 s. EZ pools each respondent's words and nonwords into one drift, a simplification problem 2 undoes. Set these beside the response-time lesson's estimates: an ability from a Rasch-type `glmer` fit and a speed from the lognormal `lmer` fit.
+The median respondent has drift 1.98, boundary 1.13 and non-decision time 0.44 s. EZ pools each respondent's words and nonwords into one drift, a simplification problem 2 undoes. We set these beside the response-time lesson's estimates: an ability from a Rasch-type `glmer` fit and a speed from the lognormal `lmer` fit.
 
 ```{ojs}
 //| echo: false

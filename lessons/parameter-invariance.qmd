@@ -38,7 +38,7 @@ By the end of this lesson you should be able to:
 
 ### Invariance belongs to the model
 
-What does it mean for an item's parameters to be the same in two groups? Think of a regression line. If $y$ depends linearly on $x$ in a population, a sample drawn only from small values of $x$ and a sample drawn only from large ones estimate the same line, though each sees only part of it. An item characteristic curve is a regression of the response on $\theta$, so the same holds: if the 2PL is true in a population, the same $a$ and $b$ govern responses in every subgroup of it, whatever its range of ability ([Lord, 1980](https://doi.org/10.4324/9780203056615); [Rupp & Zumbo, 2006](https://doi.org/10.1177/0013164404273942)).
+What does it mean for an item's parameters to be the same in two groups? Consider a regression line. If $y$ depends linearly on $x$ in a population, a sample drawn only from small values of $x$ and a sample drawn only from large ones estimate the same line, though each sees only part of it. An item characteristic curve is a regression of the response on $\theta$, so the same holds: if the 2PL is true in a population, the same $a$ and $b$ govern responses in every subgroup of it, whatever its range of ability ([Lord, 1980](https://doi.org/10.4324/9780203056615); [Rupp & Zumbo, 2006](https://doi.org/10.1177/0013164404273942)).
 
 [Baker (2001, ch. 3, pp. 51–55)](https://eric.ed.gov/?id=ED458219) illustrates this with two groups of respondents, one with abilities from −3 to −1 and one from +1 to +3. Fitting the item's curve to each group separately gives $b = -0.39$ and $a = 1.27$ both times: one group sees the lower tail, the other the upper tail, and both tails belong to one curve. The widget repeats the exercise. As in Baker's illustration, the abilities are known, so each fit is a logistic regression on $\theta$.
 
@@ -88,7 +88,7 @@ md`True item (dashed): a = 1.27, b = −0.39. Group 1: ${bk_txt(bk_g1)}. Group 2
 
 With sampling error off, both groups recover the true curve exactly, wherever you put them: that is Baker's figure. Turn sampling error on and the estimates wobble, most for a group far from the item. At the defaults, group 2 sits where nearly everyone answers correctly, and its proportions reveal little about the curve's shape. Add respondents and both fits close in on the dashed line. Invariance is a statement about the curve; estimates only approach it.
 
-Compare the classical difficulty, the proportion correct. At the defaults it is about 0.15 in group 1 and above 0.9 in group 2 (read the points). Baker makes the same contrast: the proportion correct describes an item *in a group*, while $b$ describes the item.
+Consider the classical difficulty, the proportion correct. At the defaults it is about 0.15 in group 1 and above 0.9 in group 2 (read the points). Baker makes the same contrast: the proportion correct describes an item *in a group*, while $b$ describes the item.
 
 ```{ojs}
 //| echo: false
@@ -155,11 +155,11 @@ Before linking, the fifteen items lie on a straight line, just not the identity 
 
 **Assumptions:** the 2PL holds in a population with item parameters $a_i, b_i$; group $g$'s abilities are normal with mean $\mu_g$ and SD $\sigma_g$ on the population's scale; the software fixes each group's mean at 0 and SD at 1.
 
-**One group.** Write $\theta = \mu_g + \sigma_g\theta^*$, so that $\theta^*$ has mean 0 and SD 1 in group $g$. Then
+**One group.** We write $\theta = \mu_g + \sigma_g\theta^*$, so that $\theta^*$ has mean 0 and SD 1 in group $g$. Then
 $$a_i(\theta - b_i) = a_i(\mu_g + \sigma_g\theta^* - b_i) = a_i\sigma_g\Big(\theta^* - \frac{b_i - \mu_g}{\sigma_g}\Big),$$
 so the group's responses follow a 2PL in $\theta^*$ with $a_i^* = a_i\sigma_g$ and $b_i^* = (b_i - \mu_g)/\sigma_g$.
 
-**Two groups.** Eliminate $b_i$ using $b_i = \mu_1 + \sigma_1 b_{i1}^*$:
+**Two groups.** Eliminating $b_i$ using $b_i = \mu_1 + \sigma_1 b_{i1}^*$ gives
 $$b_{i2}^* = \frac{\sigma_1}{\sigma_2}\,b_{i1}^* + \frac{\mu_1 - \mu_2}{\sigma_2}, \qquad a_{i2}^* = \frac{\sigma_2}{\sigma_1}\,a_{i1}^*.$$
 Every item obeys the same $A = \sigma_1/\sigma_2$ and $B = (\mu_1 - \mu_2)/\sigma_2$: difficulties map by $b_2 = A b_1 + B$ and slopes by $a_2 = a_1/A$, the linking relation of [Linking and equating](equating.qmd). Because $A$ and $B$ are common to all items, two sets of estimates carry a test of invariance: after the best common $A$ and $B$, the items should agree up to estimation error. An item that doesn't is functioning differently in the two groups ([Differential item functioning](dif.qmd)).
 
@@ -327,7 +327,7 @@ predict({
 #| fig-height: 4.5
 ```
 
-Read the table a row at a time.
+We read the table a row at a time.
 
 - **Random halves.** Rasch difficulties correlate 1.00, 2PL difficulties 0.99 and 2PL slopes 0.97. This is the baseline: two samples from one population, differing only by estimation error.
 - **Women and men.** Rasch difficulties correlate 0.99, with an average shift of −0.24: on the women's scale the items are about a quarter of a logit easier. Read with common item functioning as the anchor, that is women scoring higher on average; a shift shared by every item and a difference in group means can't be told apart without such an assumption. The 2PL slopes agree less well (0.92), but slopes are the noisier parameter even between random halves (0.97).

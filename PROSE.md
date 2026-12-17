@@ -1,7 +1,7 @@
 # Prose rules
 
 **Adopted 2026-09-24.** Rules 1–3 are Ben's; Ben accepted 4–6, which Claude proposed.
-Rule 7 (emphasis) was approved by Ben on 2026-12-16.
+Rule 7 (emphasis) was approved by Ben on 2026-12-16; rule 8 (narrate with "we") is Ben's, 2026-12-17.
 More may be added.
 
 `PROTOCOL.md` governs a lesson's structure and §6 there governs voice. This file
@@ -137,6 +137,24 @@ code and math formatting, and titles of works in italics.
 **Screen.** Every `**...**` and `*...*` (or `_..._`) in the prose. For bold, check that
 the sentence defines the term, that this lesson is its home, and that the term recurs
 in the course. For italics, check that removing the italics loses a contrast.
+
+## 8. Narrate with "we", not bare imperatives
+
+**Rule.** When the text takes a step itself (writes a model down, fits it, compares two
+fits, works a derivation), say who is doing it: "we". Don't drop the subject. Not
+"Write that down for one item: a latent response..." but "For one item, we can write
+that idea down as a latent response...". A recast without a verb of doing works too
+("Taking expectations and subtracting gives..."). Don't just put "Let's" in front.
+
+**Allows.** The conventional openers *Consider*, *Suppose*, *Recall* and *Note* (and the
+**Recall** callouts), and "Let $x$ be..." in math. Direct instructions where the reader
+is asked to act: widget directions ("Move $N$ from 500 to 2,000"), invitations to edit
+and rerun code ("Try `n <- 50`"), Problems, quizzes and notes for instructors.
+
+**Screen.** Sentences in the prose (outside code chunks) that open with a bare verb:
+*Write, Fit, Take, Compare, Start, Look, Go, Plot, Use, Turn, Multiply, Count...* For
+each hit, ask whether the reader is being told to do something or the text is narrating
+its own step. Only the second kind changes.
 
 ---
 

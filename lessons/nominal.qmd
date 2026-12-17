@@ -22,7 +22,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Score a multiple-choice item 0/1 and two respondents who both got it wrong look the same, though one chose the answer a nearly-right reader would choose and the other the answer nobody who read the question would. [Guessing and priors](guessing-priors.qmd) asked what to do about the floor of an item's curve; this lesson asks what the wrong answers reveal. It gives every option its own curve (Bock's nominal response model), reads those curves, adds a "don't know" state (Thissen and Steinberg's multiple-choice model), and fits the models to the Reading the Mind in the Eyes Test and a medical residency exam. The short answers: the wrong answers add information about the respondents who miss items, and they point to the handful of items where the keyed answer behaves like a wrong one. Both findings depend on keeping the option chosen rather than only whether it was keyed.
+If a multiple-choice item is scored 0/1, two respondents who both got it wrong look the same, though one chose the answer a nearly-right reader would choose and the other the answer nobody who read the question would. [Guessing and priors](guessing-priors.qmd) asked what to do about the floor of an item's curve; this lesson asks what the wrong answers reveal. It gives every option its own curve (Bock's nominal response model), reads those curves, adds a "don't know" state (Thissen and Steinberg's multiple-choice model), and fits the models to the Reading the Mind in the Eyes Test and a medical residency exam. The short answers: the wrong answers add information about the respondents who miss items, and they point to the handful of items where the keyed answer behaves like a wrong one. Both findings depend on keeping the option chosen rather than only whether it was keyed.
 
 ## Goals
 
@@ -154,7 +154,7 @@ We return to this item below.
 
 For the nominal model the formula gives something simple: an item's information is the variance of its option slopes, weighted by how likely each option is at $\theta$,
 $$I(\theta) = \sum_k P_k(\theta)\,\big(a_k - \bar a(\theta)\big)^2, \qquad \bar a(\theta) = \sum_k P_k(\theta)\,a_k.$$
-Scoring 0/1 merges the three distractors into one category. What does that cost? Split the variance into a part between "key" and "not key" and a part among the distractors:
+Scoring 0/1 merges the three distractors into one category. What does that cost? We split the variance into a part between "key" and "not key" and a part among the distractors:
 $$I(\theta) = \underbrace{P(1 - P)\,(a_{\text{key}} - \bar a_D)^2}_{\text{scored 0/1}} \;+\; (1 - P)\,\text{Var}_D(a \mid \theta),$$
 where $P$ is the key's probability, and $\bar a_D$ and $\text{Var}_D$ are the mean and variance of the slopes among the distractors, weighted by how often each is chosen at $\theta$. The first term is the information in the 0/1 score; the second is what the distractors add. The second term is weighted by $1 - P$, the chance of choosing a distractor at all, so it matters below the item's difficulty and fades above it. The Go deeper callout derives both lines.
 
@@ -270,7 +270,7 @@ quiz({
 
 ### Nominal and ordinal are two ends of one range
 
-Bock's model assumes no order. Give option $k$ the slope $a \cdot k$ and it becomes the GPCM, with the categories ordered in advance (problem 1; [Thissen & Steinberg, 1986](https://doi.org/10.1007/BF02295596)). Between the two ends, the fitted slopes of a nominal model show how ordered the categories are: a Likert item whose slopes come out in the order of its categories behaves as ordinal, and one whose neighbouring categories share a slope is using fewer categories than it offers. [Nalbandyan, Gilbert, Franco and Domingue (2026)](https://doi.org/10.1177/00131644261440556) use nominal fits this way to ask how ordered the categories of rating scales are. The order of categories, like the order of options, is something the data can check.
+Bock's model assumes no order. With option $k$'s slope set to $a \cdot k$ it becomes the GPCM, with the categories ordered in advance (problem 1; [Thissen & Steinberg, 1986](https://doi.org/10.1007/BF02295596)). Between the two ends, the fitted slopes of a nominal model show how ordered the categories are: a Likert item whose slopes come out in the order of its categories behaves as ordinal, and one whose neighbouring categories share a slope is using fewer categories than it offers. [Nalbandyan, Gilbert, Franco and Domingue (2026)](https://doi.org/10.1177/00131644261440556) use nominal fits this way to ask how ordered the categories of rating scales are. The order of categories, like the order of options, is something the data can check.
 
 ## Simulate
 

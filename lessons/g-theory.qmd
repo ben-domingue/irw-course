@@ -57,7 +57,7 @@ Two refinements. First, a decision maker may care about only part of the univers
 
 ### Variance components
 
-How big is each source of error? To find out, write a rating as a sum of pieces, one for each source. Take the cleverness design: every person $p$ does every task $t$, and every rater $r$ rates every response, so all three are **crossed**. A rating is a sum of effects:
+How big is each source of error? To find out, we write a rating as a sum of pieces, one for each source. In the cleverness design, every person $p$ does every task $t$, and every rater $r$ rates every response, so all three are **crossed**. A rating is a sum of effects:
 $$X_{ptr} = \mu + \nu_p + \nu_t + \nu_r + \nu_{pt} + \nu_{pr} + \nu_{tr} + \nu_{ptr,e}.$$
 Each $\nu$ is a random effect with mean zero and its own variance, and the effects are uncorrelated, so the variance of one rating splits into seven **variance components**, $\sigma^2_p + \sigma^2_t + \dots + \sigma^2_{ptr,e}$ ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)). $\sigma^2_p$ is how much people differ, the signal; $\sigma^2_r$, how much raters differ in severity; $\sigma^2_{pt}$, how much people's standing changes from task to task; $\sigma^2_{pr}$, raters disagreeing about who is better. The last term mixes the three-way interaction with whatever else the design can't separate from it, hence the $e$.
 
@@ -80,7 +80,7 @@ For an **absolute** decision (is this score above 3? how clever is this list, on
 $$\sigma^2_\Delta = \sigma^2_\delta + \frac{\sigma^2_t}{n_t} + \frac{\sigma^2_r}{n_r} + \frac{\sigma^2_{tr}}{n_t n_r}.$$
 Each coefficient sets the universe-score variance against one of these error variances ([Brennan, 2001](https://doi.org/10.1007/978-1-4757-3456-0)): the **generalizability coefficient** $E\rho^2 = \sigma^2_p/(\sigma^2_p + \sigma^2_\delta)$ and the **dependability coefficient** $\Phi = \sigma^2_p/(\sigma^2_p + \sigma^2_\Delta)$. Since $\sigma^2_\Delta \ge \sigma^2_\delta$, $\Phi$ is never the larger. Error near a cut score is taken up in [What does a score mean?](score-meaning.qmd).
 
-Both have the form of reliability in [Classical test theory and reliability](ctt-reliability.qmd), $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$: the "true" variance is universe-score variance, $\sigma^2_p$, what stays with a person across the conditions we generalize over, and the error is what changes from one sample of conditions to another. Fix a facet and the split moves (the interrater section shows how).
+Both have the form of reliability in [Classical test theory and reliability](ctt-reliability.qmd), $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$: the "true" variance is universe-score variance, $\sigma^2_p$, what stays with a person across the conditions we generalize over, and the error is what changes from one sample of conditions to another. Fixing a facet moves the split (the interrater section shows how).
 
 #### Try it: the two coefficients side by side
 
@@ -143,7 +143,7 @@ quiz({
 ```
 
 
-What does the simplest case look like? Keep one facet, items, in a persons × items design. Then $\sigma^2_\delta = \sigma^2_{pi,e}/n_i$ and
+What does the simplest case look like? Keeping one facet, items, gives a persons × items design. Then $\sigma^2_\delta = \sigma^2_{pi,e}/n_i$ and
 $$E\rho^2 = \frac{\sigma^2_p}{\sigma^2_p + \sigma^2_{pi,e}/n_i},$$
 which is Cronbach's alpha ([Cronbach, 1951](https://doi.org/10.1007/BF02310555); [Hoyt, 1941](https://doi.org/10.1007/BF02289270), estimated reliability from the same analysis of variance). The callout shows why.
 
@@ -155,7 +155,7 @@ which is Cronbach's alpha ([Cronbach, 1951](https://doi.org/10.1007/BF02310555);
 In a two-way analysis of variance without replication, $E(MS_p) = \sigma^2_{pi,e} + n_i\sigma^2_p$ and $E(MS_{pi,e}) = \sigma^2_{pi,e}$, so $\hat\sigma^2_p = (MS_p - MS_{pi,e})/n_i$, $\hat\sigma^2_{pi,e} = MS_{pi,e}$, and
 $$\widehat{E\rho^2} = \frac{\hat\sigma^2_p}{\hat\sigma^2_p + \hat\sigma^2_{pi,e}/n_i} = 1 - \frac{MS_{pi,e}}{MS_p}.$$
 
-**Why it is alpha.** Write $X_p = \sum_i X_{pi}$ for a person's total and $X_{\cdot i}$ for item $i$'s column, and use sample variances with divisor $n_p - 1$. The persons sum of squares is $n_i$ times the sum of squared deviations of person means, so $MS_p = \text{Var}(X_p)/n_i$. The residual sum of squares is what is left of the total after the person and item parts, $(n_p - 1)\big[\sum_i \text{Var}(X_{\cdot i}) - \text{Var}(X_p)/n_i\big]$, on $(n_p-1)(n_i-1)$ degrees of freedom. So
+**Why it is alpha.** We write $X_p = \sum_i X_{pi}$ for a person's total and $X_{\cdot i}$ for item $i$'s column, and use sample variances with divisor $n_p - 1$. The persons sum of squares is $n_i$ times the sum of squared deviations of person means, so $MS_p = \text{Var}(X_p)/n_i$. The residual sum of squares is what is left of the total after the person and item parts, $(n_p - 1)\big[\sum_i \text{Var}(X_{\cdot i}) - \text{Var}(X_p)/n_i\big]$, on $(n_p-1)(n_i-1)$ degrees of freedom. So
 $$\frac{MS_{pi,e}}{MS_p} = \frac{n_i\sum_i \text{Var}(X_{\cdot i}) - \text{Var}(X_p)}{(n_i - 1)\,\text{Var}(X_p)},$$
 and
 $$1 - \frac{MS_{pi,e}}{MS_p} = \frac{n_i}{n_i - 1}\left(1 - \frac{\sum_i \text{Var}(X_{\cdot i})}{\text{Var}(X_p)}\right) = \alpha. \qquad\blacksquare$$
@@ -176,7 +176,7 @@ quiz({
 
 ### D studies: what would another design give?
 
-A **decision study** (D study) uses the G study's components to ask what a different design would give for the universe of generalization: which facets are random, and how many conditions of each are averaged over. Change $n_t$ and $n_r$ in the formulas and recompute. With one facet this is Spearman–Brown (problem 1); with two, the components show which lever moves the coefficient more.
+A **decision study** (D study) uses the G study's components to ask what a different design would give for the universe of generalization: which facets are random, and how many conditions of each are averaged over. We change $n_t$ and $n_r$ in the formulas and recompute. With one facet this is Spearman–Brown (problem 1); with two, the components show which lever moves the coefficient more.
 
 #### Try it: a D study
 
@@ -418,7 +418,7 @@ E(MS_{pt}) &= \sigma^2_{rt:p,e} + n_r\sigma^2_{pt}\\
 E(MS_{rt:p,e}) &= \sigma^2_{rt:p,e}
 \end{aligned}$$
 
-Set each mean square equal to its expectation and solve from the bottom up: $\hat\sigma^2_{rt:p,e} = MS_{rt:p,e}$, $\hat\sigma^2_{pt} = (MS_{pt} - MS_{rt:p,e})/n_r$, $\hat\sigma^2_{r:p} = (MS_{r:p} - MS_{rt:p,e})/n_t$, $\hat\sigma^2_t = (MS_t - MS_{pt})/(n_p n_r)$, and $\hat\sigma^2_p = (MS_p - MS_{r:p} - MS_{pt} + MS_{rt:p,e})/(n_r n_t)$. These are the lines of `v_anova`, which writes `c` for criteria. Some teachers read more than one of these essays; the nested analysis ignores that and treats each essay's three as its own.
+We set each mean square equal to its expectation and solve from the bottom up: $\hat\sigma^2_{rt:p,e} = MS_{rt:p,e}$, $\hat\sigma^2_{pt} = (MS_{pt} - MS_{rt:p,e})/n_r$, $\hat\sigma^2_{r:p} = (MS_{r:p} - MS_{rt:p,e})/n_t$, $\hat\sigma^2_t = (MS_t - MS_{pt})/(n_p n_r)$, and $\hat\sigma^2_p = (MS_p - MS_{r:p} - MS_{pt} + MS_{rt:p,e})/(n_r n_t)$. These are the lines of `v_anova`, which writes `c` for criteria. Some teachers read more than one of these essays; the nested analysis ignores that and treats each essay's three as its own.
 :::
 
 Now the same design by REML, next to the full sparse fit with its components combined to match (rater within essay is rater plus essay × rater; the residual absorbs criterion × rater):

@@ -23,7 +23,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Two groups of children take a vocabulary test, and one group scores higher. Is the test fair to both? A difference in scores is not, by itself, evidence of unfairness: the groups may differ in vocabulary. What we can check is narrower and more useful. Take children from the two groups who do equally well on the test as a whole: do they find each item equally hard? An item on which they don't shows **differential item functioning** (DIF). [Fairness in testing](fairness.qmd) separated impact from bias; this lesson finds bias item by item. It builds the two standard methods, Mantel–Haenszel and logistic regression, takes on the question of what to match on, and applies all of it to a first-grade vocabulary test from a randomized trial, grouping the children seven demographic ways and then one more.
+Two groups of children take a vocabulary test, and one group scores higher. Is the test fair to both? A difference in scores is not, by itself, evidence of unfairness: the groups may differ in vocabulary. What we can check is narrower and more useful. Consider children from the two groups who do equally well on the test as a whole: do they find each item equally hard? An item on which they don't shows **differential item functioning** (DIF). [Fairness in testing](fairness.qmd) separated impact from bias; this lesson finds bias item by item. It builds the two standard methods, Mantel–Haenszel and logistic regression, takes on the question of what to match on, and applies all of it to a first-grade vocabulary test from a randomized trial, grouping the children seven demographic ways and then one more.
 
 ## Goals
 
@@ -48,7 +48,7 @@ By the end of this lesson you should be able to:
 **Recall** from [From the 1PL to the 4PL](1pl-to-4pl.qmd): an item characteristic curve's difficulty $b$ slides it left and right, and its slope $a$ sets how steeply it rises. Curves with different slopes cross.
 :::
 
-An item shows DIF if respondents with the same $\theta$ but in different groups have different chances of answering it correctly ([Lord, 1980, "Study of item bias"](https://doi.org/10.4324/9780203056615-20); [AERA, APA & NCME, 2014, p. 51](https://www.testingstandards.net/open-access-files.html)). Give each group its own curve. If they differ only in $b$, one group finds the item harder at every $\theta$: **uniform DIF**. If they differ in $a$, the curves cross and the item favours one group at low $\theta$ and the other at high: **non-uniform DIF**. The group we are asking about is the **focal** group; the comparison is the **reference** group.
+An item shows DIF if respondents with the same $\theta$ but in different groups have different chances of answering it correctly ([Lord, 1980, "Study of item bias"](https://doi.org/10.4324/9780203056615-20); [AERA, APA & NCME, 2014, p. 51](https://www.testingstandards.net/open-access-files.html)). We can give each group its own curve. If they differ only in $b$, one group finds the item harder at every $\theta$: **uniform DIF**. If they differ in $a$, the curves cross and the item favours one group at low $\theta$ and the other at high: **non-uniform DIF**. The group we are asking about is the **focal** group; the comparison is the **reference** group.
 
 #### An example: who recognizes which authors?
 
@@ -66,7 +66,7 @@ The Dutch Author Recognition Test shows respondents 132 names and asks which are
 #| fig-height: 2.6
 ```
 
-At the same total, men recognize J.R.R. Tolkien 23 percentage points more often than women and Tom Clancy 20 points more often; women recognize Jane Austen 41 points more often, and Emily Brontë 22. Matching matters: men recognize a few more authors overall (34 of 90 on average, against 31), and Clancy's raw gap of 30 points shrinks to 20 once totals are equal. How firm are these differences? Nine of the 90 authors differ at $p < .05$ (a test built below), about twice the 4.5 expected by chance, but after a Holm correction for 90 tests only Austen remains. Read the example as a picture of what DIF is (an item that works differently for people equal on the construct), not as a finding about these authors.
+At the same total, men recognize J.R.R. Tolkien 23 percentage points more often than women and Tom Clancy 20 points more often; women recognize Jane Austen 41 points more often, and Emily Brontë 22. Matching matters: men recognize a few more authors overall (34 of 90 on average, against 31), and Clancy's raw gap of 30 points shrinks to 20 once totals are equal. How firm are these differences? Nine of the 90 authors differ at $p < .05$ (a test built below), about twice the 4.5 expected by chance, but after a Holm correction for 90 tests only Austen remains. The example is a picture of what DIF is (an item that works differently for people equal on the construct), not as a finding about these authors.
 
 The widget shows why raw proportions won't do: the raw gap mixes impact with DIF.
 
@@ -162,7 +162,7 @@ Add DIF items and the blue (clean) dots rise together: on a contaminated total, 
 
 **Assumptions:** two groups; a unidimensional item response model (here the 2PL) fitted in each group; some unknown subset of items has DIF.
 
-**Why an anchor is unavoidable.** Fit the 2PL separately in each group and each fit fixes its own scale (mean 0, SD 1 for $\theta$). To compare the groups we need the difference between their means, and each item gives an estimate of it: if item $i$ has no DIF, the shift in its intercept between groups, divided by its slope, is the difference in means. If every item shifted by the same amount, the data could not show whether the groups differ or the items do. Some items have to be assumed free of DIF (the anchor), or some other assumption has to pin down the scale. The matching score makes this assumption implicitly: it treats the whole test as the anchor. Purification refines the choice iteratively, but it starts from a contaminated total, and simulations disagree about when it helps ([Zwick, 2012, pp. 16–22](https://doi.org/10.1002/j.2333-8504.2012.tb02290.x)).
+**Why an anchor is unavoidable.** If we fit the 2PL separately in each group, each fit fixes its own scale (mean 0, SD 1 for $\theta$). To compare the groups we need the difference between their means, and each item gives an estimate of it: if item $i$ has no DIF, the shift in its intercept between groups, divided by its slope, is the difference in means. If every item shifted by the same amount, the data could not show whether the groups differ or the items do. Some items have to be assumed free of DIF (the anchor), or some other assumption has to pin down the scale. The matching score makes this assumption implicitly: it treats the whole test as the anchor. Purification refines the choice iteratively, but it starts from a contaminated total, and simulations disagree about when it helps ([Zwick, 2012, pp. 16–22](https://doi.org/10.1002/j.2333-8504.2012.tb02290.x)).
 
 **Robust scaling.** [Halpin (2024)](https://doi.org/10.1007/s11336-024-09957-6) recasts DIF as outlier detection. Each item's implied estimate of the group difference is one data point; items without DIF cluster around the true difference, and DIF items are outliers. A robust estimator of the centre (a redescending M-estimator, which gives far-out items zero weight) estimates the group difference without choosing anchors in advance, and it is tuned so that items without DIF are flagged at a chosen false-positive rate. Wald tests then compare each item with that robust centre. The paper develops it for the 2PL in two independent groups. The `robustDIF` package ([Halpin, 2026](https://doi.org/10.32614/CRAN.package.robustDIF)) implements it with Tukey's bisquare, taking separate `mirt` fits as input, and also tests whether ignoring DIF changes the estimated difference between groups. In place of a trusted anchor it assumes that items without DIF are the majority and cluster together, which matters in a trial where the program may have moved any item. *With real data* runs it on the vocabulary test.
 :::
@@ -185,7 +185,7 @@ quiz({
 
 ### The Mantel–Haenszel procedure and the ETS categories
 
-At each total score $k$, cross group with right and wrong on the studied item. Write $A_k, B_k$ for the reference group's right and wrong answers, $C_k, D_k$ for the focal group's, and $n_k$ for everyone at that score. The common odds ratio
+At each total score $k$, cross group with right and wrong on the studied item. We write $A_k, B_k$ for the reference group's right and wrong answers, $C_k, D_k$ for the focal group's, and $n_k$ for everyone at that score. The common odds ratio
 $$\hat\alpha_{MH} = \frac{\sum_k A_k D_k / n_k}{\sum_k B_k C_k / n_k}$$
 pools the tables ([Mantel & Haenszel, 1959](https://doi.org/10.1093/jnci/22.4.719)); a chi-square tests whether it is 1. [Holland and Thayer (1986)](https://doi.org/10.1002/j.2330-8516.1986.tb00186.x) brought it to DIF, reported on ETS's scale of item difficulty,
 $$\Delta_{MH} = -2.35 \ln \hat\alpha_{MH},$$
@@ -206,7 +206,7 @@ The Mantel–Haenszel procedure needs only a matching score and counts, and it i
 **Recall** from [The Rasch model](rasch.qmd): the sum score is sufficient for $\theta$. Conditioning on it removes $\theta$: $\Pr(\mathbf{x} \mid r, \theta) = \prod_i \varepsilon_i^{x_i} / \gamma_r(\boldsymbol\varepsilon)$, with $\varepsilon_i = e^{-b_i}$ and $\gamma_r$ the elementary symmetric function.
 :::
 
-**The item, given the total.** Add that conditional probability over the patterns with $x_i = 1$ and total $r$. Each is item $i$ right plus $r - 1$ right among the others, so
+**The item, given the total.** We add that conditional probability over the patterns with $x_i = 1$ and total $r$. Each is item $i$ right plus $r - 1$ right among the others, so
 $$\Pr(x_i = 1 \mid r, \theta) = \frac{\varepsilon_i\, \gamma_{r-1}^{(i)}(\boldsymbol\varepsilon)}{\gamma_r(\boldsymbol\varepsilon)},$$
 where $\gamma_{r-1}^{(i)}$ is the elementary symmetric function of the other items. It contains no $\theta$. Within a score level, every respondent, whatever their $\theta$ and whichever group they belong to, has the same chance of getting item $i$ right. So in every $2 \times 2$ table the population odds ratio is exactly 1, however different the groups' $\theta$ distributions ([Holland & Thayer, 1986](https://doi.org/10.1002/j.2330-8516.1986.tb00186.x); [Zwick, 1990](https://doi.org/10.3102/10769986015003185)). Impact cannot pass for DIF.
 
@@ -235,7 +235,7 @@ quiz({
 **Recall** from [The likelihood and logistic regression](likelihood.qmd): regressing chess responses on Elo, with an intercept for each problem, is an ordinary logistic regression fitted by maximum likelihood, and comparing log likelihoods compares models.
 :::
 
-The most straightforward DIF analysis is that same logistic regression, one item at a time, with the matching score as the predictor ([Swaminathan & Rogers, 1990](https://doi.org/10.1111/j.1745-3984.1990.tb00754.x)). Fit three nested models for item $i$:
+The most straightforward DIF analysis is that same logistic regression, one item at a time, with the matching score as the predictor ([Swaminathan & Rogers, 1990](https://doi.org/10.1111/j.1745-3984.1990.tb00754.x)). We fit three nested models for item $i$:
 $$\begin{aligned}
 M_0:&\quad \text{logit} \Pr(x_{ij} = 1) = \beta_0 + \beta_1 r_j,\\
 M_1:&\quad \text{logit} \Pr(x_{ij} = 1) = \beta_0 + \beta_1 r_j + \beta_2 g_j,\\
@@ -333,7 +333,7 @@ We keep the 2,347 of 2,588 children who answered all 24 items. Schools, not chil
 #| code-fold: show
 ```
 
-What does no DIF look like? Split the children at random twenty times.
+What does no DIF look like? We split the children at random twenty times.
 
 ```{r random}
 #| echo: true
@@ -364,7 +364,7 @@ predict({
 
 (Our function and `difR` agree to rounding error.)
 
-Take the demographic groupings first. Girls and boys: 5 items significant, all in A, largest $|\Delta|$ 0.81, near the random baseline. The other comparisons each put 1 to 5 items in B, and one item reaches C: `sci12`, at 1.72, easier for Hispanic than for White children with the same total.
+We take the demographic groupings first. Girls and boys: 5 items significant, all in A, largest $|\Delta|$ 0.81, near the random baseline. The other comparisons each put 1 to 5 items in B, and one item reaches C: `sci12`, at 1.72, easier for Hispanic than for White children with the same total.
 
 ```{r demographic}
 #| echo: true

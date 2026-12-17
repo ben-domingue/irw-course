@@ -216,7 +216,7 @@ A line is the limit of that argument. If the linear model holds, a line cut into
 
 #### Try it: cutting a line into K categories
 
-The latent response has loading λ and is observed on a line spanning ±3 SD. Cut it into K categories of equal width, or holding equal shares of respondents.
+The latent response has loading λ and is observed on a line spanning ±3 SD. We cut it into K categories of equal width, or holding equal shares of respondents.
 
 ```{ojs}
 //| echo: false
@@ -262,7 +262,7 @@ quiz({
 
 **Assumptions:** one item; the response (or its logit) is $y = \mu + \lambda\theta + \varepsilon$ with $\varepsilon \sim N(0, \psi)$; item parameters known.
 
-**Cutting gives a graded item.** Cut $y$ at thresholds $t_1 < \dots < t_{K-1}$. The chance of reaching category $k$ or above is $\Pr(y > t_k \mid \theta) = \Phi\big((\mu + \lambda\theta - t_k)/\sqrt\psi\big)$: a normal-ogive graded item with slope $\lambda/\sqrt\psi$ and boundaries $(t_k - \mu)/\lambda$.
+**Cutting gives a graded item.** We cut $y$ at thresholds $t_1 < \dots < t_{K-1}$. The chance of reaching category $k$ or above is $\Pr(y > t_k \mid \theta) = \Phi\big((\mu + \lambda\theta - t_k)/\sqrt\psi\big)$: a normal-ogive graded item with slope $\lambda/\sqrt\psi$ and boundaries $(t_k - \mu)/\lambda$.
 
 **The limit.** Let the thresholds fill the line, spaced $h$ apart, with $h \to 0$. Category $k$'s probability becomes $h\,f(t_k \mid \theta)$, with $f$ the normal density of $y$ given $\theta$, and the polytomous information $\sum_k (P_k')^2/P_k$ becomes
 $$\int \frac{\big(\partial f(y \mid \theta)/\partial\theta\big)^2}{f(y \mid \theta)}\,dy = \frac{\lambda^2}{\psi},$$
@@ -281,7 +281,7 @@ Whether sliders do depends on how respondents use them. A respondent who picks o
 
 The code simulates 500 respondents answering six slider items from Samejima's model, fits the linear model, Samejima's model ($\nu = 0.5$) and the graded model on `K` bins, and compares each with the true test information. The first run takes 20–30 seconds while R and `mirt` load.
 
-With the seed as written, the true test information is 5.2; the linear model gives 4.7 and Samejima's 5.6. The graded model on five bins gives 5.6 at $\theta = 0$ and 1.6 at $\theta = -2$. That 5.6 is above the truth, which a cut line can't carry: sampling error, and perhaps the graded model's logistic link where these data are normal. Keep that excess in mind. Set `ends <- 0.1` to push responses to the ends: information falls to 3.3 (linear) and 2.5 (Samejima). Heaping, `round_to <- 10`, costs little (4.7 for both).
+With the seed as written, the true test information is 5.2; the linear model gives 4.7 and Samejima's 5.6. The graded model on five bins gives 5.6 at $\theta = 0$ and 1.6 at $\theta = -2$. That 5.6 is above the truth, which a cut line can't carry: sampling error, and perhaps the graded model's logistic link where these data are normal. We should keep that excess in mind. Set `ends <- 0.1` to push responses to the ends: information falls to 3.3 (linear) and 2.5 (Samejima). Heaping, `round_to <- 10`, costs little (4.7 for both).
 
 ```{webr}
 {{< include code/continuous-responses-sim.R >}}
@@ -347,7 +347,7 @@ predict({
 
 More bins mean more information, as the widget shows: at $\theta = -2$ it rises from 0.36 with two bins to 1.91 with 21. Five bins keep 89% of the 21-bin information at $\theta = 0$ (1.75 against 1.97) and 58% at $\theta = -2$ (1.10 against 1.91). But from five bins on, every graded fit reports more information at $\theta = 0$ than the continuous models' 1.4.
 
-Does the graded model inflate information on its own? Simulate from the fitted linear model, cut the same way and refit:
+Does the graded model inflate information on its own? We simulate from the fitted linear model, cut the same way and refit:
 
 ```{r simcheck-epia}
 #| echo: true
@@ -393,7 +393,7 @@ A beta model fitted to squeezed responses puts 16% of simulated responses above 
 #| code-fold: show
 ```
 
-How much do the ratings measure above the ceiling? Cut into 21 bins, the graded model has 68 units of information at $\theta = 0$ but 0.41 at $\theta = 2$, and under 0.1 there with seven bins or fewer. Marginal reliability is 0.84 with five bins and 0.93 with 21.
+How much do the ratings measure above the ceiling? With 21 bins, the graded model has 68 units of information at $\theta = 0$ but 0.41 at $\theta = 2$, and under 0.1 there with seven bins or fewer. Marginal reliability is 0.84 with five bins and 0.93 with 21.
 
 What does the choice among these models turn on? Two assumptions: that the response is normal given $\theta$ (on the raw or the logit scale), and that responses at the ends are ordinary responses that happen to be extreme. On the EPI lines, marks sit away from the ends, the two continuous models agree, and the linear model's claim about the halves matches the data. In the case that responses sit away from the ends and the goal is a score, the linear factor model on the raw responses may be sufficient for some purposes. In the case that a fifth or more of the responses sit at an end, as on the climate slider, a model that gives the ends their own probability, such as the ordered beta, is the one whose predictions at the ends can be checked against the data. And in the case that a slider is to be cut, five categories holding equal shares may be sufficient for some purposes: under the linear model they keep about nine tenths of the information in the middle and two thirds two SDs out. Where these assumptions are in doubt, the vignette's comparison on held-out responses can be run on any of these models.
 

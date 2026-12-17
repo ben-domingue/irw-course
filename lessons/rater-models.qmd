@@ -52,7 +52,7 @@ G theory and a rater model can be fitted to the same ratings ([Sudweeks, Reeve &
 **Recall** from [The Rasch model](rasch.qmd) and [Models for polytomous responses](polytomous.qmd): the Rasch log-odds is $\theta_j - b_i$, persons and items share one scale (the Wright map), and the sum score is sufficient. The rating scale model ([Andrich, 1978](https://doi.org/10.1007/BF02293814)) makes each step between adjacent categories a Rasch item, with the same steps for every item.
 :::
 
-Add a rater. For respondent $j$, task $i$ and rater $r$, the **many-facet Rasch model** ([Linacre, 1989](https://www.winsteps.com/a/Linacre-MFRM-book.pdf); [Eckes, 2011](https://doi.org/10.3726/978-3-653-04844-5)) writes the log-odds of category $k$ over $k-1$ as
+We add a rater. For respondent $j$, task $i$ and rater $r$, the **many-facet Rasch model** ([Linacre, 1989](https://www.winsteps.com/a/Linacre-MFRM-book.pdf); [Eckes, 2011](https://doi.org/10.3726/978-3-653-04844-5)) writes the log-odds of category $k$ over $k-1$ as
 $$\log\frac{\Pr(x_{ijr} = k)}{\Pr(x_{ijr} = k-1)} = \theta_j - b_i - \rho_r - \tau_k .$$
 $\rho_r$ is the rater's **severity**: a harsh rater acts like a harder item. The steps $\tau_k$ are shared by every task and rater. Raters are a third [facet](g-theory.qmd), and go on the Wright map beside the tasks ([Engelhard, 1994](https://doi.org/10.1111/j.1745-3984.1994.tb00436.x), for essays; [Eckes, 2005](https://doi.org/10.1207/s15434311laq0203_2), for writing and speaking tests).
 
@@ -216,7 +216,7 @@ quiz({
 
 ### Raters change, and raters are many
 
-A severity is a parameter only if it stays put. Add time to the rater term and test it: [Myford and Wolfe (2009)](https://doi.org/10.1111/j.1745-3984.2009.00088.x) give indices for raters whose accuracy or use of the scale changes during scoring. In two years of classroom-observation ratings of 458 teachers, [Casabianca, Lockwood and McCaffrey (2015)](https://doi.org/10.1177/0013164414539163) found drift that was very large in raters' first days and persisted for nearly two years, and the variability among raters grew rather than shrank. Their model is a G study with time trends: drift is a variance component and a rater parameter at once.
+A severity is a parameter only if it stays put. We can add time to the rater term and test it: [Myford and Wolfe (2009)](https://doi.org/10.1111/j.1745-3984.2009.00088.x) give indices for raters whose accuracy or use of the scale changes during scoring. In two years of classroom-observation ratings of 458 teachers, [Casabianca, Lockwood and McCaffrey (2015)](https://doi.org/10.1177/0013164414539163) found drift that was very large in raters' first days and persisted for nearly two years, and the variability among raters grew rather than shrank. Their model is a G study with time trends: drift is a variance component and a rater parameter at once.
 
 #### Try it: drift
 

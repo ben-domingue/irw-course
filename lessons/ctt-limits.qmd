@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-[Classical test theory and reliability](ctt-reliability.qmd) ended on a caveat: CTT is a model for the test score, $X = T + E$, and is silent on how anyone answers a single item. For many jobs a model for the test score is all we need. This lesson looks at two places where it isn't. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys $X = T + E$ exactly can put alpha far from the reliability built into it. The second is the items themselves. Plot the proportion correct on each item against the sum score and the curves differ: they rise at different points and at different rates, they bend, and a few don't rise at all. Swap the sum score in that picture for an unobserved ability and you have the item response model of [the next lesson](rasch.qmd).
+[Classical test theory and reliability](ctt-reliability.qmd) ended on a caveat: CTT is a model for the test score, $X = T + E$, and is silent on how anyone answers a single item. For many jobs a model for the test score is all we need. This lesson looks at two places where it isn't. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys $X = T + E$ exactly can put alpha far from the reliability built into it. The second is the items themselves. Plotting the proportion correct on each item against the sum score, the curves differ: they rise at different points and at different rates, they bend, and a few don't rise at all. Swapping the sum score in that picture for an unobserved ability gives the item response model of [the next lesson](rasch.qmd).
 
 ## Goals
 
@@ -80,7 +80,7 @@ Plot.plot({
 md`${cf_s === 0 ? "Every coin is fair." : `Coins come up correct anywhere from ${(100 * (0.5 - cf_s / 2)).toFixed(0)}% to ${(100 * (0.5 + cf_s / 2)).toFixed(0)}% of the time, depending on the respondent.`} Reliability built in (dashed line): **${cf_rel.toFixed(2)}**. Alpha averaged over the 40 tests: **${(cf_sim.reduce((u, d) => u + d.alpha, 0) / 40).toFixed(2)}**, ranging from ${Math.min(...cf_sim.map(d => d.alpha)).toFixed(2)} to ${Math.max(...cf_sim.map(d => d.alpha)).toFixed(2)}.`
 ```
 
-With every coin fair, alpha scatters around zero, and some tests come out negative. More items don't move it off zero; more respondents only narrow the scatter. Now spread the coins. The items share something, each respondent's bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown predicts. Reliability needs something shared across items: in a coin test, the respondent's coin; in a mathematics test, what the student knows.
+With every coin fair, alpha scatters around zero, and some tests come out negative. More items don't move it off zero; more respondents only narrow the scatter. Now we spread the coins. The items share something, each respondent's bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown predicts. Reliability needs something shared across items: in a coin test, the respondent's coin; in a mathematics test, what the student knows.
 
 ```{ojs}
 //| echo: false
@@ -98,7 +98,7 @@ quiz({
 
 If I asked you to simulate item responses that conform to CTT, what would you do? The model tells you how to make totals: draw a true score $T$, draw an error $E$, add them. It doesn't tell you how a total of 20 on a 50-item test comes about: which 20 items, or why those. Nothing in $X = T + E$ refers to an item (Lord & Novick, 1968; see [Guttman's 1969 review](https://doi.org/10.1017/s0033312300004622)).
 
-So take the model literally. Here is a recipe for a 50-item test that obeys $X = T + E$ exactly and does nothing more:
+So we take the model literally. Here is a recipe for a 50-item test that obeys $X = T + E$ exactly and does nothing more:
 
 1. For each respondent, draw a true score $T$ (mean 25, variance $\sigma^2_T$) and an error $E$ (mean 0, variance $\sigma^2_E$), and add them to get the total $X$. The reliability, $\sigma^2_T/(\sigma^2_T + \sigma^2_E)$, is whatever we chose.
 2. Give the respondent $X$ correct answers on items picked at random, with easier items more likely to be picked, so that the items' proportions correct spread out as they do on a real test.
@@ -228,7 +228,7 @@ quiz({
 
 ### Item curves against the sum score
 
-How would we check the first assumption, that each item's curve rises, in real data? We never see anyone's true score, but we do see their sum score, $r$. For each sum score, take the respondents with that score and compute the proportion who got a given item right. Plotted against $r$, those proportions trace an **item curve**. If higher scorers are more likely to get the item right, it rises. Estimating these curves directly, without a model for their shape, is the business of nonparametric item response theory ([Mokken, 1971](https://doi.org/10.1515/9783110813203); [Ramsay, 1991](https://doi.org/10.1007/BF02294494); [Sijtsma & Molenaar, 2002](https://doi.org/10.4135/9781412984676)).
+How would we check the first assumption, that each item's curve rises, in real data? We never see anyone's true score, but we do see their sum score, $r$. For each sum score, we take the respondents with that score and compute the proportion who got a given item right. Plotted against $r$, those proportions trace an **item curve**. If higher scorers are more likely to get the item right, it rises. Estimating these curves directly, without a model for their shape, is the business of nonparametric item response theory ([Mokken, 1971](https://doi.org/10.1515/9783110813203); [Ramsay, 1991](https://doi.org/10.1007/BF02294494); [Sijtsma & Molenaar, 2002](https://doi.org/10.4135/9781412984676)).
 
 Here are the curves for a mathematics test taken by 664 German fourth graders (data [below](#items-differ-and-their-curves-bend)). Pick an item from the menu. The number beside each item, $p$, is its proportion correct: the share of all 664 students who got it right, the item's *p*-value from [Classical test theory and reliability](ctt-reliability.qmd). Items are listed from hardest (smallest $p$) to easiest.
 
@@ -273,7 +273,7 @@ Plot.plot({
 md`**${mc_pick}**: ${(100 * mc_sel[0].p).toFixed(0)}% of students got it right. Logistic fit: log odds of success = ${mc_fit.b0.toFixed(2)} + ${mc_fit.b1.toFixed(2)} × (sum score − ${mc_rbar.toFixed(1)}), so a student with the average sum score has a ${(100 * logistic(mc_fit.b0)).toFixed(0)}% chance.${mc_line ? ` The straight line predicts ${(mc_lin.b0 + mc_lin.b1 * 1).toFixed(2)} at a sum score of 1 and ${(mc_lin.b0 + mc_lin.b1 * 30).toFixed(2)} at 30.` : ""} Dot size shows how many students had each sum score.`
 ```
 
-Start with MI3, the hardest item: few students below a sum score of 10 get it right, and the curve takes off only in the top third. MA1, the easiest, is high from the start and flattens toward 1. Every curve rises, but where it rises depends on the item: that is difficulty in this picture. Some rise more sharply than others (compare MB4 with MI1). Turn on the straight line: for MA1 it predicts more than 100% correct at the top, for MB4 less than 0% at the bottom. The curves bend, which is why the fitted curve is logistic. Show every item and you see a family of S-shapes, shifted left and right.
+We start with MI3, the hardest item: few students below a sum score of 10 get it right, and the curve takes off only in the top third. MA1, the easiest, is high from the start and flattens toward 1. Every curve rises, but where it rises depends on the item: that is difficulty in this picture. Some rise more sharply than others (compare MB4 with MI1). Turn on the straight line: for MA1 it predicts more than 100% correct at the top, for MB4 less than 0% at the bottom. The curves bend, which is why the fitted curve is logistic. Shown together, the items make a family of S-shapes, shifted left and right.
 
 Two more features matter later. First, a student with all 30 right got every item right, so every curve ends at exactly 1 (and would start at exactly 0, had anyone scored 0). The sum score contains the item, and near the ends that fixes the answer. Problem 3 swaps in the rest score, as we did for the recipe, and [The Rasch model](rasch.qmd) meets the same fact when it compares observed and predicted proportions at each sum score. Second, the sum score depends on which items were taken. A student scores more on an easy half of this test than on a hard half, so a sum score doesn't locate a student until we know the items.
 
@@ -287,7 +287,7 @@ The fitted curve in the widget is that logistic regression, with the sum score w
 $$\Pr(x_{ij} = 1) = \frac{\exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}{1 + \exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}.$$
 Centring the sum score at its mean, $\bar r$, makes the intercept $\beta_{0i}$ the log odds of success for a student of average score. Easy items have large intercepts and hard items small ones, so the intercept tracks difficulty. The slope $\beta_{1i}$ measures how sharply the item separates students with lower sum scores from those with higher ones: its discrimination.
 
-This regression is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replace it with an unknown ability $\theta_j$ for each respondent, fix every slope at 1, and you have [the Rasch model](rasch.qmd); let the slopes differ and you have the 2PL of [From the 1PL to the 4PL](1pl-to-4pl.qmd).
+This regression is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replacing it with an unknown ability $\theta_j$ for each respondent and fixing every slope at 1 gives [the Rasch model](rasch.qmd); letting the slopes differ gives the 2PL of [From the 1PL to the 4PL](1pl-to-4pl.qmd).
 
 ```{ojs}
 //| echo: false
@@ -411,7 +411,7 @@ KR-20 is −0.85, far below the zero of the coin flips, because the statements a
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): CTT assumes every item is keyed so that a higher response means more of the construct. For the Mach IV, reversing the published key took alpha from 0.37 to 0.70, and one item (m19) couldn't be keyed either way from the data.
 :::
 
-Key so that a higher score means more in favour: reverse HIDEOUS, LIFESACRED and INEFFECTIV, the three statements against. Two statements sit in the middle of Andrich's order, WISHNOTNEC and DONTBELIEV ("I do not believe in capital punishment but I am not sure it is not necessary"; wording from the same help page). Leave them as they are for now.
+We key so that a higher score means more in favour: reverse HIDEOUS, LIFESACRED and INEFFECTIV, the three statements against. Two statements sit in the middle of Andrich's order, WISHNOTNEC and DONTBELIEV ("I do not believe in capital punishment but I am not sure it is not necessary"; wording from the same help page). We leave them as they are for now.
 
 ```{ojs}
 //| echo: false
@@ -428,7 +428,7 @@ predict({
 #| code-fold: show
 ```
 
-Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can't settle which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? Score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.
+Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can't settle which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? We score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.
 
 ```{r mud-curves}
 #| echo: true

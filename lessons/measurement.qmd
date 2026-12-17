@@ -48,7 +48,7 @@ What is measurement? One answer comes from the physical sciences. To measure an 
 
 The other answer, from [Stevens (1946)](https://doi.org/10.1126/science.103.2684.677), makes measurement the assignment of numbers to objects or events by a rule. Any consistent rule counts, and the kind of rule decides what we may do with the numbers. Stevens's definition asks for much less. It describes what a test publisher does when it scores a test, and it supplies the vocabulary of the next section.
 
-The two definitions part company on one question: is a number a measurement because the attribute has a structure the number reflects, or because a rule produced it? Take temperature. A thermoscope, a bulb of liquid feeding a glass tube, shows that one bath is warmer than another: the liquid rises. Mark the tube at melting ice and at boiling water, divide the space between into 100 equal steps, and you have numbers. Are they measurements? Only if equal steps along the tube are equal steps of temperature, and nothing about the tube tells you that.
+The two definitions part company on one question: is a number a measurement because the attribute has a structure the number reflects, or because a rule produced it? Consider temperature. A thermoscope, a bulb of liquid feeding a glass tube, shows that one bath is warmer than another: the liquid rises. Marking the tube at melting ice and at boiling water and dividing the space between into 100 equal steps gives numbers. Are they measurements? Only if equal steps along the tube are equal steps of temperature, and nothing about the tube tells you that.
 
 #### Try it: two thermometers
 
@@ -208,7 +208,7 @@ Three respondents per group are enough to see a reversal. Suppose the scores are
 | A | 4, 4, 4 | **4** | 16, 16, 16 | 16 |
 | B | 0, 0, 9 | 3 | 0, 0, 81 | **27** |
 
-A is ahead on the original scores and B on the squared ones, though nobody has changed places. Where did B already have an advantage? Count the share of each group scoring at or above each value:
+A is ahead on the original scores and B on the squared ones, though nobody has changed places. Where did B already have an advantage? We count the share of each group scoring at or above each value:
 
 | Score at or above | Group A | Group B | Ahead |
 |---|---:|---:|---|
@@ -315,12 +315,12 @@ The third plot carries the argument: for each score, the share of each group at 
 
 **Write the score as a sum of steps.** For any $g$,
 $$g(X) = g(s_0) + \sum_{k=1}^{m} \big[g(s_k) - g(s_{k-1})\big]\,\mathbf{1}\{X \ge s_k\},$$
-because the sum adds up exactly the steps at or below $X$'s value. Take expectations of this and of the same expression for $Y$, and subtract:
+because the sum adds up exactly the steps at or below $X$'s value. Taking expectations of this and of the same expression for $Y$, and subtracting, we get:
 $$E[g(X)] - E[g(Y)] = \sum_{k=1}^{m} \Delta_k \big[\Pr(X \ge s_k) - \Pr(Y \ge s_k)\big], \qquad \Delta_k = g(s_k) - g(s_{k-1}) \ge 0.$$
 
 **If.** When every bracket is $\ge 0$, every term is $\ge 0$, so the gap is $\ge 0$ whatever the step sizes $\Delta_k$.
 
-**Only if.** Suppose $\Pr(X \ge s_j) < \Pr(Y \ge s_j)$ for some $j$. Take $g(s) = s + M\,\mathbf{1}\{s \ge s_j\}$, which is strictly increasing for any $M > 0$. Its gap is the original gap plus $M$ times the negative bracket at $j$, so for $M$ large enough it is negative.
+**Only if.** Suppose $\Pr(X \ge s_j) < \Pr(Y \ge s_j)$ for some $j$. Let $g(s) = s + M\,\mathbf{1}\{s \ge s_j\}$, which is strictly increasing for any $M > 0$. Its gap is the original gap plus $M$ times the negative bracket at $j$, so for $M$ large enough it is negative.
 
 **What follows.** A rescaling is a choice of step sizes $\Delta_k$, and the gap is a weighted sum of the vertical distances between the two curves in the widget, with the step sizes as weights. If the distances all have one sign, no weighting can change the sign of the sum; if they don't, enough weight on one step will. The same result holds for continuous scores, where it is stated as $X$ being larger than $Y$ in the *usual stochastic order* ([Shaked & Shanthikumar, 2007, ch. 1](https://doi.org/10.1007/978-0-387-34675-5_1)). [Ho (2009)](https://doi.org/10.3102/1076998609332755) builds gap statistics from the two distributions as wholes rather than from their means, so that they don't change under any monotone rescaling. In a sample both curves carry sampling error, so a crossing smaller than that error is weak evidence that the populations cross.
 :::

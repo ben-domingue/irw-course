@@ -78,7 +78,7 @@ Standard error of measurement (the SD of the errors): **${pf_se.toFixed(2)}**, s
 
 The two numbers at the top track each other as the slider moves, up to sampling error in 400 simulated respondents. The **standard error of measurement** in the last line is what reliability means for an individual. Reliability is a property of scores in a population; the standard error of measurement, $\sigma_E = \sigma_X\sqrt{1 - \rho_{XX'}}$, is the typical distance between one respondent's observed and true scores. A reliability of 0.8, between the two real scales below (0.70 and 0.90), still leaves each score with an error SD of $\sqrt{1 - 0.8} \approx 0.45$ times the SD of the scores, nearly half their spread. Note, too, that the standard error of measurement is one number for everyone, an average over respondents; precision may vary from one score to another, and a single reliability can't show how. We will see in [Information, precision, and short forms](information.qmd) that item response models let it vary.
 
-Why keep the two apart? Give the same test, with the same error, to two populations:
+Why keep the two apart? Suppose we give the same test, with the same error, to two populations:
 
 | Population | True-score SD | Error SD | Reliability | Standard error of measurement |
 |---|---:|---:|---:|---:|
@@ -105,7 +105,7 @@ Parallel forms are expensive, and test-retest designs have their own problems (r
 $$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right).$$
 When items are scored 0/1, alpha is the same thing as the Kuder–Richardson formula 20, KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)); Guttman's $\lambda_3$ is alpha under another name ([Guttman, 1945](https://doi.org/10.1007/BF02288892)). The intuition: if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don't, the two are similar and alpha is small.
 
-Alpha rests on an assumption, though. Split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item's true score. Then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is smaller. Two cautions. If item errors are correlated, the bound can fail. And the bound is a statement about the population: alpha computed in a sample can land above the reliability by chance.
+Alpha rests on an assumption, though. We split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item's true score. Then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is smaller. Two cautions. If item errors are correlated, the bound can fail. And the bound is a statement about the population: alpha computed in a sample can land above the reliability by chance.
 
 #### Try it: when does alpha equal reliability?
 
@@ -146,7 +146,7 @@ With the error SD at 1, the gap stays under 0.01 until the spread passes about 0
 
 **Assumptions:** the classical model for each item, $X_i = T_i + E_i$, with errors uncorrelated with each other and with every true score. The result is due to [Novick and Lewis (1967)](https://doi.org/10.1007/BF02289400); Guttman (1945) had shown it for $\lambda_3$.
 
-Write the total score as a sum of items, $X = \sum_{i=1}^k X_i$. The test's true score is $T = \sum_i T_i$, and its reliability is $\rho = \sigma^2_T / \sigma^2_X$.
+We write the total score as a sum of items, $X = \sum_{i=1}^k X_i$. The test's true score is $T = \sum_i T_i$, and its reliability is $\rho = \sigma^2_T / \sigma^2_X$.
 
 **Step 1: rewrite alpha in terms of true scores.** Because errors are uncorrelated with everything else,
 $$\sigma^2_X = \sigma^2_T + \sum_i \sigma^2_{E_i} \qquad\text{and}\qquad \sigma^2_{X_i} = \sigma^2_{T_i} + \sigma^2_{E_i}.$$
@@ -318,7 +318,7 @@ predict({
 #| code-fold: show
 ```
 
-An alpha of 0.37 is well below the 0.90 of the reading test. Now look at the item-rest correlations. They are small (none above 0.29, against a median of 0.49 in the reading test), and 17 of the 20 are positive, including m04 ("Most people are basically good and kind"), which points the opposite way from m01 ("Never tell anyone the real reason you did something unless it is useful to do so"; both items from [Christie & Geis, 1970, ch. 2](https://doi.org/10.1016/B978-0-12-174450-2.50007-5), worded as in the item labels that come with the data). Item-rest correlations can't tell us which items are reversed, because the total we correlate against is itself a mix of the two directions. The published key reverses ten of them:
+An alpha of 0.37 is well below the 0.90 of the reading test. Now the item-rest correlations. They are small (none above 0.29, against a median of 0.49 in the reading test), and 17 of the 20 are positive, including m04 ("Most people are basically good and kind"), which points the opposite way from m01 ("Never tell anyone the real reason you did something unless it is useful to do so"; both items from [Christie & Geis, 1970, ch. 2](https://doi.org/10.1016/B978-0-12-174450-2.50007-5), worded as in the item labels that come with the data). Item-rest correlations can't tell us which items are reversed, because the total we correlate against is itself a mix of the two directions. The published key reverses ten of them:
 
 ```{r mach-keyed}
 #| echo: true

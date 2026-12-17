@@ -176,12 +176,12 @@ acm_figA = Plot.plot({...acm_axes, marks: [
 ]})
 ```
 
-*Single cancellation, on three Rasch items.* Each arrow points to the larger of two neighbouring cells. Check that every row rises from the hard item to the easy one and every column rises from θ = −1 to θ = 1. Crossing curves would turn some arrow around.
+*Single cancellation, on three Rasch items.* Each arrow points to the larger of two neighbouring cells. Every row rises from the hard item to the easy one and every column rises from θ = −1 to θ = 1. Crossing curves would turn some arrow around.
 
 
-**Double cancellation.** Take respondents $1, 2, 3$ and items $1, 2, 3$. Suppose $P_{21} \ge P_{12}$ and $P_{32} \ge P_{23}$. Applying $F^{-1}$,
+**Double cancellation.** Consider respondents $1, 2, 3$ and items $1, 2, 3$. Suppose $P_{21} \ge P_{12}$ and $P_{32} \ge P_{23}$. Applying $F^{-1}$,
 $$\theta_2 + e_1 \ge \theta_1 + e_2, \qquad \theta_3 + e_2 \ge \theta_2 + e_3.$$
-Add them and cancel $\theta_2 + e_2$ from both sides: $\theta_3 + e_1 \ge \theta_1 + e_3$, that is, $P_{31} \ge P_{13}$. The same holds with every $\ge$ reversed.
+Adding them and cancelling $\theta_2 + e_2$ from both sides gives $\theta_3 + e_1 \ge \theta_1 + e_3$, that is, $P_{31} \ge P_{13}$. The same holds with every $\ge$ reversed.
 
 ```{ojs}
 //| echo: false
@@ -506,7 +506,7 @@ Fit statistics ask whether the Rasch curves match the data; the cancellation con
 #| code-fold: show
 ```
 
-In the real block 0.17 of the cells fall outside their 95% credible intervals, against 0.11 in a Rasch-generated copy of the block (the check has false alarms, so the copy is the baseline); adding single cancellation changes little (0.17 and 0.10). Treat the contrast as descriptive. The real block is selected: it holds only records whose run reached position 40, which the ceiling rule ties to how they answered. The copy uses the same records but simulates every cell, with no such selection. With that caveat, fit and cancellation point the same way: these items may discriminate unequally, as naming a letter and reading a rare word might, and depart from additivity by more than the copy's false alarms. (Good cancellation with poor fit would instead point to an additive scale with a link other than the logistic.) The Rasch model's licence for the unit is weaker here than for a Rasch-generated copy.
+In the real block 0.17 of the cells fall outside their 95% credible intervals, against 0.11 in a Rasch-generated copy of the block (the check has false alarms, so the copy is the baseline); adding single cancellation changes little (0.17 and 0.10). We treat the contrast as descriptive. The real block is selected: it holds only records whose run reached position 40, which the ceiling rule ties to how they answered. The copy uses the same records but simulates every cell, with no such selection. With that caveat, fit and cancellation point the same way: these items may discriminate unequally, as naming a letter and reading a rare word might, and depart from additivity by more than the copy's false alarms. (Good cancellation with poor fit would instead point to an additive scale with a link other than the logistic.) The Rasch model's licence for the unit is weaker here than for a Rasch-generated copy.
 
 Finally, a comparison that needs almost no unit. Four of the studies randomized classrooms or schools to business-as-usual instruction or to Individualized Student Instruction (ISI), in which software recommends how much of each kind of reading instruction each child gets ([Connor, Morrison, Fishman, Schatschneider & Underwood, 2007](https://doi.org/10.1126/science.1134513)). (The two studies that compared ISI with a vocabulary intervention are left out; see *For instructors*.) Randomization gives the two arms the same fall distribution in expectation only. Any one randomization leaves some imbalance, so case 1 of the Go deeper callout holds only approximately.
 
