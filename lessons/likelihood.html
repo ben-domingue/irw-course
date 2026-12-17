@@ -2531,7 +2531,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="maximizing-in-practice" class="level3">
 <h3 class="anchored" data-anchor-id="maximizing-in-practice">Maximizing in practice</h3>
-<p>For logistic regression, <code>glm()</code> does the maximizing for us (it uses a version of Newton’s method). But nothing about the likelihood needs <code>glm()</code>: write <span class="math inline">\(\ell\)</span> as an R function and hand it to a general optimizer such as <code>optim()</code>, and you get the same answer. The simulation below does exactly that. Later lessons use the same move for models <code>glm()</code> can’t fit, and <a href="../lessons/item-estimation.html">Estimating item parameters</a> opens up the machinery.</p>
+<p>For logistic regression, <code>glm()</code> does the maximizing for us (it uses a version of Newton’s method). But nothing about the likelihood needs <code>glm()</code>: writing <span class="math inline">\(\ell\)</span> as an R function and handing it to a general optimizer such as <code>optim()</code> gives the same answer. The simulation below does exactly that. Later lessons use the same move for models <code>glm()</code> can’t fit, and <a href="../lessons/item-estimation.html">Estimating item parameters</a> opens up the machinery.</p>
 </section>
 <section id="item-responses-as-a-logistic-regression" class="level3">
 <h3 class="anchored" data-anchor-id="item-responses-as-a-logistic-regression">Item responses as a logistic regression</h3>
@@ -2653,7 +2653,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="does-elo-predict-success" class="level3">
 <h3 class="anchored" data-anchor-id="does-elo-predict-success">Does Elo predict success?</h3>
-<p>Start with the simplest model: one logistic regression for all 10,240 responses.</p>
+<p>We start with the simplest model: one logistic regression for all 10,240 responses.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2838,7 +2838,7 @@ glm        -0.144   0.498</code></pre>
 </section>
 <section id="items-differ-in-more-than-difficulty" class="level3">
 <h3 class="anchored" data-anchor-id="items-differ-in-more-than-difficulty">Items differ in more than difficulty</h3>
-<p>Go one step further and fit a separate regression for each problem.</p>
+<p>We can go one step further and fit a separate regression for each problem.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2881,7 +2881,7 @@ glm        -0.144   0.498</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The slopes run from essentially zero to about 2. Two of the flat ones are flat for different reasons. Y31 is the easiest problem in the test (98% of players solve it), and when nearly everyone succeeds there is little room for Elo to matter. Y15 is another matter. It is about as hard as Y29 (8% and 7% of players solve them), yet success on Y29 rises steeply with Elo and success on Y15 barely moves. Hold on to Y15: when we fit the Rasch model to these data in <a href="../lessons/rasch.html">The Rasch model</a>, it is among the items that fit worst. Slopes that differ from item to item are the subject of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
+<p>The slopes run from essentially zero to about 2. Two of the flat ones are flat for different reasons. Y31 is the easiest problem in the test (98% of players solve it), and when nearly everyone succeeds there is little room for Elo to matter. Y15 is another matter. It is about as hard as Y29 (8% and 7% of players solve them), yet success on Y29 rises steeply with Elo and success on Y15 barely moves. Y15 comes up again: when we fit the Rasch model to these data in <a href="../lessons/rasch.html">The Rasch model</a>, it is among the items that fit worst. Slopes that differ from item to item are the subject of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
 <p>Finally, a question to carry forward. Elo is an unusually good predictor, and most item response data come with nothing like it. What if we had no Elo at all, and instead gave each player an unknown parameter of their own, estimated from their responses alongside the problems’ intercepts? We would still know which player and which problem each response came from, but every effect on the right-hand side would be unknown. That is <a href="../lessons/rasch.html">the Rasch model</a>.</p>
 </section>
 </section>

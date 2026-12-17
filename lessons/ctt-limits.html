@@ -2128,7 +2128,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <section id="what-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-is-for">What this is for</h2>
-<p><a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a> ended on a caveat: CTT is a model for the test score, <span class="math inline">\(X = T + E\)</span>, and is silent on how anyone answers a single item. For many jobs a model for the test score is all we need. This lesson looks at two places where it isn’t. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys <span class="math inline">\(X = T + E\)</span> exactly can put alpha far from the reliability built into it. The second is the items themselves. Plot the proportion correct on each item against the sum score and the curves differ: they rise at different points and at different rates, they bend, and a few don’t rise at all. Swap the sum score in that picture for an unobserved ability and you have the item response model of <a href="../lessons/rasch.html">the next lesson</a>.</p>
+<p><a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a> ended on a caveat: CTT is a model for the test score, <span class="math inline">\(X = T + E\)</span>, and is silent on how anyone answers a single item. For many jobs a model for the test score is all we need. This lesson looks at two places where it isn’t. The first is alpha. It is computed from item responses, yet the model behind it is silent about items, and a simulation that obeys <span class="math inline">\(X = T + E\)</span> exactly can put alpha far from the reliability built into it. The second is the items themselves. Plotting the proportion correct on each item against the sum score, the curves differ: they rise at different points and at different rates, they bend, and a few don’t rise at all. Swapping the sum score in that picture for an unobserved ability gives the item response model of <a href="../lessons/rasch.html">the next lesson</a>.</p>
 </section>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
@@ -2246,7 +2246,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>With every coin fair, alpha scatters around zero, and some tests come out negative. More items don’t move it off zero; more respondents only narrow the scatter. Now spread the coins. The items share something, each respondent’s bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown predicts. Reliability needs something shared across items: in a coin test, the respondent’s coin; in a mathematics test, what the student knows.</p>
+<p>With every coin fair, alpha scatters around zero, and some tests come out negative. More items don’t move it off zero; more respondents only narrow the scatter. Now we spread the coins. The items share something, each respondent’s bias, and alpha climbs to the dashed line; now more items do raise it, as Spearman–Brown predicts. Reliability needs something shared across items: in a coin test, the respondent’s coin; in a mathematics test, what the student knows.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -2270,7 +2270,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <section id="ctt-is-silent-on-how-item-responses-arise" class="level3">
 <h3 class="anchored" data-anchor-id="ctt-is-silent-on-how-item-responses-arise">CTT is silent on how item responses arise</h3>
 <p>If I asked you to simulate item responses that conform to CTT, what would you do? The model tells you how to make totals: draw a true score <span class="math inline">\(T\)</span>, draw an error <span class="math inline">\(E\)</span>, add them. It doesn’t tell you how a total of 20 on a 50-item test comes about: which 20 items, or why those. Nothing in <span class="math inline">\(X = T + E\)</span> refers to an item (Lord &amp; Novick, 1968; see <a href="https://doi.org/10.1017/s0033312300004622">Guttman’s 1969 review</a>).</p>
-<p>So take the model literally. Here is a recipe for a 50-item test that obeys <span class="math inline">\(X = T + E\)</span> exactly and does nothing more:</p>
+<p>So we take the model literally. Here is a recipe for a 50-item test that obeys <span class="math inline">\(X = T + E\)</span> exactly and does nothing more:</p>
 <ol type="1">
 <li>For each respondent, draw a true score <span class="math inline">\(T\)</span> (mean 25, variance <span class="math inline">\(\sigma^2_T\)</span>) and an error <span class="math inline">\(E\)</span> (mean 0, variance <span class="math inline">\(\sigma^2_E\)</span>), and add them to get the total <span class="math inline">\(X\)</span>. The reliability, <span class="math inline">\(\sigma^2_T/(\sigma^2_T + \sigma^2_E)\)</span>, is whatever we chose.</li>
 <li>Give the respondent <span class="math inline">\(X\)</span> correct answers on items picked at random, with easier items more likely to be picked, so that the items’ proportions correct spread out as they do on a real test.</li>
@@ -2488,7 +2488,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="item-curves-against-the-sum-score" class="level3">
 <h3 class="anchored" data-anchor-id="item-curves-against-the-sum-score">Item curves against the sum score</h3>
-<p>How would we check the first assumption, that each item’s curve rises, in real data? We never see anyone’s true score, but we do see their sum score, <span class="math inline">\(r\)</span>. For each sum score, take the respondents with that score and compute the proportion who got a given item right. Plotted against <span class="math inline">\(r\)</span>, those proportions trace an <strong>item curve</strong>. If higher scorers are more likely to get the item right, it rises. Estimating these curves directly, without a model for their shape, is the business of nonparametric item response theory (<a href="https://doi.org/10.1515/9783110813203">Mokken, 1971</a>; <a href="https://doi.org/10.1007/BF02294494">Ramsay, 1991</a>; <a href="https://doi.org/10.4135/9781412984676">Sijtsma &amp; Molenaar, 2002</a>).</p>
+<p>How would we check the first assumption, that each item’s curve rises, in real data? We never see anyone’s true score, but we do see their sum score, <span class="math inline">\(r\)</span>. For each sum score, we take the respondents with that score and compute the proportion who got a given item right. Plotted against <span class="math inline">\(r\)</span>, those proportions trace an <strong>item curve</strong>. If higher scorers are more likely to get the item right, it rises. Estimating these curves directly, without a model for their shape, is the business of nonparametric item response theory (<a href="https://doi.org/10.1515/9783110813203">Mokken, 1971</a>; <a href="https://doi.org/10.1007/BF02294494">Ramsay, 1991</a>; <a href="https://doi.org/10.4135/9781412984676">Sijtsma &amp; Molenaar, 2002</a>).</p>
 <p>Here are the curves for a mathematics test taken by 664 German fourth graders (data <a href="#items-differ-and-their-curves-bend">below</a>). Pick an item from the menu. The number beside each item, <span class="math inline">\(p\)</span>, is its proportion correct: the share of all 664 students who got it right, the item’s <em>p</em>-value from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>. Items are listed from hardest (smallest <span class="math inline">\(p\)</span>) to easiest.</p>
 <section id="try-it-one-item-against-the-sum-score" class="level4">
 <h4 class="anchored" data-anchor-id="try-it-one-item-against-the-sum-score">Try it: one item against the sum score</h4>
@@ -2616,7 +2616,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
-<p>Start with MI3, the hardest item: few students below a sum score of 10 get it right, and the curve takes off only in the top third. MA1, the easiest, is high from the start and flattens toward 1. Every curve rises, but where it rises depends on the item: that is difficulty in this picture. Some rise more sharply than others (compare MB4 with MI1). Turn on the straight line: for MA1 it predicts more than 100% correct at the top, for MB4 less than 0% at the bottom. The curves bend, which is why the fitted curve is logistic. Show every item and you see a family of S-shapes, shifted left and right.</p>
+<p>We start with MI3, the hardest item: few students below a sum score of 10 get it right, and the curve takes off only in the top third. MA1, the easiest, is high from the start and flattens toward 1. Every curve rises, but where it rises depends on the item: that is difficulty in this picture. Some rise more sharply than others (compare MB4 with MI1). Turn on the straight line: for MA1 it predicts more than 100% correct at the top, for MB4 less than 0% at the bottom. The curves bend, which is why the fitted curve is logistic. Shown together, the items make a family of S-shapes, shifted left and right.</p>
 <p>Two more features matter later. First, a student with all 30 right got every item right, so every curve ends at exactly 1 (and would start at exactly 0, had anyone scored 0). The sum score contains the item, and near the ends that fixes the answer. Problem 3 swaps in the rest score, as we did for the recipe, and <a href="../lessons/rasch.html">The Rasch model</a> meets the same fact when it compares observed and predicted proportions at each sum score. Second, the sum score depends on which items were taken. A student scores more on an easy half of this test than on a hard half, so a sum score doesn’t locate a student until we know the items.</p>
 </section>
 </section>
@@ -2633,7 +2633,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 <p>The fitted curve in the widget is that logistic regression, with the sum score where Elo was: <span class="math display">\[\Pr(x_{ij} = 1) = \frac{\exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}{1 + \exp(\beta_{0i} + \beta_{1i}(r_j - \bar r))}.\]</span> Centring the sum score at its mean, <span class="math inline">\(\bar r\)</span>, makes the intercept <span class="math inline">\(\beta_{0i}\)</span> the log odds of success for a student of average score. Easy items have large intercepts and hard items small ones, so the intercept tracks difficulty. The slope <span class="math inline">\(\beta_{1i}\)</span> measures how sharply the item separates students with lower sum scores from those with higher ones: its discrimination.</p>
-<p>This regression is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replace it with an unknown ability <span class="math inline">\(\theta_j\)</span> for each respondent, fix every slope at 1, and you have <a href="../lessons/rasch.html">the Rasch model</a>; let the slopes differ and you have the 2PL of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
+<p>This regression is one step from an item response model. The sum score is an observed stand-in with the problems above: it contains the item, depends on which items were taken, and has error in it. Replacing it with an unknown ability <span class="math inline">\(\theta_j\)</span> for each respondent and fixing every slope at 1 gives <a href="../lessons/rasch.html">the Rasch model</a>; letting the slopes differ gives the 2PL of <a href="../lessons/1pl-to-4pl.html">From the 1PL to the 4PL</a>.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -3096,7 +3096,7 @@ CRIMDESERV
 </div>
 </div>
 </div>
-<p>Key so that a higher score means more in favour: reverse HIDEOUS, LIFESACRED and INEFFECTIV, the three statements against. Two statements sit in the middle of Andrich’s order, WISHNOTNEC and DONTBELIEV (“I do not believe in capital punishment but I am not sure it is not necessary”; wording from the same help page). Leave them as they are for now.</p>
+<p>We key so that a higher score means more in favour: reverse HIDEOUS, LIFESACRED and INEFFECTIV, the three statements against. Two statements sit in the middle of Andrich’s order, WISHNOTNEC and DONTBELIEV (“I do not believe in capital punishment but I am not sure it is not necessary”; wording from the same help page). We leave them as they are for now.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
@@ -3145,7 +3145,7 @@ CRIMDESERV
       0.09 </code></pre>
 </div>
 </div>
-<p>Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can’t settle which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? Score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.</p>
+<p>Keyed, KR-20 is 0.85, and seven of the eight item-rest correlations are between 0.47 and 0.79. DONTBELIEV is the exception: −0.09 as it stands, 0.09 reversed. Like m19 in the Mach IV, the data can’t settle which way to key it; its content, a qualified statement from the middle, suggests why. What do the two middle statements do as attitude changes? We score everyone on the six end statements alone (0 = against on all six, 6 = in favour on all six) and look.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
