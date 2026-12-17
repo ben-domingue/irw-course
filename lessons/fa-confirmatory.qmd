@@ -229,26 +229,69 @@ Nine items in three subscales of three.
 
 ```{ojs}
 //| echo: false
-viewof om_g = Inputs.range([0.3, 0.6], {value: 0.6, step: 0.05, label: "Average general-factor loading"})
-viewof om_sp = Inputs.range([0, 0.3], {value: 0, step: 0.05, label: "Spread of general loadings (± within each subscale)"})
-viewof om_s = Inputs.range([0, 0.4], {value: 0, step: 0.05, label: "Specific-factor loading"})
+// Shown beside the path diagrams below, not here.
+viewof om_g = Inputs.range([0.3, 0.6], {value: 0.6, step: 0.05, label: "Average G loading", width: 300})
+viewof om_sp = Inputs.range([0, 0.3], {value: 0, step: 0.05, label: "Spread of G loadings (±)", width: 300})
+viewof om_s = Inputs.range([0, 0.4], {value: 0, step: 0.05, label: htl.html`<span style="color:${palette.contrast}">Specific loading</span>`, width: 300})
 ```
 
 ```{ojs}
 //| echo: false
 om = {
-  const off = [-1, 0, 1, -1, 0, 1, -1, 0, 1];
-  return omegas(off.map(o => om_g + om_sp * o), off.map(() => om_s), [1, 1, 1, 2, 2, 2, 3, 3, 3]);
+  const off = [-1, 0, 1, -1, 0, 1, -1, 0, 1], grp = [1, 1, 1, 2, 2, 2, 3, 3, 3];
+  const gl = off.map(o => om_g + om_sp * o);
+  // The bifactor population matrix, and a one-factor model fitted to it.
+  const L = gl.map((v, i) => [v, ...[1, 2, 3].map(k => k === grp[i] ? om_s : 0)]);
+  const P = zeros(4).map((r, i) => r.map((_, j) => i === j ? 1 : 0));
+  const Th = zeros(9).map((r, i) => r.map((_, j) => i === j ? 1 - gl[i] ** 2 - om_s ** 2 : 0));
+  const fit = fitCFA(implied(L, P, Th), gl.map(() => [true]));
+  const lam = fit.Lambda.map(r => r[0]), sl = lam.reduce((a, v) => a + v, 0) ** 2;
+  return {...omegas(gl, gl.map(() => om_s), grp), gl, lam, omega1: sl / (sl + fit.psi.reduce((a, v) => a + v, 0))};
 }
-om_rows = [{k: "Alpha", v: om.alpha}, {k: "Omega total", v: om.omegaT}, {k: "Omega hierarchical", v: om.omegaH}]
+om_path = ({gl, s = 0, id, name}) => {
+  const fx = 225, fy = 42, R = 24, ix = gl.map((_, i) => 33 + 48 * i), iy = 150, h = 15, w = 18, sy = 255, sr = 20;
+  const lab = (x, y, t, col) => htl.svg`<text x=${x} y=${y} text-anchor="middle" font-size="12" fill=${col} stroke="white" stroke-width="4" paint-order="stroke">${t}</text>`;
+  const head = (k, col) => htl.svg`<marker id=${`${id}-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill=${col} /></marker>`;
+  const gArrows = ix.map((x, i) => {
+    const x1 = fx, y1 = fy, x2 = x, y2 = iy - h, L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+    const sx = x1 + ux * R, sy0 = y1 + uy * R, ex = x2 - ux * 5, ey = y2 - uy * 5;
+    return htl.svg`<line x1=${sx} y1=${sy0} x2=${ex} y2=${ey} stroke=${palette.main} stroke-width="1.8" marker-end=${`url(#${id}-m)`} />${lab(sx + (iy - h - 24 - sy0) / (ey - sy0) * (ex - sx), iy - h - 20, gl[i].toFixed(2), palette.main)}`;
+  });
+  const specs = s > 1e-9 ? [0, 1, 2].map(k => {
+    const cx = ix[3 * k + 1];
+    return htl.svg`${[0, 1, 2].map(j => {
+      const x2 = ix[3 * k + j], y2 = iy + h, L = Math.hypot(x2 - cx, y2 - sy), ux = (x2 - cx) / L, uy = (y2 - sy) / L;
+      return htl.svg`<line x1=${cx + ux * sr} y1=${sy + uy * sr} x2=${x2 - ux * 5} y2=${y2 - uy * 5} stroke=${palette.contrast} stroke-width="1.8" marker-end=${`url(#${id}-c)`} />`;
+    })}${lab(cx + 16, (iy + h + sy - sr) / 2 + 4, s.toFixed(2), palette.contrast)}
+    <circle cx=${cx} cy=${sy} r=${sr} fill=${palette.white} stroke=${palette.contrast} stroke-width="1.5" /><text x=${cx} y=${sy + 5} text-anchor="middle" font-size="13" fill=${palette.contrast}>S${k + 1}</text>`;
+  }) : [];
+  return htl.svg`<svg width="390" height="260" viewBox="0 0 450 300" style="max-width:100%;height:auto">
+    <defs>${head("m", palette.main)}${head("c", palette.contrast)}</defs>
+    ${gArrows}${specs}
+    <circle cx=${fx} cy=${fy} r=${R} fill=${palette.white} stroke=${palette.ink} stroke-width="1.5" /><text x=${fx} y=${fy + 5} text-anchor="middle" font-size="14" fill=${palette.ink}>${name}</text>
+    ${ix.map((x, i) => htl.svg`<rect x=${x - w} y=${iy - h} width=${2 * w} height=${2 * h} fill=${palette.white} stroke=${palette.ink} stroke-width="1.5" /><text x=${x} y=${iy + 5} text-anchor="middle" font-size="13" fill=${palette.ink}>${i + 1}</text>`)}
+  </svg>`;
+}
+htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; align-items: center;">
+  <div style="width: 300px">${viewof om_g}${viewof om_sp}${viewof om_s}</div>
+  <figure style="margin:0"><figcaption style="font-weight:600;margin-bottom:0.2rem">Model that generates the data</figcaption>${om_path({gl: om.gl, s: om_s, id: "omg", name: "G"})}</figure>
+  <figure style="margin:0"><figcaption style="font-weight:600;margin-bottom:0.2rem">One-factor model fit to it, with its estimates</figcaption>${om_path({gl: om.lam, id: "ome", name: "F"})}</figure>
+</div>`
+```
+
+Above, the bifactor model that generates the data is on the left, with the specific factors in orange: they appear as you move the specific loading away from 0. On the right is the model you would fit if you ignored the subscales: one factor, with its estimated loadings. Each item's unique part (δ) is left out of both diagrams.
+
+```{ojs}
+//| echo: false
+om_rows = [{k: "Alpha", v: om.alpha}, {k: "Omega total", v: om.omegaT}, {k: "Omega hierarchical", v: om.omegaH}, {k: "Omega, one-factor fit", v: om.omega1}]
 Plot.plot({
-  width: 560, height: 170, marginLeft: 150, x: {domain: [0, 1], label: "Coefficient"}, y: {label: null, domain: om_rows.map(d => d.k)},
-  marks: [Plot.barX(om_rows, {y: "k", x: "v", fill: d => d.k === "Alpha" ? palette.contrast : palette.main}),
+  width: 560, height: 210, marginLeft: 160, x: {domain: [0, 1], label: "Coefficient"}, y: {label: null, domain: om_rows.map(d => d.k)},
+  marks: [Plot.barX(om_rows, {y: "k", x: "v", fill: d => d.k === "Alpha" ? palette.contrast : d.k === "Omega, one-factor fit" ? palette.light : palette.main}),
           Plot.text(om_rows, {y: "k", x: "v", text: d => d.v.toFixed(3), dx: 22})]
 })
 ```
 
-With equal loadings and no specific factors, all three are 0.835. Spread the loadings to ±0.2 and alpha falls a little below omega (0.833 against 0.841): the lower bound at work. Set the spread to 0 and the specific loading to 0.4: omega total rises to 0.886 and omega hierarchical falls to 0.771, because the subscales now carry reliable variance of their own. Alpha sits between the two.
+With equal loadings and no specific factors, all four are 0.835. Spread the loadings to ±0.2 and alpha falls a little below omega (0.833 against 0.841): the lower bound at work. Set the spread to 0 and the specific loading to 0.4: omega total rises to 0.886 and omega hierarchical falls to 0.771, because the subscales now carry reliable variance of their own. Alpha sits between the two. So does omega from the one-factor fit, 0.857: its single factor takes in part of the subscale variance and reports it as general, which puts it above omega hierarchical, and leaves the rest unexplained, which puts it below omega total. Here it equals alpha: when the general loadings are equal, the one-factor fit gives every item the same loading, which is the tau-equivalence alpha assumes.
 
 ```{ojs}
 //| echo: false
