@@ -98,7 +98,9 @@ export function fitIndices(S, fit, nFree, N) {
     const r = (S[i][j] - fit.Sigma[i][j]) / Math.sqrt(S[i][i] * S[j][j]);
     ss += r * r; n++;
   }
-  return {chisq: df + (N - 1) * F, df, cfi: 1 - F / F0, rmsea: Math.sqrt(F / df), srmr: Math.sqrt(ss / n)};
+  // Also return the pieces, so a page can show how each index is computed.
+  return {chisq: df + (N - 1) * F, df, cfi: 1 - F / F0, rmsea: Math.sqrt(F / df), srmr: Math.sqrt(ss / n),
+          F, F0, df0: p * (p - 1) / 2, ss, n, N, nFree, p};
 }
 
 // Omega total, omega hierarchical and alpha for a bifactor structure with
