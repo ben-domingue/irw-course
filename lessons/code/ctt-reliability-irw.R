@@ -2,7 +2,7 @@
 # for gilbert_meta_1, and reverse keying for the Mach IV (lessR_Mach4). Runs as-is
 # in base R; no packages, login or token needed. Both CSV links are pinned to one
 # version of the IRW data.
-# Adapted from ben-domingue/252: c2/alpha.R, ps2/itemanalysis.R, ps2/parallel_tests.R.
+# Adapted from irw-course/origin-code: c2/alpha.R, ps2/itemanalysis.R, ps2/parallel_tests.R.
 
 ## ---- helpers
 # IRW tables are long (one row per response); reshape to one row per person.

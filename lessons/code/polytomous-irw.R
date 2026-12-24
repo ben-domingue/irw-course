@@ -2,7 +2,7 @@
 # (promis1wave1_pain) and four attitudes-to-science items from the 1992 Euro-Barometer
 # (science_ltm), from the Item Response Warehouse. Needs the mirt package, and psych
 # for the polychoric factor analysis. No login or token needed; every chunk runs in
-# a few seconds. Adapted from ben-domingue/252: c8/basic_polytomous_analysis.R,
+# a few seconds. Adapted from irw-course/origin-code: c8/basic_polytomous_analysis.R,
 # c9/polyexample.R and ps8/polytomous_estimates.R.
 
 ## ---- fetch-pain

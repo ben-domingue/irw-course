@@ -1,6 +1,6 @@
 # Simulate item responses from the Rasch model, fit the model, and compare the
 # estimates to the truth. Change ni and np and run it again.
-# Adapted from ben-domingue/252: c3/rasch1.R. Needs the mirt package.
+# Adapted from irw-course/origin-code: c3/rasch1.R. Needs the mirt package.
 library(mirt)
 set.seed(12311)
 ni <- 10    # number of items

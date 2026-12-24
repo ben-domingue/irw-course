@@ -2,7 +2,7 @@
 
 Stand-alone lessons on psychometrics built on Item Response Warehouse data, linked
 by a course map. Teach the whole sequence or take single lessons. The material
-grew out of EDUC 252 at Stanford (code: https://github.com/ben-domingue/252).
+grew out of EDUC 252 at Stanford (code: `origin-code/`).
 IRW roadmap item 15.2 (ben-domingue/irw#1717).
 
 **Draft site:** <https://ben-domingue.github.io/irw-course/> (work in progress; kept out of
@@ -15,6 +15,8 @@ search engines). Work is tracked in this repo's issues, by milestone.
   the file is inconsistent (unknown prereq, cycle, missing page).
 - `lessons/<id>.qmd`: one page per lesson. Its header box is generated from `lessons.yml`.
 - `lessons/_course.R`: the helpers the map and the lessons share.
+- `origin-code/`: the EDUC 252 scripts the lessons were adapted from (`origin: code:` in
+  `lessons.yml`), kept as they were in 2026. Not run by the lessons.
 - `make_stubs.R`: creates a stub page for any lesson without one. It never overwrites.
 - `source/`: gitignored. The raw 252 materials and a checkout of the 252 code.
 

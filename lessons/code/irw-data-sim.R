@@ -1,7 +1,7 @@
 # Simulate item responses in IRW format, reshape them, and take a first look.
 # Each respondent has a propensity to say yes; each item has its own popularity.
 # With a spread of propensities, items hang together; with none, they don't.
-# Base R only. Adapted from ben-domingue/252: c1/irw_data_exploration.R.
+# Base R only. Adapted from irw-course/origin-code: c1/irw_data_exploration.R.
 set.seed(252)
 n_resp  <- 500    # respondents
 n_items <- 10     # items

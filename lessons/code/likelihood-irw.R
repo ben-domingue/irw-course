@@ -1,6 +1,6 @@
 # Logistic regression by likelihood, with real data: chess_lnirt from the Item
 # Response Warehouse. Runs as-is in base R; no packages, login or token needed.
-# Adapted from ben-domingue/252: c1/likelihood.R and ps1/ps1-chess.R (PS1#2).
+# Adapted from irw-course/origin-code: c1/likelihood.R and ps1/ps1-chess.R (PS1#2).
 
 ## ---- fetch
 # Each IRW table has a landing page (itemresponsewarehouse.org/tables/<name>/)

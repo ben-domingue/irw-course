@@ -25,7 +25,7 @@ local({
   })
 })
 
-CODE_BASE  <- "https://github.com/ben-domingue/252/blob/main/"
+CODE_BASE  <- "https://github.com/ben-domingue/irw-course/blob/main/origin-code/"
 TABLE_BASE <- "https://itemresponsewarehouse.org/tables/"
 ISSUE_BASE <- "https://github.com/ben-domingue/irw-course/issues/new"
 

@@ -2,7 +2,7 @@
 # (wilmer-rmet-normative-data-set-2022) and the Amsterdam Chess Test (chess_lnirt)
 # from the Item Response Warehouse. Runs as-is in R with the mirt package; no login
 # or token. The four RMET fits take a minute or two.
-# Adapted from ben-domingue/252: c4/enem1.R and c4/enem3.R (there, on ENEM data).
+# Adapted from irw-course/origin-code: c4/enem1.R and c4/enem3.R (there, on ENEM data).
 
 ## ---- fetch-rmet
 library(mirt)

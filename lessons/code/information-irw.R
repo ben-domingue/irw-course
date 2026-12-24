@@ -2,7 +2,7 @@
 # (bialowolski_2024_financial_literacy) and the Perceptual Aberration scale of the
 # Wisconsin Schizotypy Scales-Short Forms (christensen_2018_wsssf_5831), from the Item
 # Response Warehouse. Runs as-is in R with the mirt package; no login or token.
-# Adapted from ben-domingue/252: c4/info.R and problem set 6 (#3).
+# Adapted from irw-course/origin-code: c4/info.R and problem set 6 (#3).
 
 ## ---- fetch-fl
 library(mirt)

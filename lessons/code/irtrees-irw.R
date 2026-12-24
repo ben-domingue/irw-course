@@ -5,7 +5,7 @@
 # No login or token: every CSV link is pinned to one version of the IRW data.
 # The glmer fits take from a few seconds to about a minute; the mirt fit of the
 # three-node tree takes one to two minutes.
-# Adapted from ben-domingue/252: c8/irtree.R, c8/irtree2.R and ps8/fast.R.
+# Adapted from irw-course/origin-code: c8/irtree.R, c8/irtree2.R and ps8/fast.R.
 
 ## ---- recode-example
 # Three respondents from the sample drawn below (rows 1, 2 and 6) and their keyed

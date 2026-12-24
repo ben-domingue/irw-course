@@ -2,7 +2,7 @@
 # Test (wilmer-mrmet-normative-data-set-2022) from the Item Response Warehouse. Runs
 # as-is in R with the mirt and psychotools packages; no login or token. The sixteen
 # fits take a minute or two.
-# Adapted from ben-domingue/252: c4 (slides 35-43) and c4/enem2.R (there, on ENEM data).
+# Adapted from EDUC 252: c4 (slides 35-43) and c4/enem2.R (there, on ENEM data).
 
 ## ---- fetch
 library(mirt)

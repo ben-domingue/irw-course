@@ -1,6 +1,6 @@
 # Simulate responses from a 3PL with a lower asymptote of c = 0.25 on every item,
 # fit the Rasch model, the 2PL and the 3PL, and see what each recovers.
-# Adapted from ben-domingue/252: c4 (slide 61). Needs the mirt package.
+# Adapted from EDUC 252: c4 (slide 61). Needs the mirt package.
 library(mirt)
 set.seed(1)
 ni <- 20      # number of items

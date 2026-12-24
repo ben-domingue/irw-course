@@ -3,7 +3,7 @@
 # Vocabulary IQ Test) from the Item Response Warehouse. Runs as-is in R with the
 # mirt package; no login or token. The cross-validation and the repeated
 # subsamples take a few minutes each.
-# Adapted from ben-domingue/252: ps4/guessing.R (PS4#3) and ps4/priors.R (PS4#4).
+# Adapted from irw-course/origin-code: ps4/guessing.R (PS4#3) and ps4/priors.R (PS4#4).
 
 ## ---- fetch-roar
 library(mirt)
