@@ -3,7 +3,7 @@
 # residency exam from Brazil (borges_brazil_residency_2024_pbt), from the Item
 # Response Warehouse. Runs as-is in R with the mirt package; no login or token. The
 # fits take a minute or two.
-# Adapted from ben-domingue/252: c9/nominal.R (there, on preference_inventory).
+# Adapted from irw-course/origin-code: c9/nominal.R (there, on preference_inventory).
 
 ## ---- fetch-rmet
 library(mirt)

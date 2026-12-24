@@ -3,7 +3,7 @@
 # the posterior mode (MAP) and the posterior mean (EAP), the last two with a
 # normal(0, 1) prior. Compare each with the true abilities: bias and root mean squared
 # error (RMSE) along the scale, the spread of the estimates, and a group difference.
-# Base R only; runs in a second or two. Adapted from ben-domingue/252: ps5/eap_versus_mle.R.
+# Base R only; runs in a second or two. Adapted from irw-course/origin-code: ps5/eap_versus_mle.R.
 set.seed(37)
 np <- 5000                          # respondents
 b  <- seq(-2, 2, length.out = 10)   # item difficulties: try 20 or 40 items

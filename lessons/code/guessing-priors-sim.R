@@ -1,7 +1,7 @@
 # Simulate a five-option multiple-choice test from the 3PL (every lower asymptote
 # c = 0.2, chance for five options), then fit it three ways: the 2PL, the 3PL with
 # nothing but the data, and the 3PL with priors on the slopes and lower asymptotes.
-# Compare each with the truth. Adapted from ben-domingue/252: ps4/priors.R.
+# Compare each with the truth. Adapted from irw-course/origin-code: ps4/priors.R.
 # Needs the mirt package.
 library(mirt)
 set.seed(42)

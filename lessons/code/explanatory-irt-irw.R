@@ -6,7 +6,7 @@
 # Every model is fit with glmer(). The verbagg fits take a few seconds each, the
 # hearts and flowers fits about half a minute, and the two TROG fits several
 # minutes between them.
-# Adapted from ben-domingue/252: ps6/hf.R (hearts and flowers) and the lme4
+# Adapted from irw-course/origin-code: ps6/hf.R (hearts and flowers) and the lme4
 # formulation of De Boeck et al. (2011).
 
 ## ---- fetch-verbagg

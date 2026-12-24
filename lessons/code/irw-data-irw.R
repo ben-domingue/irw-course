@@ -1,7 +1,7 @@
 # A first look at three IRW tables: verbagg (0/1), manolika_2021_mini_ipip
 # (1-5 Likert) and rr98_accuracy (0/1 with response times, repeated trials).
 # Runs as-is in base R; no packages, login or token needed.
-# Adapted from ben-domingue/252: c1/irw_data_exploration.R (and PS1#3).
+# Adapted from irw-course/origin-code: c1/irw_data_exploration.R (and PS1#3).
 
 ## ---- helpers
 # Every IRW table has a landing page, itemresponsewarehouse.org/tables/<name>/,

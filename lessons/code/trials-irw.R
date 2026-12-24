@@ -5,7 +5,7 @@
 # pinned to one version of the IRW data, as on each table's landing page.
 # The rr98 and Stroop fits take a few seconds each; the mental rotation
 # cross-validation (60 small glmer fits) about half a minute.
-# Adapted from ben-domingue/252: c9/mrot.R (angle as a predictor, compared out of
+# Adapted from irw-course/origin-code: c9/mrot.R (angle as a predictor, compared out of
 # sample with the IMV). The rr98 and Stroop analyses are new for this course.
 
 ## ---- helpers

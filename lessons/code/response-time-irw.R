@@ -4,7 +4,7 @@
 # the Item Response Warehouse. Needs lme4 (Bates, Maechler, Bolker & Walker, 2015).
 # No login or token: every CSV link is pinned to one version of the IRW data.
 # The licensure fits take about a minute each, the others seconds.
-# Adapted from ben-domingue/252: ps9/sat.R (PS9#1).
+# Adapted from irw-course/origin-code: ps9/sat.R (PS9#1).
 
 ## ---- fetch-cf
 library(lme4)

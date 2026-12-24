@@ -4,7 +4,7 @@
 # 2011), GDINA (Ma & de la Torre, 2020) and mirt (Chalmers, 2012).
 # No login or token: every CSV link is pinned to one version of the IRW data.
 # The latent class fits take a minute or two; everything else, seconds.
-# Adapted from ben-domingue/252: c7/3_cdm.R and ps7/cdm.R.
+# Adapted from irw-course/origin-code: c7/3_cdm.R and ps7/cdm.R.
 
 ## ---- fetch-ecpe
 suppressPackageStartupMessages({library(poLCA); library(GDINA); library(mirt)})

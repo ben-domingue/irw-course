@@ -2,7 +2,7 @@
 # adults in wave 6 of the COVID-19 Psychological Research Consortium study
 # (c19prc_uk_mcbride_2021_wordsum), from the Item Response Warehouse. Runs as-is in
 # R with the mirt package; no login or token.
-# Adapted from ben-domingue/252: ps3/1_abilities.R and ps5/eap_versus_mle.R.
+# Adapted from irw-course/origin-code: ps3/1_abilities.R and ps5/eap_versus_mle.R.
 
 ## ---- fetch-ws
 library(mirt)

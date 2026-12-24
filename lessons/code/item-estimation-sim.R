@@ -4,7 +4,7 @@
 # maximum likelihood (mirt's EM), then compares each with the truth.
 # Part 2 draws abilities from a skewed distribution and fits a 2PL twice: with mirt's
 # default normal prior for theta, and with the distribution estimated as a histogram.
-# Needs the mirt package. Adapted from ben-domingue/252: slides c5 and PS5#1.
+# Needs the mirt package. Adapted from EDUC 252: slides c5 and PS5#1.
 library(mirt)
 set.seed(38)
 np <- 1000   # respondents (try 250, then 5000)
