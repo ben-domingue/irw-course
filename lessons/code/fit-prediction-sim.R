@@ -3,7 +3,7 @@
 # outfits with the rough rule sqrt(2/n). Part 2: generate data from a normal-ogive
 # (probit) curve instead of a logistic one, fit the Rasch model anyway, and see what
 # the fit statistics notice.
-# Adapted from ben-domingue/252: ps3/fit.R (PS3#3) and ps3/different-links.R (PS3#4).
+# Adapted from irw-course/origin-code: ps3/fit.R (PS3#3) and ps3/different-links.R (PS3#4).
 # Needs the mirt package.
 library(mirt)
 set.seed(3)

@@ -1,7 +1,7 @@
 # A bank of 50 Rasch items; each respondent sees only 15 of them. Three ways of
 # handing out the items, then a fourth: the first design with a position effect.
 # Every design is fit once, concurrently, with mirt (missing by design is fine).
-# Adapted from ben-domingue/252: ps6/equating_simstudy.R (PS6#4). Needs mirt.
+# Adapted from irw-course/origin-code: ps6/equating_simstudy.R (PS6#4). Needs mirt.
 library(mirt)
 set.seed(47)
 np    <- 600   # respondents (try 150, and 3000 in your own R session)

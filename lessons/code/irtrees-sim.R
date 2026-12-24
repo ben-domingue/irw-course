@@ -7,7 +7,7 @@
 #   abilities come out biased.
 # nAGQ = 0 makes glmer() skip its slowest step, so the fits take seconds; delete
 # ", nAGQ = 0" in your own R session for the full Laplace fit. Adapted from
-# ben-domingue/252: c8/irtree_sim.R.
+# irw-course/origin-code: c8/irtree_sim.R.
 library(lme4)
 set.seed(51)
 

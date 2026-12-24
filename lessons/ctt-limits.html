@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Where CTT breaks: toward item response models – Psychometrics with the IRW</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-55d18e6e33da801dcb1210dfba1c04c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4dcab418b309c23e10dfcaed68dd8666.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -446,7 +452,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"# Where CTT breaks: a recipe that respects the classical model for the total\n# score, X = T + E, and nothing more. It sets the true reliability, then hands out\n# each respondent's correct answers across items at random (weighted so that some\n# items are easier than others). Base R only.\n# Adapted from ben-domingue/252: ps2/ctt_failures.R.\nset.seed(252)\nn_items <- 50\nn_ppl <- 500\nn_reps <- 5                                  # data sets per setting\n\nkr20 <- function(resp) {                     # KR-20: alpha for 0/1 items\n  k <- ncol(resp)\n  p <- colMeans(resp)\n  (k / (k - 1)) * (1 - sum(p * (1 - p)) / var(rowSums(resp)))\n}\n\nsim_ctt <- function(n_items, n_ppl, s2_true, s2_error) {\n  T <- round(rnorm(n_ppl, mean = n_items / 2, sd = sqrt(s2_true)))   # true scores\n  E <- round(rnorm(n_ppl, mean = 0, sd = sqrt(s2_error)))            # errors\n  X <- pmin(pmax(T + E, 0), n_items)         # observed sum scores, kept in 0..n_items\n  pr <- runif(n_items, 0.25, 0.85)           # how often each item gets picked\n  resp <- matrix(0, n_ppl, n_items)\n  for (j in 1:n_ppl)                         # respondent j gets X[j] items right,\n    if (X[j] > 0)                            # chosen at random, easier items more often\n      resp[j, sample(n_items, X[j], prob = pr)] <- 1\n  c(true_rel = cor(T, X)^2, kr20 = kr20(resp),\n    var_X = var(X), sum_pq = sum(colMeans(resp) * (1 - colMeans(resp))))\n}\n\n# Nine settings: true-score and error variances as shares of the number of items.\nsettings <- expand.grid(s2_true = n_items * c(0.1, 0.5, 0.9),\n                        s2_error = n_items * c(0.1, 0.25, 0.5))\nout <- do.call(rbind, lapply(seq_len(nrow(settings)), function(s)\n  t(replicate(n_reps, sim_ctt(n_items, n_ppl, settings$s2_true[s], settings$s2_error[s])))))\nout <- data.frame(settings[rep(seq_len(nrow(settings)), each = n_reps), ], out)\n\n# One row per setting: the reliability we built in, and what KR-20 reports.\nprint(aggregate(cbind(true_rel, kr20, var_X, sum_pq) ~ s2_true + s2_error, data = out,\n                FUN = function(x) round(mean(x), 2)))\n\ncols <- c(\"#2780e3\", \"#93c5fd\", \"#c2410c\")  # one colour per error variance\nerr <- factor(out$s2_error)\nplot(out$true_rel, out$kr20, xlim = c(0, 1), ylim = c(-0.2, 1), pch = 19,\n     col = cols[err], xlab = \"True reliability, cor(T, X)^2\",\n     ylab = \"KR-20\", main = \"Built-in reliability vs. KR-20\")\nabline(0, 1, lty = 2, col = \"grey50\")        # where KR-20 would equal reliability\nlegend(\"bottomright\", paste(\"error variance\", levels(err)), col = cols, pch = 19, bty = \"n\")","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"include":"true","label":"unnamed-chunk-17","message":"false","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"false"}}];
+globalThis.qwebrCellDetails = [{"code":"# Where CTT breaks: a recipe that respects the classical model for the total\n# score, X = T + E, and nothing more. It sets the true reliability, then hands out\n# each respondent's correct answers across items at random (weighted so that some\n# items are easier than others). Base R only.\n# Adapted from irw-course/origin-code: ps2/ctt_failures.R.\nset.seed(252)\nn_items <- 50\nn_ppl <- 500\nn_reps <- 5                                  # data sets per setting\n\nkr20 <- function(resp) {                     # KR-20: alpha for 0/1 items\n  k <- ncol(resp)\n  p <- colMeans(resp)\n  (k / (k - 1)) * (1 - sum(p * (1 - p)) / var(rowSums(resp)))\n}\n\nsim_ctt <- function(n_items, n_ppl, s2_true, s2_error) {\n  T <- round(rnorm(n_ppl, mean = n_items / 2, sd = sqrt(s2_true)))   # true scores\n  E <- round(rnorm(n_ppl, mean = 0, sd = sqrt(s2_error)))            # errors\n  X <- pmin(pmax(T + E, 0), n_items)         # observed sum scores, kept in 0..n_items\n  pr <- runif(n_items, 0.25, 0.85)           # how often each item gets picked\n  resp <- matrix(0, n_ppl, n_items)\n  for (j in 1:n_ppl)                         # respondent j gets X[j] items right,\n    if (X[j] > 0)                            # chosen at random, easier items more often\n      resp[j, sample(n_items, X[j], prob = pr)] <- 1\n  c(true_rel = cor(T, X)^2, kr20 = kr20(resp),\n    var_X = var(X), sum_pq = sum(colMeans(resp) * (1 - colMeans(resp))))\n}\n\n# Nine settings: true-score and error variances as shares of the number of items.\nsettings <- expand.grid(s2_true = n_items * c(0.1, 0.5, 0.9),\n                        s2_error = n_items * c(0.1, 0.25, 0.5))\nout <- do.call(rbind, lapply(seq_len(nrow(settings)), function(s)\n  t(replicate(n_reps, sim_ctt(n_items, n_ppl, settings$s2_true[s], settings$s2_error[s])))))\nout <- data.frame(settings[rep(seq_len(nrow(settings)), each = n_reps), ], out)\n\n# One row per setting: the reliability we built in, and what KR-20 reports.\nprint(aggregate(cbind(true_rel, kr20, var_X, sum_pq) ~ s2_true + s2_error, data = out,\n                FUN = function(x) round(mean(x), 2)))\n\ncols <- c(\"#2780e3\", \"#93c5fd\", \"#c2410c\")  # one colour per error variance\nerr <- factor(out$s2_error)\nplot(out$true_rel, out$kr20, xlim = c(0, 1), ylim = c(-0.2, 1), pch = 19,\n     col = cols[err], xlab = \"True reliability, cor(T, X)^2\",\n     ylab = \"KR-20\", main = \"Built-in reliability vs. KR-20\")\nabline(0, 1, lty = 2, col = \"grey50\")        # where KR-20 would equal reliability\nlegend(\"bottomright\", paste(\"error variance\", levels(err)), col = cols, pch = 19, bty = \"n\")","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"include":"true","label":"unnamed-chunk-17","message":"false","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"false"}}];
 
 </script>
 <script type="module">
@@ -1701,7 +1707,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1732,19 +1738,18 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Psychometrics with the IRW</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -1768,6 +1773,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <div id="quarto-announcement" data-announcement-id="56fff6c84c28407f4f330a1059213a9a" class="alert alert-warning hidden"><div class="quarto-announcement-content">
@@ -1780,7 +1786,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -2098,7 +2104,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <strong>Starts threads:</strong> The sum score contains the item (→ <a href="../lessons/rasch.html">The Rasch model</a> · <a href="../lessons/nonparametric-irt.html">Nonparametric IRT: Mokken scaling</a>); Item curves rise with the sum score (monotonicity) (→ <a href="../lessons/rasch.html">The Rasch model</a> · <a href="../lessons/unfolding.html">Unfolding models</a> · <a href="../lessons/nonparametric-irt.html">Nonparametric IRT: Mokken scaling</a>); The sum score depends on which items were taken (→ <a href="../lessons/rasch.html">The Rasch model</a> · <a href="../lessons/equating.html">Linking and equating</a>)<br>
 <strong>Picks up threads:</strong> Alpha is a lower bound on reliability (from <a href="../lessons/ctt-reliability.html">Classical test theory and reliability</a>)<br>
 <strong>IRW tables:</strong> <a href="https://itemresponsewarehouse.org/tables/4thgrade_math_sirt/"><code>4thgrade_math_sirt</code></a>, <a href="https://itemresponsewarehouse.org/tables/andrich_mudfold/"><code>andrich_mudfold</code></a><br>
-<strong>From EDUC 252:</strong> slides c2; problem sets PS2#4, PS2#5; code <a href="https://github.com/ben-domingue/252/blob/main/ps2/ctt_failures.R"><code>ps2/ctt_failures.R</code></a>, <a href="https://github.com/ben-domingue/252/blob/main/ps2/towards_irt.R"><code>ps2/towards_irt.R</code></a><br>
+<strong>From EDUC 252:</strong> slides c2; problem sets PS2#4, PS2#5; code <a href="https://github.com/ben-domingue/irw-course/blob/main/origin-code/ps2/ctt_failures.R"><code>ps2/ctt_failures.R</code></a>, <a href="https://github.com/ben-domingue/irw-course/blob/main/origin-code/ps2/towards_irt.R"><code>ps2/towards_irt.R</code></a><br>
 <strong>Status:</strong> draft<br>
 <strong>Authorship:</strong> Written largely by Claude (Anthropic), from Ben Domingue’s EDUC 252 materials and under Ben’s direction. Ben reviews each lesson before it is marked done.<br>
 <strong>Comments:</strong> <a href="https://github.com/ben-domingue/irw-course/issues/new?title=Where%20CTT%20breaks%3A%20toward%20item%20response%20models%3A%20">open an issue on GitHub</a> about this lesson.</p>
@@ -3232,7 +3238,7 @@ I(s^2)         -0.42       0.18   -2.36     0.02</code></pre>
 <section id="for-instructors" class="level2">
 <h2 class="anchored" data-anchor-id="for-instructors">For instructors</h2>
 <ul>
-<li><strong>Source:</strong> EDUC 252 class 2 (slides c2, “Limitations of alpha” through “Looking ahead to next week”, including the closing question of how you would simulate item responses that conform to CTT) and problem set 2 (#4, “CTT failures”, and #5, “Towards IRT models”); code in <code>ben-domingue/252</code>: <code>ps2/ctt_failures.R</code>, <code>ps2/towards_irt.R</code>.</li>
+<li><strong>Source:</strong> EDUC 252 class 2 (slides c2, “Limitations of alpha” through “Looking ahead to next week”, including the closing question of how you would simulate item responses that conform to CTT) and problem set 2 (#4, “CTT failures”, and #5, “Towards IRT models”); code in <a href="https://github.com/ben-domingue/irw-course/tree/main/origin-code"><code>origin-code/</code></a>: <code>ps2/ctt_failures.R</code>, <code>ps2/towards_irt.R</code>.</li>
 <li><strong>Timing:</strong> the core ideas and widgets take about 45 minutes; the two real-data analyses work as a 30-minute lab.</li>
 <li><strong>Changed from 252:</strong> PS2#4 was a guided tour for students to narrate; here the recipe is the lesson’s main argument, as a widget and in Simulate, and the lesson adds the settings where KR-20 overshoots reliability. PS2#5 used <code>chess_lnirt</code>; this lesson uses <code>4thgrade_math_sirt</code>, since chess is the main example in the neighbouring lessons. The unfolding analysis keys the six end statements and looks at the two middle ones against that score, rather than against the unkeyed total.</li>
 <li><strong>Reuse:</strong> <code>andrich_mudfold</code> returns in <a href="../lessons/unfolding.html">Unfolding models</a>, where a model built for single-peaked curves is fit to it.</li>
@@ -3361,7 +3367,8 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3370,8 +3377,69 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3385,6 +3453,7 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3547,44 +3616,54 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3682,6 +3761,9 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <script>

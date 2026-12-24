@@ -2,7 +2,7 @@
 # answered by US adults (enders_2022_science_literacy), from the Item Response
 # Warehouse. Joint, conditional and marginal maximum likelihood for the Rasch model,
 # then a check on the marginal model's normal prior. Runs as-is in R with the mirt
-# package; no login or token. Adapted from ben-domingue/252: slides c5 and PS5#1.
+# package; no login or token. Adapted from EDUC 252: slides c5 and PS5#1.
 
 ## ---- fetch-sl
 library(mirt)

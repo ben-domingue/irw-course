@@ -1,6 +1,6 @@
 # Simulate data from a logistic regression, trace the log likelihood over the
 # slope, and check that optim() and glm() find the same maximum. Base R only.
-# Adapted from ben-domingue/252: c1/likelihood.R and ps1/ll_logreg.R.
+# Adapted from irw-course/origin-code: c1/likelihood.R and ps1/ll_logreg.R.
 set.seed(252)
 n  <- 500    # number of observations (try 50, then 5000)
 b0 <- 0      # true intercept

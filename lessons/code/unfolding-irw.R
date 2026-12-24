@@ -4,7 +4,7 @@
 # (eurpar2_mudfold) and roll calls in the 118th U.S. Senate (rollcall_senate). Needs
 # the mirt, GGUM and mudfold packages. No login or token needed. The whole file takes
 # about five minutes in local R, most of it the held-out comparison, the GGUM fits and
-# the Senate 2PL. Adapted from ben-domingue/252: ps9/unfold.R.
+# the Senate 2PL. Adapted from irw-course/origin-code: ps9/unfold.R.
 
 ## ---- fetch-imm
 library(mirt)

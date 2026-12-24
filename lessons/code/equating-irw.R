@@ -3,7 +3,7 @@
 # (pirlsmissing_sirt), from the Item Response Warehouse. Runs as-is in R with the
 # mirt, equate and lme4 packages (equateIRT for one cross-check); no login or token.
 # The position-effect model takes about a minute; everything else, seconds.
-# Adapted from ben-domingue/252: c6/equate-obsscore.R, c6/equate-irt.R, c6/concurrent.R.
+# Adapted from irw-course/origin-code: c6/equate-obsscore.R, c6/equate-irt.R, c6/concurrent.R.
 
 ## ---- fetch-timss
 library(mirt)

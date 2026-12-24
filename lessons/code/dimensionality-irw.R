@@ -4,7 +4,7 @@
 # and psych packages. No login or token needed. The two-dimensional graded models take
 # about half a minute each; the cross-validation refits 1D and 2D models five times
 # (a minute or two).
-# Adapted from ben-domingue/252: ps6/personality.R (PS6#1) and c6/enem_imv.R.
+# Adapted from irw-course/origin-code: ps6/personality.R (PS6#1) and c6/enem_imv.R.
 
 ## ---- fetch
 library(mirt)

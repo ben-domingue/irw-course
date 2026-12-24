@@ -3,7 +3,7 @@
 # punishment that don't all rise with the score (andrich_mudfold). Runs as-is in
 # base R; no packages, login or token needed. Both CSV links are pinned to one
 # version of the IRW data.
-# Adapted from ben-domingue/252: ps2/towards_irt.R (PS2#5).
+# Adapted from irw-course/origin-code: ps2/towards_irt.R (PS2#5).
 
 ## ---- helpers
 # IRW tables are long (one row per response); reshape to one row per respondent.

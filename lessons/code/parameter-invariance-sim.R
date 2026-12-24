@@ -1,6 +1,6 @@
 # Simulate responses from a 2PL in one population, split the respondents three ways,
 # fit the 2PL separately in each half, and compare with the true item parameters.
-# Adapted from ben-domingue/252: c4 (slides 35-43, "Parameter invariance"). Needs mirt.
+# Adapted from EDUC 252: c4 (slides 35-43, "Parameter invariance"). Needs mirt.
 library(mirt)
 set.seed(40)
 np <- 2000    # respondents (try 10000 in your own R session)

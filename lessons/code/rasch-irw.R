@@ -1,7 +1,7 @@
 # The Rasch model with real data: chess_lnirt and wirs from the Item Response
 # Warehouse. Runs as-is in R with the mirt package; no login or token. The one
 # baseline chunk ("spread") also uses the irw package if it is installed.
-# Adapted from ben-domingue/252: c3/rasch0.R and c3/rasch2.R.
+# Adapted from irw-course/origin-code: c3/rasch0.R and c3/rasch2.R.
 
 ## ---- fetch
 library(mirt)

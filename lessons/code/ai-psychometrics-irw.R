@@ -4,7 +4,7 @@
 # genpsych_russell_2024_gpt4o, written by GPT-4o)? Tables from the Item Response
 # Warehouse; item text from the studies' own public materials (GitHub and OSF).
 # Runs as-is in R with lme4, mirt and haven; no login or token. The three glmer fits
-# take about a minute. Adapted from ben-domingue/252: c10/model.R (there, difficulty
+# take about a minute. Adapted from irw-course/origin-code: c10/model.R (there, difficulty
 # predicted from reading-passage features).
 
 ## ---- fetch-iq
