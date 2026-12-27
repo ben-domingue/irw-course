@@ -371,11 +371,11 @@ For a score reported to an individual from a test like this one, the EAP with it
 
 ## Problems
 
-1. **Three items by hand.** For Rasch items with $b = -1, 0, 1.5$, plot the likelihood of 1-1-0. At what $\theta$ does 1-1-0 become more likely than 1-0-0, and why is that a difficulty? (PS4#1)
+1. **Three items by hand.** For Rasch items with $b = -1, 0, 1.5$, plot the likelihood of 1-1-0. At what $\theta$ does 1-1-0 become more likely than 1-0-0, and why is that a difficulty?
 2. **The Rasch score equation.** Show that the Rasch MLE solves $\sum_i P_i(\theta) = r$. Then use the factorization from the Rasch lesson's Go deeper callout to show that the EAP depends on the pattern only through $r$ too.
 3. **Change the prior.** Rescore Wordsum by EAP with a prior SD of 1 instead of 1.88 (`fscores(m, method = "EAP", mean = 0, cov = 1)`). Which respondents move most? What happens to the SD of the EAPs, and why?
 4. **Classroom averages.** A school compares classroom means of students' EAPs from a 15-item test, with one normal prior for everyone. What goes wrong, in which direction, and what would you report instead?
-5. **Does EAP reduce error?** Extend the simulation: 1,000 respondents at each true $\theta$ from −3 to 3 in steps of 0.5. Where does the EAP's RMSE beat the MLE's, and where not? Then score normal(0, 1) respondents with a prior of mean 1. What changes? (PS5#2)
+5. **Does EAP reduce error?** Extend the simulation: 1,000 respondents at each true $\theta$ from −3 to 3 in steps of 0.5. Where does the EAP's RMSE beat the MLE's, and where not? Then score normal(0, 1) respondents with a prior of mean 1. What changes?
 6. **Challenge (open): the floor and the ceiling.** A survey analyst wants Wordsum as a predictor of, say, trust in science. What should they do with the 251 respondents at 0 or 10: drop them, use WLEs, EAPs or plausible values, or fit the regression inside the item response model? Does it depend on the question? I don't think there is a single answer; make the case for yours.
 
 ```{r}
@@ -415,8 +415,8 @@ data_sources("ability-estimation")
 
 ## For instructors
 
-- **Source:** EDUC 252 class 4 (slides c4, 44–48) and class 5 (slides c5, 64–66), problem sets 3 (#2), 4 (#1) and 5 (#2), and the code in [`origin-code/`](https://github.com/ben-domingue/irw-course/tree/main/origin-code): `ps3/1_abilities.R`, `ps5/eap_versus_mle.R`.
+- **Source:** EDUC 252 class 4 (slides c4, 44–48) and class 5 (slides c5, 64–66), the problem sets, and the code in [`origin-code/`](https://github.com/ben-domingue/irw-course/tree/main/origin-code): `1_abilities.R`, `eap_versus_mle.R`.
 - **Timing:** the core ideas and widgets take about 60 minutes; the Wordsum analysis works as a 25-minute lab. Every fit takes a few seconds in local R.
-- **Changed from 252:** the 252 code finds the MLE with `optim()` on a bounded interval, which returns the bound for a perfect pattern; the simulation here solves the score equation, counts the perfect patterns, and adds the WLE, the MAP and a group difference to PS5#2's comparison of MLE and EAP. The real data (Wordsum) are new.
-- **Held back:** where the item parameters come from, and the EAP's nodes and weights as the E step of EM ([Estimating item parameters](item-estimation.qmd)); EAP in adaptive testing ([Item banks and adaptive testing](item-banks-cat.qmd)); priors on item parameters ([Guessing and priors](guessing-priors.qmd)); plausible values in full, and which estimate to put on a reported score scale ([What does a score mean?](score-meaning.qmd)). Out-of-sample prediction with MLE and EAP abilities (PS5#2b) is left as an extension of problem 5.
+- **Changed from 252:** the 252 code finds the MLE with `optim()` on a bounded interval, which returns the bound for a perfect pattern; the simulation here solves the score equation, counts the perfect patterns, and adds the WLE, the MAP and a group difference to the 252 comparison of MLE and EAP. The real data (Wordsum) are new.
+- **Held back:** where the item parameters come from, and the EAP's nodes and weights as the E step of EM ([Estimating item parameters](item-estimation.qmd)); EAP in adaptive testing ([Item banks and adaptive testing](item-banks-cat.qmd)); priors on item parameters ([Guessing and priors](guessing-priors.qmd)); plausible values in full, and which estimate to put on a reported score scale ([What does a score mean?](score-meaning.qmd)). Out-of-sample prediction with MLE and EAP abilities is left as an extension of problem 5.
 - **Solutions:** held back in `solutions/ability-estimation.qmd` (not published).

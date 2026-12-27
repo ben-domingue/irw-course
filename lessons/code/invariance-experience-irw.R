@@ -11,7 +11,7 @@
 # heterogeneous treatment effects (IL-HTE) model of Gilbert, Kim & Miratrix (2023)
 # fitted with lme4 (Bates et al., 2015). Runs as-is in R with lme4 installed; no
 # login or token needed. The model fits take about a minute.
-# Source: EDUC 252 problem sets 5 (#4, code ps5/rctdif.R) and 7 (#1, code ps7/ilhte.R).
+# Source: EDUC 252 problem sets (code ps5/rctdif.R and ps7/ilhte.R).
 
 ## ---- fetch20
 # The IRW table, from the CSV link on its landing page (pinned to one version).

@@ -4,7 +4,7 @@
 # and psych packages. No login or token needed. The two-dimensional graded models take
 # about half a minute each; the cross-validation refits 1D and 2D models five times
 # (a minute or two).
-# Adapted from irw-course/origin-code: ps6/personality.R (PS6#1) and c6/enem_imv.R.
+# Adapted from irw-course/origin-code: ps6/personality.R and c6/enem_imv.R.
 
 ## ---- fetch
 library(mirt)
@@ -132,7 +132,7 @@ cv_imv <- function(resp, base, better, k = 5, seed = 1) {
 }
 
 ## ---- imv
-# Dichotomize as in PS6#1: grit 1 = at least "Somewhat like me" in the gritty direction
+# Dichotomize: grit 1 = at least "Somewhat like me" in the gritty direction
 # (keyed 3-5); mindset 1 = on the incremental side of the scale (keyed 4-6).
 B <- X
 B[grit] <- 1 * (X[grit] >= 3)

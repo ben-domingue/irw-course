@@ -4,7 +4,7 @@
 # from the Item Response Warehouse, then robust scaling (Halpin, 2024). Runs as-is in
 # base R (no login or token needed), except the last chunk, which needs the mirt and
 # robustDIF packages; one chunk also checks the result against difR if installed.
-# Source: EDUC 252 class 5 (slides c5) and problem set 5 (#3, code ps5/dif_itemtext.R).
+# Source: EDUC 252 class 5 (slides c5) and the problem sets (code ps5/dif_itemtext.R).
 # The first two chunks are the lesson's opening example, the Dutch Author Recognition
 # Test (slides c5; code c5/art.R).
 
