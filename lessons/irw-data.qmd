@@ -410,11 +410,11 @@ Within a brightness level, though, errors are slower by only about 0.02 s (at 22
 ## Problems
 
 1. **Item-total against item-rest.** For $k$ items with equal variances and pairwise correlation $\rho$, derive the item-total and item-rest correlations. How much does including the item inflate the correlation when $k = 5$? When $k = 40$? Check on `verbagg`.
-2. **Response time and difficulty (PS1#3a).** In `rr98_accuracy` (or another timed table; with a Redivis account, `irw::irw_filter(var = "rt", n_categories = 2, density = NULL)` lists them), compute each item's median response time for correct and incorrect responses, and its proportion correct. Are harder items slower? What complicates the inference?
+2. **Response time and difficulty.** In `rr98_accuracy` (or another timed table; with a Redivis account, `irw::irw_filter(var = "rt", n_categories = 2, density = NULL)` lists them), compute each item's median response time for correct and incorrect responses, and its proportion correct. Are harder items slower? What complicates the inference?
 3. **Long or wide?** Give two situations where wide format is the better store, and two things long format makes easy.
 4. **Your own data.** A 12-item Likert questionnaire, four items reverse-worded, is answered before and after an intervention by two randomized groups, with each respondent's age. Give the IRW-format columns and three example rows, and say how you would record which items are reverse-worded and whether they have been reversed.
-5. **A first look of your own (PS1#3c).** Pick an IRW table, compute the four descriptives, and write a paragraph on what they show, ending with a question they can't answer.
-6. **Challenge: wording and endorsement (PS1#3b).** Using the Mini-IPIP's item text ([IPIP scoring key](https://ipip.ori.org/MiniIPIPKey.htm)), relate a feature of the wording (length, negation) to the item means, as stored and with the reverse-scoring undone. With 20 items, what could this show, and what not? The IRW vignette on [item language and difficulty](https://itemresponsewarehouse.org/vignettes/item_text_difficulty.html) asks a similar question across many tests.
+5. **A first look of your own.** Pick an IRW table, compute the four descriptives, and write a paragraph on what they show, ending with a question they can't answer.
+6. **Challenge: wording and endorsement.** Using the Mini-IPIP's item text ([IPIP scoring key](https://ipip.ori.org/MiniIPIPKey.htm)), relate a feature of the wording (length, negation) to the item means, as stored and with the reverse-scoring undone. With 20 items, what could this show, and what not? The IRW vignette on [item language and difficulty](https://itemresponsewarehouse.org/vignettes/item_text_difficulty.html) asks a similar question across many tests.
 
 ```{r}
 #| output: asis
@@ -443,7 +443,7 @@ data_sources("irw-data")
 
 ## For instructors
 
-- **Source:** EDUC 252 class 1 (slides c1, "How does psychological measurement work in practice?" through "A descriptive look at IRW data"), PS1#3, and `c1/irw_data_exploration.R` in [`origin-code/`](https://github.com/ben-domingue/irw-course/tree/main/origin-code).
+- **Source:** EDUC 252 class 1 (slides c1, "How does psychological measurement work in practice?" through "A descriptive look at IRW data"), the problem sets, and `c1/irw_data_exploration.R` in [`origin-code/`](https://github.com/ben-domingue/irw-course/tree/main/origin-code).
 - **Timing:** core ideas and widgets about 40 minutes; the three tables a 30-minute lab.
 - **Changed from 252:** the script used `chess_lnirt`, `irw::irw_fetch()` and item-*total* correlations. This lesson uses three tables for three kinds of response, reads the tokenless CSV (no account needed), uses item-rest correlations and turns item-total into problem 1. The composition effect in `rr98_accuracy` is new.
 - **Held back:** probes are in [What is measurement?](measurement.qmd); item analysis proper in [Classical test theory and reliability](ctt-reliability.qmd); `irw_filter()` in the deep dives.

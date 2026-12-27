@@ -441,7 +441,7 @@ A link is an assumption about the common items, and the design decides whether y
 
 ## Simulate
 
-The code below gives each of 600 respondents 15 of a bank of 50 Rasch items, in three designs from EDUC 252's problem set 6: a chain of 8 forms, each overlapping the next by 10 items; 5 forms linked by 5 items, looping back to the first; and 15 random items each. A fourth design repeats the chain but makes an item 0.3 logits harder in the last third of a form. Each design is fit once, concurrently. The first run takes 20–30 seconds while R and `mirt` load, and the fits a little longer.
+The code below gives each of 600 respondents 15 of a bank of 50 Rasch items, in three designs from an EDUC 252 problem set: a chain of 8 forms, each overlapping the next by 10 items; 5 forms linked by 5 items, looping back to the first; and 15 random items each. A fourth design repeats the chain but makes an item 0.3 logits harder in the last third of a form. Each design is fit once, concurrently. The first run takes 20–30 seconds while R and `mirt` load, and the fits a little longer.
 
 With the seed as written, the three designs recover the bank about equally well (correlations 0.96 to 0.97; root mean squared errors 0.16 to 0.19). With the position effect the correlation drops to 0.90, and the errors run along the chain, from 0.42 too easy for the first five items to 0.65 too hard for the last five: the fit has no term for position, so the common items carry it from form to form. At `np <- 150` every correlation drops (0.81 to 0.87). At 3,000, in your own R session, the three designs reach 0.99, and the position effect still spreads the errors from −0.33 to 0.39: more data don't remove a bias.
 
@@ -546,7 +546,7 @@ After Stocking–Lord linking, Dutch difficulties differ from Austrian ones by �
 1. **Derivation.** Show that under the 2PL, with $\theta_Y = A\theta_X + B$, the maps $b_Y = Ab_X + B$ and $a_Y = a_X/A$ leave every probability unchanged, and derive the mean-mean constants. Then show that predicting Y from X by regression, and X back from that by the other regression, returns the starting score only if the correlation is 1.
 2. **A devious split** (from EDUC 252). Take TIMSS booklets 11 and 12, which share a block, and keep only booklet 12's top 70% by sum score. Link 12 to 11 through the common block (mean-mean, Rasch), and equate the sum scores by equipercentile equating as if the groups were random. What happens to each? Which notices the selection?
 3. **Judgment.** Make the best case for reporting TIMSS results from separate calibrations rather than the concurrent fit. What would you do about the 1.08-logit gap?
-4. **Design** (EDUC 252, problem set 6). You can test 1,500 respondents, 15 items each, from a 50-item bank. Using the simulation, compare the three designs, then shrink the loop's links to two items, or one. When does the design start to matter?
+4. **Design.** You can test 1,500 respondents, 15 items each, from a 50-item bank. Using the simulation, compare the three designs, then shrink the loop's links to two items, or one. When does the design start to matter?
 5. **Real data.** In the PIRLS data, which would you trust more, Germany's link to Austria or France's? What would you check first?
 6. **Challenge** (open). A testing program moves a block of common items from the start of this year's form to the end of next year's. Design a study that could tell a position effect from a change in the population. What would you randomize, and what would it cost? I don't know of a design that settles this cheaply.
 
@@ -594,7 +594,7 @@ data_sources("equating")
 
 ## For instructors
 
-- **Source:** EDUC 252 class 6 (slides c6, 33–47), problem set 6 (#4), and the code in [`origin-code/`](https://github.com/ben-domingue/irw-course/tree/main/origin-code): `c6/equate-obsscore.R`, `c6/equate-irt.R`, `c6/concurrent.R`, `ps6/equating.R`, `ps6/equating_simstudy.R`.
+- **Source:** EDUC 252 class 6 (slides c6, 33–47), the problem sets, and the code in [`origin-code/`](https://github.com/ben-domingue/irw-course/tree/main/origin-code): `c6/equate-obsscore.R`, `c6/equate-irt.R`, `c6/concurrent.R`, `ps6/equating.R`, `ps6/equating_simstudy.R`.
 - **Timing:** the core ideas and widgets take about 60 minutes; the TIMSS and PIRLS analysis works as a 30-minute lab. Locally, the position model takes about a minute and everything else seconds.
 - **Order (revised 12-14, after review):** the lesson opens on two forms in one classroom and a 2×2 of form and group differences, takes equivalent groups and observed-score methods before anchors and IRT, puts regression after linear equating, asks whether separate fits of equivalent groups need linking at all before any linking method, and introduces TIMSS at concurrent calibration. The equipercentile widget gained sample size, smoothing and a linear line.
 - **Changed from 252:** the slides and problem set equate ENEM booklets; this lesson uses TIMSS 2011 instead (Ben, 09-24), whose ring of booklets teaches random groups and common items on one table and turns up a real position effect. PIRLS 2011 across four countries is new, as the nonequivalent-groups contrast. The simulation adds a fourth design with a position effect.

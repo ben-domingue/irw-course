@@ -3,7 +3,7 @@
 # from another trial) from the Item Response Warehouse. Runs as-is in R with the mirt
 # package; no login or token. The cross-validation chunks refit each model five times
 # and take a few minutes in all.
-# Adapted from irw-course/origin-code: ps3/fit.R (PS3#3) and ps4/prediction.R (PS4#2).
+# Adapted from irw-course/origin-code: ps3/fit.R and ps4/prediction.R.
 
 ## ---- fetch-gm2
 library(mirt)

@@ -230,7 +230,6 @@ lesson_header <- function(id) {
   code <- unlist(l$origin$code)
   origin <- c(
     if (length(l$origin$slides)) paste("slides", paste(unlist(l$origin$slides), collapse = ", ")),
-    if (length(l$origin$ps)) paste("problem sets", paste(unlist(l$origin$ps), collapse = ", ")),
     if (length(code)) paste("code", paste(sprintf("[`%s`](%s%s)", code, CODE_BASE, code), collapse = ", "))
   )
   # Optional credit line (lessons.yml `thanks:`): "A", "A and B", "A, B and C".
