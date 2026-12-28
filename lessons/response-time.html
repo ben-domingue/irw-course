@@ -2099,7 +2099,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <strong>Before this:</strong> <a href="../lessons/explanatory-irt.html">What is an item? Explanatory item response models</a><br>
 <strong>Builds toward:</strong> <a href="../lessons/rt-process-models.html">Process models for response time: drift diffusion and race models</a><br>
 <strong>IRW tables:</strong> <a href="https://itemresponsewarehouse.org/tables/credentialform_lnirt/"><code>credentialform_lnirt</code></a>, <a href="https://itemresponsewarehouse.org/tables/roar_lexical/"><code>roar_lexical</code></a>, <a href="https://itemresponsewarehouse.org/tables/rapm_poulton_2022_timed/"><code>rapm_poulton_2022_timed</code></a>, <a href="https://itemresponsewarehouse.org/tables/rapm_poulton_2022_untimed/"><code>rapm_poulton_2022_untimed</code></a><br>
-<strong>From EDUC 252:</strong> slides c9; problem sets PS9#1; code <a href="https://github.com/ben-domingue/irw-course/blob/main/origin-code/ps9/sat.R"><code>ps9/sat.R</code></a><br>
+<strong>From EDUC 252:</strong> slides c9; code <a href="https://github.com/ben-domingue/irw-course/blob/main/origin-code/ps9/sat.R"><code>sat.R</code></a><br>
 <strong>Status:</strong> draft<br>
 <strong>Authorship:</strong> Written largely by Claude (Anthropic), from Ben Domingue’s EDUC 252 materials and under Ben’s direction. Ben reviews each lesson before it is marked done.<br>
 <strong>Comments:</strong> <a href="https://github.com/ben-domingue/irw-course/issues/new?title=Response%20time%20and%20the%20speed-accuracy%20tradeoff%3A%20">open an issue on GitHub</a> about this lesson.</p>
@@ -3071,7 +3071,7 @@ $untimed$caf$se
 <h2 class="anchored" data-anchor-id="problems">Problems</h2>
 <ol type="1">
 <li><strong>Medians and means.</strong> Under the lognormal model, show that the median of <span class="math inline">\(t_{ij}\)</span> is <span class="math inline">\(\exp(\kappa_i - \tau_j)\)</span> and that the mean is larger by the factor <span class="math inline">\(\exp(\sigma^2/2)\)</span>. With <span class="math inline">\(\sigma = 0.5\)</span>, how much larger? Why do response-time summaries report medians?</li>
-<li><strong>Which slope? (PS9#1)</strong> On <code>roar_lexical</code>, fit <code>glmer(resp ~ lrt + (1 | item) + (1 | id))</code> with <code>lrt</code> the raw log time. Then replace <code>lrt</code> with log time centred within person and item. Which slope answers the speed–accuracy question? Add a squared term: what does it show?</li>
+<li><strong>Which slope?</strong> On <code>roar_lexical</code>, fit <code>glmer(resp ~ lrt + (1 | item) + (1 | id))</code> with <code>lrt</code> the raw log time. Then replace <code>lrt</code> with log time centred within person and item. Which slope answers the speed–accuracy question? Add a squared term: what does it show?</li>
 <li><strong>Flagged respondents.</strong> <code>credentialform_lnirt</code> marks 46 respondents whom the test vendor suspected of inappropriate behaviour (<code>Flagged</code>). Compare their accuracy and speed with everyone else’s. What would preknowledge of some items leave in the data that averages can’t show, and how would you look for it?</li>
 <li><strong>A speed score?</strong> Should a program report estimated speed <span class="math inline">\(\hat\tau_j\)</span> beside <span class="math inline">\(\hat\theta_j\)</span>? Argue both sides from the four tables. What would the score mean on the licensure exam, and on Raven’s matrices?</li>
 <li><strong>Design a time limit.</strong> To study the speed–accuracy tradeoff with a 20-item reasoning test, compare a limit per item, a limit for the whole test, and a deadline on a random half of each respondent’s items. Which lets you estimate a within-person tradeoff, and what does each assume?</li>
@@ -3188,9 +3188,9 @@ $untimed$caf$se
 <section id="for-instructors" class="level2">
 <h2 class="anchored" data-anchor-id="for-instructors">For instructors</h2>
 <ul>
-<li><strong>Source:</strong> EDUC 252 class 9 (slides c9, 24–54 and 57), problem set 9 (#1), and the code in <a href="https://github.com/ben-domingue/irw-course/tree/main/origin-code"><code>origin-code/</code></a>: <code>ps9/sat.R</code>.</li>
+<li><strong>Source:</strong> EDUC 252 class 9 (slides c9, 24–54 and 57), the problem sets, and the code in <a href="https://github.com/ben-domingue/irw-course/tree/main/origin-code"><code>origin-code/</code></a>: <code>sat.R</code>.</li>
 <li><strong>Timing:</strong> about 45 minutes for the core ideas and widgets, and a 30-minute lab. Run the licensure fits (a minute each) before class.</li>
-<li><strong>Changed from 252:</strong> PS9#1’s <code>pisa2018_read</code> has no tokenless CSV; the licensure exam replaces it. The hierarchical model is set out as two assumptions the tables test, in place of the slides’ aside. Raven’s and the one-speed checks are new; the conditional accuracy function uses deciles, not splines.</li>
+<li><strong>Changed from 252:</strong> the problem set’s <code>pisa2018_read</code> has no tokenless CSV; the licensure exam replaces it. The hierarchical model is set out as two assumptions the tables test, in place of the slides’ aside. Raven’s and the one-speed checks are new; the conditional accuracy function uses deciles, not splines.</li>
 <li><strong>Held back:</strong> process models to <a href="../lessons/rt-process-models.html">Process models for response time</a>; aberrant timing and rapid guessing as a latent class to problems 3 and 6; timing in adaptive tests to <a href="../lessons/item-banks-cat.html">Item banks and adaptive testing</a>. The joint <code>LNIRT</code> fit isn’t run.</li>
 <li><strong>Across the IRW:</strong> <code>deepdives/response-time/compute.R</code> is run by hand (it needs a Redivis token); the page reads its <code>results.rds</code>, so far a pilot.</li>
 <li><strong>Solutions:</strong> held back in <code>solutions/response-time.qmd</code> (not published). Problem 6 is open.</li>
