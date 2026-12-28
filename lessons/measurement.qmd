@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-A vocabulary program for second graders raised scores on a 24-item test by about two-thirds of a standard deviation. Is that a fact about the children's vocabulary, or partly a fact about how we chose to count points on the test? Every model in this course produces numbers. Before building any, we should ask what would make those numbers *measurements*, and which conclusions survive when we aren't sure they are. This lesson takes up those questions with thermometers, a box of minerals and two randomized trials from the IRW. Model fitting starts in [The likelihood and logistic regression](likelihood.qmd).
+A vocabulary program for second graders raised scores on a 24-item test by about two-thirds of a standard deviation (based on adding up the number of correct responses to those 24 items). Is that a fact about the children's vocabulary, or a fact about how we chose to count points on the test? Every model in this course produces numbers. Before building any, we should ask what would make those numbers *measurements*, and which conclusions survive when we aren't sure they are. This lesson takes up those questions with thermometers, a box of minerals and two randomized trials from the IRW. Model fitting starts in [The likelihood and logistic regression](likelihood.qmd).
 
 ## Goals
 
@@ -32,7 +32,7 @@ By the end of this lesson you should be able to:
 
 ### Constructs, probes and responses
 
-Height is **manifest**: we can put a tape measure against it. Anxiety, reading comprehension and the disposition to argue are **latent**: nobody observes them directly. Psychometrics is largely the business of measuring latent attributes. The attribute under study is a **construct**, a postulated trait that shows up, imperfectly, in what people do ([Cronbach & Meehl, 1955](https://doi.org/10.1037/h0040957)); [Constructs and construct maps](constructs.qmd) has more.
+Height is **manifest**: we can directly assess it with a tape measure. Anxiety, reading comprehension and the disposition to argue are **latent**: nobody observes them directly. Psychometrics is largely the business of measuring latent attributes. The attribute under study is a **construct**, a postulated trait that shows up, imperfectly, in what people do ([Cronbach & Meehl, 1955](https://doi.org/10.1037/h0040957); [Constructs and construct maps](constructs.qmd) has more).
 
 Since we can't see the construct, we ask people to do things that depend on it:
 
@@ -40,15 +40,15 @@ Since we can't see the construct, we ask people to do things that depend on it:
 - an **item** is a probe whose response is recorded and scored (a spelling word, a chess position, a survey statement rated 1 to 5); the scored response, $x_{ij}$ for respondent $j$ on item $i$, is the datum;
 - a **stimulus** is the material an item is built on: a reading passage, a picture. Several items can share one stimulus, as when five questions follow one passage.
 
-From here on the course uses "item". The data every later lesson analyses are the responses to items ([Item response data and the IRW](irw-data.qmd) shows how the IRW stores them). Probes are also **standardized**: the same items, given under the same conditions and scored by the same rules, so that differences in responses reflect differences between respondents rather than in how they were asked.
+Probes may or may not be **standardized**: the same items, given under the same conditions and scored by the same rules, so that differences in responses reflect differences between respondents rather than in how they were asked. This course will largely focus on "items" by which we will mean probes that contain standardized stimuli (think of an item on a multiple choice test).
 
 ### Two definitions of measurement
 
 What is measurement? One answer comes from the physical sciences. To measure an attribute is to estimate how large a magnitude of it is relative to a unit of the same attribute: a board is 2.4 metres long because it is 2.4 times the length of the metre ([Michell, 1997](https://doi.org/10.1111/j.2044-8295.1997.tb02641.x); [1999](https://doi.org/10.1017/CBO9780511490040)). The definition assumes that the attribute is *quantitative* (its magnitudes stand in ratios to one another, as lengths do) and that we have a unit. Both are claims about the world, and both can be false.
 
-The other answer, from [Stevens (1946)](https://doi.org/10.1126/science.103.2684.677), makes measurement the assignment of numbers to objects or events by a rule. Any consistent rule counts, and the kind of rule decides what we may do with the numbers. Stevens's definition asks for much less. It describes what a test publisher does when it scores a test, and it supplies the vocabulary of the next section.
+Another answer, from [Stevens (1946)](https://doi.org/10.1126/science.103.2684.677), makes measurement the assignment of numbers to objects or events by a rule. Any consistent rule counts, and the kind of rule decides what we may do with the numbers. Stevens's definition asks for much less. It describes what a test publisher does when it scores a test, and it supplies the vocabulary of the next section.
 
-The two definitions part company on one question: is a number a measurement because the attribute has a structure the number reflects, or because a rule produced it? Consider temperature. A thermoscope, a bulb of liquid feeding a glass tube, shows that one bath is warmer than another: the liquid rises. Marking the tube at melting ice and at boiling water and dividing the space between into 100 equal steps gives numbers. Are they measurements? Only if equal steps along the tube are equal steps of temperature, and nothing about the tube tells you that.
+The two definitions part company on one question: is a number a measurement because the attribute has a structure the number reflects, or because a rule produced it? Consider temperature. A thermoscope, a bulb of liquid feeding a glass tube, shows that one bath is warmer than another: the liquid rises when we move it from the cooler to warmer bath. Marking the tube at melting ice and at boiling water and dividing the space between into 100 equal steps gives numbers. Are they measurements? Only if equal steps along the tube are equal steps of temperature, and nothing about the tube tells you that.
 
 #### Try it: two thermometers
 
@@ -102,9 +102,9 @@ md`Where tube A reads ${th_a}, tube B reads ${th_b(th_a).toFixed(1)}. They diffe
 
 Same column, same bath, two readings. Nothing in the glass shows which set of marks is right; that is a question about the liquids.
 
-The thermometers agree at the marks and disagree between them, and nothing in either tube shows which is right. Both put every bath in the same order; they differ only in spacing. Early thermometry faced exactly this problem. Making the two marks reliable was hard work in itself ([Chang, 2004, ch. 1](https://doi.org/10.1093/0195171276.003.0001)), and settling on a numerical scale between them, which meant deciding which liquid (if any) expands evenly, took more than a century of argument and experiment ([Chang, 2004, ch. 2](https://doi.org/10.1093/0195171276.003.0002)). Temperature was there all along. What took work was the theory that defines what an equal step of temperature is.
+The thermometers agree 0 and 100 but disagree between them; we have no way of knowing which is right. Note that both tubes would consistenly order every bath; they differ only in spacing. Early thermometry faced exactly this problem. Making the two marks reliable was hard work in itself ([Chang, 2004, ch. 1](https://doi.org/10.1093/0195171276.003.0001)), and settling on a numerical scale between them, which meant deciding which liquid (if any) expands evenly, took more than a century of argument and experiment ([Chang, 2004, ch. 2](https://doi.org/10.1093/0195171276.003.0002)). Temperature was there all along. What took work was the theory that defines what an equal step of temperature is.
 
-That is the sense in which measurement is a discovery: whether an attribute can be measured depends on the attribute and on how well we understand it. This course takes the first definition as the aim, and works, most days, with numbers that meet only the second. Whether a psychological attribute is quantitative at all is a question [Scale properties](scale-properties.qmd) and [Validity as causation](validity-causal.qmd) return to.
+That is the sense in which measurement is a discovery: whether an attribute can be measured depends on the attribute and on how well we understand it. This course takes the definition of measurement from the physical science as the goal but deals extensively with numbers derived via rule-based procedures. Whether a psychological attribute is quantitative at all is a question we will return to (in [Scale properties](scale-properties.qmd) and [Validity as causation](validity-causal.qmd)).
 
 ```{ojs}
 //| echo: false
@@ -124,9 +124,10 @@ Stevens paired his definition with a classification that is still in use: scales
 
 - **Nominal.** Igneous, sedimentary, metamorphic. The labels sort rocks into kinds; any relabelling that keeps the kinds apart will do. We can count rocks of each kind.
 - **Ordinal.** Mohs hardness orders minerals by which scratches which: talc is 1, gypsum 2, calcite 3, and so on up to diamond at 10. Any relabelling that keeps the order (any increasing function) will do. We can say quartz (7) is harder than apatite (5), but not that the step from calcite to fluorite equals the step from fluorite to apatite: an order-preserving relabelling can make those steps anything we like. Indentation hardness, measured on the Mohs minerals themselves, doesn't rise evenly with the Mohs number ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)).
-- **Interval.** A unit means the same thing anywhere on the scale. Only linear relabellings, $\beta_0 + \beta_1 x$ with $\beta_1 > 0$, are allowed, and differences can be compared. For minerals this takes a different kind of test: instead of asking which mineral scratches which, press a diamond point into the surface with a known force and measure the dent (indentation hardness; [Smith & Sandland, 1922](https://doi.org/10.1243/pime_proc_1922_102_033_02)), or drop a small body onto it and measure how fast it bounces back (rebound hardness; [Leeb, 1979](<https://doi.org/10.1016/0308-9126(79)90087-7>)). Each gives a number in physical units, so a difference of ten units means the same thing at the soft end as at the hard end. The two tests measure different physical properties, though, and needn't agree about spacing, much as the two thermometers above disagree between their marks. A ratio scale adds a true zero, so ratios ("twice as long") mean something too.
+- **Interval.** A unit means the same thing anywhere on the scale. Only linear relabellings, $\beta_0 + \beta_1 x$ with $\beta_1 > 0$, are allowed, and differences can be compared. For minerals this takes a different kind of test: instead of asking which mineral scratches which, press a diamond point into the surface with a known force and measure the dent (indentation hardness; [Smith & Sandland, 1922](https://doi.org/10.1243/pime_proc_1922_102_033_02)), or drop a small body onto it and measure how fast it bounces back (rebound hardness; [Leeb, 1979](<https://doi.org/10.1016/0308-9126(79)90087-7>)). Each gives a number in physical units, so a difference of ten units means the same thing at the soft end as at the hard end. The two tests measure different physical properties, though, and needn't agree about spacing, much as the two thermometers above disagree between their marks.
+- **Ratio.**A ratio scale adds a true zero, so ratios ("twice as long") mean something too. Ratio scales will largely be unavailable in latent variable modeling but are common in the physical sciences (e.g., measures of time, length, mass). 
 
-Each level licenses more claims than the one before, because it allows fewer relabellings. A statement is safe at a level if it stays true under every relabelling that level allows. Here is a statement to test. A box holds three specimens of each Mohs mineral, thirty in all. Counted by Mohs number it looks uniform: three at every level. Is hardness uniformly distributed in the box? Would a geologist accept that?
+Each level licenses more claims than the one before, because it allows fewer relabellings. A statement is safe at a level if it stays true under every relabelling that level allows. Here is a statement to test. A box holds 30 rocks (three specimens of each Mohs mineral, so 30 total). Counted by Mohs number it looks uniform: three at every level. Is hardness uniformly distributed in the box? Would a geologist accept that claim?
 
 #### Try it: a box of minerals
 
@@ -181,7 +182,7 @@ htl.html`<div>${mh_rulers}${mh_hist}</div>`
 md`On the bottom ruler, the fullest bin holds ${Math.max(...mh_counts)} of the thirty specimens and ${mh_counts.filter(c => c === 0).length} of the ten bins are empty.`
 ```
 
-The top ruler reads 3 in every bin whatever the slider's setting, because it counts Mohs labels. The bottom ruler is flat only when the steps are equal; otherwise the same thirty specimens pile up at the soft end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to decline. What survives every relabelling is order: the median specimen lies between apatite and orthoclase on both rulers, at every setting of the slider. Means and the shapes of distributions need a unit.
+The top ruler reads 3 in every bin whatever the slider's setting, because it counts Mohs labels. The bottom ruler is flat only when the steps are equal; otherwise the same thirty specimens pile up at the soft end. "Uniformly distributed" is a claim about spacing, and an ordinal scale has none to offer, so the geologist would be right to dispute that claim. What survives every relabelling is order: the median specimen lies between apatite and orthoclase on both rulers, at every setting of the slider. Means and the shapes of distributions need a unit.
 
 ```{ojs}
 //| echo: false
@@ -197,7 +198,7 @@ quiz({
 
 ### What hangs on an equal unit
 
-Test scores raise the thermometers' question. A sum score gives every correct answer one point. Is the step from 3 to 4 correct the same amount of vocabulary as the step from 20 to 21? Nothing in the scoring rule implies it. [Bond and Lang (2013)](https://doi.org/10.1162/rest_a_00370) point out that test scores are typically treated as interval scales although the scales they are reported on are only ordinal. If a score is only ordinal, any order-preserving rescaling of it is as legitimate as the original, and the question becomes: does our conclusion survive those rescalings?
+Test scores raise the thermometers' question. A sum score gives every correct answer one point. Is the step from 3 to 4 correct the same increase in vocabulary as the step from 20 to 21? Nothing in the scoring rule implies it. [Bond and Lang (2013)](https://doi.org/10.1162/rest_a_00370) point out that test scores are typically treated as interval scales although the scales they are reported on are only ordinal. If a score is only ordinal, any order-preserving rescaling of it is as legitimate as the original, and the question becomes: does our conclusion survive those rescalings?
 
 For a difference in group means, the answer can be no. Bond and Lang rescaled the Black–White reading gap from kindergarten entry to third grade with plausible order-preserving transformations. In one of their two national surveys the growth of the gap reversed, and in the other it shrank a great deal.
 
@@ -221,7 +222,7 @@ The original scores give every step the same weight, 1. Squaring gives the step 
 
 #### Try it: rescale the scores
 
-Two groups take a test. Control scores are normal with mean 0 and SD 1; the first two sliders set the treated group's mean and SD. The third slider rescales everyone's score with $f_k(z) = (e^{kz} - 1)/k$, which is just $z$ at $k = 0$. Negative $k$ squeezes the top of the scale together and spreads the bottom apart; positive $k$ does the reverse. No one changes places: every $f_k$ keeps every respondent's rank, so if the scores are only ordinal, each rescaled version has as good a claim as the original. The **gap** is the treated mean minus the control mean on the rescaled scale, in pooled SD units.
+Control and treatment groups take a test. Control scores are normal with mean 0 and SD 1; the first two sliders set the treated group's mean and SD. The third slider rescales everyone's score with $f_k(z) = (e^{kz} - 1)/k$, which is just $z$ at $k = 0$. Negative $k$ squeezes the top of the scale together and spreads the bottom apart; positive $k$ does the reverse. No one changes places: every $f_k$ keeps every respondent's rank, so if the scores are only ordinal, each rescaled version has as good a claim as the original. The **gap** is the treated mean minus the control mean on the rescaled scale, in pooled SD units.
 
 There are three plots. The first shows the two groups on the current scale, with each group's mean as a dashed line; the most extreme 3% of scores at each end run off its edges, which matters most at large $|k|$, where the rescaling stretches one tail a long way. The second shows the gap for every $k$ from −1.5 to 1.5, with the current $k$ in orange. The third, the share of each group at or above each score, is explained below the widget.
 
@@ -341,7 +342,9 @@ Is there a way out other than dominance? Later lessons take up two routes to a u
 
 ### What we want from a psychological measure
 
-An equal unit is one thing to want from a measure. My list has three more, and much of the course serves them. First, a measure should be insensitive to attributes other than the one it targets: a mathematics test shouldn't also be a test of reading English ([Differential item functioning](dif.qmd), [Validity as an argument](validity-argument.qmd)). Second, it should be calibrated to its task: sometimes covering a wide range of development, sometimes making fine distinctions near one point, such as a cut score. Third, it should give precise information quickly, with few items ([Information, precision, and short forms](information.qmd), [Item banks and adaptive testing](item-banks-cat.qmd)).
+An equal unit is one thing to want from a measure. But, let's add three more (and these will be the focus of much of the course). First, a measure should be insensitive to attributes other than the one it targets: a mathematics test shouldn't also be a test of reading English ([Differential item functioning](dif.qmd), [Validity as an argument](validity-argument.qmd)). Second, it should be calibrated to its task: sometimes covering a wide range of development, sometimes making fine distinctions near one point, such as a cut score. Third, it should give precise information quickly, with few items ([Information, precision, and short forms](information.qmd), [Item banks and adaptive testing](item-banks-cat.qmd)).
+
+The course will develop ideas that meet these latter three criteria but note that the question of scale type will be a constant challenge. Care will need to be taken that inferences derived from measures are appropriate given existing measurement technology.
 
 ## Simulate
 
