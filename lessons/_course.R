@@ -138,12 +138,13 @@ check_course <- function(course = read_course()) {
       problems <- c(problems, sprintf("path %s: unknown lesson '%s'", p$id, bad))
   }
   # Paths: a lesson never comes before one of its prerequisites that is in the
-  # same path (prerequisites outside the path are the teacher's call).
+  # same path (prerequisites outside the path are the teacher's call), unless the
+  # path says so on purpose: `early: {lesson: [prereq, ...]}`.
   pre_of <- setNames(lapply(course$lessons, function(l) unlist(l$prereqs)), ids)
   for (p in course$paths) {
     ord <- unlist(p$lessons)
     for (i in seq_along(ord)) for (q in intersect(pre_of[[ord[i]]], ord))
-      if (match(q, ord) > i)
+      if (match(q, ord) > i && !q %in% unlist(p$early[[ord[i]]]))
         problems <- c(problems, sprintf("path %s: '%s' comes before its prerequisite '%s'", p$id, ord[i], q))
   }
   # Cycle check: repeatedly peel off lessons whose prereqs are all peeled.

@@ -530,15 +530,18 @@ paths:
 
   - id: educ252
     title: "EDUC 252 (Stanford), a 10-week course"
-    # The order of the 252 classes, adjusted only where a lesson would otherwise come
-    # before its prerequisite (1pl-to-4pl before information; item-banks-cat after
-    # polytomous).
-    lessons: [measurement, irw-data, likelihood, constructs, ctt-reliability, ctt-limits,
-              validity-argument, rasch, 1pl-to-4pl, information, ability-estimation, validity-causal,
-              parameter-invariance, dimensionality, fairness, dif, item-estimation,
-              fit-prediction, guessing-priors, equating, invariance-experience,
-              explanatory-irt, cdm, polytomous, item-banks-cat, irtrees, unfolding, nominal, response-time,
-              trials, ai-psychometrics]
+    # Winter 2027 order. ability-estimation comes before information on purpose:
+    # class 4 teaches it with the Rasch model. `early` tells check_course() so.
+    early: {ability-estimation: [information]}
+    lessons: [measurement, irw-data, likelihood,
+              constructs, ctt-reliability, instrument-building,
+              validity-argument, validity-evidence, fa-exploratory,
+              ctt-limits, rasch, ability-estimation,
+              1pl-to-4pl, item-estimation,
+              fit-prediction, information,
+              fa-confirmatory, polytomous,
+              measurement-invariance, fairness, dif,
+              equating, score-meaning, item-banks-cat]
 
 # Filled in by the cross-check passes over the outlines (#9). Example:
 #   - id: specific-objectivity
