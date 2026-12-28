@@ -52,7 +52,7 @@ The two definitions part company on one question: is a number a measurement beca
 
 #### Try it: two thermometers
 
-Two tubes hold different liquids. Both are marked at melting ice (0) and boiling water (100), and the space between is divided evenly. Liquid A expands evenly with temperature: every degree of warming adds the same volume, so the column climbs the same distance per degree anywhere in the tube. Liquid B expands unevenly: a degree of warming adds more volume at one end of the range than at the other, so its column climbs faster per degree near one mark and slower near the other. The first slider sets how uneven that is (0 is even; the sign sets which end expands faster). On the left, the disagreement is drawn on the tubes: the liquid stands at the same height in both, and only the graduations differ. Tube A's marks are evenly spaced. Tube B's marks sit where tube B would read 0, 10, 20 and so on, so they crowd together where liquid B runs ahead of liquid A and spread out where it falls behind. On the right, the two readings are plotted against each other. The picture is stylized, not data on real liquids.
+Two tubes hold different liquids. Both are marked at melting ice (0) and boiling water (100), and the space between is divided evenly. Liquid A expands evenly with temperature: every degree of warming adds the same volume, so the column climbs the same distance per degree anywhere in the tube. Liquid B expands unevenly: a degree of warming adds more volume at one end of the range than at the other, so its column climbs faster per degree near one mark and slower near the other. The first slider sets how uneven that is (0 is even; the sign sets which end expands faster). On the left, the disagreement is drawn on the tubes: the liquid stands at the same height in both, and only the graduations differ. Tube A's marks are evenly spaced. Tube B's marks sit where tube B would read 0, 10, 20 and so on, so they crowd together where liquid B runs ahead of liquid A and spread out where it falls behind. On the right, the two readings are plotted against each other. The picture is stylized, not data on real liquids.^[Real liquids do expand unevenly, and not all in the same way: mercury and alcohol thermometers that agree at both marks disagree between them. Water is worse. It contracts as it warms from 0 to about 4 degrees, so near melting ice a water thermometer wouldn't even get the order right. [Chang (2004, ch. 2)](https://doi.org/10.1093/0195171276.003.0002) tells the story of how the liquids were compared.]
 
 ```{ojs}
 //| echo: false
@@ -102,9 +102,9 @@ md`Where tube A reads ${th_a}, tube B reads ${th_b(th_a).toFixed(1)}. They diffe
 
 Same column, same bath, two readings. Nothing in the glass shows which set of marks is right; that is a question about the liquids.
 
-The thermometers agree 0 and 100 but disagree between them; we have no way of knowing which is right. Note that both tubes would consistenly order every bath; they differ only in spacing. Early thermometry faced exactly this problem. Making the two marks reliable was hard work in itself ([Chang, 2004, ch. 1](https://doi.org/10.1093/0195171276.003.0001)), and settling on a numerical scale between them, which meant deciding which liquid (if any) expands evenly, took more than a century of argument and experiment ([Chang, 2004, ch. 2](https://doi.org/10.1093/0195171276.003.0002)). Temperature was there all along. What took work was the theory that defines what an equal step of temperature is.
+The thermometers agree at 0 and 100 but disagree between them; from the tubes alone, we have no way of knowing which is right. Note that both tubes would consistently order every bath; they differ only in spacing. Early thermometry faced exactly this problem. Making the two marks reliable was hard work in itself ([Chang, 2004, ch. 1](https://doi.org/10.1093/0195171276.003.0001)), and settling on a numerical scale between them, which meant deciding which liquid (if any) expands evenly, took more than a century of argument and experiment ([Chang, 2004, ch. 2](https://doi.org/10.1093/0195171276.003.0002)). Temperature was there all along. What took work was the theory that defines what an equal step of temperature is.
 
-That is the sense in which measurement is a discovery: whether an attribute can be measured depends on the attribute and on how well we understand it. This course takes the definition of measurement from the physical science as the goal but deals extensively with numbers derived via rule-based procedures. Whether a psychological attribute is quantitative at all is a question we will return to (in [Scale properties](scale-properties.qmd) and [Validity as causation](validity-causal.qmd)).
+That is the sense in which measurement is a discovery: whether an attribute can be measured depends on the attribute and on how well we understand it. This course takes the definition of measurement from the physical sciences as the goal but deals extensively with numbers derived via rule-based procedures. Whether a psychological attribute is quantitative at all is a question we will return to (in [Scale properties](scale-properties.qmd) and [Validity as causation](validity-causal.qmd)).
 
 ```{ojs}
 //| echo: false
@@ -123,11 +123,22 @@ quiz({
 Stevens paired his definition with a classification that is still in use: scales are **nominal**, **ordinal**, **interval** or **ratio**, and each is defined by the transformations that leave it intact ([Stevens, 1946](https://doi.org/10.1126/science.103.2684.677)). Rocks illustrate the four levels.
 
 - **Nominal.** Igneous, sedimentary, metamorphic. The labels sort rocks into kinds; any relabelling that keeps the kinds apart will do. We can count rocks of each kind.
-- **Ordinal.** Mohs hardness orders minerals by which scratches which: talc is 1, gypsum 2, calcite 3, and so on up to diamond at 10. Any relabelling that keeps the order (any increasing function) will do. We can say quartz (7) is harder than apatite (5), but not that the step from calcite to fluorite equals the step from fluorite to apatite: an order-preserving relabelling can make those steps anything we like. Indentation hardness, measured on the Mohs minerals themselves, doesn't rise evenly with the Mohs number ([Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844)).
-- **Interval.** A unit means the same thing anywhere on the scale. Only linear relabellings, $\beta_0 + \beta_1 x$ with $\beta_1 > 0$, are allowed, and differences can be compared. For minerals this takes a different kind of test: instead of asking which mineral scratches which, press a diamond point into the surface with a known force and measure the dent (indentation hardness; [Smith & Sandland, 1922](https://doi.org/10.1243/pime_proc_1922_102_033_02)), or drop a small body onto it and measure how fast it bounces back (rebound hardness; [Leeb, 1979](<https://doi.org/10.1016/0308-9126(79)90087-7>)). Each gives a number in physical units, so a difference of ten units means the same thing at the soft end as at the hard end. The two tests measure different physical properties, though, and needn't agree about spacing, much as the two thermometers above disagree between their marks.
-- **Ratio.**A ratio scale adds a true zero, so ratios ("twice as long") mean something too. Ratio scales will largely be unavailable in latent variable modeling but are common in the physical sciences (e.g., measures of time, length, mass). 
+- **Ordinal.** [Mohs hardness](https://en.wikipedia.org/wiki/Mohs_scale) orders minerals by which scratches which: talc is 1, gypsum 2, calcite 3, and so on up to diamond at 10. Any relabelling that keeps the order (any increasing function) will do. We can say quartz (7) is harder than apatite (5), but not that the step from calcite to fluorite equals the step from fluorite to apatite: an order-preserving relabelling can make those steps anything we like.
+- **Interval.** A unit means the same thing anywhere on the scale. Only linear relabellings, $\beta_0 + \beta_1 x$ with $\beta_1 > 0$, are allowed, and differences can be compared. For minerals this takes a different kind of test: instead of asking which mineral scratches which, press a diamond point into the surface with a known force and measure the dent (indentation hardness; [Smith & Sandland, 1922](https://doi.org/10.1243/pime_proc_1922_102_033_02)), or drop a small body onto it and measure how fast it bounces back (rebound hardness; [Leeb, 1979](<https://doi.org/10.1016/0308-9126(79)90087-7>)). Each gives a number in physical units, so a difference of ten units means the same thing at the soft end as at the hard end. (Measured by indentation, the Mohs minerals turn out not to be evenly spaced: [Broz, Cook & Whitney, 2006](https://doi.org/10.2138/am.2006.1844).) The indentation and rebound tests measure different physical properties, though, and needn't agree about spacing, much as the two thermometers above disagree between their marks.
+- **Ratio.** A ratio scale adds a true zero, so ratios ("twice as long") mean something too. Ratio scales will largely be unavailable in latent variable modeling but are common in the physical sciences (e.g., measures of time, length, mass).
 
-Each level licenses more claims than the one before, because it allows fewer relabellings. A statement is safe at a level if it stays true under every relabelling that level allows. Here is a statement to test. A box holds 30 rocks (three specimens of each Mohs mineral, so 30 total). Counted by Mohs number it looks uniform: three at every level. Is hardness uniformly distributed in the box? Would a geologist accept that claim?
+Each level licenses more claims than the one before, because it allows fewer relabellings. A statement is safe at a level if it stays true under every relabelling that level allows.
+
+| Level | Relabellings allowed | Example | A statement that is safe |
+|:--|:--|:--|:--|
+| Nominal | any that keeps the kinds apart | igneous, sedimentary, metamorphic: 1, 2, 3 becomes 3, 1, 2 | these two rocks are the same kind |
+| Ordinal | any increasing function | $x$ becomes $x^2$ (for $x > 0$) | quartz is harder than apatite |
+| Interval | $\beta_0 + \beta_1 x$, with $\beta_1 > 0$ | Celsius becomes Fahrenheit | it warmed up twice as much today as yesterday |
+| Ratio | $\beta_1 x$, with $\beta_1 > 0$ | metres become feet | this rope is twice as long as that one |
+
+: Relabellings allowed at each level.
+
+Here is a statement to test. A box holds 30 rocks (three specimens of each Mohs mineral, so 30 total). Counted by Mohs number it looks uniform: three at every level. Is hardness uniformly distributed in the box? Would a geologist accept that claim?
 
 #### Try it: a box of minerals
 
@@ -209,14 +220,16 @@ Three respondents per group are enough to see a reversal. Suppose the scores are
 | A | 4, 4, 4 | **4** | 16, 16, 16 | 16 |
 | B | 0, 0, 9 | 3 | 0, 0, 81 | **27** |
 
-A is ahead on the original scores and B on the squared ones, though nobody has changed places. Where did B already have an advantage? We count the share of each group scoring at or above each value:
+A is ahead on the original scores and B on the squared ones, though nobody has changed places. How can that be? Each group is ahead on a different part of the scale. Everyone in A gets to 4 but no further; most of B never leaves 0, but one respondent gets all the way to 9. The table shows this as the share of each group scoring at or above each value:
 
 | Score at or above | Group A | Group B | Ahead |
 |---|---:|---:|---|
 | 1, 2, 3 or 4 | 3 of 3 | 1 of 3 | A |
 | 5, 6, 7, 8 or 9 | 0 of 3 | 1 of 3 | B |
 
-A mean adds up these comparisons. A respondent who scores 4 has passed four values (1, 2, 3 and 4), so for whole-number scores starting at 0, the mean is the sum of the shares at or above 1, 2, 3 and so on:
+The difference in means adds up these leads, one step at a time. On the original scores every step counts the same, and A's large lead on the four low steps outweighs B's smaller lead on the five high ones. Squaring makes the high steps count for more, and B comes out ahead.
+
+The same point can be written as a formula. A respondent who scores 4 has passed four values (1, 2, 3 and 4), so for whole-number scores starting at 0, the mean is the sum of the shares at or above 1, 2, 3 and so on:
 $$E[X] = \sum_{k \ge 1} \Pr(X \ge k).$$
 The original scores give every step the same weight, 1. Squaring gives the step from $k-1$ to $k$ the weight $k^2 - (k-1)^2$: 1, 3, 5 and 7 for the first four steps, where A leads, and 9 up to 17 for the last five, where B does. A rescaling is a choice of weights. If one group led at every step, no choice of weights could put the other ahead.
 
@@ -305,7 +318,7 @@ Try these in order.
 2. **Unequal SDs.** Set the treated SD to 1.5. The treated group now has more high scorers and more low scorers than the control group. Push $k$ below about −0.5. Squeezing the top shrinks the treated group's advantage among high scorers, spreading the bottom magnifies its extra low scorers, and the control mean ends up ahead.
 3. **The third plot.** Watch it while you move $k$. A rescaling slides the curves sideways but never up or down, so whether they cross can't depend on $k$. With equal SDs they never cross; at SD 1.5 they do.
 
-The third plot carries the argument: for each score, the share of each group at or above it. If the treated share is at least the control share at every score, the treated group **stochastically dominates** the control group, and then the treated mean is at least the control mean on every order-preserving rescaling. If the curves cross anywhere, some rescaling reverses the sign. So on an ordinal scale, the sign of a mean difference is safe exactly when one distribution sits above the other everywhere, and its size is never safe. The callout below proves the result.
+The third plot carries the argument. Pick any score, say 1: the height of each curve there is the share of that group scoring 1 or higher. Now suppose the treated curve is never below the control curve, so that whatever score we pick, at least as large a share of the treated group reaches it. Then the treated group **stochastically dominates** the control group, and the treated mean is at least the control mean on every order-preserving rescaling. If the treated curve dips below the control curve anywhere, some rescaling puts the control group ahead. So on an ordinal scale, the sign of a mean difference is safe exactly when one group's curve is never below the other's, and its size is never safe. The callout below proves the result.
 
 ::: {.callout-note collapse="true"}
 ## Go deeper: when a mean difference survives every rescaling
