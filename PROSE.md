@@ -2,6 +2,7 @@
 
 **Adopted 2026-09-24.** Rules 1–3 are Ben's; Ben accepted 4–6, which Claude proposed.
 Rule 7 (emphasis) was approved by Ben on 2026-12-16; rule 8 (narrate with "we") is Ben's, 2026-12-17.
+Rule 9 (footnotes) was proposed by Claude and approved by Ben on 2026-12-28.
 More may be added.
 
 `PROTOCOL.md` governs a lesson's structure and §6 there governs voice. This file
@@ -155,6 +156,23 @@ and rerun code ("Try `n <- 50`"), Problems, quizzes and notes for instructors.
 *Write, Fit, Take, Compare, Start, Look, Go, Plot, Use, Turn, Multiply, Count...* For
 each hit, ask whether the reader is being told to do something or the text is narrating
 its own step. Only the second kind changes.
+
+---
+
+## 9. Footnote asides, not qualifications
+
+**Rule.** Material the argument doesn't need goes in a footnote (`^[...]`, inline in the
+source): how another source writes a symbol, software settings and convergence details,
+how two reported numbers reconcile, a side story. Anything that changes how a reader
+should take a result stays in the text: small counts behind a curve, dependence among
+responses, a comparison that isn't like for like.
+
+**Allows.** Short parentheticals that don't interrupt the sentence. Footnotes are
+occasional; most lessons need none or one.
+
+**Screen.** Parentheticals longer than a line, and sentences on notation or software
+defaults. For each hit, read the paragraph without it: if the conclusion reads the same,
+it can be a footnote.
 
 ---
 
