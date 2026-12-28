@@ -1,8 +1,8 @@
 # Deep dive #19 for the lesson "Differential item functioning": how common is DIF by
 # gender or sex across the IRW, by the ETS A/B/C categories?
 #
-# Run by hand from the repository root (it needs a Redivis token for irw_fetch, and a
-# full run takes hours):
+# Run by hand from the repository root (no Redivis login needed with the redivis client
+# 0.12.14 or later; a full run takes hours):
 #   Rscript deepdives/dif/compute.R
 # It writes deepdives/dif/results.rds, which is committed. The lesson page only
 # reads that file, so the page renders without a token.

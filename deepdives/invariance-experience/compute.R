@@ -2,8 +2,8 @@
 # events": how much do treatment effects vary from item to item across the randomized
 # trials in the IRW?
 #
-# Run by hand from the repository root (it needs a Redivis token for irw_fetch, and a
-# full run takes hours):
+# Run by hand from the repository root (no Redivis login needed with the redivis client
+# 0.12.14 or later; a full run takes hours):
 #   Rscript deepdives/invariance-experience/compute.R
 # It writes deepdives/invariance-experience/results.rds, which is committed. The
 # lesson page only reads that file, so the page renders without a token.

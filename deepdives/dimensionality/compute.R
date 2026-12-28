@@ -4,8 +4,9 @@
 # (https://itemresponsewarehouse.org/vignettes/dimensionality.html); this asks it with
 # the lesson's own tool, the IMV of a two-dimensional model over a one-dimensional one.
 #
-# Run by hand from the repository root (it needs a Redivis token for irw_fetch, and a
-# full run takes days: every table is fitted 10 times, half of them in two dimensions):
+# Run by hand from the repository root (no Redivis login needed with the redivis client
+# 0.12.14 or later; a full run takes days: every table is fitted 10 times, half of them
+# in two dimensions):
 #   Rscript deepdives/dimensionality/compute.R
 # It writes deepdives/dimensionality/results.rds, which is committed. The lesson page
 # only reads that file, so the page renders without a token.

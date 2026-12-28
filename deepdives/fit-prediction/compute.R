@@ -3,8 +3,8 @@
 # improve predictions of held-out responses? (The other half, how much 2PL slopes
 # vary, is deepdives/1pl-to-4pl/compute.R.)
 #
-# Run by hand from the repository root (it needs a Redivis token for irw_fetch, and
-# a full run takes many hours: every table is fitted 15 times):
+# Run by hand from the repository root (no Redivis login needed with the redivis client
+# 0.12.14 or later; a full run takes many hours: every table is fitted 15 times):
 #   Rscript deepdives/fit-prediction/compute.R
 # It writes deepdives/fit-prediction/results.rds, which is committed. The lesson page
 # only reads that file, so the page renders without a token.

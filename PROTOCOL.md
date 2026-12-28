@@ -223,9 +223,9 @@ Seed threads from the pilots are in `notes/protocol-decisions.md`; the cross-che
 - **Exception to the table ceiling.** The corpus doesn't count against the 3 tables.
 - **Compute, then render (#4).** Borrowed from the IRW vignettes (`irw-vignette` skill,
   `dimensionality_compute.R`). The lesson never fits the corpus itself:
-  - `deepdives/<lesson-id>/compute.R` is run by hand (it may need a Redivis token and
-    hours) and writes one committed `deepdives/<lesson-id>/results.rds`. The render
-    only reads that file, so it still needs no token.
+  - `deepdives/<lesson-id>/compute.R` is run by hand (it may take hours, but
+    needs no Redivis login with the redivis client 0.12.14 or later) and writes one
+    committed `deepdives/<lesson-id>/results.rds`. The render only reads that file.
   - The script has a fixed `set.seed()`; the `irw_filter()` call with the reason for
     each threshold in a comment; a `PILOT <- TRUE/FALSE` flag; each table's fit in
     `tryCatch`, so a failing table is logged and dropped; and one cache file per
@@ -337,7 +337,8 @@ From what broke while building the pilots and the draft site. Source:
   the BFI-2 keyed, and neither says so in its metadata.
 - Citations come from IRW biblio (`get_citation` via the IRW MCP server, or the
   landing page), never from memory: two first-draft pilot citations were wrong.
-- Item text needs a Redivis login. **[pending #63]** Proposed: a stored snapshot
+- Item text comes from `irw::irw_itemtext()`, no Redivis login needed (redivis client
+  0.12.14 or later). **[pending #63]** Proposed: a stored snapshot
   with a provenance manifest.
 - `mirt` parameterizations differ from the lesson's notation (e.g. `d` is an
   easiness): say so where the code converts.
