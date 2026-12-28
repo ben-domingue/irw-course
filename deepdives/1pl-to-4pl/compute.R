@@ -1,8 +1,8 @@
 # Deep dive #21 for the lesson "From the 1PL to the 4PL": how much do 2PL slopes
 # vary across the IRW's dichotomous tables?
 #
-# Run by hand from the repository root (it needs a Redivis token for irw_fetch, and
-# a full run takes hours):
+# Run by hand from the repository root (no Redivis login needed with the redivis client
+# 0.12.14 or later; a full run takes hours):
 #   Rscript deepdives/1pl-to-4pl/compute.R
 # It writes deepdives/1pl-to-4pl/results.rds, which is committed. The lesson page
 # only reads that file, so the page renders without a token.

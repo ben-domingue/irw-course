@@ -3,8 +3,8 @@
 # how strongly do two simple text features (word count and mean word length) track
 # item difficulty *within* each table?
 #
-# Run by hand from the repository root (it needs a Redivis token for irw_fetch and
-# irw_itemtext):
+# Run by hand from the repository root (no Redivis login needed with the redivis client
+# 0.12.14 or later):
 #   Rscript deepdives/ai-psychometrics/compute.R
 # It writes deepdives/ai-psychometrics/results.rds, which is committed. The lesson
 # page only reads that file, so the page renders without a token.

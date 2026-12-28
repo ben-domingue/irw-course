@@ -1,7 +1,8 @@
 # Deep dive #24 for the lesson "Response time and the speed-accuracy tradeoff": how
 # are speed and accuracy related across the IRW's timed tables with 0/1 responses?
 #
-# Run by hand from the repository root (it needs a Redivis token for irw_fetch):
+# Run by hand from the repository root (no Redivis login needed with the redivis client
+# 0.12.14 or later):
 #   Rscript deepdives/response-time/compute.R
 # It writes deepdives/response-time/results.rds, which is committed. The lesson page
 # only reads that file, so the page renders without a token.
