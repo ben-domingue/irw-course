@@ -435,6 +435,8 @@ A lesson moves to `status: done` only when every box is ticked.
 - [ ] Bold only where a term is defined in its home lesson and recurs later;
       other lessons link back instead. Italics only for a needed contrast; no
       emphasis for stress.
+- [ ] Asides (notation elsewhere, software settings, reconciled numbers) in footnotes;
+      anything that qualifies a result in the text.
 
 **Data**
 - [ ] Processing notes read for every table; keying and waves checked.
