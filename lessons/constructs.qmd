@@ -39,9 +39,9 @@ By the end of this lesson you should be able to:
 
 We can't observe reading comprehension, so we need an account of it that tells us which items to write and how to read the responses. [Cronbach and Meehl (1955)](https://doi.org/10.1037/h0040957) gave the classic definition: a construct is an attribute of people that we postulate, and assume shows up in test performance. Its meaning, they argued, lies in claims of one form: "Persons who possess this attribute will, in situation X, act in manner Y (with a stated probability)" ([Cronbach & Meehl, 1955, p. 284](https://doi.org/10.1037/h0040957)).
 
-That sentence carries much of this course. "Situation X" is the item; "manner Y" is the response. "With a stated probability" makes the link probabilistic, the premise of every item response model from [The Rasch model](rasch.qmd) on. And "possess this attribute" is left open: Cronbach and Meehl allow a *qualitative* attribute (their example is amnesia) as well as a *degree* of a quantitative one (cheerfulness). We come back to that choice below.
+That sentence carries much of this course. "Situation X" is the item; "manner Y" is the response. "With a stated probability" makes the link probabilistic, the premise of every item response model from [The Rasch model](rasch.qmd) onwards. And "possess this attribute" is left open: Cronbach and Meehl allow a *qualitative* attribute (their example is amnesia) as well as a *degree* of a quantitative one (cheerfulness). We come back to that choice below.
 
-The definition also makes a construct something we propose and could be wrong about. Nobody finds anxiety lying on the pavement; we postulate it because it organizes what people do, and keep it while its predictions hold up. [Validity as an argument](validity-argument.qmd) turns proposing and testing a construct into a method.
+The definition also makes a construct something we propose and could be wrong about. Nobody discovers anxiety lying around; we postulate it because it organizes what people do, and keep it while its predictions hold up. [Validity as an argument](validity-argument.qmd) turns proposing and testing a construct into a method.
 
 ```{ojs}
 //| echo: false
@@ -93,7 +93,7 @@ cm_map = Plot.plot({
 })
 cm_bars = Plot.plot({
   width: 320, height: 340,
-  x: {domain: [0, 1], label: "Chance of solving an item at this level"}, y: {type: "band", domain: [5, 4, 3, 2, 1], label: "Level"},
+  x: {domain: [0, 1], label: "Probability	 of solving an item at this level"}, y: {type: "band", domain: [5, 4, 3, 2, 1], label: "Level"},
   marks: [
     Plot.barX(cm_now, {x: "p", y: "level", fill: d => d.b <= cm_theta ? palette.main : palette.light, insetTop: 8, insetBottom: 8}),
     Plot.ruleX([0.5], {stroke: palette.guide, strokeDasharray: "4,3"})
