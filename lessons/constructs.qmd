@@ -39,7 +39,7 @@ By the end of this lesson you should be able to:
 
 We can't observe reading comprehension, so we need an account of it that tells us which items to write and how to read the responses. [Cronbach and Meehl (1955)](https://doi.org/10.1037/h0040957) gave the classic definition: a construct is an attribute of people that we postulate, and assume shows up in test performance. Its meaning, they argued, lies in claims of one form: "Persons who possess this attribute will, in situation X, act in manner Y (with a stated probability)" ([Cronbach & Meehl, 1955, p. 284](https://doi.org/10.1037/h0040957)).
 
-That sentence carries much of this course. "Situation X" is the item; "manner Y" is the response. "With a stated probability" makes the link probabilistic, the premise of every item response model from [The Rasch model](rasch.qmd) onwards. And "possess this attribute" is left open: Cronbach and Meehl allow a *qualitative* attribute (their example is amnesia) as well as a *degree* of a quantitative one (cheerfulness). We come back to that choice below.
+That sentence carries much of this course. "Situation X" is the item; "manner Y" is the response. "With a stated probability" makes the link probabilistic, the premise of every item response model from [The Rasch model](rasch.qmd) onwards. And "possess this attribute" is left open. Cronbach and Meehl allow an attribute that a person either has or doesn't have (their example is amnesia) as well as one that a person has to some degree (cheerfulness). We come back to that choice below, when we ask whether a construct is a continuum or a set of classes.
 
 The definition also makes a construct something we propose and could be wrong about. Nobody discovers anxiety lying around; we postulate it because it organizes what people do, and keep it while its predictions hold up. [Validity as an argument](validity-argument.qmd) turns proposing and testing a construct into a method.
 
@@ -63,7 +63,7 @@ What does a map look like in practice? California's Desired Results Developmenta
 
 #### Try it: respondents and items on one line
 
-On the left is a construct map for solving number series, the construct behind our real-data example. Move the respondent along the line; on the right is the chance that they solve an item at each level. The locations and curve are stylized.
+The picture below is hypothetical: it shows how respondents and items would line up if a construct map for solving number series, the construct behind our real-data example, were exactly right. We made up the numbers, spacing the five levels evenly and choosing a curve for the probability of success; nothing here is estimated from data. On the left is the map. Move the respondent along the line; on the right is the probability that they solve an item at each level.
 
 ```{ojs}
 //| echo: false
@@ -92,11 +92,12 @@ cm_map = Plot.plot({
   ]
 })
 cm_bars = Plot.plot({
-  width: 320, height: 340,
-  x: {domain: [0, 1], label: "Probability	 of solving an item at this level"}, y: {type: "band", domain: [5, 4, 3, 2, 1], label: "Level"},
+  width: 340, height: 340, marginRight: 36, marginBottom: 40,
+  x: {domain: [0, 1], label: "Probability of solving an item at this level"}, y: {type: "band", domain: [5, 4, 3, 2, 1], label: "Level"},
   marks: [
     Plot.barX(cm_now, {x: "p", y: "level", fill: d => d.b <= cm_theta ? palette.main : palette.light, insetTop: 8, insetBottom: 8}),
-    Plot.ruleX([0.5], {stroke: palette.guide, strokeDasharray: "4,3"})
+    Plot.ruleX([0.5], {stroke: palette.guide, strokeDasharray: "4,3"}),
+    Plot.text(cm_now, {x: "p", y: "level", text: d => d.p.toFixed(2), textAnchor: "start", dx: 5, fontSize: 11})
   ]
 })
 htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${cm_map}${cm_bars}</div>`
@@ -104,10 +105,10 @@ htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${cm_map}${cm_b
 
 ```{ojs}
 //| echo: false
-md`At this location the respondent is more likely than not to solve items at ${cm_now.filter(d => d.p > 0.5).length} of the five levels.`
+md`At this location the respondent would be more likely than not to solve items at ${cm_now.filter(d => d.p > 0.5).length} of the five levels.`
 ```
 
-Items below the respondent are likely to be solved, items above likely to be missed. Later lessons draw this picture with estimated numbers, starting with [The Rasch model](rasch.qmd).
+In this idealized picture, items below the respondent are likely to be solved and items above are likely to be missed. Consider the respondent at 0.4, where the slider starts, just above level 3. Their probability of solving an item is 0.92 at level 1, 0.80 at level 2 and 0.60 at level 3, then falls to 0.35 at level 4 and 0.17 at level 5. So being above an item doesn't guarantee solving it, and being below doesn't rule it out: this is the "stated probability" in Cronbach and Meehl's sentence. Real items need not line up so neatly, as we'll see with these number series. Later lessons draw the picture with estimated numbers, starting with [The Rasch model](rasch.qmd).
 
 ### The number-series items on the map
 
@@ -219,7 +220,7 @@ quiz({
 
 A construct map assumes the construct is **continuous**: anyone could sit anywhere on the line. That is a claim about the attribute, like the thermometers' question, and it could be false. Some influential theories are instead **categorical**: people fall into distinct groups rather than along a line. [Moffitt (1993)](https://doi.org/10.1037/0033-295X.100.4.674) proposed that young people who behave antisocially fall into two groups with different causes: a small group antisocial at every age, and a larger group antisocial only in adolescence. A follow-up of a New Zealand birth cohort to age 26 kept both and found a third, men aggressive as children but not very delinquent as adolescents ([Moffitt, Caspi, Harrington & Milne, 2002](https://doi.org/10.1017/S0954579402001104)). These are **latent classes**: unobserved groups inside each of which people are alike.
 
-Which account fits is an empirical question. Taxometric analysis, developed by Meehl and colleagues, asks whether a latent variable is a category or a dimension ([Meehl, 1995](https://doi.org/10.1037/0003-066X.50.4.266)). A review of 311 taxometric findings estimated that about 14% were taxonic (categorical) once study design was accounted for, with little persuasive evidence for categories in normal personality or in mood or anxiety disorders ([Haslam, Holland & Kuppens, 2012](https://doi.org/10.1017/S0033291711001966)). My prior follows that review: the constructs we measure vary much more often continuously than categorically. It is a prior, though, and the widget shows why response data rarely settle the question.
+Which account fits is an empirical question. Taxometric analysis, developed by Meehl and colleagues, asks whether a latent variable is a category or a dimension ([Meehl, 1995](https://doi.org/10.1037/0003-066X.50.4.266)). A review of 311 taxometric findings estimated that about 14% were taxonic (categorical) once study design was accounted for, with little persuasive evidence for categories in normal personality or in mood or anxiety disorders ([Haslam, Holland & Kuppens, 2012](https://doi.org/10.1017/S0033291711001966)). My prior follows that review: the constructs we measure vary much more often continuously than categorically. It is a prior, though, and data could overturn it. Whether a given dataset can is another matter: if people really did fall into classes, would we be able to see them? The widget asks that for one simple summary, the distribution of sum scores.
 
 #### Try it: continuum or classes?
 
@@ -286,7 +287,9 @@ md`${cc_done ? `Sum-score SD: A ${cc_sd(cc_A.sums).toFixed(2)}, B ${cc_sd(cc_B.s
 ${cc_log.length === 0 ? "" : "**Your rounds so far**\n\n" + cc_tally.sort((u, v) => u[0] - v[0]).map(([it, g]) => `- ${it} items: ` + ["close (0.75 or 1)", "middling (1.5)", "far (2 or 3)"].filter(band => g.some(d => d[0] === band)).map(band => { const [r, n] = g.find(d => d[0] === band)[1]; return `${band}, ${r} of ${n} right`; }).join("; ")).join("\n")}`
 ```
 
-With ten items, no distance gives the classes away: the histograms, SDs and item-rest correlations nearly match, and guesses land near chance. With 40 items, classes 2 or 3 apart show as separate humps, and at 1.5 the humps begin to appear; at 1 or less, still nothing. More items make each respondent's sum score more precise relative to the gaps between classes, so whether the data can show classes depends on the test as well as on the construct. Ordered classes close together, seen through a short test, behave very much like a continuum cut into pieces, so data that fit the continuum don't rule out the classes. Telling them apart takes models fit to the item responses and predictions that differ between the accounts; [Latent classes and cognitive diagnosis](cdm.qmd) takes this up.
+With ten items, classes are hard to spot unless they are very far apart: at a distance of 2 or less the two histograms look much alike, and only at 3 does a dip open up in the middle. With 40 items, classes 2 or 3 apart show as separate humps, and at 1.5 the humps begin to appear; at 1 or less they are still hard to see. More items make each respondent's sum score more precise relative to the gaps between classes.
+
+So a smooth histogram doesn't tell us there are no classes. It may only mean that the test is too short, or the classes too close together, for them to show. Ordered classes close together, seen through a short test, behave very much like a continuum cut into pieces, so data that fit the continuum don't rule out the classes. Telling them apart takes models fit to the item responses and predictions that differ between the accounts; [Latent classes and cognitive diagnosis](cdm.qmd) takes this up.
 
 ```{ojs}
 //| echo: false
@@ -303,6 +306,18 @@ quiz({
 ### A different starting point: blueprints
 
 Not every test starts from a construct map. Licensure exams, admissions tests and many state school tests start from a **domain**, the knowledge and skills to be covered, and a **blueprint** (the test specifications) saying how many items of each kind to draw from each part of it. The *Standards for Educational and Psychological Testing* treat specifications as the first product of test design: content and its weighting, item formats, length and scoring ([AERA, APA & NCME, 2014, ch. 4](https://www.testingstandards.net/open-access-files.html)). The claim such a test supports is about the domain: this candidate answered 80% of a representative sample of what a new nurse should know. Sometimes the aim is a minimum standard: the written driving test checks that you know the rules of the road, and needs no theory of how that knowledge develops.
+
+California's state tests show how much a blueprint decides. Smarter Balanced, a consortium of states and territories, publishes [the blueprints for its tests](https://contentexplorer.smarterbalanced.org/test-development) of English language arts and mathematics, which are written to reflect the Common Core State Standards. California gives these tests in grades 3–8 and 11 as part of its testing program, the [CAASPP](https://www.caaspp-elpac.org/), and uses the shorter, "adjusted form" blueprints ([California Department of Education](https://www.cde.ca.gov/ta/tg/sa/sbacsummative.asp)). In mathematics for grades 3–5, that blueprint divides the test like this ([Smarter Balanced, adjusted form blueprint](https://portal.smarterbalanced.org/library/en/mathematics-adjusted-blueprint.pdf)):
+
+| What the items ask for | Items per student |
+|---|---|
+| Concepts and procedures | 10 |
+| Problem solving; modeling and data analysis | 5–7 |
+| Communicating reasoning | 4–6 |
+
+: Items by category in the Smarter Balanced adjusted form blueprint for mathematics, grades 3–5. {tbl-colwidths="[70,30]"}
+
+The blueprint then goes further, listing the specific targets within each category (in grade 3, for example, understanding fractions as numbers) and how cognitively demanding the items for each may be. This matters all the more because the test is adaptive: two students in the same classroom can see different items, and the blueprint is what keeps the content of their tests comparable. It is also a statement of values. Giving about half of the items to concepts and procedures is a decision about what counts as mathematics in grade 4, made before any item is written, and a different split would define a different score.
 
 A blueprint rests on different assumptions: that the domain can be laid out in full, and that the use is a decision about coverage, as in licensure. It doesn't offer the construct map's two tests: it predicts no item order and suggests nothing to teach beyond the list. It offers content evidence instead, the argument that the items represent the domain ([Validity as an argument](validity-argument.qmd)), and a view of items as a sample from a larger pool ([Many sources of error](g-theory.qmd)).
 
@@ -411,6 +426,7 @@ ask_claude("constructs", "It covers what a construct is (Cronbach and Meehl's de
 - Haslam, N., Holland, E., & Kuppens, P. (2012). Categories versus dimensions in personality and psychopathology: A quantitative review of taxometric research. *Psychological Medicine*, 42(5), 903–920. <https://doi.org/10.1017/S0033291711001966>. What taxometric studies have found, across 311 findings.
 - Bartholomew, D. J., Knott, M., & Moustaki, I. (2011). *Latent variable models and factor analysis: A unified approach* (3rd ed.). Wiley. <https://doi.org/10.1002/9781119970583>. Latent class and latent trait models as members of one family.
 - AERA, APA, & NCME. (2014). *Standards for educational and psychological testing*. American Educational Research Association. <https://www.testingstandards.net/open-access-files.html>. Chapter 4 covers test specifications; open access.
+- Smarter Balanced Assessment Consortium. *Test development and design*. <https://contentexplorer.smarterbalanced.org/test-development>. Blueprints and content specifications for a large state testing program, open to read.
 
 ```{r}
 #| output: asis
