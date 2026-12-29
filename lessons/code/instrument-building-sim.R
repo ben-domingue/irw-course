@@ -1,37 +1,27 @@
-# A wording factor: ten four-point items, five worded forward and five reverse-worded.
-# Every item reflects one trait (self-esteem, say); the reverse-worded items also share
-# a second, "method" factor that has nothing to do with the trait. The responses are
-# generated already keyed (higher = more of the trait). What do alpha and the
-# correlation matrix show? Base R only. New for this course
-# (EDUC 252 c2 describes the problem; the simulation is not in the 252 code).
-set.seed(56)
-n       <- 1000                 # respondents
-lambda  <- 0.6                  # loading of every item on the trait
-gamma   <- 0.6                  # loading of the reverse-worded items on the wording factor (try 0)
-gamma_f <- 0                    # a wording factor of the forward items' own (try 0.6)
-rev     <- rep(c(FALSE, TRUE), each = 5)   # items 6 to 10 are reverse-worded
+# Acquiescence: what happens to a sum score when some respondents tend to agree with
+# whatever they are asked? Ten four-point items measure one trait (self-esteem, say).
+# `n_rev` of them are reverse-worded: agreeing means less of the trait, so we reverse
+# their scores (key them) before summing. Base R only. New for this course
+# (EDUC 252 c2 discusses reverse-worded items; the simulation is not in the 252 code).
+set.seed(7)
+n     <- 2000                   # respondents
+acq   <- 0.5                    # spread (SD) of the tendency to agree (try 0, then 1)
+n_rev <- 0                      # how many of the ten items are reverse-worded (try 5)
 
-trait   <- rnorm(n)
-wording <- rnorm(n)             # independent of the trait
-wording_f <- rnorm(n)           # independent of both
-# A continuous response for each item, with variance 1, cut into four categories.
-latent  <- sapply(seq_along(rev), function(i) {
-  g <- if (rev[i]) gamma else gamma_f
-  w <- if (rev[i]) wording else wording_f
-  lambda * trait + g * w + sqrt(1 - lambda^2 - g^2) * rnorm(n)
+trait <- rnorm(n)
+agree <- acq * rnorm(n)         # each respondent's tendency to agree, unrelated to the trait
+rev   <- seq_len(10) <= n_rev   # which items are reverse-worded
+
+# How much a respondent agrees with an item: the trait pushes agreement up on a forward
+# item and down on a reverse-worded one; the tendency to agree pushes it up on both.
+x <- sapply(rev, function(is_rev) {
+  raw  <- (if (is_rev) -0.6 else 0.6) * trait + agree + 0.8 * rnorm(n)
+  resp <- cut(raw, breaks = c(-Inf, -1, 0, 1, Inf), labels = FALSE)   # 1 to 4
+  if (is_rev) 5 - resp else resp                                      # keyed
 })
-x <- apply(latent, 2, cut, breaks = c(-Inf, -1, 0, 1, Inf), labels = FALSE)
-colnames(x) <- paste0(ifelse(rev, "R", "F"), c(1:5, 1:5))
 
 alpha <- function(m) { k <- ncol(m); k / (k - 1) * (1 - sum(apply(m, 2, var)) / var(rowSums(m))) }
-r <- cor(x)
-same_fwd <- mean(r[!rev, !rev][upper.tri(diag(5))])
-same_rev <- mean(r[rev, rev][upper.tri(diag(5))])
-across   <- mean(r[!rev, rev])
-
-round(r, 2)                                   # two blocks when gamma > 0
-round(c(alpha = alpha(x),
-        mean_r_forward = same_fwd, mean_r_reversed = same_rev, mean_r_across = across), 2)
-# How well does the sum score track the trait itself? Squared correlation,
-# the share of the sum's variance the trait accounts for.
-round(cor(rowSums(x), trait)^2, 2)
+s <- rowSums(x)                 # the sum score
+# Squared correlations: the share of the sum score's variance that goes with each.
+round(c(alpha = alpha(x), trait_share = cor(s, trait)^2,
+        agreeing_share = if (acq > 0) cor(s, agree)^2 else 0), 2)

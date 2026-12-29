@@ -11,13 +11,13 @@ lesson_header("instrument-building")
 ```{ojs}
 //| echo: false
 import {palette} from "./widgets/irt.js"
-import {simWording, simAcquiescence, spearmanBrown} from "./widgets/instrument-building.js"
+import {simAcquiescence, spearmanBrown} from "./widgets/instrument-building.js"
 import {quiz, predict} from "./widgets/quiz.js"
 ```
 
 ## What this is for
 
-Most of the work of building an instrument happens before anyone answers it. [Constructs and construct maps](constructs.qmd) ended with a map or a blueprint; [Classical test theory and reliability](ctt-reliability.qmd) gave us tools for judging items once there are responses. This lesson sits between the two. It walks through the steps from a map to a pilot, gives the item-writing rules that carry the most weight, and spends most of its time on one design choice that looks harmless and isn't: writing some items so that agreeing means less of the construct (on a self-esteem scale, agreeing that you feel like a failure), and reversing their scores before summing. The worked example is the Rosenberg Self-Esteem Scale, answered by 1,238 medical students in China, where these reverse-worded items form a second cluster and one of them appears to have been read the other way.
+Most of the work of building an instrument happens before anyone answers it. [Constructs and construct maps](constructs.qmd) ended with a map or a blueprint; [Classical test theory and reliability](ctt-reliability.qmd) gave us tools for judging items once there are responses. This lesson sits between the two. It walks through the steps from a map to a pilot, introduces a few basic rules for writing items, and spends most of its time on one design choice that looks harmless and isn't: writing some items so that agreeing means less of the construct (on a self-esteem scale, agreeing that you feel like a failure), and reversing their scores before summing. The worked example is the Rosenberg Self-Esteem Scale, answered by 1,238 medical students in China, where these reverse-worded items form a second cluster and one of them appears to have been read the other way.
 
 ## Goals
 
@@ -26,7 +26,7 @@ By the end of this lesson you should be able to:
 - lay out the steps from a construct map or blueprint to a piloted instrument, and say what each step can catch that the others can't;
 - choose between selected-response and constructed-response formats for a construct, and say what each costs;
 - spot and repair the item-writing faults that matter most (two ideas in one item, double negatives, unbalanced options, implausible distractors);
-- explain why scales include reverse-worded items, and show how they can bring in a second, wording-related dimension that alpha does not reveal;
+- explain why scales include reverse-worded items, and show how they can form a cluster of their own that alpha does not reveal;
 - read a pilot's item analysis alongside the items' text and decide whether to keep, rewrite or drop each item.
 
 ## Core ideas
@@ -37,10 +37,10 @@ By the end of this lesson you should be able to:
 **Recall** from [What is measurement?](measurement.qmd): a **probe** is anything we present to a respondent to draw out a response that bears on the construct (a question, a task, a statement to agree or disagree with), and an item is a probe whose response is scored. Probes are standardized: the same items, given and scored the same way for everyone.
 :::
 
-That lesson took probes as given. Where do they come from? [Wilson (2005)](https://doi.org/10.4324/9781410611697) describes instrument building as a cycle, and the *Standards* treat much the same sequence as the core of test development ([AERA, APA & NCME, 2014, ch. 4](https://www.testingstandards.net/open-access-files.html)). In outline:
+We have previously taken probes as given. Where do they come from? [Wilson (2005)](https://doi.org/10.4324/9781410611697) describes instrument building as a cycle, and the *Standards* treat much the same sequence as the core of test development ([AERA, APA & NCME, 2014, ch. 4](https://www.testingstandards.net/open-access-files.html)). In outline:
 
 1. **Construct map or blueprint.** What the instrument is for, and what a score should mean ([Constructs and construct maps](constructs.qmd)).
-2. **Items.** Written to the map's levels, or to the blueprint's cells.
+2. **Items.** Written to the map's levels, or to the blueprint's content areas.
 3. **Review.** Content experts check that each item belongs where it was written; others look for wording that some groups would find harder for reasons unrelated to the construct.
 4. **Cognitive interviews.** A handful of respondents answer the items aloud, saying what they took each to ask and how they arrived at an answer ([Willis, 2005](https://doi.org/10.4135/9781412983655)).
 5. **Pilot.** A larger sample answers the draft instrument, and we run an item analysis.
@@ -48,18 +48,22 @@ That lesson took probes as given. Where do they come from? [Wilson (2005)](https
 
 The pilot gives us a response matrix, and every later lesson analyses a response matrix. The earlier steps produce evidence too: reviews show whether an item belongs, and interviews show how respondents arrived at their answers. Why bother with reviews and interviews, if the pilot has the numbers? Answering an item takes several steps: the respondent has to understand the item, recall what is relevant, form a judgment, and then pick the response option closest to that judgment ([Tourangeau, Rips & Rasinski, 2000](https://doi.org/10.1017/CBO9780511819322)). The pilot records only the option picked, so it can't show which step went wrong. If every respondent misreads an item in the same way, the item can still correlate well with the rest while asking something we didn't mean. A cognitive interview asks respondents how they read the item, so the misreading shows up there.
 
-Here is a made-up example of what a cognitive interview can catch. It follows one item from the claim it was written for, through a draft and one interview question, to a revision.
+Here is what cognitive interviews caught in a question tested for a national health survey in the United States ([Willis, 1999](https://www.hkr.se/contentassets/9ed7b1b3997e4bf4baa8d4eceed5cd87/gordonwillis.pdf), example 5).
 
 | Stage | Example |
 |---|---|
-| What we want to claim | A student checks the source of an unfamiliar statistic. |
-| Draft item | "I check sources and compare numbers carefully." |
-| Interview question | "Think of the last time you did that. What did you do?" |
-| What a respondent says | "I made sure I had typed the number into my calculator correctly." |
-| Revision | "The last time you saw an unfamiliar statistic online, did you look for the original source?" |
-| What is still wrong | Some respondents won't have seen one lately. |
+| What the question is for | Determining how much strenuous physical work a person's job involves. |
+| Draft question | "During a typical work day at your job ..., how much time do you spend doing strenuous physical activities such as lifting, pushing, or pulling?" (None / Less than 1 hour / 1–4 hours / 4+ hours) |
+| Interview questions | What type of work do you do? What is a typical workday like? How did you arrive at your answer? |
+| What the interviews showed | People who answered "1–4 hours" were often office workers who did little or no heavy work. |
+| Likely reason | Answering "None" makes a person sound entirely inactive, so they avoided it. |
+| Revision | First ask whether the job requires such work at all. Only those who say yes are asked how long they spend on it. |
 
-The student would have agreed with the draft, and the pilot would have recorded evidence of checking sources. The interview shows that "check" meant something else, and that the draft asks two things at once. The revision asks about one recent event, but it needs a way to answer "I haven't seen one". Another route is to show everyone the same statistic and watch what they do. That changes the claim again, from what students say they did to what they do when asked. What evidence would you want before accepting each version?
+: One survey question, from draft to revision, as reported by Willis (1999). {tbl-colwidths="[25,75]"}
+
+A pilot would have recorded "1–4 hours" from an office worker and a warehouse worker alike, and nothing in the numbers need have looked wrong. The interviews suggested that the draft was partly measuring how people wanted to come across. A later field experiment supported the revised version ([Willis & Schechter, 1997](https://doi.org/10.1177/075910639705500105)).
+
+The same answer can also mean different things to different people. In rural India, researchers asked women whether they would return to the same facility for a future delivery, as a measure of satisfaction with their care. Some women whose treatment had been fine said no, because they didn't plan another child; others who had been treated badly said yes, because they couldn't afford to go anywhere else ([Scott et al., 2021](https://doi.org/10.1093/heapol/czab048)).
 
 ```{ojs}
 //| echo: false
@@ -68,60 +72,77 @@ quiz({
   options: [
     {text: "An item that every respondent reads in the same unintended way", correct: true, why: "If the misreading is shared, the item can still correlate with the rest, so its item-rest correlation looks fine. Only asking respondents what they understood reveals it."},
     {text: "An item that nobody endorses", correct: false, why: "The pilot catches that directly: the item's mean sits at the floor."},
-    {text: "An item keyed in the wrong direction", correct: false, why: "A negative or near-zero item-rest correlation usually flags that, as with the Mach IV. The pilot's statistics do this well; the harder case is a misreading that leaves the correlations intact."}
+    {text: "An item keyed in the wrong direction", correct: false, why: "If only one or two items are keyed the wrong way, a negative or near-zero item-rest correlation usually flags them. (With half the items reversed, as in the Mach IV, it is less clear.) The harder case is a misreading that leaves the correlations intact."}
   ]
 })
 ```
 
-#### Try it: a blueprint and its cells
+#### Try it: what a blueprint does to a score
 
-Reviews, interviews and the pilot all judge items that have already been written. Step 1 settles something none of them can change later: how many items each part of the domain gets. A blueprint ([Constructs and construct maps](constructs.qmd)) sets out those counts as a grid of cells, one for each pairing of content area and kind of task, and the count in a cell decides whether the test can support a score for that cell. Here is a fractions test with three content areas and two kinds of task (recall, and applying to a new problem). Set its length and weights. Given the reliability of one item (last slider), the Spearman–Brown formula from [Classical test theory and reliability](ctt-reliability.qmd) gives the reliability of the whole test and of a score on each cell.
+Reviews, interviews and the pilot all judge items that have already been written. Step 1 settles something none of them can change later: how many items each content area, or domain, gets. The Smarter Balanced blueprint we met in [Constructs and construct maps](constructs.qmd) works this way: for grades 3–5 mathematics it sets how many items each student gets on concepts and procedures (10), problem solving and modeling (5–7) and communicating reasoning (4–6), and then says which targets those items should cover and how demanding they may be.
+
+Why should those counts matter for reliability? Because a test with several domains has two kinds of item correlation. Items from the same domain usually correlate more strongly with each other than with items from other domains. Here is a small, made-up example: a fractions test with three domains. Set how many items each one gets, and the two correlations. On the left is the pattern of correlations among the items. On the right is alpha for the whole test, and for a separate score on each domain (a **subscore**).
 
 ```{ojs}
 //| echo: false
-viewof bp_len = Inputs.range([10, 60], {value: 30, step: 1, label: "Items on the test"})
-viewof bp_w1 = Inputs.range([0, 100], {value: 40, step: 5, label: "Weight: comparing fractions"})
-viewof bp_w2 = Inputs.range([0, 100], {value: 40, step: 5, label: "Weight: adding fractions"})
-viewof bp_w3 = Inputs.range([0, 100], {value: 20, step: 5, label: "Weight: fractions on a number line"})
-viewof bp_apply = Inputs.range([0, 100], {value: 50, step: 10, label: "Share of items that ask to apply (%)"})
-viewof bp_rel1 = Inputs.range([0.05, 0.4], {value: 0.15, step: 0.01, label: "Reliability of one item"})
+viewof bp_n1 = Inputs.range([2, 20], {value: 12, step: 1, label: "Items: comparing fractions"})
+viewof bp_n2 = Inputs.range([2, 20], {value: 12, step: 1, label: "Items: adding fractions"})
+viewof bp_n3 = Inputs.range([2, 20], {value: 6, step: 1, label: "Items: number line"})
+viewof bp_in = Inputs.range([0.05, 0.5], {value: 0.25, step: 0.01, label: "Correlation within a domain"})
+viewof bp_out = Inputs.range([0, 0.5], {value: 0.15, step: 0.01, label: "Correlation between domains"})
 ```
 
 ```{ojs}
 //| echo: false
-bp_cells = {
-  const areas = ["Comparing", "Adding", "Number line"], w = [bp_w1, bp_w2, bp_w3];
-  const tot = w.reduce((u, v) => u + v, 0) || 1;
-  const want = [];
-  areas.forEach((a, i) => ["Recall", "Apply"].forEach(p => {
-    const share = (w[i] / tot) * (p === "Apply" ? bp_apply / 100 : 1 - bp_apply / 100);
-    want.push({area: a, task: p, exact: share * bp_len});
-  }));
-  // Round to whole items, keeping the total (the largest remainders get the spare items).
-  want.forEach(d => d.n = Math.floor(d.exact));
-  const spare = bp_len - want.reduce((u, d) => u + d.n, 0);
-  [...want].sort((a, b) => (b.exact - b.n) - (a.exact - a.n)).slice(0, spare).forEach(d => d.n += 1);
-  return want.map(d => ({...d, rel: d.n > 0 ? spearmanBrown(bp_rel1, d.n) : null}));
+// Items in one domain don't correlate less with each other than with other domains' items.
+bp_btw = Math.min(bp_out, bp_in)
+bp = {
+  const names = ["Comparing", "Adding", "Number line"], n = [bp_n1, bp_n2, bp_n3], k = d3.sum(n);
+  const start = [0, n[0], n[0] + n[1]];
+  const blocks = names.flatMap((a, i) => names.map((b, j) => ({
+    x1: start[j], x2: start[j] + n[j], y1: start[i], y2: start[i] + n[i], v: i === j ? bp_in : bp_btw})));
+  // Alpha for equal-variance items is Spearman-Brown applied to the average correlation.
+  const pairsIn = d3.sum(n, m => m * (m - 1) / 2), pairs = k * (k - 1) / 2;
+  const rbar = (pairsIn * bp_in + (pairs - pairsIn) * bp_btw) / pairs;
+  const scores = [{what: `Whole test (${k} items)`, v: spearmanBrown(rbar, k), whole: true},
+    ...names.map((a, i) => ({what: `${a} (${n[i]})`, v: spearmanBrown(bp_in, n[i]), whole: false}))];
+  return {k, start, n, names, blocks, scores, alpha: spearmanBrown(rbar, k)};
 }
-Plot.plot({
-  width: 520, height: 200, marginLeft: 90,
-  x: {domain: ["Recall", "Apply"], label: null, axis: "top"}, y: {domain: ["Comparing", "Adding", "Number line"], label: null},
-  color: {domain: [0, 1], range: [palette.white, palette.main]},
+bp_map = Plot.plot({
+  width: 340, height: 330, marginLeft: 75, marginTop: 30, marginRight: 10, marginBottom: 10,
+  x: {domain: [0, bp.k], axis: null}, y: {domain: [bp.k, 0], axis: null},
+  color: {domain: [0, 0.5], range: [palette.white, palette.main]},
   marks: [
-    Plot.cell(bp_cells, {x: "task", y: "area", fill: d => d.rel ?? 0, stroke: palette.rule, inset: 1}),
-    Plot.text(bp_cells, {x: "task", y: "area", text: d => d.n > 0 ? `${d.n} items, reliability ${d.rel.toFixed(2)}` : "no items", fill: d => (d.rel ?? 0) > 0.6 ? palette.white : palette.ink, fontSize: 11})
+    Plot.rect(bp.blocks, {x1: "x1", x2: "x2", y1: "y1", y2: "y2", fill: "v", stroke: palette.rule}),
+    Plot.text(bp.blocks, {x: d => (d.x1 + d.x2) / 2, y: d => (d.y1 + d.y2) / 2, text: d => d.v.toFixed(2), fontSize: 11, fill: d => d.v > 0.3 ? palette.white : palette.ink}),
+    Plot.text(bp.names, {x: 0, y: (d, i) => bp.start[i] + bp.n[i] / 2, text: d => d, textAnchor: "end", dx: -6, fontSize: 11}),
+    Plot.text(bp.names, {x: (d, i) => bp.start[i] + bp.n[i] / 2, y: 0, text: d => d, dy: -8, fontSize: 10, lineWidth: 5, lineAnchor: "bottom"})
   ]
 })
+bp_bars = Plot.plot({
+  width: 400, height: 250, marginLeft: 130, marginRight: 40, marginBottom: 40,
+  x: {domain: [0, 1], label: "Alpha", labelOffset: 34}, y: {domain: bp.scores.map(d => d.what), label: null},
+  marks: [
+    Plot.barX(bp.scores, {x: "v", y: "what", fill: d => d.whole ? palette.contrast : palette.main, insetTop: 5, insetBottom: 5}),
+    Plot.text(bp.scores, {x: "v", y: "what", text: d => d.v.toFixed(2), textAnchor: "start", dx: 5, fontSize: 11})
+  ]
+})
+htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">${bp_map}${bp_bars}</div>`
 ```
 
 ```{ojs}
 //| echo: false
-bp_filled = bp_cells.filter(d => d.n > 0)
-bp_min = bp_filled.reduce((a, b) => (b.rel < a.rel ? b : a))
-md`Whole test: ${bp_len} items, reliability **${spearmanBrown(bp_rel1, bp_len).toFixed(2)}**. The least reliable cell score is ${bp_min.area.toLowerCase()} × ${bp_min.task.toLowerCase()}, with ${bp_min.n} item${bp_min.n === 1 ? "" : "s"} and reliability **${bp_min.rel.toFixed(2)}**.${bp_cells.some(d => d.n === 0) ? " Some cells have no items at all, so the test gives no information about them." : ""}`
+md`Whole test: alpha **${bp.alpha.toFixed(2)}**. Correlation between two domains' true scores, ${bp_btw.toFixed(2)} ÷ ${bp_in.toFixed(2)} = **${(bp_btw / bp_in).toFixed(2)}**.${bp_out > bp_in ? " (The between-domain correlation is held at the within-domain value: a domain's items can't belong together less than they belong with the others.)" : ""}`
 ```
 
-At the starting values the whole test reaches 0.84 while the three-item cells sit at 0.35. A blueprint can guarantee coverage without supporting a score for each cell; a subscore needs enough items in its cell, and the count in each cell is settled before any item is written.
+At the starting values the whole test has an alpha of 0.87, the two 12-item domains 0.80 each, and the 6-item domain 0.67. The counts settle that ordering before any item is written: a subscore rests only on its own domain's items, so a domain with few of them gets a less reliable score. Two settings are worth trying.
+
+- **Raise the between-domain correlation to 0.25**, the same as within. The blocks disappear and the true scores of any two domains correlate 1. Now the subscores all measure the same thing as the whole test, only less reliably, so there is little reason to report them.
+- **Lower the between-domain correlation to 0.** The three domains now have nothing to do with each other, yet alpha for the whole test is still 0.73. Alpha is high because each domain's items hang together, and it doesn't tell us that the total adds up three unrelated things.
+
+So a subscore is worth reporting when its domain is distinct from the others *and* has enough items. A blueprint can guarantee that every domain is covered without guaranteeing either.
+
+California's state tests show the trade-off. The full-length Smarter Balanced blueprint gives a student in grades 3–5 between 8 and 10 items on communicating reasoning ([full blueprint](https://portal.smarterbalanced.org/library/en/mathematics-summative-assessment-blueprint.pdf)); the shorter one California now uses gives 4–6 ([adjusted blueprint](https://portal.smarterbalanced.org/library/en/mathematics-adjusted-blueprint.pdf)). At the widget's starting correlation of 0.25, going from 9 items to 5 would take that area's alpha from 0.75 to about 0.63. (The real items are not the widget's, so these numbers only illustrate the direction.) After the change, California began reporting results for individual areas only for groups of 30 or more students, because each student answers fewer items ([CAASPP](https://caaspp-elpac.ets.org/Caaspp/UnderstandingSBResults)).
 
 ### Formats: selected and constructed responses
 
@@ -131,7 +152,7 @@ Every model in this course needs each response to fall in exactly one of a fixed
 
 ### Writing items
 
-Guidance on writing items fills whole books. [Haladyna, Downing and Rodriguez (2002)](https://doi.org/10.1207/S15324818AME1503_5) distilled 31 guidelines for multiple-choice items from 27 measurement textbooks and 27 research studies and reviews; [Haladyna and Rodriguez (2013)](https://doi.org/10.4324/9780203850381) cover item development at book length; and [Clark and Watson (2019)](https://doi.org/10.1037/pas0000626) do the same for rating-scale instruments. A few rules do most of the work:
+Writing good items is a skill in its own right, and this lesson only introduces it. Guidance fills whole books. [Haladyna, Downing and Rodriguez (2002)](https://doi.org/10.1207/S15324818AME1503_5) distilled 31 guidelines for multiple-choice items from 27 measurement textbooks and 27 research studies and reviews; [Haladyna and Rodriguez (2013)](https://doi.org/10.4324/9780203850381) cover item development at book length; and [Clark and Watson (2019)](https://doi.org/10.1037/pas0000626) do the same for rating-scale instruments. If you plan to write items or develop an instrument, you will need to go much deeper than we do here, and those are good places to start. The four rules below are a first taste, chosen because breaking them is easy to spot once you know to look:
 
 - **One idea per item.** An item that asks about two things (a *double-barrelled* item) leaves a respondent who agrees with one and not the other nowhere to go ([Clark & Watson, 2019](https://doi.org/10.1037/pas0000626)).
 - **No negatives stacked on negatives.** A "not" in the stem makes the respondent do extra work; two of them invite errors that have nothing to do with the construct. [Haladyna et al. (2002)](https://doi.org/10.1207/S15324818AME1503_5) advise wording the stem positively and, where a negative is needed, making it stand out.
@@ -169,7 +190,7 @@ md`${fx_show ? `**What's wrong:** ${fx_items[fx_which].fault}
 **A rewrite:** ${fx_items[fx_which].fix}` : "*Decide what is wrong, then reveal.*"}`
 ```
 
-These rules are checked by reading the items, not by computing anything, and they matter in their own right. An item that a respondent can't answer truthfully, that takes extra work to understand, or that has no option matching the respondent's view puts something between the respondent and the construct, whatever its statistics. An item analysis need not flag any of these faults: a double-barrelled item can correlate well with the rest, because respondents who like one of its two things tend to like the other. Item writers, reviewers and the respondents in cognitive interviews have to do the reading, and a good item-rest correlation doesn't replace it.
+We can evaluate potential flaws in these items without any data. An item that a respondent can't answer truthfully, that takes extra work to understand, or that has no option matching the respondent's view potentially adds unhelpful noise to the relationship between the respondent and the construct. An item analysis need not flag any of these faults: a double-barrelled item can correlate well with the rest---respondents who like one of its two things tend to like the other---but that doesn't mean it is doing what we want. Item writers, reviewers and the respondents in cognitive interviews have to do the reading, and a good item-rest correlation doesn't replace it.
 
 ```{ojs}
 //| echo: false
@@ -185,15 +206,17 @@ quiz({
 
 ### Reverse-worded items
 
+The rules above are about making each item clear. The next choice is about the set of items as a whole: should they all point the same way? Suppose we are writing a self-esteem scale that respondents answer from "strongly disagree" to "strongly agree". We could word every item so that agreeing means higher self-esteem ("I feel good about who I am"). Or we could word some the other way, so that agreeing means lower self-esteem ("I often feel like a failure"), and reverse their scores before summing. Items of the second kind are called **reverse-worded items** (or negatively worded items). The Mach IV is one published scale that includes them.
+
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): half the Mach IV's items are worded so that agreeing is the less Machiavellian answer, and they must be reverse-keyed before sums, alpha or item-rest correlations mean anything. Keying had to be checked: automated keying found all ten published reversals and added m19, the one item the data couldn't settle.
 :::
 
-Why would anyone building a scale include **reverse-worded items** (also called negatively worded items), worded so that agreeing means less of the construct? The usual answer is **acquiescence**, a respondent's tendency to agree with statements whatever their content ([Paulhus, 1991](https://doi.org/10.1016/B978-0-12-590241-0.50006-X); [Baumgartner & Steenkamp, 2001](https://doi.org/10.1509/jmkr.38.2.143.18840)). If every item is worded so that agreeing means more of the construct, a respondent who agrees easily gets a higher score for reasons unrelated to the construct. If half the items are reverse-worded, the extra agreement raises the forward items and, once keyed, lowers the reverse-worded ones, and the two cancel in the sum.
+Why go to the trouble? Reverse-worded items have to be rescored, and they can be harder to read. The usual reason is **acquiescence**, a respondent's tendency to agree with statements whatever their content ([Paulhus, 1991](https://doi.org/10.1016/B978-0-12-590241-0.50006-X); [Baumgartner & Steenkamp, 2001](https://doi.org/10.1509/jmkr.38.2.143.18840)). If every item is worded so that agreeing means more of the construct, a respondent who agrees easily gets a higher score for reasons unrelated to the construct. If half the items are reverse-worded, the extra agreement raises the forward items and, once keyed, lowers the reverse-worded ones, and the two cancel in the sum.
 
 #### Try it: agreeing with everything
 
-Six hundred simulated respondents answer ten four-point items, each loading 0.6 on the trait. Each respondent also has a tendency to agree, added to their raw agreement with every item; the slider sets how much it varies between respondents. The two designs are an all-forward scale and a balanced one with five items reverse-worded (and then keyed). For each design the bars show alpha, and how much of the sum score's variance comes from the trait and how much from acquiescence.
+Ten thousand simulated respondents answer ten four-point items, and each item tracks the trait to the same moderate degree. Each respondent also has a tendency to agree, added to their raw agreement with every item; the slider sets how much it varies between respondents. The two designs are an all-forward scale and a balanced one with five items reverse-worded (and then keyed). For each design the bars show alpha, and how much of the sum score's variance comes from the trait and how much from acquiescence.
 
 ```{ojs}
 //| echo: false
@@ -202,7 +225,7 @@ viewof aq_sd = Inputs.range([0, 1.5], {value: 0.5, step: 0.1, label: "Spread of 
 
 ```{ojs}
 //| echo: false
-aq = simAcquiescence({seed: 7, n: 600, acq: aq_sd})
+aq = simAcquiescence({seed: 7, n: 10000, acq: aq_sd})
 aq_what = ["Alpha", "Trait's share of the sum score", "Acquiescence's share of the sum score"]
 aq_rows = [["All forward", aq.forward], ["Balanced", aq.balanced]].flatMap(([design, d]) => [
   {design, what: aq_what[0], v: d.alpha}, {design, what: aq_what[1], v: d.r2}, {design, what: aq_what[2], v: d.r2acq}
@@ -218,78 +241,51 @@ Plot.plot({
 
 ```{ojs}
 //| echo: false
-md`All forward: alpha **${aq.forward.alpha.toFixed(2)}**; share of the sum score's variance from the trait **${aq.forward.r2.toFixed(2)}**, from acquiescence **${aq.forward.r2acq.toFixed(2)}**. Balanced: alpha **${aq.balanced.alpha.toFixed(2)}**; trait **${aq.balanced.r2.toFixed(2)}**, acquiescence **${aq.balanced.r2acq.toFixed(2)}**.`
+md`All-forward scale: alpha **${aq.forward.alpha.toFixed(2)}**, but the trait's share of the sum score is **${aq.forward.r2.toFixed(2)}**. Balanced scale: alpha ${aq.balanced.alpha.toFixed(2)}, trait's share ${aq.balanced.r2.toFixed(2)}.`
 ```
 
-With no acquiescence the designs are alike (alpha 0.80 and 0.82). As the slider moves right, the all-forward scale's sum score measures acquiescence more and the trait less. At the starting value the two account for about equal shares of its variance (0.43 for acquiescence, 0.44 for the trait); at an SD of 1, acquiescence accounts for 0.69 and the trait for 0.20. The all-forward score is then mostly a measure of how readily respondents agree, not of the trait the items were written for. Alpha gives no warning of this: it *rises*, to 0.94 at an SD of 1, because acquiescence is shared by every item and alpha counts anything shared as signal. In the balanced scale acquiescence cancels (its share stays at 0.00), the trait's share stays between 0.64 and 0.80, and alpha falls instead. The simulation assumes respondents read a reverse-worded item as exactly the opposite of a forward one.
+With no acquiescence the designs are alike (alpha 0.82 for both). As the slider moves right, the all-forward scale's sum score measures acquiescence more and the trait less. At the starting value acquiescence already accounts for 0.36 of its variance, against 0.51 for the trait; at an SD of 1, acquiescence accounts for 0.67 and the trait for 0.23. The all-forward score is then mostly a measure of how readily respondents agree, not of the trait the items were written for.
 
-Do they? Not always. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810), analysing the Rosenberg Self-Esteem Scale in a large US longitudinal study of school students, found that the reverse-worded items shared a method effect beyond the general factor, and later studies modelled such effects for the same scale and others ([Tomás & Oliver, 1999](https://doi.org/10.1080/10705519909540120); [DiStefano & Motl, 2006](https://doi.org/10.1207/s15328007sem1303_6)). [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms that can produce such a method effect: acquiescence, careless responding, and confirmation bias (reading a reverse-worded item in the light of the items before it). [Swain, Weathers and Niedrich (2008)](https://doi.org/10.1509/jmkr.45.1.116) found about a fifth of responses to reverse-worded items landing on the same side of the scale as the forward items, and trace the pattern to the extra work of checking a reverse-worded statement against one's belief. Whatever the mechanism, respondents differ in how they answer reverse-worded items, over and above where they stand on the trait, so reverse-worded items correlate more with each other than their content predicts. The respondents then vary along a second dimension, how they respond to reverse wording, and a sum score mixes it in with the trait.
+Notice that alpha gives no warning of this: it *rises*, to 0.94 at an SD of 1, because acquiescence is shared by every item and alpha counts anything shared as signal. In the balanced scale acquiescence cancels (its share stays at 0.00), the trait's share stays between 0.66 and 0.82, and alpha falls instead. The simulation assumes respondents read a reverse-worded item as exactly the opposite of a forward one.
 
-```{ojs}
-//| echo: false
-predict({
-  q: "Three simulated ten-item scales aim at the same trait. Scale 1 has alpha 0.83, scale 2 has 0.87, scale 3 has 0.90. Going by alpha alone, which would you use? Then check how much of each sum score's variance comes from the trait.",
-  choices: ["Scale 1 (0.83)", "Scale 2 (0.87)", "Scale 3 (0.90)", "Alpha alone can't settle it"],
-  answer: "Alpha alone can't settle it",
-  reveal: "The trait's share of the sum score's variance is 0.83 for scale 1, 0.69 for scale 2 and 0.59 for scale 3: the order is reversed. All ten items load equally on the trait in all three. Scale 2 adds a wording factor to its reverse-worded items, and scale 3 adds one to each set. Alpha counts whatever the items share, and here that includes how they are worded. The widget below builds all three."
-})
-```
+Real respondents may not. Someone moving quickly through a list of similar statements can settle into a rhythm and miss that one of them points the other way. A respondent with high self-esteem who has just agreed with "I feel good about who I am" may agree with "I often feel like a failure" too, without noticing what it says. In one set of studies, about a fifth of responses to reverse-worded items showed this kind of mismatch ([Swain, Weathers & Niedrich, 2008](https://doi.org/10.1509/jmkr.45.1.116)).
 
-#### Try it: a wording factor
+Respondents differ in how often this happens to them, over and above where they stand on the trait. Reverse-worded items then share something beyond the trait, and correlate more with each other than with the forward items. That is the block pattern from the blueprint widget, except that the blocks come from how the items are worded, not what they are about. A sum score mixes the two: the trait, and how a person responds to reverse wording. We'll look for this pattern in real data below.
 
-The same ten items, keyed. Each loads 0.6 on the trait; the reverse-worded items (R1–R5) also load on a wording factor unrelated to the trait, and a second slider gives the forward items (F1–F5) a wording factor of their own. The heat map is the correlation matrix for 600 simulated respondents.
+::: {.callout-note collapse="true"}
+## What the research says about reverse-worded items
 
-```{ojs}
-//| echo: false
-viewof wf_g = Inputs.range([0, 0.7], {value: 0.6, step: 0.05, label: "Reverse-worded items' wording loading"})
-viewof wf_gf = Inputs.range([0, 0.7], {value: 0, step: 0.05, label: "Forward items' wording loading"})
-```
+- **How often responses mismatch.** [Swain, Weathers and Niedrich (2008)](https://doi.org/10.1509/jmkr.45.1.116) found about a fifth of responses to reverse-worded items landing on the same side of the scale as the forward items. They trace this to the extra work of checking a reverse-worded statement against one's belief.
+- **A shared wording effect.** [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810), analysing the Rosenberg Self-Esteem Scale in a large US longitudinal study of school students, found that the reverse-worded items shared a method effect beyond the general factor. Later studies modelled such effects for the same scale and others ([Tomás & Oliver, 1999](https://doi.org/10.1080/10705519909540120); [DiStefano & Motl, 2006](https://doi.org/10.1207/s15328007sem1303_6)).
+- **Why it happens.** [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms: acquiescence, careless responding, and confirmation bias (reading a reverse-worded item in the light of the items before it). [Baumgartner, Weijters and Pieters (2018)](https://doi.org/10.1177/0022243718811848) suggest that the difficulty of such items may matter more than inattention.
+:::
 
-```{ojs}
-//| echo: false
-wf = simWording({seed: 56, n: 600, lambda: 0.6, gamma: wf_g, gammaF: wf_gf})
-wf_lab = ["F1", "F2", "F3", "F4", "F5", "R1", "R2", "R3", "R4", "R5"]
-wf_cells = wf.R.flatMap((row, i) => row.map((v, j) => ({i: wf_lab[i], j: wf_lab[j], v: i === j ? null : v})))
-Plot.plot({
-  width: 420, height: 420, marginLeft: 40, x: {domain: wf_lab, label: null, axis: "top"}, y: {domain: wf_lab, label: null},
-  color: {domain: [0, 1], range: [palette.white, palette.main], legend: true, label: "Correlation"},
-  marks: [Plot.cell(wf_cells, {x: "j", y: "i", fill: d => d.v ?? 1, stroke: palette.rule}),
-          Plot.text(wf_cells.filter(d => d.v !== null), {x: "j", y: "i", text: d => d.v.toFixed(2), fontSize: 9, fill: d => d.v > 0.55 ? palette.white : palette.ink})]
-})
-```
+Should a scale include reverse-worded items, then? Each choice carries a risk.
 
-```{ojs}
-//| echo: false
-md`Average correlation among forward items **${wf.withinF.toFixed(2)}**, among reverse-worded items **${wf.withinR.toFixed(2)}**, across the two **${wf.across.toFixed(2)}**. Alpha **${wf.alpha.toFixed(2)}**. The trait's share of the sum score's variance **${wf.r2.toFixed(2)}**.`
-```
+- **Without them**, a tendency to agree goes straight into the score. That matters most with agree–disagree formats and respondents who may answer quickly.
+- **With them**, some respondents will misread them, and the scale can pick up a second dimension that has to do with wording, not the trait.
 
-With the reverse-worded items' wording loading at 0 the matrix is one even block, with alpha 0.83 and the trait accounting for 0.83 of the sum score's variance. At 0.6 the reverse-worded items form their own block (0.65 among themselves, 0.32 with the forward items), alpha rises to 0.87, and the trait's share falls to 0.69. With a wording factor on the forward items too, there are two blocks, alpha 0.90 and the trait's share 0.59. The wording factor acts like the correlated errors that [Classical test theory and reliability](ctt-reliability.qmd) warned can push alpha above reliability. How to tell from the data how many dimensions there are is the subject of [Factor analysis I](fa-exploratory.qmd).
+Which risk is larger depends on the respondents and the format. If a scale does include reverse-worded items, the pilot is the place to check whether they form a cluster of their own. Alpha won't show that, since it can be high even when a scale has separate blocks, as in the blueprint widget; the correlations between items can.
 
-```{ojs}
-//| echo: false
-quiz({
-  q: "A ten-item scale with five reverse-worded items has alpha 0.90. A colleague concludes that wording effects can't be a concern, since they would have lowered alpha. What does the widget show?",
-  options: [
-    {text: "That doesn't follow: a wording factor shared by the reverse-worded items can raise alpha", correct: true, why: "In the widget alpha went from 0.83 to 0.87 as the reverse-worded items' wording loading rose from 0 to 0.6, while the trait's share of the sum score fell from 0.83 to 0.69. Alpha counts shared wording variance as if it were signal."},
-    {text: "It's right: wording effects always lower alpha", correct: false, why: "Only when they work against the trait. A shared wording factor adds covariance within the reverse-worded block, and alpha goes up."},
-    {text: "It's right only if the scale is balanced", correct: false, why: "The widget's scale is balanced (five and five), and alpha still rose with the wording loading."}
-  ]
-})
-```
+::: {.callout-note collapse="true"}
+## More on the evidence for and against
 
-Should a scale include reverse-worded items, then? Including them assumes acquiescence is a large enough source of variance, for this population and format, to guard against; the first widget shows what acquiescence does to an all-forward scale. Treating them as plain opposites of the forward items assumes respondents read them that way; the second widget shows what happens when they don't. [Suárez-Álvarez et al. (2018)](https://doi.org/10.7334/psicothema2018.33), giving a self-efficacy test in forward, reverse-worded and mixed forms, found lower reliability and extra variance in the mixed form. [Weijters and Baumgartner (2012)](https://doi.org/10.1509/jmr.11.0368) review both sides, distinguish items reversed in meaning from items reversed by a negation, and recommend using reverse-worded items with care. The choice turns on how large a risk acquiescence is (larger with agree–disagree formats and respondents who may answer quickly), on whether the reverse-worded items are opposites in meaning ("I am often bored") or negations ("I am not often interested"), and on whether the analysis plans for a wording factor or assumes there is none; the RSES below shows what that last assumption can miss.
+- **Weighing both sides.** [Weijters and Baumgartner (2012)](https://doi.org/10.1509/jmr.11.0368) review the case for and against, and recommend using reverse-worded items with care. They distinguish items reversed in meaning ("I am often bored") from items reversed by a negation ("I am not often interested").
+- **Comparing forms directly.** [Suárez-Álvarez et al. (2018)](https://doi.org/10.7334/psicothema2018.33) gave a self-efficacy test in forward, reverse-worded and mixed forms, and found lower reliability and extra variance in the mixed form.
+- **What each choice assumes.** Including reverse-worded items assumes acquiescence is a large enough source of variance, for this population and format, to guard against. Scoring them as plain opposites of the forward items assumes respondents read them that way. An analysis can also plan for a wording factor instead of assuming there is none ([Factor analysis II](fa-confirmatory.qmd)).
+:::
 
-### The pilot, and reading the items
+### The pilot: from weak items to decisions
 
-The pilot's item analysis uses the tools of [Classical test theory and reliability](ctt-reliability.qmd): item means, item-rest correlations, alpha with each item removed. What this lesson adds is the reading. A weak item may be keyed backwards, measure something else, or be read in a sense we didn't intend, and those call for different decisions: rekey, drop, rewrite. The number flags the item; the text and the cognitive interviews decide.
+The pilot's item analysis uses the tools of [Classical test theory and reliability](ctt-reliability.qmd): item means, item-rest correlations, alpha with each item removed. Those numbers can tell us that an item is weak, but not why. For that we go back to the item's wording and read it again, with the number in hand. A weak item may be keyed backwards, measure something else, or be read in a sense we didn't intend, and each calls for a different decision: rekey it, drop it, or rewrite it. The statistics tell us which items to look at; the wording and the cognitive interviews help us decide what to do with them.
 
 Two later lessons carry this further. Content review is the first kind of validity evidence in [Gathering validity evidence](validity-evidence.qmd), which picks up where steps 1 to 4 leave off. And an item can work well on average but differently for groups of respondents at the same level of the construct; [Differential item functioning](dif.qmd) shows how to find such items.
 
 ## Simulate
 
-The code below generates ten four-point items from one trait, with a wording factor on the five reverse-worded items, and prints the correlation matrix, alpha, the block averages, and the trait's share of the sum score's variance. It is base R and runs in a second.
+The code below simulates acquiescence, as in the widget: ten four-point items, one trait, and a tendency to agree that varies between respondents. It prints alpha and the shares of the sum score's variance that go with the trait and with agreeing. It is base R and runs in a second.
 
-With the seed as written (`gamma <- 0.6`), alpha is 0.87, the reverse-worded items correlate 0.66 on average with each other and 0.33 with the forward items, and the trait accounts for 0.72 of the sum score's variance. Set `gamma <- 0` and alpha falls to 0.83 while the trait's share rises to 0.82. Then set `gamma <- 0.6` and `gamma_f <- 0.6`: alpha reaches 0.90 and the trait's share falls to 0.63. That last setting is worth keeping in mind for the real data. Then try `n <- 100`: how noisy are the block averages in a small pilot?
+With the seed as written, all ten items are worded forward: alpha is 0.88, the trait's share is 0.52 and agreeing takes 0.33. Set `n_rev <- 5` to reverse-word half the items. Alpha falls to 0.76, but the trait's share rises to 0.81 and agreeing drops out. Then double the tendency to agree with `acq <- 1` and compare the two designs again: which has the higher alpha, and which has the better score? Last, try `n_rev <- 2`: does it take a full half to protect the score?
 
 ```{webr}
 {{< include code/instrument-building-sim.R >}}
@@ -349,7 +345,7 @@ predict({
 #| fig-height: 5.5
 ```
 
-Two blocks, as in the simulation with wording factors on both sets of items, but sharper: 0.71 and 0.61 within, 0.23 across. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't settle it; problem 6 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
+Two blocks, one for each direction of wording: 0.71 and 0.61 within, 0.23 across. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't settle it; problem 5 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
 
 Now item 8. Rosenberg wrote it against self-esteem: "I wish I could have more respect for myself" ([UMD Department of Sociology](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale)). In the heat map it sits with the positive items, not the negative ones.
 
@@ -358,18 +354,17 @@ Now item 8. Rosenberg wrote it against self-esteem: "I wish I could have more re
 #| code-fold: show
 ```
 
-Item 8 correlates 0.54 to 0.59 with the forward items and 0.01 to 0.16 with the other reverse-worded ones. Its stored values rise with self-esteem, so it points the right way for the sum: reversing it would drop alpha from 0.863 to 0.793. But it doesn't share the wording factor the other four reverse-worded items share. Why not?
+Item 8 correlates 0.54 to 0.59 with the forward items and 0.01 to 0.16 with the other reverse-worded ones. Its stored values rise with self-esteem, so it points the right way for the sum: reversing it would drop alpha from 0.863 to 0.793. But it doesn't belong to the block the other four reverse-worded items form. Why not?
 
 The likeliest answer is the translation. [Peng et al. (2024)](https://doi.org/10.2147/PRBM.S494452) report that in the Chinese version of the scale item 8 is understood in a positive sense, and so is scored as a forward item. Read that way the item isn't reverse-worded at all, and respondents who think well of themselves agree with it; here 798 + 330 = 1,128 of the 1,238 stored responses are 3 or 4. The IRW's own check of this table's item text reaches the same reading ([`verify_song_2023_rses.R`](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_177/verify_song_2023_rses.R)). Song et al. list item 8 among the reverse-worded items, following Rosenberg, while the stored scores appear to follow the Chinese version. The mismatch is a question of documentation, not a fault in the data, which reproduce the published results exactly. And the data can't settle it: whether a stored 4 means "strongly agree" or "strongly disagree", every correlation is the same, and only the wording respondents read settles which. The respondent answers the item they read, not the item we wrote.
 
 ## Problems
 
-1. **Two factors in a correlation.** Let each keyed item be $y_i = \lambda f + \gamma_i w + e_i$, with trait $f$ and wording factor $w$ of variance 1, everything uncorrelated, $\gamma_i = \gamma$ for reverse-worded items and 0 otherwise, and $\text{Var}(y_i) = 1$. Derive the correlation between two forward items, two reverse-worded items, and one of each. What $\lambda$ and $\gamma$ would the RSES block averages (0.71, 0.61, 0.23) need? What goes wrong, and what does that suggest?
-2. **Alpha if deleted.** Compute alpha for the RSES with each item removed in turn. Which item's removal raises alpha? Read its wording on the [UMD page](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale): does anything about how it is worded suggest why? Would you drop it, and does your answer depend on what the scale is used for?
-3. **Choose a format.** For a construct of your choice, sketch one selected-response and one constructed-response item. For each, what does it cost to write, to administer and to score? What would a rater have to decide, and how could two raters disagree?
-4. **Write six items.** Take the construct map you drew in [Constructs and construct maps](constructs.qmd) (its problem 4), or draw one. Write six rating-scale items for it, two of them reverse-worded as opposites in meaning rather than negations. For each, say which level of the map it targets and which item-writing rules it follows.
-5. **A cognitive interview.** Choose two of your items from problem 4, one of them reverse-worded. Write the questions you would ask in a cognitive interview to find out whether respondents read them as intended. What answer would make you rewrite the reverse-worded item?
-6. **Challenge: nuisance or construct?** Is the RSES's second dimension a nuisance of wording, or a real distinction between feeling good about oneself and feeling bad about oneself? [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) proposes ways to test which it is. What data would decide it: a translation experiment, a version with every item worded forward, relations with other variables, change over time? The question is open.
+1. **Alpha if deleted.** Compute alpha for the RSES with each item removed in turn. Which item's removal raises alpha? Read its wording on the [UMD page](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale): does anything about how it is worded suggest why? Would you drop it, and does your answer depend on what the scale is used for?
+2. **Choose a format.** For a construct of your choice, sketch one selected-response and one constructed-response item. For each, what does it cost to write, to administer and to score? What would a rater have to decide, and how could two raters disagree?
+3. **Write six items.** Take the construct map you drew in [Constructs and construct maps](constructs.qmd) (its problem 4), or draw one. Write six rating-scale items for it, two of them reverse-worded as opposites in meaning rather than negations. For each, say which level of the map it targets and which item-writing rules it follows.
+4. **A cognitive interview.** Choose two of your items from problem 3, one of them reverse-worded. Write the questions you would ask in a cognitive interview to find out whether respondents read them as intended. What answer would make you rewrite the reverse-worded item?
+5. **Challenge: nuisance or construct?** Is the RSES's second dimension a nuisance of wording, or a real distinction between feeling good about oneself and feeling bad about oneself? [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) proposes ways to test which it is. What data would decide it: a translation experiment, a version with every item worded forward, relations with other variables, change over time? The question is open.
 
 ```{r}
 #| output: asis
@@ -383,6 +378,7 @@ ask_claude("instrument-building", "It covers building an instrument from a const
 - Haladyna, T. M., Downing, S. M., & Rodriguez, M. C. (2002). A review of multiple-choice item-writing guidelines for classroom assessment. *Applied Measurement in Education*, 15(3), 309–333. <https://doi.org/10.1207/S15324818AME1503_5>. The 31 guidelines, and where each comes from.
 - Clark, L. A., & Watson, D. (2019). Constructing validity: New developments in creating objective measuring instruments. *Psychological Assessment*, 31(12), 1412–1427. <https://doi.org/10.1037/pas0000626>. Developing rating-scale instruments, updating [Clark & Watson (1995)](https://doi.org/10.1037/1040-3590.7.3.309).
 - Willis, G. B. (2005). *Cognitive interviewing: A tool for improving questionnaire design*. Sage. <https://doi.org/10.4135/9781412983655>. How to run cognitive interviews, and what they turn up.
+- Willis, G. B. (1999). *Cognitive interviewing: A "how to" guide*. Research Triangle Institute. <https://www.hkr.se/contentassets/9ed7b1b3997e4bf4baa8d4eceed5cd87/gordonwillis.pdf>. A short, free guide with seven worked examples, including the one in this lesson.
 - Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). *The psychology of survey response*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511819322>. What a respondent does between reading a question and answering it.
 - Weijters, B., & Baumgartner, H. (2012). Misresponse to reversed and negated items in surveys: A review. *Journal of Marketing Research*, 49(5), 737–747. <https://doi.org/10.1509/jmr.11.0368>. The case for and against reverse-worded items, with recommendations.
 - Marsh, H. W. (1996). Positive and negative global self-esteem: A substantively meaningful distinction or artifactors? *Journal of Personality and Social Psychology*, 70(4), 810–819. <https://doi.org/10.1037/0022-3514.70.4.810>. The wording factor in the RSES, and how to ask what it is.
@@ -397,7 +393,7 @@ data_sources("instrument-building")
 ## For instructors
 
 - **Source:** EDUC 252 class 2 (slides c2, "Constructs to items" and "Items & responses", slides 18–25). The point that every response must end up in a fixed set of ordered categories comes from the slides, in new words; the item-writing rules, the reverse-wording material and the RSES analysis are new.
-- **Timing:** about 40 minutes for the core ideas and widgets; the RSES analysis works as a 20-minute lab. Problems 4 and 5 work as a small-group activity, with partners interviewing each other.
+- **Timing:** about 40 minutes for the core ideas and widgets; the RSES analysis works as a 20-minute lab. Problems 3 and 4 work as a small-group activity, with partners interviewing each other.
 - **Held back:** raters and constructed-response scoring (in [Many sources of error](g-theory.qmd)); wording direction as a dimension, modelled (in [Factor analysis I](fa-exploratory.qmd), [Factor analysis II](fa-confirmatory.qmd) and [Dimensionality and multidimensional IRT](dimensionality.qmd)); response styles such as acquiescence and extreme responding, modelled (in [IRTree models](irtrees.qmd)); distractors as information (in [Nominal response and multiple-choice models](nominal.qmd)); item features that predict difficulty (in [What is an item?](explanatory-irt.qmd)); content evidence (in [Gathering validity evidence](validity-evidence.qmd)); items that work differently across groups (in [Differential item functioning](dif.qmd)).
 - **Item text:** the RSES is in the public domain according to the [University of Maryland Department of Sociology](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale), which publishes it. The lesson still quotes only items 3 and 8, the two the argument needs. The Chinese wording respondents saw is in the IRW's item-text table (`irw::irw_itemtext("song_2023_rses")`) and is not reproduced.
-- **Solutions:** held back in `solutions/instrument-building.qmd` (not published). Problem 6 is open.
+- **Solutions:** held back in `solutions/instrument-building.qmd` (not published). Problem 5 is open.
