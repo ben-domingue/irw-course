@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Every score contains error. A student who scores 27 on a test today might score 25 or 29 tomorrow for reasons that have nothing to do with what the test is meant to measure: a lucky guess, a misread question, a bad night's sleep. [Constructs and construct maps](constructs.qmd) asked what a scale is meant to measure; this lesson asks how precisely the scale measures. Classical test theory (CTT) is the oldest and still the most widely used framework for thinking about that error. It is a theory of *test scores*, not of item responses: nothing in this lesson refers to the probability of answering any one item correctly. Working with test scores alone is both its main convenience and its central limitation. The payoff is reliability, a single number for how much of the variation in scores is signal.
+Every measurement, including psychological measurements, contains error. A student who scores 27 on a test today might score 25 or 29 tomorrow for reasons that have nothing to do with what the test is meant to measure: a lucky guess, a misread question, a bad night's sleep. [Constructs and construct maps](constructs.qmd) asked what a scale is meant to measure; this lesson asks how precisely the scale measures. Classical test theory (CTT) is the oldest and still the most widely used framework for thinking about that error. It is a theory of *test scores*, not of item responses: nothing in this lesson refers to the probability of answering any one item correctly. Working with test scores alone is both its main convenience and its central limitation. The payoff is reliability, a single number for how much of the variation in scores is signal.
 
 Reliability estimates are everywhere. That doesn't mean they are always meaningful, and part of this lesson is about when they are not.
 
@@ -40,7 +40,7 @@ The true score is defined as the average score the respondent would get over (hy
 $$\sigma^2_X = \sigma^2_T + \sigma^2_E.$$
 **Reliability** is the share of observed-score variance that is true-score variance:
 $$\rho_{XX'} = \frac{\sigma^2_T}{\sigma^2_X} = \frac{\sigma^2_T}{\sigma^2_T + \sigma^2_E}.$$
-It is also the squared correlation between observed and true scores (Lord & Novick, 1968). The trouble, of course, is that we never observe $T$, so this definition cannot be computed from data. The rest of CTT is a set of tricks for getting around that.
+It is also the squared correlation between observed and true scores (Lord & Novick, 1968). The trouble, of course, is that we never observe $T$, so $\rho_{XX'}$ cannot be computed from data. The rest of CTT is a set of tricks for getting around that.
 
 ### The first trick: parallel forms
 
@@ -103,9 +103,9 @@ quiz({
 
 Parallel forms are expensive, and test-retest designs have their own problems (respondents remember items, and they change between occasions). The appeal of **Cronbach's alpha** ([Cronbach, 1951](https://doi.org/10.1007/BF02310555)) is that it gives a reliability estimate from a single administration, by treating the items themselves as a set of little parallel tests. For a test of $k$ items with item variances $\sigma^2_i$ and total-score variance $\sigma^2_X$,
 $$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right).$$
-When items are scored 0/1, alpha is the same thing as the Kuder–Richardson formula 20, KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)); Guttman's $\lambda_3$ is alpha under another name ([Guttman, 1945](https://doi.org/10.1007/BF02288892)). The intuition: if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don't, the two are similar and alpha is small.
+When items are scored 0/1, alpha is the same thing as the Kuder–Richardson formula 20, KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)); Guttman's $\lambda_3$ is alpha under another name ([Guttman, 1945](https://doi.org/10.1007/BF02288892)). The intuition for alpha is that if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don't, the two are similar and alpha is small.
 
-Alpha rests on an assumption, though. We split each item into a true score and an error, and suppose the errors are uncorrelated across items and with every item's true score. Then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, which is to say nearly always, alpha is smaller. Two cautions. If item errors are correlated, the bound can fail. And the bound is a statement about the population: alpha computed in a sample can land above the reliability by chance.
+Alpha rests on an assumption, though. If we split each item into a true score and an error (and suppose the errors are uncorrelated across items and with every item's true score) then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, alpha is smaller. Two cautions. If item errors are correlated, the bound can fail. And the bound is a statement about the population: alpha computed in a sample can land above the reliability by chance.
 
 #### Try it: when does alpha equal reliability?
 
