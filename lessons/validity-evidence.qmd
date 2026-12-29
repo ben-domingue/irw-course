@@ -171,6 +171,8 @@ Criterion evidence can be **incremental**: does the new score predict beyond wha
 
 What if the sample was selected on the predictor? A college sees grades only for the students it admitted, partly for their test scores. In that narrower group scores vary less and the correlation shrinks (comment to Standard 1.21, [AERA, APA & NCME, 2014, p. 29](https://www.testingstandards.net/open-access-files.html)).
 
+How much can this matter? In a national study of 223,858 students at 171 colleges, SAT scores correlated 0.32 with first-year grades among the students who enrolled. After a correction for range restriction, of the kind we discuss below, the figure was 0.51 ([Westrick et al., 2019, Table 5](https://satsuite.collegeboard.org/media/pdf/national-sat-validity-study.pdf); the study is by the College Board, which publishes the SAT). A correction is a guess about students we never see. Occasionally we don't have to guess: one psychology doctoral program admitted students without regard to their GRE scores, and there the correlations with performance in the program ran from 0.55 to 0.70, higher than is typical ([Huitema & Stein, 1993](https://doi.org/10.2466/pr0.1993.72.1.123)).
+
 #### Try it: selecting on the predictor
 
 Eight hundred applicants with a predictor and a criterion; the ones kept are the top share on the predictor.
@@ -209,6 +211,8 @@ The correction is Thorndike's **case II** ([Thorndike, 1949](https://openlibrary
 $$\hat R = \frac{r\,u}{\sqrt{1 - r^2 + r^2u^2}}.$$
 Case II assumes selection on the predictor alone and a linear regression with the same residual spread everywhere. When selection works on something related to both, such as an admissions officer's overall judgment, the restriction is **indirect** and case II corrects too little ([Sackett & Yang, 2000](https://doi.org/10.1037/0021-9010.85.1.112); [Hunter, Schmidt & Le, 2006](https://doi.org/10.1037/0021-9010.91.3.594)), as the simulation shows.
 
+Whether range restriction explains a weak correlation can be hard to settle. [Miller et al. (2019)](https://doi.org/10.1126/sciadv.aat7550) found that GRE scores did little to predict who completes a physics PhD. [Weissman (2020)](https://doi.org/10.1126/sciadv.aax3787) argued that the students studied had already been selected, partly on those scores; [Miller et al. (2020)](https://doi.org/10.1126/sciadv.aba4647) replied that restriction was a minor issue at most. What would we need to know about the applicants who weren't admitted to decide?
+
 ::: {.callout-note collapse="true"}
 ## Go deeper: where case II comes from
 
@@ -239,7 +243,15 @@ quiz({
 
 ### Classification accuracy
 
-When a score classifies, the resulting empirical evidence takes the form of a cross-tabulation. We introduce two important words: **sensitivity** is the share of cases flagged, **specificity** the share of non-cases cleared.
+When a score classifies, the resulting empirical evidence takes the form of a cross-tabulation. Consider the first validation of the PHQ-9, a depression screener. Scores of 10 or more were compared with an independent interview by a mental health professional in 580 patients ([Kroenke, Spitzer & Williams, 2001](https://doi.org/10.1046/j.1525-1497.2001.016009606.x)):
+
+| | Major depression (cases) | No major depression (non-cases) |
+|---|---:|---:|
+| **Flagged** (10 or more) | **88%** | 12% |
+| **Not flagged** (below 10) | 12% | **88%** |
+| Total | 100% | 100% |
+
+The bold cells are the patients the screener gets right. Reading down each column gives us two important words. **Sensitivity** is the share of cases flagged, and **specificity** is the share of non-cases not flagged. Here both are 88%, but they are separate quantities, computed from different patients, and they need not agree.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Validity as an argument](validity-argument.qmd): in the Children's Attention Project tables, six or more symptoms in either domain matched the ADHD indicator for all 355 children, because the indicator was that rule applied to the same parent reports. A criterion built from the test's own items makes agreement certain, and is no evidence about extrapolation.
