@@ -37,10 +37,10 @@ By the end of this lesson you should be able to:
 **Recall** from [What is measurement?](measurement.qmd): a **probe** is anything we present to a respondent to draw out a response that bears on the construct (a question, a task, a statement to agree or disagree with), and an item is a probe whose response is scored. Probes are standardized: the same items, given and scored the same way for everyone.
 :::
 
-That lesson took probes as given. Where do they come from? [Wilson (2005)](https://doi.org/10.4324/9781410611697) describes instrument building as a cycle, and the *Standards* treat much the same sequence as the core of test development ([AERA, APA & NCME, 2014, ch. 4](https://www.testingstandards.net/open-access-files.html)). In outline:
+We have previously taken probes as given. Where do they come from? [Wilson (2005)](https://doi.org/10.4324/9781410611697) describes instrument building as a cycle, and the *Standards* treat much the same sequence as the core of test development ([AERA, APA & NCME, 2014, ch. 4](https://www.testingstandards.net/open-access-files.html)). In outline:
 
 1. **Construct map or blueprint.** What the instrument is for, and what a score should mean ([Constructs and construct maps](constructs.qmd)).
-2. **Items.** Written to the map's levels, or to the blueprint's cells.
+2. **Items.** Written to the map's levels, or to the blueprint's content areas.
 3. **Review.** Content experts check that each item belongs where it was written; others look for wording that some groups would find harder for reasons unrelated to the construct.
 4. **Cognitive interviews.** A handful of respondents answer the items aloud, saying what they took each to ask and how they arrived at an answer ([Willis, 2005](https://doi.org/10.4135/9781412983655)).
 5. **Pilot.** A larger sample answers the draft instrument, and we run an item analysis.
@@ -48,18 +48,22 @@ That lesson took probes as given. Where do they come from? [Wilson (2005)](https
 
 The pilot gives us a response matrix, and every later lesson analyses a response matrix. The earlier steps produce evidence too: reviews show whether an item belongs, and interviews show how respondents arrived at their answers. Why bother with reviews and interviews, if the pilot has the numbers? Answering an item takes several steps: the respondent has to understand the item, recall what is relevant, form a judgment, and then pick the response option closest to that judgment ([Tourangeau, Rips & Rasinski, 2000](https://doi.org/10.1017/CBO9780511819322)). The pilot records only the option picked, so it can't show which step went wrong. If every respondent misreads an item in the same way, the item can still correlate well with the rest while asking something we didn't mean. A cognitive interview asks respondents how they read the item, so the misreading shows up there.
 
-Here is a made-up example of what a cognitive interview can catch. It follows one item from the claim it was written for, through a draft and one interview question, to a revision.
+Here is what cognitive interviews caught in a question tested for a national health survey in the United States ([Willis, 1999](https://www.hkr.se/contentassets/9ed7b1b3997e4bf4baa8d4eceed5cd87/gordonwillis.pdf), example 5).
 
 | Stage | Example |
 |---|---|
-| What we want to claim | A student checks the source of an unfamiliar statistic. |
-| Draft item | "I check sources and compare numbers carefully." |
-| Interview question | "Think of the last time you did that. What did you do?" |
-| What a respondent says | "I made sure I had typed the number into my calculator correctly." |
-| Revision | "The last time you saw an unfamiliar statistic online, did you look for the original source?" |
-| What is still wrong | Some respondents won't have seen one lately. |
+| What the question is for | How much strenuous physical work a person's job involves. |
+| Draft question | "During a typical work day at your job ..., how much time do you spend doing strenuous physical activities such as lifting, pushing, or pulling?" (None / Less than 1 hour / 1–4 hours / 4+ hours) |
+| Interview questions | What type of work do you do? What is a typical workday like? How did you arrive at your answer? |
+| What the interviews showed | People who answered "1–4 hours" were often office workers who did little or no heavy work. |
+| Likely reason | Answering "None" makes a person sound entirely inactive, so they avoided it. |
+| Revision | First ask whether the job requires such work at all. Only those who say yes are asked how long they spend on it. |
 
-The student would have agreed with the draft, and the pilot would have recorded evidence of checking sources. The interview shows that "check" meant something else, and that the draft asks two things at once. The revision asks about one recent event, but it needs a way to answer "I haven't seen one". Another route is to show everyone the same statistic and watch what they do. That changes the claim again, from what students say they did to what they do when asked. What evidence would you want before accepting each version?
+: One survey question, from draft to revision, as reported by Willis (1999). {tbl-colwidths="[25,75]"}
+
+A pilot would have recorded "1–4 hours" from an office worker and a warehouse worker alike, and nothing in the numbers need have looked wrong. The interviews suggested that the draft was partly measuring how people wanted to come across. A later field experiment supported the revised version ([Willis & Schechter, 1997](https://doi.org/10.1177/075910639705500105)).
+
+The same answer can also mean different things to different people. In rural India, researchers asked women whether they would return to the same facility for a future delivery, as a measure of satisfaction with their care. Some women whose treatment had been fine said no, because they didn't plan another child; others who had been treated badly said yes, because they couldn't afford to go anywhere else ([Scott et al., 2021](https://doi.org/10.1093/heapol/czab048)).
 
 ```{ojs}
 //| echo: false
@@ -68,60 +72,77 @@ quiz({
   options: [
     {text: "An item that every respondent reads in the same unintended way", correct: true, why: "If the misreading is shared, the item can still correlate with the rest, so its item-rest correlation looks fine. Only asking respondents what they understood reveals it."},
     {text: "An item that nobody endorses", correct: false, why: "The pilot catches that directly: the item's mean sits at the floor."},
-    {text: "An item keyed in the wrong direction", correct: false, why: "A negative or near-zero item-rest correlation usually flags that, as with the Mach IV. The pilot's statistics do this well; the harder case is a misreading that leaves the correlations intact."}
+    {text: "An item keyed in the wrong direction", correct: false, why: "If only one or two items are keyed the wrong way, a negative or near-zero item-rest correlation usually flags them. (With half the items reversed, as in the Mach IV, it is less clear.) The harder case is a misreading that leaves the correlations intact."}
   ]
 })
 ```
 
-#### Try it: a blueprint and its cells
+#### Try it: what a blueprint does to a score
 
-Reviews, interviews and the pilot all judge items that have already been written. Step 1 settles something none of them can change later: how many items each part of the domain gets. A blueprint ([Constructs and construct maps](constructs.qmd)) sets out those counts as a grid of cells, one for each pairing of content area and kind of task, and the count in a cell decides whether the test can support a score for that cell. Here is a fractions test with three content areas and two kinds of task (recall, and applying to a new problem). Set its length and weights. Given the reliability of one item (last slider), the Spearman–Brown formula from [Classical test theory and reliability](ctt-reliability.qmd) gives the reliability of the whole test and of a score on each cell.
+Reviews, interviews and the pilot all judge items that have already been written. Step 1 settles something none of them can change later: how many items each content area, or domain, gets. The Smarter Balanced blueprint we met in [Constructs and construct maps](constructs.qmd) works this way: for grades 3–5 mathematics it sets how many items each student gets on concepts and procedures (10), problem solving and modeling (5–7) and communicating reasoning (4–6), and then says which targets those items should cover and how demanding they may be.
+
+Why should those counts matter for reliability? Because a test with several domains has two kinds of item correlation. Items from the same domain usually correlate more strongly with each other than with items from other domains. Here is a small, made-up example: a fractions test with three domains. Set how many items each one gets, and the two correlations. On the left is the pattern of correlations among the items. On the right is alpha for the whole test, and for a separate score on each domain (a **subscore**).
 
 ```{ojs}
 //| echo: false
-viewof bp_len = Inputs.range([10, 60], {value: 30, step: 1, label: "Items on the test"})
-viewof bp_w1 = Inputs.range([0, 100], {value: 40, step: 5, label: "Weight: comparing fractions"})
-viewof bp_w2 = Inputs.range([0, 100], {value: 40, step: 5, label: "Weight: adding fractions"})
-viewof bp_w3 = Inputs.range([0, 100], {value: 20, step: 5, label: "Weight: fractions on a number line"})
-viewof bp_apply = Inputs.range([0, 100], {value: 50, step: 10, label: "Share of items that ask to apply (%)"})
-viewof bp_rel1 = Inputs.range([0.05, 0.4], {value: 0.15, step: 0.01, label: "Reliability of one item"})
+viewof bp_n1 = Inputs.range([2, 20], {value: 12, step: 1, label: "Items: comparing fractions"})
+viewof bp_n2 = Inputs.range([2, 20], {value: 12, step: 1, label: "Items: adding fractions"})
+viewof bp_n3 = Inputs.range([2, 20], {value: 6, step: 1, label: "Items: number line"})
+viewof bp_in = Inputs.range([0.05, 0.5], {value: 0.25, step: 0.01, label: "Correlation within a domain"})
+viewof bp_out = Inputs.range([0, 0.5], {value: 0.15, step: 0.01, label: "Correlation between domains"})
 ```
 
 ```{ojs}
 //| echo: false
-bp_cells = {
-  const areas = ["Comparing", "Adding", "Number line"], w = [bp_w1, bp_w2, bp_w3];
-  const tot = w.reduce((u, v) => u + v, 0) || 1;
-  const want = [];
-  areas.forEach((a, i) => ["Recall", "Apply"].forEach(p => {
-    const share = (w[i] / tot) * (p === "Apply" ? bp_apply / 100 : 1 - bp_apply / 100);
-    want.push({area: a, task: p, exact: share * bp_len});
-  }));
-  // Round to whole items, keeping the total (the largest remainders get the spare items).
-  want.forEach(d => d.n = Math.floor(d.exact));
-  const spare = bp_len - want.reduce((u, d) => u + d.n, 0);
-  [...want].sort((a, b) => (b.exact - b.n) - (a.exact - a.n)).slice(0, spare).forEach(d => d.n += 1);
-  return want.map(d => ({...d, rel: d.n > 0 ? spearmanBrown(bp_rel1, d.n) : null}));
+// Items in one domain don't correlate less with each other than with other domains' items.
+bp_btw = Math.min(bp_out, bp_in)
+bp = {
+  const names = ["Comparing", "Adding", "Number line"], n = [bp_n1, bp_n2, bp_n3], k = d3.sum(n);
+  const start = [0, n[0], n[0] + n[1]];
+  const blocks = names.flatMap((a, i) => names.map((b, j) => ({
+    x1: start[j], x2: start[j] + n[j], y1: start[i], y2: start[i] + n[i], v: i === j ? bp_in : bp_btw})));
+  // Alpha for equal-variance items is Spearman-Brown applied to the average correlation.
+  const pairsIn = d3.sum(n, m => m * (m - 1) / 2), pairs = k * (k - 1) / 2;
+  const rbar = (pairsIn * bp_in + (pairs - pairsIn) * bp_btw) / pairs;
+  const scores = [{what: `Whole test (${k} items)`, v: spearmanBrown(rbar, k), whole: true},
+    ...names.map((a, i) => ({what: `${a} (${n[i]})`, v: spearmanBrown(bp_in, n[i]), whole: false}))];
+  return {k, start, n, names, blocks, scores, alpha: spearmanBrown(rbar, k)};
 }
-Plot.plot({
-  width: 520, height: 200, marginLeft: 90,
-  x: {domain: ["Recall", "Apply"], label: null, axis: "top"}, y: {domain: ["Comparing", "Adding", "Number line"], label: null},
-  color: {domain: [0, 1], range: [palette.white, palette.main]},
+bp_map = Plot.plot({
+  width: 340, height: 330, marginLeft: 75, marginTop: 30, marginRight: 10, marginBottom: 10,
+  x: {domain: [0, bp.k], axis: null}, y: {domain: [bp.k, 0], axis: null},
+  color: {domain: [0, 0.5], range: [palette.white, palette.main]},
   marks: [
-    Plot.cell(bp_cells, {x: "task", y: "area", fill: d => d.rel ?? 0, stroke: palette.rule, inset: 1}),
-    Plot.text(bp_cells, {x: "task", y: "area", text: d => d.n > 0 ? `${d.n} items, reliability ${d.rel.toFixed(2)}` : "no items", fill: d => (d.rel ?? 0) > 0.6 ? palette.white : palette.ink, fontSize: 11})
+    Plot.rect(bp.blocks, {x1: "x1", x2: "x2", y1: "y1", y2: "y2", fill: "v", stroke: palette.rule}),
+    Plot.text(bp.blocks, {x: d => (d.x1 + d.x2) / 2, y: d => (d.y1 + d.y2) / 2, text: d => d.v.toFixed(2), fontSize: 11, fill: d => d.v > 0.3 ? palette.white : palette.ink}),
+    Plot.text(bp.names, {x: 0, y: (d, i) => bp.start[i] + bp.n[i] / 2, text: d => d, textAnchor: "end", dx: -6, fontSize: 11}),
+    Plot.text(bp.names, {x: (d, i) => bp.start[i] + bp.n[i] / 2, y: 0, text: d => d, dy: -8, fontSize: 10, lineWidth: 5, lineAnchor: "bottom"})
   ]
 })
+bp_bars = Plot.plot({
+  width: 400, height: 250, marginLeft: 130, marginRight: 40, marginBottom: 40,
+  x: {domain: [0, 1], label: "Alpha", labelOffset: 34}, y: {domain: bp.scores.map(d => d.what), label: null},
+  marks: [
+    Plot.barX(bp.scores, {x: "v", y: "what", fill: d => d.whole ? palette.contrast : palette.main, insetTop: 5, insetBottom: 5}),
+    Plot.text(bp.scores, {x: "v", y: "what", text: d => d.v.toFixed(2), textAnchor: "start", dx: 5, fontSize: 11})
+  ]
+})
+htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">${bp_map}${bp_bars}</div>`
 ```
 
 ```{ojs}
 //| echo: false
-bp_filled = bp_cells.filter(d => d.n > 0)
-bp_min = bp_filled.reduce((a, b) => (b.rel < a.rel ? b : a))
-md`Whole test: ${bp_len} items, reliability **${spearmanBrown(bp_rel1, bp_len).toFixed(2)}**. The least reliable cell score is ${bp_min.area.toLowerCase()} × ${bp_min.task.toLowerCase()}, with ${bp_min.n} item${bp_min.n === 1 ? "" : "s"} and reliability **${bp_min.rel.toFixed(2)}**.${bp_cells.some(d => d.n === 0) ? " Some cells have no items at all, so the test gives no information about them." : ""}`
+md`Whole test: alpha **${bp.alpha.toFixed(2)}**. Correlation between two domains' true scores, ${bp_btw.toFixed(2)} ÷ ${bp_in.toFixed(2)} = **${(bp_btw / bp_in).toFixed(2)}**.${bp_out > bp_in ? " (The between-domain correlation is held at the within-domain value: a domain's items can't belong together less than they belong with the others.)" : ""}`
 ```
 
-At the starting values the whole test reaches 0.84 while the three-item cells sit at 0.35. A blueprint can guarantee coverage without supporting a score for each cell; a subscore needs enough items in its cell, and the count in each cell is settled before any item is written.
+At the starting values the whole test has an alpha of 0.87, the two 12-item domains 0.80 each, and the 6-item domain 0.67. The counts settle that ordering before any item is written: a subscore rests only on its own domain's items, so a domain with few of them gets a less reliable score. Two settings are worth trying.
+
+- **Raise the between-domain correlation to 0.25**, the same as within. The blocks disappear and the true scores of any two domains correlate 1. Now the subscores all measure the same thing as the whole test, only less reliably, so there is little reason to report them.
+- **Lower the between-domain correlation to 0.** The three domains now have nothing to do with each other, yet alpha for the whole test is still 0.73. Alpha is high because each domain's items hang together, and it doesn't tell us that the total adds up three unrelated things.
+
+So a subscore is worth reporting when its domain is distinct from the others *and* has enough items. A blueprint can guarantee that every domain is covered without guaranteeing either.
+
+California's state tests show the trade-off. The full-length Smarter Balanced blueprint gives a student in grades 3–5 between 8 and 10 items on communicating reasoning ([full blueprint](https://portal.smarterbalanced.org/library/en/mathematics-summative-assessment-blueprint.pdf)); the shorter one California now uses gives 4–6 ([adjusted blueprint](https://portal.smarterbalanced.org/library/en/mathematics-adjusted-blueprint.pdf)). At the widget's starting correlation of 0.25, going from 9 items to 5 would take that area's alpha from 0.75 to about 0.63. (The real items are not the widget's, so these numbers only illustrate the direction.) After the change, California began reporting results for individual areas only for groups of 30 or more students, because each student answers fewer items ([CAASPP](https://caaspp-elpac.ets.org/Caaspp/UnderstandingSBResults)).
 
 ### Formats: selected and constructed responses
 
@@ -385,6 +406,7 @@ ask_claude("instrument-building", "It covers building an instrument from a const
 - Haladyna, T. M., Downing, S. M., & Rodriguez, M. C. (2002). A review of multiple-choice item-writing guidelines for classroom assessment. *Applied Measurement in Education*, 15(3), 309–333. <https://doi.org/10.1207/S15324818AME1503_5>. The 31 guidelines, and where each comes from.
 - Clark, L. A., & Watson, D. (2019). Constructing validity: New developments in creating objective measuring instruments. *Psychological Assessment*, 31(12), 1412–1427. <https://doi.org/10.1037/pas0000626>. Developing rating-scale instruments, updating [Clark & Watson (1995)](https://doi.org/10.1037/1040-3590.7.3.309).
 - Willis, G. B. (2005). *Cognitive interviewing: A tool for improving questionnaire design*. Sage. <https://doi.org/10.4135/9781412983655>. How to run cognitive interviews, and what they turn up.
+- Willis, G. B. (1999). *Cognitive interviewing: A "how to" guide*. Research Triangle Institute. <https://www.hkr.se/contentassets/9ed7b1b3997e4bf4baa8d4eceed5cd87/gordonwillis.pdf>. A short, free guide with seven worked examples, including the one in this lesson.
 - Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). *The psychology of survey response*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511819322>. What a respondent does between reading a question and answering it.
 - Weijters, B., & Baumgartner, H. (2012). Misresponse to reversed and negated items in surveys: A review. *Journal of Marketing Research*, 49(5), 737–747. <https://doi.org/10.1509/jmr.11.0368>. The case for and against reverse-worded items, with recommendations.
 - Marsh, H. W. (1996). Positive and negative global self-esteem: A substantively meaningful distinction or artifactors? *Journal of Personality and Social Psychology*, 70(4), 810–819. <https://doi.org/10.1037/0022-3514.70.4.810>. The wording factor in the RSES, and how to ask what it is.
