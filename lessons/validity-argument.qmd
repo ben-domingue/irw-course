@@ -10,8 +10,7 @@ lesson_header("validity-argument")
 
 ```{ojs}
 //| echo: false
-import {rng, grid, palette} from "./widgets/irt.js"
-import {simCriterion} from "./widgets/validity-argument.js"
+import {rng, palette} from "./widgets/irt.js"
 import {quiz, predict} from "./widgets/quiz.js"
 ```
 
@@ -230,65 +229,9 @@ quiz({
 
 If we raise a test's reliability, do we strengthen the argument for using its scores? Not necessarily. [Li (2003)](https://doi.org/10.3102/10769986028002089) separates reliability as a concept, freedom from random error, from the coefficients that estimate it, and keeps reliability necessary for validity. But among equally good items, a set that overlaps less can be less reliable and predict a broad criterion better, because the set covers more of the criterion. Problem 6 works this out.
 
-### When the criterion contains the test
+### Is the criterion independent of the test?
 
-To back extrapolation, we usually compare scores with a criterion: do children with high counts on an ADHD screener turn out to have ADHD diagnoses? Agreement is only informative if the criterion was arrived at separately. Suppose the clinician making the diagnosis looked at the screener's results first. The screener and the diagnosis will then agree partly because one was used to make the other, and they would do so even if the screener were poor at finding children with ADHD. The *Standards* call this **criterion contamination** and list it among the artifacts a study of test–criterion relations should look for ([AERA, APA & NCME, 2014, Standard 11.8, p. 180](https://www.testingstandards.net/open-access-files.html)).
-
-#### Try it: contaminate the criterion
-
-How much can contamination inflate the agreement? Here 1,500 simulated children answer a nine-item screener. An independent criterion (say, impairment judged by a clinician who never sees the screener) flags 15% of them. A second criterion, the "diagnosis", mixes that clinician's information with the screener's own count. The slider sets the weight *w* on the count: at 0 the diagnosis ignores the screener, and at 1 it is nothing but the screener.
-
-Separation is measured by the AUC: the chance that a randomly chosen flagged child has a higher count than a randomly chosen unflagged one, ties counting half (0.5 is none, 1 is perfect; [Gathering validity evidence](validity-evidence.qmd) develops it).
-
-::: {.callout-note collapse="true"}
-## What is the AUC?
-
-Consider a score and a group label (case or non-case). Suppose we pick a cut: everyone at or above it is flagged. [Sensitivity](validity-evidence.qmd) is the share of cases flagged; specificity is the share of non-cases not flagged. As the cut moves from the top of the scale to the bottom, both change, and plotting sensitivity against $1 - \text{specificity}$ traces the **ROC curve**, from (0, 0) to (1, 1).
-
-The **AUC** is the area under that curve. It has a direct reading: for a randomly chosen case with score $S_1$ and a randomly chosen non-case with score $S_0$,
-$$\text{AUC} = \Pr(S_1 > S_0) + \tfrac{1}{2}\Pr(S_1 = S_0)$$
-([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747)). An AUC of 0.5 means a case outscores a non-case only half the time, no better than a coin (a diagonal ROC curve gives 0.5, but so can a curve that crosses the diagonal). An AUC of 1 is perfect separation: every case scores above every non-case.
-
-What the AUC doesn't tell you: which cut to use, since it averages over all of them, or how many flagged respondents are cases, which depends on the base rate (problem 1).
-:::
-
-```{ojs}
-//| echo: false
-viewof cc_w = Inputs.range([0, 1], {value: 0, step: 0.05, label: "Weight w on the screener's count"})
-```
-
-```{ojs}
-//| echo: false
-cc_sim = simCriterion({seed: 33, n: 1500})
-cc_curve = grid(0, 1, 21).flatMap(w => { const a = cc_sim.at(w); return [{w, v: a.aucDiag, what: "against the diagnosis"}, {w, v: a.aucCrit, what: "against the independent criterion"}]; })
-cc_now = cc_sim.at(cc_w)
-cc_hist = {
-  const n1 = cc_now.d.reduce((u, v) => u + v, 0), n0 = cc_now.d.length - n1, out = [];
-  for (let k = 0; k <= 9; k++) {
-    const a1 = cc_sim.count.filter((c, j) => c === k && cc_now.d[j]).length, a0 = cc_sim.count.filter((c, j) => c === k && !cc_now.d[j]).length;
-    out.push({x1: k - 0.42, x2: k, share: a0 / n0, group: "not flagged"}, {x1: k, x2: k + 0.42, share: a1 / n1, group: "flagged by the diagnosis"});
-  }
-  return out;
-}
-cc_p1 = Plot.plot({
-  width: 360, height: 270, x: {label: "Weight on the screener's count (w)"}, y: {label: "Screener's AUC", domain: [0.5, 1]},
-  color: {legend: true, domain: ["against the diagnosis", "against the independent criterion"], range: [palette.contrast, palette.main]},
-  marks: [Plot.line(cc_curve, {x: "w", y: "v", stroke: "what", strokeWidth: 2.5}), Plot.ruleX([cc_w], {stroke: palette.guide, strokeDasharray: "4,3"})]
-})
-cc_p2 = Plot.plot({
-  width: 340, height: 270, x: {label: "Screener count", domain: [-0.5, 9.5]}, y: {label: "Share of the group", domain: [0, 0.4]},
-  color: {legend: true, domain: ["not flagged", "flagged by the diagnosis"], range: [palette.light, palette.contrast]},
-  marks: [Plot.rectY(cc_hist, {x1: "x1", x2: "x2", y: "share", fill: "group"}), Plot.ruleY([0])]
-})
-htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${cc_p1}${cc_p2}</div>`
-```
-
-```{ojs}
-//| echo: false
-md`At w = ${cc_w.toFixed(2)}, the screener's AUC against the diagnosis is **${cc_now.aucDiag.toFixed(2)}**; against the independent criterion it is **${cc_now.aucCrit.toFixed(2)}**. The diagnosis agrees with the independent criterion for ${(100 * cc_now.agree).toFixed(0)}% of children.`
-```
-
-At *w* = 0 the screener's AUC is about 0.76. As the weight rises the AUC against the diagnosis climbs, to 0.97 at *w* = 0.5 and exactly 1 at *w* = 1, where the diagnosis is a cut on the count and the histograms no longer overlap. The AUC against the independent criterion doesn't move. The rising number measures how much the diagnosis borrowed, not how well the screener finds the children we care about.
+To back extrapolation, we usually compare scores with a criterion, such as a diagnosis. That comparison only tells us something if the criterion was arrived at separately. If a clinician used the screener's results in making the diagnosis, the two will tend to agree even if the screener is poor. The *Standards* call this **criterion contamination** ([AERA, APA & NCME, 2014, Standard 11.8, p. 180](https://www.testingstandards.net/open-access-files.html)). It can be hard to spot, because what it produces looks like very good evidence. We'll meet a case in the real data below.
 
 ### A measure is never finished
 
@@ -300,7 +243,9 @@ That leaves a tension, which we might call the validity paradox. The argument-ba
 
 ## Simulate
 
-The code below is the contaminated-criterion widget in R, with 5,000 children. For each `w` it prints the screener's AUC against the diagnosis and against the independent criterion, the share the diagnosis flags, and how often the diagnosis agrees with the criterion. It is base R and runs in about a second.
+How much can a contaminated criterion inflate the evidence? The code below simulates 5,000 children who answer a nine-item screener. An independent criterion (say, impairment judged by a clinician who never sees the screener) flags 15% of them. A second criterion, the "diagnosis", mixes that clinician's information with the screener's own count, with weight `w` on the count: at 0 the diagnosis ignores the screener, and at 1 it is nothing but the screener.
+
+We measure how well the count separates flagged from unflagged children with the **AUC**: the chance that a randomly chosen flagged child has a higher count than a randomly chosen unflagged one, ties counting half (0.5 is none, 1 is perfect). For each `w` the code prints the screener's AUC against the diagnosis and against the independent criterion, the share the diagnosis flags, and how often the diagnosis agrees with the criterion. It is base R and runs in about a second.
 
 With the seed as written, the AUC against the diagnosis rises from 0.766 at `w = 0` to 0.969 at `w = 0.5` and 1.000 at `w = 1`, while the AUC against the independent criterion stays at 0.766 throughout. At `w = 1` the diagnosis flags 11.5% rather than 15%, since the count takes only ten values. Now change `rho`, how strongly the criterion tracks the screener's construct: what does `rho <- 0.9` do at `w = 0`? A study against the contaminated diagnosis would report `auc_diag`; which column would you want?
 
@@ -338,7 +283,19 @@ The study was built for a network analysis of which symptoms are central and how
 #| code-fold: show
 ```
 
-Both counts are quite reliable by the standard of the reading test in the previous lesson (alpha 0.90): 0.92 for the inattentive items and 0.88 for the hyperactive ones. Now the extrapolation question: does the inattentive count pick out the children with ADHD?
+Both counts are quite reliable by the standard of the reading test in the previous lesson (alpha 0.90): 0.92 for the inattentive items and 0.88 for the hyperactive ones. Now the extrapolation question: does the inattentive count pick out the children with ADHD? We answer with the AUC again.
+
+::: {.callout-note collapse="true"}
+## What is the AUC?
+
+Consider a score and a group label (case or non-case). Suppose we pick a cut: everyone at or above it is flagged. [Sensitivity](validity-evidence.qmd) is the share of cases flagged; specificity is the share of non-cases not flagged. As the cut moves from the top of the scale to the bottom, both change, and plotting sensitivity against $1 - \text{specificity}$ traces the **ROC curve**, from (0, 0) to (1, 1).
+
+The **AUC** is the area under that curve. It has a direct reading: for a randomly chosen case with score $S_1$ and a randomly chosen non-case with score $S_0$,
+$$\text{AUC} = \Pr(S_1 > S_0) + \tfrac{1}{2}\Pr(S_1 = S_0)$$
+([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747)). An AUC of 0.5 means a case outscores a non-case only half the time, no better than a coin (a diagonal ROC curve gives 0.5, but so can a curve that crosses the diagonal). An AUC of 1 is perfect separation: every case scores above every non-case.
+
+What the AUC doesn't tell you: which cut to use, since it averages over all of them, or how many flagged respondents are cases, which depends on the base rate (problem 1).
+:::
 
 ```{ojs}
 //| echo: false
@@ -372,7 +329,7 @@ What is the AUC of 0.99 evidence for? Three claims are worth keeping apart:
 | The inattention count identifies impairing inattention, judged independently, in a new population. | Little: the count and the diagnosis share the same parent reports. |
 | Acting on the count improves outcomes at acceptable cost. | Nothing: the table compares no actions and records no consequences. |
 
-The result is close to the widget at *w* = 1, though not the same. There the label was a cut on the very count being scored. Here one domain's count is compared with a diagnosis that either domain can trigger, so the overlap explains much of the 0.99 without guaranteeing it. Imagine many more children qualifying through hyperactivity alone: would we still expect 0.99? The sample design adds a second reason for clean separation: children were chosen because parents and teachers both rated them high, or both low, so few from the middle are in the study. An extrapolation claim, that the count tracks inattention that impairs a child's life, needs a criterion the parent's symptom reports don't define, one independently ascertained, though it should still correlate with the count if the claim is true: a clinician's judgement made without the interview, or how the children are doing years later. [Silk et al. (2019)](https://doi.org/10.1371/journal.pone.0211053) related their symptom networks to clinical and cognitive outcomes, which aren't in the IRW tables.
+This is the criterion contamination we warned about above: the count and the diagnosis come from the same parent reports. It is close to the simulation at `w = 1`, though not the same. There the diagnosis was a cut on the very count being scored. Here one domain's count is compared with a diagnosis that either domain can trigger, so the overlap explains much of the 0.99 without guaranteeing it. Imagine many more children qualifying through hyperactivity alone: would we still expect 0.99? The sample design adds a second reason for clean separation: children were chosen because parents and teachers both rated them high, or both low, so few from the middle are in the study. An extrapolation claim, that the count tracks inattention that impairs a child's life, needs a criterion the parent's symptom reports don't define, one independently ascertained, though it should still correlate with the count if the claim is true: a clinician's judgement made without the interview, or how the children are doing years later. [Silk et al. (2019)](https://doi.org/10.1371/journal.pone.0211053) related their symptom networks to clinical and cognitive outcomes, which aren't in the IRW tables.
 
 ## Problems
 
