@@ -16,7 +16,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Every measurement, including psychological measurements, contains error. A student who scores 27 on a test today might score 25 or 29 tomorrow for reasons that have nothing to do with what the test is meant to measure: a lucky guess, a misread question, a bad night's sleep. [Constructs and construct maps](constructs.qmd) asked what a scale is meant to measure; this lesson asks how precisely the scale measures. Classical test theory (CTT) is the oldest and still the most widely used framework for thinking about that error. It is a theory of *test scores*, not of item responses: nothing in this lesson refers to the probability of answering any one item correctly. Working with test scores alone is both its main convenience and its central limitation. The payoff is reliability, a single number for how much of the variation in scores is signal.
+Every measurement, including psychological measurements, contains error. A student who scores 27 on a test today might score 25 or 29 tomorrow for reasons that have nothing to do with what the test is meant to measure: a lucky guess, a misread question, a bad night's sleep. [Constructs and construct maps](constructs.qmd) asked what a scale is meant to measure; this lesson asks how precisely the scale measures. Classical test theory (CTT) is the oldest framework for thinking about that error, and still a widely used one. It is a theory of *test scores*, not of item responses: nothing in this lesson refers to the probability of answering any one item correctly. Working with test scores alone is both its main convenience and its central limitation. The payoff is reliability, a single number for how much of the variation in scores is signal.
 
 Reliability estimates are everywhere. That doesn't mean they are always meaningful, and part of this lesson is about when they are not.
 
@@ -26,9 +26,9 @@ By the end of this lesson you should be able to:
 
 - write down the classical model and define reliability in terms of it;
 - explain why the correlation between two parallel forms estimates reliability;
+- run a classical item analysis and use it to spot items that don't belong, including items that need to be reverse-keyed;
 - compute Cronbach's alpha, and say why it is a lower bound on reliability (and when it is exact);
-- use split halves and the Spearman–Brown formula;
-- run a classical item analysis and use it to spot items that don't belong, including items that need to be reverse-keyed.
+- use split halves and the Spearman–Brown formula.
 
 ## Core ideas
 
@@ -44,15 +44,17 @@ It is also the squared correlation between observed and true scores (Lord & Novi
 
 ### The first trick: parallel forms
 
-Suppose we have two forms of a test, $X$ and $X'$, that measure the same true score with the same error variance and independent errors. What can we say about the correlation between them? A little algebra (problem 1 asks you to do it) shows that
+A **form** is one version of a test. Large testing programs write many, so that students who test on different days see different questions covering the same material. Two forms, $X$ and $X'$, are **parallel** when three things hold: each respondent has the same true score on both, the errors have the same variance on both, and the errors on one form are uncorrelated with those on the other. In plain terms, the forms are interchangeable: it makes no difference to a respondent which one they get, except for luck.
+
+What can we say about the correlation between parallel forms? A little algebra (problem 1 asks you to do it) shows that
 $$\text{cor}(X, X') = \frac{\sigma^2_T}{\sigma^2_X} = \rho_{XX'}.$$
-The correlation between two observable things equals a quantity defined in terms of an unobservable one. Here is that fact in action.
+The correlation between two observable things equals a quantity defined in terms of an unobservable one. Real forms are built to come close to this, and how close they come is an assumption we make when we read the correlation as a reliability. The widget below simulates two forms that are exactly parallel.
 
 #### Try it: parallel forms
 
 ```{ojs}
 //| echo: false
-viewof pf_se = Inputs.range([0.1, 2.5], {value: 0.7, step: 0.05, label: "Error SD (true-score SD = 1)"})
+viewof pf_se = Inputs.range([0.1, 2.5], {value: 0.7, step: 0.05, label: htl.html`Error SD, σ<sub>E</sub> (true-score SD, σ<sub>T</sub> = 1)`})
 ```
 
 ```{ojs}
@@ -71,21 +73,33 @@ Plot.plot({
 
 ```{ojs}
 //| echo: false
-md`Reliability from the definition (true-score variance ÷ observed variance): **${(1 / (1 + pf_se ** 2)).toFixed(2)}**.
-Correlation between the two forms in this sample of 400: **${cor(pf.X, pf.X2).toFixed(2)}**.
-Standard error of measurement (the SD of the errors): **${pf_se.toFixed(2)}**, so a respondent's observed score typically lands within about ±${(2 * pf_se).toFixed(1)} of their true score.`
+md`Reliability from the definition, σ²<sub>T</sub> / (σ²<sub>T</sub> + σ²<sub>E</sub>) = 1 / (1 + ${pf_se.toFixed(2)}²) = 1 / ${(1 + pf_se ** 2).toFixed(2)} = **${(1 / (1 + pf_se ** 2)).toFixed(2)}**.
+
+Correlation between the two forms, cor(X, X′), in this sample of 400: **${cor(pf.X, pf.X2).toFixed(2)}**.
+
+Standard error of measurement, σ<sub>E</sub> (the SD of the errors): **${pf_se.toFixed(2)}**, so a respondent's observed score typically lands within about ±${(2 * pf_se).toFixed(1)} of their true score.`
 ```
 
 The two numbers at the top track each other as the slider moves, up to sampling error in 400 simulated respondents. The **standard error of measurement** in the last line is what reliability means for an individual. Reliability is a property of scores in a population; the standard error of measurement, $\sigma_E = \sigma_X\sqrt{1 - \rho_{XX'}}$, is the typical distance between one respondent's observed and true scores. A reliability of 0.8, between the two real scales below (0.70 and 0.90), still leaves each score with an error SD of $\sqrt{1 - 0.8} \approx 0.45$ times the SD of the scores, nearly half their spread. Note, too, that the standard error of measurement is one number for everyone, an average over respondents; precision may vary from one score to another, and a single reliability can't show how. We will see in [Information, precision, and short forms](information.qmd) that item response models let it vary.
 
-Why keep the two apart? Suppose we give the same test, with the same error, to two populations:
+::: {.callout-note}
+## Worked example: how much error is in an SAT score?
 
-| Population | True-score SD | Error SD | Reliability | Standard error of measurement |
+Total SAT scores run from 400 to 1600. Among 2025 high school graduates who took the test, their SD was 235 ([College Board, 2025](https://reports.collegeboard.org/media/pdf/2025-total-group-sat-suite-of-assessments-annual-report%20ADA-v0.2.pdf)). For the paper version of the test, the College Board gave a range of ±40 points around the total score, based on the standard error of measurement ([College Board score guide](https://www.isbe.net/Documents/SAT-Scores-Understand.pdf)). Taking $\sigma_E = 40$ and rearranging the formula, the reliability is
+$$\rho_{XX'} = 1 - \frac{\sigma^2_E}{\sigma^2_X} = 1 - \frac{40^2}{235^2} \approx 0.97.$$
+Even at 0.97, if errors are roughly normal, about one student in three has a true score more than 40 points from the score they got. For a student who scores 1100, two standard errors either way runs from 1020 to 1180.
+
+What if the reliability were 0.80? The standard error would be $235\sqrt{1 - 0.80} \approx 105$ points, and the same range would run from 890 to 1310. That is wider than the gap between the 25th and 75th percentiles of those graduates (850 to 1200).
+:::
+
+Why report both the reliability and the standard error of measurement? Because they can move separately. Suppose we give the same test, with the same error, to two populations:
+
+| Population | True-score SD, $\sigma_T$ | Error SD, $\sigma_E$ | Reliability, $\sigma^2_T/\sigma^2_X$ | Standard error of measurement, $\sigma_E$ |
 |---|---:|---:|---:|---:|
 | Broad range | 10 | 5 | $100/125 = 0.80$ | 5 |
 | Restricted range | 5 | 5 | $25/50 = 0.50$ | 5 |
 
-Reliability falls from 0.80 to 0.50, yet no one's score became less precise: the errors are the same size. What changed is how far apart the respondents are. A reliability estimate needs its population reported beside it.
+Reliability falls from 0.80 to 0.50, yet no one's score became less precise: the errors are the same size. What changed is how far apart the respondents are. So reliability is tied to the population as much as to the test: there is no such thing as *the* reliability of a test, only its reliability in a given population. That is why a reported estimate should say who was tested.
 
 ```{ojs}
 //| echo: false
@@ -99,17 +113,34 @@ quiz({
 })
 ```
 
+### Item analysis, and reading your items
+
+::: {.callout-tip appearance="simple"}
+**Recall** from [Item response data and the IRW](irw-data.qmd): IRW tables are long, one row per respondent–item response, so an item analysis starts by reshaping to one row per respondent; item means and sum scores are then column and row sums. Item means and item-rest correlations were two of that lesson's four first descriptives.
+:::
+
+CTT gives those two first-look numbers their classical roles. For each item we compute:
+
+- its **mean** (for 0/1 items, the proportion correct, often called the item's *p*-value), a first indication of difficulty, where larger values mean easier items;
+- its **item-rest correlation**: the correlation between the item and the sum of the other items. This tells us whether the item "hangs together" with the rest: whether respondents who do well on the other items also tend to do well on this one. An item with a correlation near zero, or negative, is either measuring something else or is keyed backwards.
+
+That last point is subtler than it sounds. CTT assumes every item is coded so that a higher response means more of the construct. Many scales deliberately include items worded in the opposite direction, and those have to be **reverse-keyed** before item-rest correlations, or anything else built on the sum score, make sense. How do we know which items to reverse? We will see below that the data take us most of the way but not all of it, and that the last step is to read the items.
+
 ### Alpha: reliability from one administration
 
-Parallel forms are expensive, and test-retest designs have their own problems (respondents remember items, and they change between occasions). The appeal of **Cronbach's alpha** ([Cronbach, 1951](https://doi.org/10.1007/BF02310555)) is that it gives a reliability estimate from a single administration, by treating the items themselves as a set of little parallel tests. For a test of $k$ items with item variances $\sigma^2_i$ and total-score variance $\sigma^2_X$,
+Parallel forms are expensive: someone has to write a second test and show that it matches the first. We could instead give the same test to the same people twice and correlate the two sets of scores, a **test-retest** design. That has its own problems, since respondents may remember items, and they may change between occasions. The appeal of **Cronbach's alpha** ([Cronbach, 1951](https://doi.org/10.1007/BF02310555)) is that it needs only one administration, because it treats the items themselves as a set of little parallel tests. For a test of $k$ items with item variances $\sigma^2_i$ and total-score variance $\sigma^2_X$,
 $$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_i \sigma^2_i}{\sigma^2_X}\right).$$
-When items are scored 0/1, alpha is the same thing as the Kuder–Richardson formula 20, KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)); Guttman's $\lambda_3$ is alpha under another name ([Guttman, 1945](https://doi.org/10.1007/BF02288892)). The intuition for alpha is that if items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don't, the two are similar and alpha is small.
+When items are scored 0/1, alpha is the same thing as the Kuder–Richardson formula 20, KR-20 ([Kuder & Richardson, 1937](https://doi.org/10.1007/BF02288391)); Guttman's $\lambda_3$ is alpha under another name ([Guttman, 1945](https://doi.org/10.1007/BF02288892)). The intuition for alpha builds on item-rest correlations, which ask whether each item hangs together with the others; alpha asks it of the whole set at once. If the items hang together, the total-score variance is much larger than the sum of the item variances, because the covariances between items add in; if they don't, the two are similar and alpha is small.
 
-Alpha rests on an assumption, though. If we split each item into a true score and an error (and suppose the errors are uncorrelated across items and with every item's true score) then, in the population, alpha is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). The two are equal when the items' true scores differ from one another only by constants (the items are "essentially tau-equivalent"); the items can still have different amounts of error. Otherwise, alpha is smaller. Two cautions. If item errors are correlated, the bound can fail. And the bound is a statement about the population: alpha computed in a sample can land above the reliability by chance.
+What does alpha tell us about reliability? Suppose each item, like the test as a whole, has a true score and an error, and that an item's error is uncorrelated with the errors on other items and with every item's true score: a respondent's bad luck on one item says nothing about their luck on the next. Then alpha is a **lower bound**: it is never larger than the reliability of the sum score ([Novick & Lewis, 1967](https://doi.org/10.1007/BF02289400)). If alpha is 0.80, the reliability is 0.80 or higher.
+
+When does alpha equal the reliability? Suppose every item measures the same true score, but some track it more strongly than others. An item's **loading** says how strongly: if one respondent's true score is a point higher than another's, a loading of 1 puts them a point apart on that item, on average, and a loading of 0.5 puts them half a point apart. Alpha equals the reliability when all the loadings are the same. The items can still differ in difficulty and in how much error they have. Such items are called **essentially tau-equivalent**. When the loadings differ, alpha is smaller than the reliability.
+
+Two cautions. First, the bound depends on the errors being uncorrelated. If several questions share a reading passage, a student who misreads the passage may miss all of them, and alpha can then be larger than the reliability. Second, the bound holds in the population. In a sample, alpha can land above the reliability by chance.
 
 #### Try it: when does alpha equal reliability?
 
-Six items, each scored as the same true score times a **loading**, plus an error of the same size. The loading says how strongly an item tracks the true score. The first slider spreads the six loadings apart: at 0 they are all 1; at 1.4 they run from −0.4 to 2.4.
+Six items measure the same true score, with the same amount of error. The first slider spreads their loadings apart: at 0 they are all 1; at 1.4 they run from −0.4 to 2.4.
 
 ```{ojs}
 //| echo: false
@@ -139,7 +170,7 @@ Plot.plot({
 md`Item loadings: ${al_now.lam.map(l => l.toFixed(2)).join(", ")}. Reliability **${al_now.rel.toFixed(3)}**; alpha **${al_now.alpha.toFixed(3)}**${al_spread === 0 ? ", identical, because the items are equally good measures." : `, which understates reliability by ${(al_now.rel - al_now.alpha).toFixed(3)}.`}`
 ```
 
-With the error SD at 1, the gap stays under 0.01 until the spread passes about 0.35, where the loadings already run from about 0.65 to 1.35. Against a reliability near 0.86, that is small, which is part of why alpha has survived. Push the loadings much further apart (at the far right one of them turns negative, an item pointing the wrong way) and the gap grows. But it only ever goes one way.
+With the error SD at 1, the gap stays under 0.01 until the spread passes about 0.35, where the loadings already run from about 0.65 to 1.35. Against a reliability near 0.86, that is small, which is part of why alpha has survived. Push the loadings much further apart (at the far right one of them turns negative, an item pointing the wrong way) and the gap grows. But wherever we set the sliders, the red line (alpha) never rises above the blue one (reliability). They meet only when the loadings are all equal, at the far left; everywhere else alpha is lower. That is what it means to say that alpha is a lower bound on reliability, and the proof below shows that it holds in general, not just for these six items.
 
 ::: {.callout-note collapse="true"}
 ## Proof: alpha is a lower bound on reliability
@@ -162,16 +193,16 @@ $$\frac{k}{k-1}\left(\sigma^2_T - \sum_i\sigma^2_{T_i}\right) \le \sigma^2_T \qu
 $$\sigma^2_T = \sum_i\sum_j \text{Cov}(T_i, T_j) \le \sum_i\sum_j \sigma_i\sigma_j = \Big(\sum_i \sigma_i\Big)^2 \le k\sum_i\sigma_i^2,$$
 where the first inequality uses $|\text{Cov}(T_i,T_j)| \le \sigma_i\sigma_j$ and the second is the Cauchy–Schwarz inequality. Hence $\alpha \le \rho$. $\blacksquare$
 
-**When is it exact?** Both inequalities in step 3 are equalities only when every pair of item true scores is perfectly correlated and every $\sigma_i$ is the same, that is, when the items' true scores differ by at most a constant ($T_i = T_j + c_{ij}$). This is **essential tau-equivalence**, the case the widget shows when the spread is 0. The proof leans on the errors being uncorrelated; if they are correlated (items that share a passage, say), alpha can overstate reliability, and the lower-bound guarantee is gone ([Green & Hershberger, 2000](https://doi.org/10.1207/S15328007SEM0702_6)).
+**When is it exact?** Both inequalities in step 3 are equalities only when every pair of item true scores is perfectly correlated and every $\sigma_i$ is the same, that is, when the items' true scores differ by at most a constant ($T_i = T_j + c_{ij}$). This is essential tau-equivalence (equal loadings, in the widget's terms), the case the widget shows when the spread is 0. The proof leans on the errors being uncorrelated; if they are correlated (items that share a passage, say), alpha can overstate reliability, and the lower-bound guarantee is gone ([Green & Hershberger, 2000](https://doi.org/10.1207/S15328007SEM0702_6)).
 :::
 
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A colleague reports alpha = 0.72 for a 12-item scale and concludes that 'at least 72% of the score variance is true-score variance.' When is that conclusion safe?",
+  q: "A colleague reports alpha = 0.72 for a 12-item scale, computed in a large sample, and concludes that 'at least 72% of the score variance is true-score variance.' When is that conclusion safe?",
   options: [
     {text: "Always: alpha is a lower bound", correct: false, why: "Only under the classical assumptions, in particular uncorrelated errors. Correlated errors (items sharing a stem, a passage, a method) can push alpha *above* reliability."},
-    {text: "When the item errors are uncorrelated", correct: true, why: "That's the assumption the proof needs. Given it, alpha ≤ reliability, with equality only for (essentially) tau-equivalent items."},
+    {text: "When the item errors are uncorrelated", correct: true, why: "That's the assumption the proof needs. Given it, alpha ≤ reliability, with equality only for (essentially) tau-equivalent items. The large sample matters too: in a small one, alpha can land above the reliability by chance."},
     {text: "Only when the scale is unidimensional", correct: false, why: "Unidimensionality isn't what the proof uses. Alpha can be high for a multidimensional scale; it is not a test of unidimensionality."}
   ]
 })
@@ -221,19 +252,6 @@ quiz({
   ]
 })
 ```
-
-### Item analysis, and reading your items
-
-::: {.callout-tip appearance="simple"}
-**Recall** from [Item response data and the IRW](irw-data.qmd): IRW tables are long, one row per respondent–item response, so an item analysis starts by reshaping to one row per respondent; item means and sum scores are then column and row sums. Item means and item-rest correlations were two of that lesson's four first descriptives.
-:::
-
-CTT gives those two first-look numbers their classical roles. For each item we compute:
-
-- its **mean** (for 0/1 items, the proportion correct, often called the item's *p*-value), a first indication of difficulty, where larger values mean easier items;
-- its **item-rest correlation**: the correlation between the item and the sum of the other items. This tells us whether the item is hanging together with the rest. An item with a correlation near zero, or negative, is either measuring something else or is keyed backwards.
-
-That last point is subtler than it sounds. CTT assumes every item is coded so that a higher response means more of the construct. Many scales deliberately include items worded in the opposite direction, and those have to be **reverse-keyed** before item-rest correlations or alpha make sense. How do we know which items to reverse? We will see below that the data take us most of the way but not all of it, and that the last step is to read the items.
 
 ## Simulate
 
