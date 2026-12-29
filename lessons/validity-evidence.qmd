@@ -17,7 +17,7 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-A writing survey given to college students has a confidence scale with an alpha of 0.95, and its scores correlate 0.07 with the students' course grades. Is the scale failing? That depends on what it is for. [Validity as an argument](validity-argument.qmd) laid out the chain of inferences from responses to a use and which evidence backs each link. This lesson gathers the evidence, mostly the kind that needs outside data. We read a multitrait–multimethod matrix of self- and colleague ratings, ask how far a criterion correlation can be trusted when the measures are unreliable or the sample selected, and measure classification against a criterion that doesn't borrow from the test.
+A survey given to college students includes a scale measuring their confidence in their writing. The scale has an alpha of 0.95, and its scores correlate at 0.07 with the students' course grades. Is the scale failing? That depends on what it is for. [Validity as an argument](validity-argument.qmd) laid out the chain of inferences from responses to a use and which evidence backs each link. This lesson gathers the evidence, mostly the kind that needs outside data. We examine a multitrait–multimethod matrix of self- and colleague ratings, ask how far a criterion correlation can be trusted when the measures are unreliable or the sample selected, and measure classification against a criterion that is independent of the test.
 
 ## Goals
 
@@ -25,33 +25,37 @@ By the end of this lesson you should be able to:
 
 - match a source of validity evidence to the inference it backs;
 - read a multitrait–multimethod matrix with Campbell and Fiske's comparisons, and say what a failed comparison means;
-- compute criterion and incremental validity, and bound a validity coefficient by reliability;
-- say how selection shrinks a validity coefficient, correct it with Thorndike's case II, and state what the correction assumes;
+- compute criterion and incremental validity, and bound a criterion correlation by reliability;
+- say how selection shrinks a criterion correlation, correct it with Thorndike's case II, and state what the correction assumes;
 - compute sensitivity, specificity and the positive predictive value, and say why the base rate and an independent criterion matter.
 
 ## Core ideas
 
-### Which evidence, for which inference?
+### Which evidence does a use need?
 
-::: {.callout-tip appearance="simple"}
-**Recall** from [Validity as an argument](validity-argument.qmd): the *Standards* list five sources of validity evidence, and each tends to back one link of the interpretation/use argument: test content and response processes back scoring, internal structure backs generalization, relations to other variables back extrapolation, and consequences back the decision.
+Consider the writing-confidence scale from the opening. Its alpha of 0.95 already gives good support for generalization across items, so another reliability study would add little. What else we need depends on what the scores are for. If a college wants to predict who will struggle in a writing course, the doubtful link is extrapolation, and we need to know how scores relate to later grades. If a teacher wants to see whether a course builds confidence, the correlation with grades matters much less. We would instead ask whether students understand the items as intended, and whether scores change when confidence does.
+
+So one thing we need to think about is how to prioritize the collection of evidence. We start from the use, find the places where the inference is most tenuous, and look for evidence that bears on them. The *Standards* describe five sources to choose from ([AERA, APA & NCME, 2014, pp. 13–21](https://www.testingstandards.net/open-access-files.html); open access). [Validity as an argument](validity-argument.qmd) matched them to links:
+
+::: {style="overflow-x: auto;"}
+| Source | What it asks | How we might gather it | Link it mostly backs |
+|---|---|---|---|
+| Test content | Do the items cover what they should? | Independent judges match items to the blueprint | Scoring |
+| Response processes | Do respondents answer in the way we intend? | Cognitive interviews | Scoring |
+| Internal structure | Do the items relate to one another as the construct predicts? | Item analysis, factor analysis | Generalization |
+| Relations to other variables | Do scores relate to other measures as they should? | Correlations with other measures and criteria | Extrapolation |
+| Consequences | Does using the scores do what it should? | Studies of what happens after decisions | Decision |
 :::
 
-The sources are described in chapter 1 of the *Standards* ([AERA, APA & NCME, 2014, pp. 13–21](https://www.testingstandards.net/open-access-files.html); open access). Evidence does the most where the inference is most in doubt.
+The first three look inside the test, and other lessons cover them in more depth.
 
-::: {.callout-tip appearance="simple"}
-**Recall** from [From construct map to items](instrument-building.qmd): review by content experts and cognitive interviews come before any pilot, and they catch what an item analysis can't, such as an item that everyone misreads in the same way.
-:::
-
-**Content evidence** is that review, written down: judges independent of the item writers rate how well each item matches the blueprint cell or map level it was written for, and whether the items together cover the domain ([Sireci & Faulkner-Bond, 2014](https://doi.org/10.7334/psicothema2013.256)). It needs no response data. Cognitive interviews provide **response-process evidence**.
-
-**Internal-structure evidence** asks whether the relations among items match what the construct predicts ([Rios & Wells, 2014](https://doi.org/10.7334/psicothema2013.260)). In [Constructs and construct maps](constructs.qmd), a map's levels ordered nine number-series items before any data, with a rank correlation of −0.76 against their proportions correct. A test built for one dimension predicts one factor; a test with subscales predicts more.
+- **Test content.** Expert review is part of [building an instrument](instrument-building.qmd), and [Sireci and Faulkner-Bond (2014)](https://doi.org/10.7334/psicothema2013.256) describe how to make it systematic.
+- **Response processes.** Here the question is what respondents do between reading an item and answering it. Suppose a student rates their confidence that they can "write a paper using correct grammar". They might think back over papers they have written, or they might settle on one number and give it to every item. A high alpha doesn't rule out the second: if many students do this, each with their own number, the items will agree closely and alpha will be high. So we have to ask, for example with the cognitive interviews in [building an instrument](instrument-building.qmd).
+- **Internal structure.** We ask whether the items relate to one another as the construct predicts ([Rios & Wells, 2014](https://doi.org/10.7334/psicothema2013.260)). In [Constructs and construct maps](constructs.qmd), a map's levels ordered nine number-series items before any data, with a rank correlation of −0.76 against their proportions correct.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [Factor analysis I](fa-exploratory.qmd) and [Factor analysis II](fa-confirmatory.qmd): those lessons test such predictions. The DASS-21, written as three scales, had one general factor behind most of its total score's reliable variance (omega hierarchical 0.88): internal-structure evidence about whether three subscale scores are worth reporting.
 :::
-
-The rest of this lesson is about **relations to other variables**: with measures of the same construct and of different constructs, and with criteria the scores should predict ([AERA, APA & NCME, 2014, pp. 16–18](https://www.testingstandards.net/open-access-files.html)).
 
 ```{ojs}
 //| echo: false
@@ -65,20 +69,31 @@ quiz({
 })
 ```
 
+The rest of this lesson is about **relations to other variables** ([AERA, APA & NCME, 2014, pp. 16–18](https://www.testingstandards.net/open-access-files.html)). We ask three questions: do scores agree with other measures of the same construct, and less with measures of different ones? Do they predict a criterion? And do they classify people correctly?
+
+Considerations of consequences often require study designs that are outside the realm of psychometrics. For example, when English learners score high enough to be reclassified as proficient, they often lose language support. Is the threshold in the right place? If it is, [Robinson (2011)](https://doi.org/10.3102/0162373711407912) argues, students just either side of it should do about equally well afterwards. In one California district, a regression discontinuity design found no clear effect of reclassification in grades 4 to 8. In high school, though, students near the threshold who were reclassified scored about 0.3 SD lower in English language arts a year later (p. 280). No analysis of the test's items could have told us that. We won't take up such designs here, but they are where to look for evidence about consequences.
+
 ### Convergent and discriminant evidence
 
-A score should agree with other measures of the same trait (**convergent** evidence) and less with measures of different traits (**discriminant** evidence). [Campbell and Fiske (1959)](https://doi.org/10.1037/h0046016) saw a catch: two measures can agree because they share a method, such as the respondent's way of describing themselves or one colleague's overall impression. So they measured several traits by several methods and laid out every correlation in a **multitrait–multimethod (MTMM) matrix**, whose cells come in three kinds:
+A score should correlate more strongly with other measures of the same trait (**convergent** evidence) than with measures of different traits (**discriminant** evidence). But, as noted by [Campbell and Fiske (1959)](https://doi.org/10.1037/h0046016), we have to be careful: two measures can agree because they share a method, such as the respondent's way of describing themselves or one colleague's overall impression. So they measured several traits by several methods and laid out every correlation in a **multitrait–multimethod (MTMM) matrix**. Suppose the traits are anxiety and depression, and the methods are self-report and a parent's report. The correlations come in three kinds:
 
-- **validity values**: the same trait, measured by different methods;
-- **heterotrait–heteromethod** values: different traits, different methods;
-- **heterotrait–monomethod** values: different traits, the same method.
+- **Same trait, different methods:** self-reported anxiety with parent-reported anxiety. These should be high, since both are meant to measure the same thing. We call them **convergent correlations**. Campbell and Fiske called them "validity values", a name you may meet in older work. We avoid it, since it suggests that validity is a number attached to a test.
+- **Different traits, different methods** (**heterotrait–heteromethod**): self-reported anxiety with parent-reported depression. These should be the lowest, since neither trait nor method is shared.
+- **Different traits, same method** (**heterotrait–monomethod**): self-reported anxiety with self-reported depression. When these are high, either the traits are close or the shared method is adding to the agreement.
 
-Campbell and Fiske asked for four things. Validity values clearly above zero. Each larger than the heterotrait–heteromethod values in its row and column. Each larger than the heterotrait–monomethod values for its trait, or else the method may be doing the agreeing. And a similar pattern of trait correlations within every method and across methods.
+Campbell and Fiske asked for four things:
+
+1. **Convergent correlations should be clearly above zero.** Otherwise the two methods don't agree about the trait at all.
+2. **Each convergent correlation should be larger than the heterotrait–heteromethod values in its row and column.** Two measures of the same trait should agree more than measures that share neither trait nor method.
+3. **Each convergent correlation should be larger than the heterotrait–monomethod values for its trait.** If different traits measured the same way agree more than the same trait measured in different ways, the method may be producing much of the agreement.
+4. **The traits should show a similar pattern of correlations within each method and across methods.** If two traits are the most closely related pair in self-reports, they should also be the most closely related in parents' reports.
 
 #### Try it: build a matrix
 
-Three traits, each measured by self-report and by a colleague's rating, all with the same reliability. A share of each score's reliable variance comes from its method (a style of describing oneself, a colleague's general liking). The heat map is the implied correlation matrix, with the validity values outlined.
+Three traits (T1, T2, T3), each measured in two ways (by self-report and by a colleague's rating), all with the same reliability. A share of each score's reliable variance comes from its method (a style of describing oneself, a colleague's general liking). The heat map is the implied correlation matrix, with the convergent correlations outlined.
 
+:::: {style="display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: flex-start;"}
+::: {style="flex: 1 1 320px; min-width: 0;"}
 ```{ojs}
 //| echo: false
 viewof mm_rel = Inputs.range([0.5, 0.95], {value: 0.8, step: 0.05, label: "Reliability of every score"})
@@ -88,6 +103,17 @@ viewof mm_s1 = Inputs.range([0, 0.8], {value: 0.3, step: 0.05, label: "Method sh
 viewof mm_s2 = Inputs.range([0, 0.8], {value: 0.3, step: 0.05, label: "Method share, colleague"})
 ```
 
+```{ojs}
+//| echo: false
+md`${mm_phiUsed < mm_phi ? `*No three traits can correlate ${mm_phi12.toFixed(2)}, ${mm_phi.toFixed(2)} and ${mm_phi.toFixed(2)}: with traits 1 and 2 at ${mm_phi12.toFixed(2)}, the other pairs can go no higher than ${mm_phiMax.toFixed(2)}, which is used here.*\n\n` : ""}| Trait | Convergent | Largest, diff. method | Largest, same method | Third comp. |
+|---|---:|---:|---:|---|
+${mm.checks.map(c => `| T${c.trait} | ${c.validity.toFixed(2)} | ${c.maxHTHM.toFixed(2)} | ${c.maxHTMM.toFixed(2)} | ${c.beatsHTMM ? "passes" : "**fails**"} |`).join("\n")}
+
+"Convergent" is the convergent correlation; "largest" is the largest correlation with a different trait.`
+```
+:::
+
+::: {style="flex: 1 1 440px; min-width: 0;"}
 ```{ojs}
 //| echo: false
 // Three traits correlating phi12, phi and phi form a valid correlation matrix only if
@@ -108,20 +134,17 @@ Plot.plot({
   ]
 })
 ```
+:::
+::::
 
-```{ojs}
-//| echo: false
-md`${mm_phiUsed < mm_phi ? `*No three traits can correlate ${mm_phi12.toFixed(2)}, ${mm_phi.toFixed(2)} and ${mm_phi.toFixed(2)}: with traits 1 and 2 at ${mm_phi12.toFixed(2)}, the other pairs can go no higher than ${mm_phiMax.toFixed(2)}, which is used here.*\n\n` : ""}${mm.checks.map(c => `**Trait ${c.trait}:** validity ${c.validity.toFixed(2)}; largest different-trait, different-method value ${c.maxHTHM.toFixed(2)}; largest different-trait, same-method value ${c.maxHTMM.toFixed(2)}. ${c.beatsHTMM ? "It passes" : "It **fails**"} the same-method comparison.`).join("\n\n")}`
-```
-
-At the starting values every validity value (0.56) beats both comparisons. Raise the correlation of traits 1 and 2 to 0.6: their same-method correlation reaches 0.58 and the comparison fails for both, although nothing is wrong with either measure. Set that correlation to 0.3 and the colleague's method share to 0.5: the validity values fall to 0.47 and the colleague's ratings of traits 1 and 2 correlate 0.52, another failure. Close traits and a strong method can each make a comparison fail, and the matrix alone doesn't show which.
+At the starting values every convergent correlation (0.56) passes the second and third comparisons. Raise the correlation of traits 1 and 2 to 0.6: their same-method correlation reaches 0.58 and the third comparison (same method) fails for both, although nothing is wrong with either measure. Set that correlation to 0.3 and the colleague's method share to 0.5: the convergent correlations fall to 0.47 and the colleague's ratings of traits 1 and 2 correlate 0.52, another failure. Close traits and a strong method can each make a comparison fail, and the matrix alone doesn't show which.
 
 ```{ojs}
 //| echo: false
 quiz({
   q: "Self-reports and parent reports of anxiety correlate 0.40. Self-reported anxiety and self-reported depression correlate 0.60, and parent-reported anxiety and parent-reported depression correlate 0.55. What does Campbell and Fiske's comparison show?",
   options: [
-    {text: "It fails for anxiety: within each informant, anxiety agrees more with depression than with the other informant's anxiety", correct: true, why: "The validity value (0.40) is below both same-method values. Either the two constructs are close, or each informant's reports share something beyond the traits, and the matrix can't tell which."},
+    {text: "It fails for anxiety: within each informant, anxiety agrees more with depression than with the other informant's anxiety", correct: true, why: "The convergent correlation (0.40) is below both same-method values. Either the two constructs are close, or each informant's reports share something beyond the traits, and the matrix can't tell which."},
     {text: "It passes, because 0.40 is well above zero", correct: false, why: "That is only the first requirement. The comparison with same-method values is the one that guards against shared method, and here it fails."},
     {text: "It shows that the anxiety scale is unreliable", correct: false, why: "Unreliability lowers every correlation involving the scale, the same-method ones included. The comparison is about what the scores share, not how precise they are."}
   ]
@@ -130,7 +153,7 @@ quiz({
 
 ### Criterion evidence, and what bounds it
 
-A **criterion** measures the outcome a score should predict, such as a later grade or a diagnosis. A **predictive** study measures it later, as in admissions; a **concurrent** study at about the same time, as when a new screener is checked against an established interview ([AERA, APA & NCME, 2014, p. 17](https://www.testingstandards.net/open-access-files.html)). The evidence is usually a correlation, the **validity coefficient**. What does 0.5 mean? In the widget below, selecting the top half on the predictor puts 65% of those selected above the criterion's median, against 50% by chance.
+A **criterion** is a measure of the outcome that we want to use the score to predict, such as a later grade or a diagnosis. It belongs to a use, not to the test: the same score can have different criteria for different uses, and none for some. A **predictive** study measures it later, as in admissions; a **concurrent** study at about the same time, as when a new screener is checked against an established interview ([AERA, APA & NCME, 2014, p. 17](https://www.testingstandards.net/open-access-files.html)). The evidence is usually a correlation between the score and the criterion, which we call the **criterion correlation**. You will often see it called the "validity coefficient". We avoid that name for the same reason as before: the number describes one relation, not the validity of the test. What does 0.5 mean? In the widget below, selecting the top half on the predictor puts 65% of those selected above the criterion's median, against 50% by chance.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd), problem 2: a correlation between two error-laden scores is attenuated, $\text{cor}(X, Y) = \text{cor}(T_X, T_Y)\sqrt{\rho_{XX'}\,\rho_{YY'}}$ ([Spearman, 1904](https://doi.org/10.2307/1412159)), so a test's correlation with anything is bounded by $\sqrt{\rho_{XX'}}$.
@@ -147,6 +170,8 @@ Criterion evidence can be **incremental**: does the new score predict beyond wha
 :::
 
 What if the sample was selected on the predictor? A college sees grades only for the students it admitted, partly for their test scores. In that narrower group scores vary less and the correlation shrinks (comment to Standard 1.21, [AERA, APA & NCME, 2014, p. 29](https://www.testingstandards.net/open-access-files.html)).
+
+How much can this matter? In a national study of 223,858 students at 171 colleges, SAT scores correlated 0.32 with first-year grades among the students who enrolled. After a correction for range restriction, of the kind we discuss below, the figure was 0.51 ([Westrick et al., 2019, Table 5](https://satsuite.collegeboard.org/media/pdf/national-sat-validity-study.pdf); the study is by the College Board, which publishes the SAT). A correction is a guess about students we never see. Occasionally we don't have to guess: one psychology doctoral program admitted students without regard to their GRE scores, and there the correlations with performance in the program ran from 0.55 to 0.70, higher than is typical ([Huitema & Stein, 1993](https://doi.org/10.2466/pr0.1993.72.1.123)).
 
 #### Try it: selecting on the predictor
 
@@ -186,6 +211,8 @@ The correction is Thorndike's **case II** ([Thorndike, 1949](https://openlibrary
 $$\hat R = \frac{r\,u}{\sqrt{1 - r^2 + r^2u^2}}.$$
 Case II assumes selection on the predictor alone and a linear regression with the same residual spread everywhere. When selection works on something related to both, such as an admissions officer's overall judgment, the restriction is **indirect** and case II corrects too little ([Sackett & Yang, 2000](https://doi.org/10.1037/0021-9010.85.1.112); [Hunter, Schmidt & Le, 2006](https://doi.org/10.1037/0021-9010.91.3.594)), as the simulation shows.
 
+Whether range restriction explains a weak correlation can be hard to settle. [Miller et al. (2019)](https://doi.org/10.1126/sciadv.aat7550) found that GRE scores did little to predict who completes a physics PhD. [Weissman (2020)](https://doi.org/10.1126/sciadv.aax3787) argued that the students studied had already been selected, partly on those scores; [Miller et al. (2020)](https://doi.org/10.1126/sciadv.aba4647) replied that restriction was a minor issue at most. What would we need to know about the applicants who weren't admitted to decide?
+
 ::: {.callout-note collapse="true"}
 ## Go deeper: where case II comes from
 
@@ -205,7 +232,7 @@ and taking the square root gives the formula above. Nothing about $Y$'s distribu
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A test has reliability 0.64 and its criterion 0.49; the observed validity coefficient is 0.28. What is the largest correlation these two measures could have, and what does the correction for attenuation give?",
+  q: "A test has reliability 0.64 and its criterion 0.49; the observed criterion correlation is 0.28. What is the largest correlation these two measures could have, and what does the correction for attenuation give?",
   options: [
     {text: "At most 0.56; corrected, 0.50", correct: true, why: "The bound is $\\sqrt{0.64 \\times 0.49} = 0.56$, and $0.28 / 0.56 = 0.50$ is the estimated correlation between the true scores, if the classical assumptions hold."},
     {text: "At most 0.80; corrected, 0.35", correct: false, why: "That bounds the test's correlation with a perfectly measured criterion ($\\sqrt{0.64}$) and corrects for the test's error only. The criterion's error attenuates the correlation too."},
@@ -216,15 +243,23 @@ quiz({
 
 ### Classification accuracy
 
-When a score classifies, the criterion is usually a category and the evidence a cross-tabulation. **Sensitivity** is the share of cases flagged; **specificity** the share of non-cases cleared.
+When a score classifies, the resulting empirical evidence takes the form of a cross-tabulation. Consider the first validation of the PHQ-9, a depression screener. A mental health professional who hadn't seen the PHQ-9 scores interviewed 580 patients to establish who had major depression, and a score of 10 or more counts as flagged (counts from [Kroenke, Spitzer & Williams, 2001, Table 2](https://doi.org/10.1046/j.1525-1497.2001.016009606.x)):
 
-::: {.callout-tip appearance="simple"}
-**Recall** from [Validity as an argument](validity-argument.qmd): in the Children's Attention Project tables, six or more symptoms in either domain matched the ADHD indicator for all 355 children, because the indicator was that rule applied to the same parent reports. A criterion built from the test's own items makes agreement certain, and is no evidence about extrapolation.
+::: {style="overflow-x: auto;"}
+| | Major depression (cases) | No major depression (non-cases) | Total |
+|---|---:|---:|---:|
+| **Flagged** (10 or more) | **36** | 67 | 103 |
+| **Not flagged** (below 10) | 5 | **472** | 477 |
+| Total | 41 | 539 | 580 |
 :::
 
-So a classification study needs a criterion independent of the test: an interview by a clinician who hasn't seen the screener, or a later outcome. Against the ADHD indicator, sensitivity and specificity were both 1 by construction. The box "What is the AUC?" in [that lesson](validity-argument.qmd) defines the ROC curve, sensitivity against $1 - \text{specificity}$ as the cut moves, and the AUC, the chance that a random case outscores a random non-case ([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747); [Swets, 1988](https://doi.org/10.1126/science.3287615)).
+The bold cells are the patients the screener gets right. Reading down each column gives us two important words. **Sensitivity** is the share of cases flagged, here 36 of 41, or 88%. **Specificity** is the share of non-cases not flagged, here 472 of 539, or 88%. That the two match is a coincidence: they are computed from different patients.
 
-What neither number gives is how many flagged respondents are cases. That is the **positive predictive value** (PPV), and it depends on the **base rate**, the share of cases in the population screened ([Meehl & Rosen, 1955](https://doi.org/10.1037/h0048070)).
+It matters that the interviewer hadn't seen the PHQ-9 scores. In [Validity as an argument](validity-argument.qmd), a symptom count matched an ADHD diagnosis for all 355 children, because the diagnosis was made from the same parent reports. Sensitivity and specificity were both 100%, and told us nothing about how the count would do against an independent diagnosis.
+
+Neither sensitivity nor specificity tells us how many flagged respondents are cases. For that we read across the first row of the PHQ-9 table: of the 103 patients flagged, 36 had major depression, or 35%. This is the **positive predictive value** (PPV). Why so low, when sensitivity and specificity are both 88%? Only 41 of the 580 patients were cases, so even a small share of the many non-cases outnumbers them. The PPV depends on this **base rate**, the share of cases in the population screened ([Meehl & Rosen, 1955](https://doi.org/10.1037/h0048070)).
+
+Why a cut of 10? Any cut trades one kind of error for the other. In the same study, a cut of 9 had a sensitivity of 95% and a specificity of 84%; a cut of 15 had 68% and 95% (Table 3). Plotting sensitivity against $1 - \text{specificity}$ for every possible cut gives the **ROC curve**. The area under it, the **AUC**, summarizes how well the scores separate cases from non-cases whatever the cut: it is the chance that a random case outscores a random non-case, ties counting half ([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747); [Swets, 1988](https://doi.org/10.1126/science.3287615)). For the PHQ-9 in this study, the AUC was 0.95, a little better than the starting value of 0.92 in the widget below. The box "What is the AUC?" in [Validity as an argument](validity-argument.qmd) has more.
 
 #### Try it: a cut, a curve and a base rate
 
@@ -260,14 +295,9 @@ htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${rc_p1}${rc_p2
 md`Sensitivity **${rc.sens.toFixed(2)}**, specificity **${rc.spec.toFixed(2)}**, AUC **${rc.auc.toFixed(2)}**. The screener flags ${(100 * rc.flagged).toFixed(1)}% of the population, and of those flagged, **${(100 * rc.ppv).toFixed(0)}%** are cases (the PPV). Of those cleared, ${(100 * rc.npv).toFixed(1)}% are non-cases.`
 ```
 
-At the starting values (AUC 0.92), 43% of flagged respondents are cases; move the base rate to 0.03 and the PPV falls to 17%, with sensitivity and specificity unchanged. In counts per 1,000 people screened:
+At the starting values (AUC 0.92), 43% of flagged respondents are cases; move the base rate to 0.03 and the PPV falls to 17%, with sensitivity and specificity unchanged. The same would happen to the PHQ-9. In the study, 7% of patients had major depression and 35% of those flagged were cases. Suppose we used it where only 3% do, and its sensitivity and specificity carried over. Of 1,000 people, 30 would be cases, and about 26 of them would be flagged, along with about 121 of the 970 non-cases. Only 18% of those flagged would be cases, and a follow-up program would have to see all 147 to find the 26.
 
-| Base rate | Cases flagged | Non-cases flagged | Share of flagged who are cases |
-|---|---:|---:|---:|
-| 10% | 79 | 104 | 43% |
-| 3% | 24 | 112 | 17% |
-
-A follow-up program has to see everyone flagged: 183 people at 10%, 136 at 3%, most of them non-cases. Moving the cut slides the point along the curve, trading one error for the other. Youden's $J$, sensitivity + specificity − 1 ([Youden, 1950](https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3)), weighs the two error *rates* equally, which isn't the same as weighing each misclassified person equally unless the base rate is one half; problem 1 asks what happens when the base rate isn't one half.
+Moving the cut slides the point along the curve, trading one error for the other. Youden's $J$, sensitivity + specificity − 1 ([Youden, 1950](https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3)), weighs the two error *rates* equally, which isn't the same as weighing each misclassified person equally unless the base rate is one half; problem 1 asks what happens when the base rate isn't one half.
 
 ::: {.callout-tip appearance="simple"}
 **If you've done** [What does a score mean?](score-meaning.qmd): there the PHQ-9's cut of 10 was a decision, chosen from a range of cuts that did about equally well against diagnostic interviews. Accuracy against a criterion narrows the range; where to cut within it depends on what each kind of error costs.
@@ -365,7 +395,7 @@ Trait alphas run from 0.80 to 0.84 (self) and 0.82 to 0.88 (colleague); 393 empl
 #| fig-height: 6
 ```
 
-The validity values run from 0.26 (Honesty-Humility) to 0.52 (Openness), well above the average absolute correlation of different traits by different methods (0.06) or by the same method (0.13). Two colleagues rating the same person give another baseline:
+The convergent correlations run from 0.26 (Honesty-Humility) to 0.52 (Openness), well above the average absolute correlation of different traits by different methods (0.06) or by the same method (0.13). Two colleagues rating the same person give another baseline:
 
 ```{r raters}
 #| echo: true
@@ -379,7 +409,7 @@ For 357 targets, two colleagues agree at 0.30 to 0.58, much as each agrees with 
 #| code-fold: show
 ```
 
-Every validity value beats its ten heterotrait–heteromethod values, and the trait correlations follow much the same pattern in both methods (the two sets correlate 0.87). But Honesty-Humility's validity value, 0.26, is below its correlation with Agreeableness within self-reports (0.32) and within colleagues' ratings (0.37), and Agreeableness only just passes (0.38 against 0.37).
+Every convergent correlation beats its ten heterotrait–heteromethod values, and the trait correlations follow much the same pattern in both methods (the two sets correlate 0.87). But the third comparison (same method) fails for one trait: Honesty-Humility's convergent correlation, 0.26, is below its correlation with Agreeableness within self-reports (0.32) and within colleagues' ratings (0.37), and Agreeableness only just passes (0.38 against 0.37).
 
 Shared method or close traits? The overlap appears in self-reports too, which points to the traits; [Ashton and Lee (2007)](https://doi.org/10.1177/1088868306294907) relate both to reciprocal altruism. De Vries et al. note that employees chose their own raters, who may have liked them. Liking would add to the overlap in colleagues' ratings only, where it is a little larger (0.37 against 0.32).
 
@@ -390,7 +420,7 @@ Does the correction for attenuation help?
 #| code-fold: show
 ```
 
-Honesty-Humility's validity value rises from 0.26 to 0.31, and the colleagues' Honesty-Humility–Agreeableness correlation from 0.37 to 0.42: the comparison still fails. Alpha counts everything the 16 items share as true score, a rater's general impression included, so the correction removes item-sampling error, not method.
+Honesty-Humility's convergent correlation rises from 0.26 to 0.31, and the colleagues' Honesty-Humility–Agreeableness correlation from 0.37 to 0.42: the comparison still fails. Alpha counts everything the 16 items share as true score, a rater's general impression included, so the correction removes item-sampling error, not method.
 
 ### A confident writer, and a grade
 
@@ -450,7 +480,7 @@ Both corrections rest on assumptions the data can question. The correction for a
 ## Problems
 
 1. **Where to cut.** For the ROC widget's screener (non-cases $N(0, 1)$, cases $N(d, 1)$), show that the cut maximizing Youden's $J$ is $d/2$. Now minimize the total share misclassified, $p(1 - \text{sensitivity}) + (1 - p)(1 - \text{specificity})$, for base rate $p$. Where is the cut, and which way does it move as $p$ falls?
-2. **All the colleagues.** Average each target's available colleagues (up to three) in `de_vries_2022_hexaco_other`, recompute the MTMM matrix, and correct the validity values for attenuation. Which trait gains most, and does Honesty-Humility now pass the same-method comparison? What does averaging raters remove that correcting with alpha doesn't?
+2. **All the colleagues.** Average each target's available colleagues (up to three) in `de_vries_2022_hexaco_other`, recompute the MTMM matrix, and correct the convergent correlations for attenuation. Which trait gains most, and does Honesty-Humility now pass the same-method comparison? What does averaging raters remove that correcting with alpha doesn't?
 3. **GPA.** Repeat the range-restriction analysis with cumulative GPA as the criterion. Does case II fall short, land on the full-group value, or overshoot? Use the slopes and residual SDs in the two halves to explain why.
 4. **Which use?** Write two uses for the confidence scale's scores, one for which its failure to predict grades counts against it and one for which it is beside the point. For the second, what evidence would you gather instead?
 5. **Plan a classification study.** A new 10-item screener targets a condition with 3% prevalence, and you can afford 200 diagnostic interviews. How many cases would 200 randomly chosen people include, and what does that do to your estimate of sensitivity? Whom would you interview instead, and how would you keep the interviewer independent of the screener?
@@ -470,7 +500,8 @@ ask_claude("validity-evidence", "It covers sources of validity evidence matched 
 - Rios, J., & Wells, C. (2014). Validity evidence based on internal structure. *Psicothema*, 26(1), 108–116. <https://doi.org/10.7334/psicothema2013.260>. Dimensionality, reliability and invariance as internal-structure evidence.
 - Shepard, L. A. (1993). Evaluating test validity. *Review of Research in Education*, 19, 405–450. <https://doi.org/10.3102/0091732X019001405>. Validity as the evaluation of a test use, with Kane's placement argument and cases on the SAT, the GATB and placement in special education and kindergarten.
 - Kane, M. T. (1992). An argument-based approach to validity. *Psychological Bulletin*, 112(3), 527–535. <https://doi.org/10.1037/0033-2909.112.3.527>. The placement argument in the table.
-- Lane, S. (2014). Validity evidence based on testing consequences. *Psicothema*, 26(1), 127–135. <https://doi.org/10.7334/psicothema2013.258>. The source of evidence this lesson doesn't reach.
+- Robinson, J. P. (2011). Evaluating criteria for English learner reclassification: A causal-effects approach using a binding-score regression discontinuity design with instrumental variables. *Educational Evaluation and Policy Analysis*, 33(3), 267–292. <https://doi.org/10.3102/0162373711407912>. The consequences of a cut score, estimated for students close to it.
+- Lane, S. (2014). Validity evidence based on testing consequences. *Psicothema*, 26(1), 127–135. <https://doi.org/10.7334/psicothema2013.258>. The source of evidence this lesson only points to.
 - Hunsley, J., & Meyer, G. J. (2003). The incremental validity of psychological testing and assessment: Conceptual, methodological, and statistical issues. *Psychological Assessment*, 15(4), 446–455. <https://doi.org/10.1037/1040-3590.15.4.446>. How to design and read an incremental-validity study.
 - Sackett, P. R., & Yang, H. (2000). Correction for range restriction: An expanded typology. *Journal of Applied Psychology*, 85(1), 112–118. <https://doi.org/10.1037/0021-9010.85.1.112>. The kinds of selection, and the correction each needs.
 - Hunter, J. E., Schmidt, F. L., & Le, H. (2006). Implications of direct and indirect range restriction for meta-analysis methods and findings. *Journal of Applied Psychology*, 91(3), 594–612. <https://doi.org/10.1037/0021-9010.91.3.594>. A correction for indirect restriction, and how much it changes validity estimates.
@@ -487,6 +518,6 @@ data_sources("validity-evidence")
 
 - **Source:** new material, not in EDUC 252. The lesson was added after the landscape analysis (`notes/landscape-2026-09-24.md`), where convergent and discriminant evidence, the MTMM matrix, criterion validity, range restriction and classification accuracy each appear in 5 or 6 of 11 first-course syllabi. The sources of evidence follow chapter 1 of the *Standards*.
 - **Timing:** about 50 minutes for the core ideas and widgets; the two real-data analyses work as a 30-minute lab. Problems 4 and 5 work as small-group discussions.
-- **Held back:** consequences as evidence (only in *Going further*); the MTMM matrix as a factor model (only in *Going further*); internal structure in depth ([Factor analysis I](fa-exploratory.qmd), [Factor analysis II](fa-confirmatory.qmd)); invariance across groups ([Measurement invariance](measurement-invariance.qmd)); predictive bias, named here, and item-level bias ([Differential item functioning](dif.qmd)); cut scores as decisions ([What does a score mean?](score-meaning.qmd)).
-- **Data:** the HEXACO item wording is licensed for non-commercial research only (hexaco.org), so no item is quoted. The writing survey is CC BY-NC-SA 4.0 at its source, stricter than the CC BY 4.0 on its IRW page; the lesson follows the source and quotes two items. Classification accuracy has no IRW table: none found pairs a screener with an independent diagnosis, so the widget, the simulation and the recall of the ADHD tables carry it.
+- **Held back:** consequences as evidence (one example, Robinson, 2011, and *Going further*); the MTMM matrix as a factor model (only in *Going further*); internal structure in depth ([Factor analysis I](fa-exploratory.qmd), [Factor analysis II](fa-confirmatory.qmd)); invariance across groups ([Measurement invariance](measurement-invariance.qmd)); predictive bias, named here, and item-level bias ([Differential item functioning](dif.qmd)); cut scores as decisions ([What does a score mean?](score-meaning.qmd)).
+- **Data:** the HEXACO item wording is licensed for non-commercial research only (hexaco.org), so no item is quoted. The writing survey is CC BY-NC-SA 4.0 at its source, stricter than the CC BY 4.0 on its IRW page; the lesson follows the source and quotes two items. Classification accuracy has no IRW table: none found pairs a screener with an independent diagnosis, so the published PHQ-9 counts, the widget and the simulation carry it.
 - **Solutions:** held back in `solutions/validity-evidence.qmd` (not published). Problem 6 is open.

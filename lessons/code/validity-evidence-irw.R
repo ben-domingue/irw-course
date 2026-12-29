@@ -82,13 +82,13 @@ abline(v = 6.5, h = 6.5, lwd = 2)
 par(op)
 
 ## ---- campbell-fiske
-# Campbell and Fiske's comparisons, trait by trait. Each validity value (same trait,
+# Campbell and Fiske's comparisons, trait by trait. Each convergent correlation (same trait,
 # different method) should beat the 10 different-trait correlations in its row and
 # column of the self-colleague block, and the 10 different-trait correlations that
 # involve the trait within each method.
 cf <- t(sapply(1:6, function(i) {
   hh <- abs(c(Rsc[i, -i], Rsc[-i, i])); hm <- abs(c(Rs[i, -i], Rc[i, -i]))
-  c(validity = Rsc[i, i],
+  c(convergent = Rsc[i, i],
     beats_hetero_hetero = sum(Rsc[i, i] > hh), largest_hetero_hetero = max(hh),
     beats_hetero_mono = sum(Rsc[i, i] > hm), largest_hetero_mono = max(hm))
 }))
@@ -99,7 +99,7 @@ round(c(self_HA = Rs["H.self", "A.self"], colleague_HA = Rc["H.coll", "A.coll"])
 round(cor(Rs[lower.tri(Rs)], Rc[lower.tri(Rc)]), 2)
 
 ## ---- disattenuate
-# Correct each validity value for unreliability in both ratings, using alpha.
+# Correct each convergent correlation for unreliability in both ratings, using alpha.
 corrected <- diag(Rsc) / sqrt(rel["self", ] * rel["colleague", ])
 round(rbind(observed = diag(Rsc), corrected = corrected), 2)
 # The colleagues' Honesty-Humility-Agreeableness correlation, corrected the same way.
