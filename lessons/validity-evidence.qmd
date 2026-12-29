@@ -243,15 +243,15 @@ quiz({
 
 ### Classification accuracy
 
-When a score classifies, the resulting empirical evidence takes the form of a cross-tabulation. Consider the first validation of the PHQ-9, a depression screener. Scores of 10 or more were compared with an independent interview by a mental health professional in 580 patients ([Kroenke, Spitzer & Williams, 2001](https://doi.org/10.1046/j.1525-1497.2001.016009606.x)):
+When a score classifies, the resulting empirical evidence takes the form of a cross-tabulation. Consider the first validation of the PHQ-9, a depression screener. A mental health professional who hadn't seen the PHQ-9 scores interviewed 580 patients to establish who had major depression, and a score of 10 or more counts as flagged (counts from [Kroenke, Spitzer & Williams, 2001, Table 2](https://doi.org/10.1046/j.1525-1497.2001.016009606.x)):
 
-| | Major depression (cases) | No major depression (non-cases) |
-|---|---:|---:|
-| **Flagged** (10 or more) | **88%** | 12% |
-| **Not flagged** (below 10) | 12% | **88%** |
-| Total | 100% | 100% |
+| | Major depression (cases) | No major depression (non-cases) | Total |
+|---|---:|---:|---:|
+| **Flagged** (10 or more) | **36** | 67 | 103 |
+| **Not flagged** (below 10) | 5 | **472** | 477 |
+| Total | 41 | 539 | 580 |
 
-The bold cells are the patients the screener gets right. Reading down each column gives us two important words. **Sensitivity** is the share of cases flagged, and **specificity** is the share of non-cases not flagged. Here both are 88%, but they are separate quantities, computed from different patients, and they need not agree.
+The bold cells are the patients the screener gets right. Reading down each column gives us two important words. **Sensitivity** is the share of cases flagged, here 36 of 41, or 88%. **Specificity** is the share of non-cases not flagged, here 472 of 539, or 88%. That the two match is a coincidence: they are computed from different patients.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Validity as an argument](validity-argument.qmd): in the Children's Attention Project tables, six or more symptoms in either domain matched the ADHD indicator for all 355 children, because the indicator was that rule applied to the same parent reports. A criterion built from the test's own items makes agreement certain, and is no evidence about extrapolation.
@@ -259,7 +259,7 @@ The bold cells are the patients the screener gets right. Reading down each colum
 
 A classification study requires a criterion independent of the test; an example in the context of a screener for a medical issue may be an assessment by a clinician. Against the ADHD indicator, sensitivity and specificity were both 1 by construction. The box "What is the AUC?" in [that lesson](validity-argument.qmd) defines the ROC curve, sensitivity against $1 - \text{specificity}$ as the cut moves, and the AUC, the chance that a random case outscores a random non-case ([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747); [Swets, 1988](https://doi.org/10.1126/science.3287615)).
 
-Neither sensitivity nor specificity tells us how many flagged respondents are cases. That is the **positive predictive value** (PPV), and it depends on the **base rate**, the share of cases in the population screened ([Meehl & Rosen, 1955](https://doi.org/10.1037/h0048070)).
+Neither sensitivity nor specificity tells us how many flagged respondents are cases. For that we read across the first row of the PHQ-9 table: of the 103 patients flagged, 36 had major depression, or 35%. This is the **positive predictive value** (PPV). Why so low, when sensitivity and specificity are both 88%? Only 41 of the 580 patients were cases, so even a small share of the many non-cases outnumbers them. The PPV depends on this **base rate**, the share of cases in the population screened ([Meehl & Rosen, 1955](https://doi.org/10.1037/h0048070)).
 
 #### Try it: a cut, a curve and a base rate
 
