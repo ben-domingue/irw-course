@@ -25,8 +25,8 @@ By the end of this lesson you should be able to:
 
 - match a source of validity evidence to the inference it backs;
 - read a multitrait–multimethod matrix with Campbell and Fiske's comparisons, and say what a failed comparison means;
-- compute criterion and incremental validity, and bound a validity coefficient by reliability;
-- say how selection shrinks a validity coefficient, correct it with Thorndike's case II, and state what the correction assumes;
+- compute criterion and incremental validity, and bound a criterion correlation by reliability;
+- say how selection shrinks a criterion correlation, correct it with Thorndike's case II, and state what the correction assumes;
 - compute sensitivity, specificity and the positive predictive value, and say why the base rate and an independent criterion matter.
 
 ## Core ideas
@@ -105,11 +105,11 @@ viewof mm_s2 = Inputs.range([0, 0.8], {value: 0.3, step: 0.05, label: "Method sh
 
 ```{ojs}
 //| echo: false
-md`${mm_phiUsed < mm_phi ? `*No three traits can correlate ${mm_phi12.toFixed(2)}, ${mm_phi.toFixed(2)} and ${mm_phi.toFixed(2)}: with traits 1 and 2 at ${mm_phi12.toFixed(2)}, the other pairs can go no higher than ${mm_phiMax.toFixed(2)}, which is used here.*\n\n` : ""}| Trait | Convergent correlation | Largest, different method | Largest, same method | Third comparison |
+md`${mm_phiUsed < mm_phi ? `*No three traits can correlate ${mm_phi12.toFixed(2)}, ${mm_phi.toFixed(2)} and ${mm_phi.toFixed(2)}: with traits 1 and 2 at ${mm_phi12.toFixed(2)}, the other pairs can go no higher than ${mm_phiMax.toFixed(2)}, which is used here.*\n\n` : ""}| Trait | Convergent | Largest, diff. method | Largest, same method | Third comp. |
 |---|---:|---:|---:|---|
 ${mm.checks.map(c => `| T${c.trait} | ${c.validity.toFixed(2)} | ${c.maxHTHM.toFixed(2)} | ${c.maxHTMM.toFixed(2)} | ${c.beatsHTMM ? "passes" : "**fails**"} |`).join("\n")}
 
-"Largest" is the largest correlation with a different trait.`
+"Convergent" is the convergent correlation; "largest" is the largest correlation with a different trait.`
 ```
 :::
 
@@ -153,7 +153,7 @@ quiz({
 
 ### Criterion evidence, and what bounds it
 
-A **criterion** measures the outcome a score should predict, such as a later grade or a diagnosis. A **predictive** study measures it later, as in admissions; a **concurrent** study at about the same time, as when a new screener is checked against an established interview ([AERA, APA & NCME, 2014, p. 17](https://www.testingstandards.net/open-access-files.html)). The evidence is usually a correlation, the **validity coefficient**. What does 0.5 mean? In the widget below, selecting the top half on the predictor puts 65% of those selected above the criterion's median, against 50% by chance.
+A **criterion** is a measure of the outcome that the score is designed to predict, such as a later grade or a diagnosis. A **predictive** study measures it later, as in admissions; a **concurrent** study at about the same time, as when a new screener is checked against an established interview ([AERA, APA & NCME, 2014, p. 17](https://www.testingstandards.net/open-access-files.html)). The evidence is usually a correlation between the score and the criterion, which we call the **criterion correlation**. You will often see it called the "validity coefficient". We avoid that name for the same reason as before: the number describes one relation, not the validity of the test. What does 0.5 mean? In the widget below, selecting the top half on the predictor puts 65% of those selected above the criterion's median, against 50% by chance.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd), problem 2: a correlation between two error-laden scores is attenuated, $\text{cor}(X, Y) = \text{cor}(T_X, T_Y)\sqrt{\rho_{XX'}\,\rho_{YY'}}$ ([Spearman, 1904](https://doi.org/10.2307/1412159)), so a test's correlation with anything is bounded by $\sqrt{\rho_{XX'}}$.
@@ -228,7 +228,7 @@ and taking the square root gives the formula above. Nothing about $Y$'s distribu
 ```{ojs}
 //| echo: false
 quiz({
-  q: "A test has reliability 0.64 and its criterion 0.49; the observed validity coefficient is 0.28. What is the largest correlation these two measures could have, and what does the correction for attenuation give?",
+  q: "A test has reliability 0.64 and its criterion 0.49; the observed criterion correlation is 0.28. What is the largest correlation these two measures could have, and what does the correction for attenuation give?",
   options: [
     {text: "At most 0.56; corrected, 0.50", correct: true, why: "The bound is $\\sqrt{0.64 \\times 0.49} = 0.56$, and $0.28 / 0.56 = 0.50$ is the estimated correlation between the true scores, if the classical assumptions hold."},
     {text: "At most 0.80; corrected, 0.35", correct: false, why: "That bounds the test's correlation with a perfectly measured criterion ($\\sqrt{0.64}$) and corrects for the test's error only. The criterion's error attenuates the correlation too."},

@@ -88,7 +88,7 @@ par(op)
 # involve the trait within each method.
 cf <- t(sapply(1:6, function(i) {
   hh <- abs(c(Rsc[i, -i], Rsc[-i, i])); hm <- abs(c(Rs[i, -i], Rc[i, -i]))
-  c(validity = Rsc[i, i],
+  c(convergent = Rsc[i, i],
     beats_hetero_hetero = sum(Rsc[i, i] > hh), largest_hetero_hetero = max(hh),
     beats_hetero_mono = sum(Rsc[i, i] > hm), largest_hetero_mono = max(hm))
 }))
