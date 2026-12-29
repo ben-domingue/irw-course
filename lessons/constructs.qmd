@@ -93,7 +93,7 @@ cm_map = Plot.plot({
 })
 cm_bars = Plot.plot({
   width: 340, height: 340, marginRight: 36, marginBottom: 40,
-  x: {domain: [0, 1], label: "Probability of solving an item at this level"}, y: {type: "band", domain: [5, 4, 3, 2, 1], label: "Level"},
+  x: {domain: [0, 1], label: "Probability of solving an item at this level", labelOffset: 34}, y: {type: "band", domain: [5, 4, 3, 2, 1], label: "Level"},
   marks: [
     Plot.barX(cm_now, {x: "p", y: "level", fill: d => d.b <= cm_theta ? palette.main : palette.light, insetTop: 8, insetBottom: 8}),
     Plot.ruleX([0.5], {stroke: palette.guide, strokeDasharray: "4,3"}),
