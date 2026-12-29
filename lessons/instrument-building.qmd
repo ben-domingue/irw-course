@@ -17,15 +17,15 @@ import {quiz, predict} from "./widgets/quiz.js"
 
 ## What this is for
 
-Most of the work of building an instrument happens before anyone answers it. [Constructs and construct maps](constructs.qmd) ended with a map or a blueprint; [Classical test theory and reliability](ctt-reliability.qmd) gave us tools for judging items once there are responses. This lesson sits between the two. It walks through the steps from a map to a pilot, introduces a few basic rules for writing items, and spends most of its time on one design choice that looks harmless and isn't: writing some items so that agreeing means less of the construct (on a self-esteem scale, agreeing that you feel like a failure), and reversing their scores before summing. The worked example is the Rosenberg Self-Esteem Scale, answered by 1,238 medical students in China, where these reverse-worded items form a second cluster and one of them appears to have been read the other way.
+Most of the work of building an instrument happens before anyone answers it. [Constructs and construct maps](constructs.qmd) ended with a map or a blueprint; [Classical test theory and reliability](ctt-reliability.qmd) gave us tools for judging items once there are responses. This lesson sits between the two. It walks through the steps from a map to a pilot, introduces a few basic rules for writing items, and spends much of its time on one design choice that looks harmless and isn't: writing some items so that agreeing means less of the construct (on a self-esteem scale, agreeing that you feel like a failure), and reversing their scores before summing. The worked example is the Rosenberg Self-Esteem Scale, answered by 1,238 medical students in China, where these reverse-worded items form a second cluster and one of them appears to have been read the other way.
 
 ## Goals
 
 By the end of this lesson you should be able to:
 
 - lay out the steps from a construct map or blueprint to a piloted instrument, and say what each step can catch that the others can't;
-- choose between selected-response and constructed-response formats for a construct, and say what each costs;
-- spot and repair the item-writing faults that matter most (two ideas in one item, double negatives, unbalanced options, implausible distractors);
+- choose between selected-response and constructed-response formats for a construct, and say what each costs, including the work of scoring;
+- spot and repair common item-writing faults (two ideas in one item, double negatives, unbalanced options, implausible distractors);
 - explain why scales include reverse-worded items, and show how they can form a cluster of their own that alpha does not reveal;
 - read a pilot's item analysis alongside the items' text and decide whether to keep, rewrite or drop each item.
 
@@ -41,12 +41,17 @@ We have previously taken probes as given. Where do they come from? [Wilson (2005
 
 1. **Construct map or blueprint.** What the instrument is for, and what a score should mean ([Constructs and construct maps](constructs.qmd)).
 2. **Items.** Written to the map's levels, or to the blueprint's content areas.
-3. **Review.** Content experts check that each item belongs where it was written; others look for wording that some groups would find harder for reasons unrelated to the construct.
-4. **Cognitive interviews.** A handful of respondents answer the items aloud, saying what they took each to ask and how they arrived at an answer ([Willis, 2005](https://doi.org/10.4135/9781412983655)).
-5. **Pilot.** A larger sample answers the draft instrument, and we run an item analysis.
-6. **Revise**, and go round again.
+3. **Scoring.** Rules that turn each response into a category: a key, or a rubric and people trained to use it. These are drafted along with the items, and are often revised once we see real responses.
+4. **Review.** Content experts check that each item belongs where it was written; others look for wording that some groups would find harder for reasons unrelated to the construct.
+5. **Cognitive interviews.** A handful of respondents answer the items aloud, saying what they took each to ask and how they arrived at an answer ([Willis, 2005](https://doi.org/10.4135/9781412983655)).
+6. **Pilot.** A larger sample answers the draft instrument, and we run an item analysis.
+7. **Revise**, and go round again.
 
-The pilot gives us a response matrix; statistical evalustions of that kind of data will be integral to the rest of  this course. What is the value of these other steps? These earlier steps, in fact, produce evidence too: reviews can reveal important considerations about items and interviews help us to understand the thought processes underlying responses.  Answering an item takes several steps: the respondent has to understand the item, recall what is relevant, form a judgment, and then pick the response option closest to that judgment ([Tourangeau, Rips & Rasinski, 2000](https://doi.org/10.1017/CBO9780511819322)). The pilot records only the option picked, so it can't show which step went wrong. If every respondent misreads an item in the same way, the item can still correlate well with the rest while asking something we didn't mean. A cognitive interview asks respondents how they read the item, so the misreading shows up there.
+The pilot gives us a response matrix; statistical evaluations of that kind of data will be integral to the rest of this course. What is the value of the other steps? They produce evidence too: reviews can reveal important considerations about items, and interviews help us understand the thought processes underlying responses. Both can also turn up problems while an item is still cheap to change.
+
+Consider reviews first. Reviewers read each item against the construct map or blueprint and ask whether it belongs where it was written, whether its content is accurate, and whether anything in it might offend, advantage or disadvantage some respondents for reasons unrelated to the construct ([Sireci & Faulkner-Bond, 2014](https://doi.org/10.7334/psicothema2013.256)). Suppose an item meant to measure proportional reasoning is set in a baseball game and asks about batting averages. A reviewer may notice that it also asks for knowledge of baseball. Reviewers can also look at the items as a set and tell us what is missing; an item analysis describes only the items we wrote. Reviews can be productive, too: in a comparison of ways to pretest a survey, expert panels found the most problems, on average, and cost the least ([Presser & Blair, 1994](https://doi.org/10.2307/270979)).
+
+But reviewers are not respondents, and they may not anticipate how respondents will read an item. When expert reviews and cognitive interviews were applied to the same questions, they flagged similar numbers of problems but often in different questions ([Rothgeb, Willis & Forsyth, 2007](https://doi.org/10.1177/075910630709600103)). To see what interviews add, note that answering an item takes several steps: the respondent has to understand the item, recall what is relevant, form a judgment, and then pick the response option closest to that judgment ([Tourangeau, Rips & Rasinski, 2000](https://doi.org/10.1017/CBO9780511819322)). The pilot records only the option picked, so it can't show which step went wrong. If every respondent misreads an item in the same way, the item can still correlate well with the rest while asking something we didn't mean. A cognitive interview asks respondents how they read the item, so the misreading shows up there.
 
 Here is what cognitive interviews caught in a question tested for a national health survey in the United States ([Willis, 1999](https://www.hkr.se/contentassets/9ed7b1b3997e4bf4baa8d4eceed5cd87/gordonwillis.pdf), example 5).
 
@@ -77,11 +82,13 @@ quiz({
 })
 ```
 
+### Blueprints
+
+Before we start writing items we will often want to make broad decisions about what items need to be written. In many operational settings, blueprints formalize an answer to that by specifying how many items each content area, or domain, gets. The Smarter Balanced blueprint we met in [Constructs and construct maps](constructs.qmd) works this way: for grades 3–5 mathematics it sets how many items each student gets on concepts and procedures (10), problem solving and modeling (5–7) and communicating reasoning (4–6), and then says which targets those items should cover and how demanding they may be.
+
 #### Try it: what a blueprint does to a score
 
-Before we start writing items we will often want to make broad decisions about what items need to be written. In many operational settings, blueprints formalize an answer to that by specificing how many items each content area, or domain, gets. The Smarter Balanced blueprint we met in [Constructs and construct maps](constructs.qmd) works this way: for grades 3–5 mathematics it sets how many items each student gets on concepts and procedures (10), problem solving and modeling (5–7) and communicating reasoning (4–6), and then says which targets those items should cover and how demanding they may be.
-
-Here we'll briefly discuss how the blueprint can be related to reliability. A test with several domains has two kinds of item correlations that may mater for reliability: correlations within-domain and between-domains. Items from the same domain usually correlate more strongly with each other than with items from other domains. Here is a small, made-up example: a fractions test with three domains. Set how many items each one gets, and the two correlations. On the left is the pattern of correlations among the items. On the right is alpha for the whole test, and for a separate score on each domain (a **subscore**).
+Here we'll briefly discuss how the blueprint can be related to reliability. A test with several domains has two kinds of item correlations that may matter for reliability: correlations within-domain and between-domains. Items from the same domain usually correlate more strongly with each other than with items from other domains. Here is a small, made-up example: a fractions test with three domains. Set how many items each one gets, and the two correlations. On the left is the pattern of correlations among the items. On the right is alpha for the whole test, and for a separate score on each domain (a **subscore**).
 
 ```{ojs}
 //| echo: false
@@ -148,11 +155,21 @@ California's state tests show the trade-off. The full-length Smarter Balanced bl
 
 What form should the response take? In a **selected-response** item the respondent picks from a list: multiple-choice options, or the steps of a Likert scale from "strongly disagree" to "strongly agree". In a **constructed-response** item the respondent produces the answer: a typed number (the number-series items in [Constructs and construct maps](constructs.qmd)), a short answer, an essay.
 
-Every model in this course needs each response to fall in exactly one of a fixed set of categories, usually ordered. A selected response arrives that way; a constructed response has to be put there by **scoring**, with a key or with a rubric and a rater. Scoring is where constructed responses get expensive, and the rater is a new source of error; [Many sources of error](g-theory.qmd) treats raters as a facet of measurement. Selected response assumes that recognizing or judging among options reaches the construct, and in return it gives many items cheaply. Constructed response doesn't need that assumption, which matters when producing the answer is the construct: writing, explaining a proof, carrying out a procedure.
+Selected response assumes that recognizing or judging among options reaches the construct, and in return it gives many items cheaply. Constructed response doesn't need that assumption, which matters when producing the answer is the construct: writing, explaining a proof, carrying out a procedure. The price is paid in scoring.
+
+### Scoring
+
+Nearly every model in this course needs each response to fall in exactly one of a fixed set of categories, usually ordered. **Scoring** puts it there. We mostly start from responses that have already been scored, which can make this step look like a formality. It isn't: scoring is one of the harder parts of building an instrument, and its decisions are built into every number that follows.
+
+Even selected responses call for decisions. Does a blank count as wrong, or as missing ([Missing responses](missing-responses.qmd))? Do some wrong options deserve partial credit? Which way does each rating-scale item run?
+
+Constructed responses are harder. Suppose we ask students to explain why 1/3 is larger than 1/4. One writes "because thirds are bigger pieces"; another draws a correct picture and writes nothing; a third gives a sound explanation with an arithmetic slip. Which of these responses show the same level of understanding? A **rubric** has to say, in terms of the construct, what separates one category from the next, and it has to cover responses its authors didn't anticipate. Then someone has to apply it. Raters differ in how harsh they are and in what they notice, and training may reduce those differences without removing them. In the essay ratings we analyze in [Many sources of error](g-theory.qmd), scores based on a single teacher have an estimated reliability of only 0.47, even for ranking essays. Language models can now do some of this scoring, but we then have to ask what their scores should agree with, and whether agreement is enough ([AI and psychometrics](ai-psychometrics.qmd)).
+
+We can only introduce these problems here. [Many sources of error](g-theory.qmd) asks how much raters contribute to error, and [Rater models](rater-models.qmd) builds their severity into the measurement model.
 
 ### Writing items
 
-Once the above decisions has been made it is time to start writing items and this is an important skill in its own right. This lesson only introduces it; anyone interested in writing items should consult some of the following references as guidance fills whole books. [Haladyna, Downing and Rodriguez (2002)](https://doi.org/10.1207/S15324818AME1503_5) distilled 31 guidelines for multiple-choice items from 27 measurement textbooks and 27 research studies and reviews; [Haladyna and Rodriguez (2013)](https://doi.org/10.4324/9780203850381) cover item development at book length; and [Clark and Watson (2019)](https://doi.org/10.1037/pas0000626) do the same for rating-scale instruments. If you plan to write items or develop an instrument, you will need to go much deeper than we do here, and those are good places to start. The four rules below are a first taste, chosen because breaking them is easy to spot once you know to look:
+Once the above decisions have been made it is time to start writing items, and this is an important skill in its own right. This lesson only introduces it; anyone interested in writing items should consult some of the following references, as guidance fills whole books. [Haladyna, Downing and Rodriguez (2002)](https://doi.org/10.1207/S15324818AME1503_5) distilled 31 guidelines for multiple-choice items from 27 measurement textbooks and 27 research studies and reviews; [Haladyna and Rodriguez (2013)](https://doi.org/10.4324/9780203850381) cover item development at book length; and [Clark and Watson (2019)](https://doi.org/10.1037/pas0000626) cover rating-scale instruments. The four rules below are a first taste, chosen because breaking them is easy to spot once you know to look:
 
 - **One idea per item.** An item that asks about two things (a *double-barrelled* item) leaves a respondent who agrees with one and not the other nowhere to go ([Clark & Watson, 2019](https://doi.org/10.1037/pas0000626)).
 - **No negatives stacked on negatives.** A "not" in the stem makes the respondent do extra work; two of them invite errors that have nothing to do with the construct. [Haladyna et al. (2002)](https://doi.org/10.1207/S15324818AME1503_5) advise wording the stem positively and, where a negative is needed, making it stand out.
@@ -206,7 +223,7 @@ quiz({
 
 ### Reverse-worded items
 
-The rules above are about making each item clear. The next choice is about possibly making the items a little less clear but for the purpose of improving our understanding of the construct. Suppose we are writing a self-esteem scale that respondents answer from "strongly disagree" to "strongly agree". We could word every item so that agreeing means higher self-esteem ("I feel good about who I am"). Or we could word some the other way, so that agreeing means lower self-esteem ("I often feel like a failure"), and reverse their scores before summing. Items of the second kind are called **reverse-worded items** (or negatively worded items). The Mach IV is one published scale that includes them.
+The rules above are about making each item clear. The next choice may make some items a little harder to read, in exchange for protecting the score from a tendency to agree. Suppose we are writing a self-esteem scale that respondents answer from "strongly disagree" to "strongly agree". We could word every item so that agreeing means higher self-esteem ("I feel good about who I am"). Or we could word some the other way, so that agreeing means lower self-esteem ("I often feel like a failure"), and reverse their scores before summing. Items of the second kind are called **reverse-worded items** (or negatively worded items). The Mach IV is one published scale that includes them.
 
 ::: {.callout-tip appearance="simple"}
 **Recall** from [Classical test theory and reliability](ctt-reliability.qmd): half the Mach IV's items are worded so that agreeing is the less Machiavellian answer, and they must be reverse-keyed before sums, alpha or item-rest correlations mean anything. Keying had to be checked: automated keying found all ten published reversals and added m19, the one item the data couldn't settle.
@@ -277,9 +294,27 @@ Which risk is larger depends on the respondents, the format, and the nature of t
 
 ### The pilot: from weak items to decisions
 
-The pilot's item analysis uses the tools of [Classical test theory and reliability](ctt-reliability.qmd): item means, item-rest correlations, alpha with each item removed. Those numbers can tell us that an item is weak, but not why. For that we go back to the item's wording and read it again, with the number in hand. A weak item may be keyed backwards, measure something else, or be read in a sense we didn't intend, and each calls for a different decision: rekey it, drop it, or rewrite it. The statistics tell us which items to look at; the wording and the cognitive interviews help us decide what to do with them.
+The pilot's item analysis uses the tools of [Classical test theory and reliability](ctt-reliability.qmd): item means, item-rest correlations, alpha with each item removed. Those numbers can tell us that an item is weak, but not why. For that we go back to the item's wording and read it again, with the number in hand. A weak item may be keyed backwards, measure something else, or be read in a sense we didn't intend, and each calls for a different decision: rekey it, drop it, or rewrite it. The statistics point us to some of the items we should look at; the wording and the cognitive interviews help us decide what to do with them.
 
-Two later lessons carry this further. Content review is the first kind of validity evidence in [Gathering validity evidence](validity-evidence.qmd), which picks up where steps 1 to 4 leave off. And an item can work well on average but differently for groups of respondents at the same level of the construct; [Differential item functioning](dif.qmd) shows how to find such items.
+::: {.callout-note}
+## Why were these items dropped?
+
+[Ganley and McGraw (2016)](https://doi.org/10.3389/fpsyg.2016.01181) revised a math anxiety scale for young children. They interviewed nine children about the items, then gave the scale to 296 children in grades 1–3. These are three of the four original items they dropped:
+
+| Item | Item-total correlation | What else they knew |
+|---|---|---|
+| "Figuring out if I have enough money to buy cookies and a drink is fun" | 0.09 | Eight of the nine children misread it. Most answered about wanting cookies or a drink, not about the math. |
+| "When it is time for math my heart beats fast" | 0.47 | Five of the nine misread it. Some said yes because they had just come from recess, others because math excited them. |
+| "I like doing a math problem like this: 124 + 329" | 0.29 | What the item asks depends on what a child has been taught. It was the only item whose mean differed across grades. |
+
+: Items dropped from a math anxiety scale (wording and results from Ganley & McGraw, 2016; correlations are from the 17-item version). {tbl-colwidths="[35,15,50]"}
+
+For the cookies item the numbers and the interviews agree, and the interviews explain the numbers. The heartbeat item is different: 0.47 is in line with many of the items they kept, so the item analysis alone would probably have left it in.
+
+An item can also be dropped for how it works across groups. In building the PROMIS depressive symptoms scale for children, [Irwin et al. (2010)](https://doi.org/10.1007/s11136-010-9619-3) set aside two items about crying. Both were related to the other symptoms, but boys and girls with the same level of symptoms answered them differently, which the authors note is common for crying items on depression scales. [Differential item functioning](dif.qmd) returns to this problem.
+:::
+
+Two later lessons carry this further. Content review is the first kind of validity evidence in [Gathering validity evidence](validity-evidence.qmd), which picks up where steps 1 to 5 leave off. And an item can work well on average but differently for groups of respondents at the same level of the construct; [Differential item functioning](dif.qmd) shows how to find such items.
 
 ## Simulate
 
@@ -368,7 +403,7 @@ The likeliest answer is the translation. [Peng et al. (2024)](https://doi.org/10
 
 ```{r}
 #| output: asis
-ask_claude("instrument-building", "It covers building an instrument from a construct map or blueprint: the steps from items through review, cognitive interviews and a pilot to revision; selected- and constructed-response formats; rules for writing items; why scales use reverse-worded items (acquiescence) and how reverse wording can add a second dimension that alpha doesn't reveal; with the Rosenberg Self-Esteem Scale answered by Chinese medical students as the worked example.")
+ask_claude("instrument-building", "It covers building an instrument from a construct map or blueprint: the steps from items through review, cognitive interviews and a pilot to revision; selected- and constructed-response formats; why scoring is hard (rubrics, raters); real examples of items dropped and why; rules for writing items; why scales use reverse-worded items (acquiescence) and how reverse wording can add a second dimension that alpha doesn't reveal; with the Rosenberg Self-Esteem Scale answered by Chinese medical students as the worked example.")
 ```
 
 ## Going further
@@ -379,6 +414,9 @@ ask_claude("instrument-building", "It covers building an instrument from a const
 - Clark, L. A., & Watson, D. (2019). Constructing validity: New developments in creating objective measuring instruments. *Psychological Assessment*, 31(12), 1412–1427. <https://doi.org/10.1037/pas0000626>. Developing rating-scale instruments, updating [Clark & Watson (1995)](https://doi.org/10.1037/1040-3590.7.3.309).
 - Willis, G. B. (2005). *Cognitive interviewing: A tool for improving questionnaire design*. Sage. <https://doi.org/10.4135/9781412983655>. How to run cognitive interviews, and what they turn up.
 - Willis, G. B. (1999). *Cognitive interviewing: A "how to" guide*. Research Triangle Institute. <https://www.hkr.se/contentassets/9ed7b1b3997e4bf4baa8d4eceed5cd87/gordonwillis.pdf>. A short, free guide with seven worked examples, including the one in this lesson.
+- Presser, S., & Blair, J. (1994). Survey pretesting: Do different methods produce different results? *Sociological Methodology*, 24, 73–104. <https://doi.org/10.2307/270979>. Expert panels, cognitive interviews and pilots compared on one questionnaire.
+- Rothgeb, J., Willis, G., & Forsyth, B. (2007). Questionnaire pretesting methods: Do different techniques and different organizations produce similar results? *Bulletin of Sociological Methodology*, 96, 5–31. <https://doi.org/10.1177/075910630709600103>. What expert review and interviews each flag in the same questions.
+- Ganley, C. M., & McGraw, A. L. (2016). The development and validation of a revised version of the Math Anxiety Scale for Young Children. *Frontiers in Psychology*, 7, 1181. <https://doi.org/10.3389/fpsyg.2016.01181>. Open access; a revision that reports the interviews and the item statistics side by side.
 - Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). *The psychology of survey response*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511819322>. What a respondent does between reading a question and answering it.
 - Weijters, B., & Baumgartner, H. (2012). Misresponse to reversed and negated items in surveys: A review. *Journal of Marketing Research*, 49(5), 737–747. <https://doi.org/10.1509/jmr.11.0368>. The case for and against reverse-worded items, with recommendations.
 - Marsh, H. W. (1996). Positive and negative global self-esteem: A substantively meaningful distinction or artifactors? *Journal of Personality and Social Psychology*, 70(4), 810–819. <https://doi.org/10.1037/0022-3514.70.4.810>. The wording factor in the RSES, and how to ask what it is.
@@ -394,6 +432,6 @@ data_sources("instrument-building")
 
 - **Source:** EDUC 252 class 2 (slides c2, "Constructs to items" and "Items & responses", slides 18–25). The point that every response must end up in a fixed set of ordered categories comes from the slides, in new words; the item-writing rules, the reverse-wording material and the RSES analysis are new.
 - **Timing:** about 40 minutes for the core ideas and widgets; the RSES analysis works as a 20-minute lab. Problems 3 and 4 work as a small-group activity, with partners interviewing each other.
-- **Held back:** raters and constructed-response scoring (in [Many sources of error](g-theory.qmd)); wording direction as a dimension, modelled (in [Factor analysis I](fa-exploratory.qmd), [Factor analysis II](fa-confirmatory.qmd) and [Dimensionality and multidimensional IRT](dimensionality.qmd)); response styles such as acquiescence and extreme responding, modelled (in [IRTree models](irtrees.qmd)); distractors as information (in [Nominal response and multiple-choice models](nominal.qmd)); item features that predict difficulty (in [What is an item?](explanatory-irt.qmd)); content evidence (in [Gathering validity evidence](validity-evidence.qmd)); items that work differently across groups (in [Differential item functioning](dif.qmd)).
+- **Held back:** rater error and rater severity, modelled (in [Many sources of error](g-theory.qmd) and [Rater models](rater-models.qmd); the scoring section only introduces them); wording direction as a dimension, modelled (in [Factor analysis I](fa-exploratory.qmd), [Factor analysis II](fa-confirmatory.qmd) and [Dimensionality and multidimensional IRT](dimensionality.qmd)); response styles such as acquiescence and extreme responding, modelled (in [IRTree models](irtrees.qmd)); distractors as information (in [Nominal response and multiple-choice models](nominal.qmd)); item features that predict difficulty (in [What is an item?](explanatory-irt.qmd)); content evidence (in [Gathering validity evidence](validity-evidence.qmd)); items that work differently across groups (in [Differential item functioning](dif.qmd)).
 - **Item text:** the RSES is in the public domain according to the [University of Maryland Department of Sociology](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale), which publishes it. The lesson still quotes only items 3 and 8, the two the argument needs. The Chinese wording respondents saw is in the IRW's item-text table (`irw::irw_itemtext("song_2023_rses")`) and is not reproduced.
 - **Solutions:** held back in `solutions/instrument-building.qmd` (not published). Problem 5 is open.
