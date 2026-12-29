@@ -11,13 +11,13 @@ lesson_header("instrument-building")
 ```{ojs}
 //| echo: false
 import {palette} from "./widgets/irt.js"
-import {simWording, simAcquiescence, spearmanBrown} from "./widgets/instrument-building.js"
+import {simAcquiescence, spearmanBrown} from "./widgets/instrument-building.js"
 import {quiz, predict} from "./widgets/quiz.js"
 ```
 
 ## What this is for
 
-Most of the work of building an instrument happens before anyone answers it. [Constructs and construct maps](constructs.qmd) ended with a map or a blueprint; [Classical test theory and reliability](ctt-reliability.qmd) gave us tools for judging items once there are responses. This lesson sits between the two. It walks through the steps from a map to a pilot, gives the item-writing rules that carry the most weight, and spends most of its time on one design choice that looks harmless and isn't: writing some items so that agreeing means less of the construct (on a self-esteem scale, agreeing that you feel like a failure), and reversing their scores before summing. The worked example is the Rosenberg Self-Esteem Scale, answered by 1,238 medical students in China, where these reverse-worded items form a second cluster and one of them appears to have been read the other way.
+Most of the work of building an instrument happens before anyone answers it. [Constructs and construct maps](constructs.qmd) ended with a map or a blueprint; [Classical test theory and reliability](ctt-reliability.qmd) gave us tools for judging items once there are responses. This lesson sits between the two. It walks through the steps from a map to a pilot, introduces a few basic rules for writing items, and spends most of its time on one design choice that looks harmless and isn't: writing some items so that agreeing means less of the construct (on a self-esteem scale, agreeing that you feel like a failure), and reversing their scores before summing. The worked example is the Rosenberg Self-Esteem Scale, answered by 1,238 medical students in China, where these reverse-worded items form a second cluster and one of them appears to have been read the other way.
 
 ## Goals
 
@@ -26,7 +26,7 @@ By the end of this lesson you should be able to:
 - lay out the steps from a construct map or blueprint to a piloted instrument, and say what each step can catch that the others can't;
 - choose between selected-response and constructed-response formats for a construct, and say what each costs;
 - spot and repair the item-writing faults that matter most (two ideas in one item, double negatives, unbalanced options, implausible distractors);
-- explain why scales include reverse-worded items, and show how they can bring in a second, wording-related dimension that alpha does not reveal;
+- explain why scales include reverse-worded items, and show how they can form a cluster of their own that alpha does not reveal;
 - read a pilot's item analysis alongside the items' text and decide whether to keep, rewrite or drop each item.
 
 ## Core ideas
@@ -152,7 +152,7 @@ Every model in this course needs each response to fall in exactly one of a fixed
 
 ### Writing items
 
-Guidance on writing items fills whole books. [Haladyna, Downing and Rodriguez (2002)](https://doi.org/10.1207/S15324818AME1503_5) distilled 31 guidelines for multiple-choice items from 27 measurement textbooks and 27 research studies and reviews; [Haladyna and Rodriguez (2013)](https://doi.org/10.4324/9780203850381) cover item development at book length; and [Clark and Watson (2019)](https://doi.org/10.1037/pas0000626) do the same for rating-scale instruments. A few rules do most of the work:
+Writing good items is a skill in its own right, and this lesson only introduces it. Guidance fills whole books. [Haladyna, Downing and Rodriguez (2002)](https://doi.org/10.1207/S15324818AME1503_5) distilled 31 guidelines for multiple-choice items from 27 measurement textbooks and 27 research studies and reviews; [Haladyna and Rodriguez (2013)](https://doi.org/10.4324/9780203850381) cover item development at book length; and [Clark and Watson (2019)](https://doi.org/10.1037/pas0000626) do the same for rating-scale instruments. If you plan to write items or develop an instrument, you will need to go much deeper than we do here, and those are good places to start. The four rules below are a first taste, chosen because breaking them is easy to spot once you know to look:
 
 - **One idea per item.** An item that asks about two things (a *double-barrelled* item) leaves a respondent who agrees with one and not the other nowhere to go ([Clark & Watson, 2019](https://doi.org/10.1037/pas0000626)).
 - **No negatives stacked on negatives.** A "not" in the stem makes the respondent do extra work; two of them invite errors that have nothing to do with the construct. [Haladyna et al. (2002)](https://doi.org/10.1207/S15324818AME1503_5) advise wording the stem positively and, where a negative is needed, making it stand out.
@@ -216,9 +216,7 @@ Why go to the trouble? Reverse-worded items have to be rescored, and they can be
 
 #### Try it: agreeing with everything
 
-Six hundred simulated respondents answer ten four-point items. Each item has a loading of 0.6 on the trait. This is the loading we met with alpha in [Classical test theory and reliability](ctt-reliability.qmd): how strongly an item tracks what it is meant to measure. Here everything is in SD units, so two respondents one SD apart on the trait are, on average, 0.6 SDs apart in how much they agree with the item, before that agreement is cut into four categories.
-
-Each respondent also has a tendency to agree, added to their raw agreement with every item; the slider sets how much it varies between respondents. The two designs are an all-forward scale and a balanced one with five items reverse-worded (and then keyed). For each design the bars show alpha, and how much of the sum score's variance comes from the trait and how much from acquiescence.
+Ten thousand simulated respondents answer ten four-point items, and each item tracks the trait to the same moderate degree. Each respondent also has a tendency to agree, added to their raw agreement with every item; the slider sets how much it varies between respondents. The two designs are an all-forward scale and a balanced one with five items reverse-worded (and then keyed). For each design the bars show alpha, and how much of the sum score's variance comes from the trait and how much from acquiescence.
 
 ```{ojs}
 //| echo: false
@@ -227,7 +225,7 @@ viewof aq_sd = Inputs.range([0, 1.5], {value: 0.5, step: 0.1, label: "Spread of 
 
 ```{ojs}
 //| echo: false
-aq = simAcquiescence({seed: 7, n: 600, acq: aq_sd})
+aq = simAcquiescence({seed: 7, n: 10000, acq: aq_sd})
 aq_what = ["Alpha", "Trait's share of the sum score", "Acquiescence's share of the sum score"]
 aq_rows = [["All forward", aq.forward], ["Balanced", aq.balanced]].flatMap(([design, d]) => [
   {design, what: aq_what[0], v: d.alpha}, {design, what: aq_what[1], v: d.r2}, {design, what: aq_what[2], v: d.r2acq}
@@ -246,13 +244,13 @@ Plot.plot({
 md`All-forward scale: alpha **${aq.forward.alpha.toFixed(2)}**, but the trait's share of the sum score is **${aq.forward.r2.toFixed(2)}**. Balanced scale: alpha ${aq.balanced.alpha.toFixed(2)}, trait's share ${aq.balanced.r2.toFixed(2)}.`
 ```
 
-With no acquiescence the designs are alike (alpha 0.80 and 0.82). As the slider moves right, the all-forward scale's sum score measures acquiescence more and the trait less. At the starting value the two account for about equal shares of its variance (0.42 for acquiescence, 0.44 for the trait); at an SD of 1, acquiescence accounts for 0.69 and the trait for 0.20. The all-forward score is then mostly a measure of how readily respondents agree, not of the trait the items were written for.
+With no acquiescence the designs are alike (alpha 0.82 for both). As the slider moves right, the all-forward scale's sum score measures acquiescence more and the trait less. At the starting value acquiescence already accounts for 0.36 of its variance, against 0.51 for the trait; at an SD of 1, acquiescence accounts for 0.67 and the trait for 0.23. The all-forward score is then mostly a measure of how readily respondents agree, not of the trait the items were written for.
 
-Notice that alpha gives no warning of this: it *rises*, to 0.94 at an SD of 1, because acquiescence is shared by every item and alpha counts anything shared as signal. In the balanced scale acquiescence cancels (its share stays at 0.00), the trait's share stays between 0.64 and 0.80, and alpha falls instead. The simulation assumes respondents read a reverse-worded item as exactly the opposite of a forward one.
+Notice that alpha gives no warning of this: it *rises*, to 0.94 at an SD of 1, because acquiescence is shared by every item and alpha counts anything shared as signal. In the balanced scale acquiescence cancels (its share stays at 0.00), the trait's share stays between 0.66 and 0.82, and alpha falls instead. The simulation assumes respondents read a reverse-worded item as exactly the opposite of a forward one.
 
 Real respondents may not. Someone moving quickly through a list of similar statements can settle into a rhythm and miss that one of them points the other way. A respondent with high self-esteem who has just agreed with "I feel good about who I am" may agree with "I often feel like a failure" too, without noticing what it says. In one set of studies, about a fifth of responses to reverse-worded items showed this kind of mismatch ([Swain, Weathers & Niedrich, 2008](https://doi.org/10.1509/jmkr.45.1.116)).
 
-Respondents differ in how often this happens to them, over and above where they stand on the trait. So reverse-worded items correlate more with each other than their content predicts, and a sum score mixes two things: the trait, and how a person responds to reverse wording.
+Respondents differ in how often this happens to them, over and above where they stand on the trait. Reverse-worded items then share something beyond the trait, and correlate more with each other than with the forward items. That is the block pattern from the blueprint widget, except that the blocks come from how the items are worded, not what they are about. A sum score mixes the two: the trait, and how a person responds to reverse wording. We'll look for this pattern in real data below.
 
 ::: {.callout-note collapse="true"}
 ## What the research says about reverse-worded items
@@ -262,80 +260,12 @@ Respondents differ in how often this happens to them, over and above where they 
 - **Why it happens.** [Weijters, Baumgartner and Schillewaert (2013)](https://doi.org/10.1037/a0032121) model three mechanisms: acquiescence, careless responding, and confirmation bias (reading a reverse-worded item in the light of the items before it). [Baumgartner, Weijters and Pieters (2018)](https://doi.org/10.1177/0022243718811848) suggest that the difficulty of such items may matter more than inattention.
 :::
 
-```{ojs}
-//| echo: false
-predict({
-  q: "Three simulated ten-item scales aim at the same trait. Scale 1 has alpha 0.83, scale 2 has 0.87, scale 3 has 0.90. Going by alpha alone, which would you use? Then check how much of each sum score's variance comes from the trait.",
-  choices: ["Scale 1 (0.83)", "Scale 2 (0.87)", "Scale 3 (0.90)", "Alpha alone can't settle it"],
-  answer: "Alpha alone can't settle it",
-  reveal: "The trait's share of the sum score's variance is 0.83 for scale 1, 0.69 for scale 2 and 0.59 for scale 3: the order is reversed. All ten items load equally on the trait in all three. Scale 2 adds a wording factor to its reverse-worded items, and scale 3 adds one to each set. Alpha counts whatever the items share, and here that includes how they are worded. The widget below builds all three."
-})
-```
-
-#### Try it: a wording factor
-
-The same ten items, keyed. Until now each item had one loading, on the trait. Now an item can have two, because it can track two things at once. Every item still loads 0.6 on the trait. The reverse-worded items (R1–R5) can also load on a wording factor, which is unrelated to the trait: it stands for how a respondent reacts to reverse wording. A second slider gives the forward items (F1–F5) a wording factor of their own.
-
-Start with both sliders at 0 and move the first one up slowly. Watch the two bars: which one goes up, and which goes down? The thin black lines mark where they started. On the left are the average correlations among 600 simulated respondents' answers.
-
-```{ojs}
-//| echo: false
-viewof wf_g = Inputs.range([0, 0.7], {value: 0, step: 0.05, label: "Reverse-worded items' wording loading"})
-viewof wf_gf = Inputs.range([0, 0.7], {value: 0, step: 0.05, label: "Forward items' wording loading"})
-```
-
-```{ojs}
-//| echo: false
-wf = simWording({seed: 56, n: 600, lambda: 0.6, gamma: wf_g, gammaF: wf_gf})
-wf_start = simWording({seed: 56, n: 600, lambda: 0.6, gamma: 0, gammaF: 0})
-wf_sets = ["Forward (F1–F5)", "Reverse-worded (R1–R5)"]
-wf_blocks = [[0, 0, wf.withinF], [0, 1, wf.across], [1, 0, wf.across], [1, 1, wf.withinR]].map(([i, j, v]) => ({i: wf_sets[i], j: wf_sets[j], v}))
-wf_map = Plot.plot({
-  width: 370, height: 270, marginLeft: 100, marginTop: 40, marginRight: 10, marginBottom: 10,
-  x: {domain: wf_sets, label: null, axis: "top", tickSize: 0, padding: 0}, y: {domain: wf_sets, label: null, tickSize: 0, padding: 0, tickFormat: d => d.replace(" (", "\n(")},
-  color: {domain: [0, 1], range: [palette.white, palette.main]},
-  marks: [Plot.cell(wf_blocks, {x: "j", y: "i", fill: "v", stroke: palette.rule}),
-          Plot.text(wf_blocks, {x: "j", y: "i", text: d => d.v.toFixed(2), fontSize: 22, fontWeight: 600, fill: d => d.v > 0.55 ? palette.white : palette.ink})]
-})
-wf_rows = [{what: "Alpha", v: wf.alpha, v0: wf_start.alpha}, {what: "Trait's share", v: wf.r2, v0: wf_start.r2}]
-wf_bars = Plot.plot({
-  width: 420, height: 200, marginLeft: 100, marginRight: 50, marginBottom: 40,
-  x: {domain: [0, 1], label: "Alpha, and the trait's share of the sum score's variance", labelAnchor: "center", labelOffset: 34}, y: {domain: wf_rows.map(d => d.what), label: null, tickSize: 0},
-  color: {domain: ["Alpha", "Trait's share"], range: [palette.contrast, palette.main]},
-  style: {fontSize: "12px"},
-  marks: [Plot.barX(wf_rows, {x: "v", y: "what", fill: "what", insetTop: 6, insetBottom: 6}),
-          Plot.tickX(wf_rows, {x: "v0", y: "what", stroke: palette.ink, strokeWidth: 2}),
-          Plot.text(wf_rows, {x: d => Math.max(d.v, d.v0), y: "what", text: d => d.v.toFixed(2), textAnchor: "start", dx: 7, fontSize: 16, fontWeight: 600})]
-})
-htl.html`<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">${wf_map}${wf_bars}</div>`
-```
-
-```{ojs}
-//| echo: false
-wf_move = (a, b) => { const d = Math.round(a * 100) - Math.round(b * 100); return d === 0 ? "unchanged" : `${d > 0 ? "up" : "down"} ${(Math.abs(d) / 100).toFixed(2)}`; }
-md`Compared with no wording factor, alpha is **${wf_move(wf.alpha, wf_start.alpha)}** and the trait's share of the sum score is **${wf_move(wf.r2, wf_start.r2)}**.`
-```
-
-With the reverse-worded items' wording loading at 0 the matrix is one even block, with alpha 0.83 and the trait accounting for 0.83 of the sum score's variance. At 0.6 the reverse-worded items form their own block (0.65 among themselves, 0.32 with the forward items), alpha rises to 0.87, and the trait's share falls to 0.69. With the second slider at 0.6 too, there are two blocks, alpha 0.90 and the trait's share 0.59. These are the same kind of blocks as in the blueprint widget, but there they came from what the items were about, and here they come only from how the items are worded. The wording factor acts like the correlated errors that [Classical test theory and reliability](ctt-reliability.qmd) warned can push alpha above reliability. How to tell from the data how many dimensions there are is the subject of [Factor analysis I](fa-exploratory.qmd).
-
-```{ojs}
-//| echo: false
-quiz({
-  q: "A ten-item scale with five reverse-worded items has alpha 0.90. A colleague concludes that wording effects can't be a concern, since they would have lowered alpha. What does the widget show?",
-  options: [
-    {text: "That doesn't follow: a wording factor shared by the reverse-worded items can raise alpha", correct: true, why: "In the widget alpha went from 0.83 to 0.87 as the reverse-worded items' wording loading rose from 0 to 0.6, while the trait's share of the sum score fell from 0.83 to 0.69. Alpha counts shared wording variance as if it were signal."},
-    {text: "It's right: wording effects always lower alpha", correct: false, why: "Only when they work against the trait. A shared wording factor adds covariance within the reverse-worded block, and alpha goes up."},
-    {text: "It's right only if the scale is balanced", correct: false, why: "The widget's scale is balanced (five and five), and alpha still rose with the wording loading."}
-  ]
-})
-```
-
 Should a scale include reverse-worded items, then? Each choice carries a risk.
 
 - **Without them**, a tendency to agree goes straight into the score. That matters most with agree–disagree formats and respondents who may answer quickly.
 - **With them**, some respondents will misread them, and the scale can pick up a second dimension that has to do with wording, not the trait.
 
-Which risk is larger depends on the respondents and the format. If a scale does include reverse-worded items, the pilot is the place to check whether they form a cluster of their own. Alpha won't show that, as we just saw; the correlations between items can. We'll do this check with real data below.
+Which risk is larger depends on the respondents and the format. If a scale does include reverse-worded items, the pilot is the place to check whether they form a cluster of their own. Alpha won't show that, since it can be high even when a scale has separate blocks, as in the blueprint widget; the correlations between items can.
 
 ::: {.callout-note collapse="true"}
 ## More on the evidence for and against
@@ -353,9 +283,9 @@ Two later lessons carry this further. Content review is the first kind of validi
 
 ## Simulate
 
-The code below generates ten four-point items from one trait, with a wording factor on the five reverse-worded items, and prints the correlation matrix, alpha, the block averages, and the trait's share of the sum score's variance. It is base R and runs in a second.
+The code below simulates acquiescence, as in the widget: ten four-point items, one trait, and a tendency to agree that varies between respondents. It prints alpha and the shares of the sum score's variance that go with the trait and with agreeing. It is base R and runs in a second.
 
-With the seed as written (`gamma <- 0.6`), alpha is 0.87, the reverse-worded items correlate 0.66 on average with each other and 0.33 with the forward items, and the trait accounts for 0.72 of the sum score's variance. Set `gamma <- 0` and alpha falls to 0.83 while the trait's share rises to 0.82. Then set `gamma <- 0.6` and `gamma_f <- 0.6`: alpha reaches 0.90 and the trait's share falls to 0.63. That last setting is worth keeping in mind for the real data. Then try `n <- 100`: how noisy are the block averages in a small pilot?
+With the seed as written, all ten items are worded forward: alpha is 0.88, the trait's share is 0.52 and agreeing takes 0.33. Set `n_rev <- 5` to reverse-word half the items. Alpha falls to 0.76, but the trait's share rises to 0.81 and agreeing drops out. Then double the tendency to agree with `acq <- 1` and compare the two designs again: which has the higher alpha, and which has the better score? Last, try `n_rev <- 2`: does it take a full half to protect the score?
 
 ```{webr}
 {{< include code/instrument-building-sim.R >}}
@@ -415,7 +345,7 @@ predict({
 #| fig-height: 5.5
 ```
 
-Two blocks, as in the simulation with wording factors on both sets of items, but sharper: 0.71 and 0.61 within, 0.23 across. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't settle it; problem 6 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
+Two blocks, one for each direction of wording: 0.71 and 0.61 within, 0.23 across. [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) reported the same pattern for this scale in a very different population. Are the blocks one construct seen through two wordings, or two constructs (feeling good and feeling bad about oneself)? The correlations alone can't settle it; problem 5 takes it up, and [Factor analysis II](fa-confirmatory.qmd) gives the models.
 
 Now item 8. Rosenberg wrote it against self-esteem: "I wish I could have more respect for myself" ([UMD Department of Sociology](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale)). In the heat map it sits with the positive items, not the negative ones.
 
@@ -424,18 +354,17 @@ Now item 8. Rosenberg wrote it against self-esteem: "I wish I could have more re
 #| code-fold: show
 ```
 
-Item 8 correlates 0.54 to 0.59 with the forward items and 0.01 to 0.16 with the other reverse-worded ones. Its stored values rise with self-esteem, so it points the right way for the sum: reversing it would drop alpha from 0.863 to 0.793. But it doesn't share the wording factor the other four reverse-worded items share. Why not?
+Item 8 correlates 0.54 to 0.59 with the forward items and 0.01 to 0.16 with the other reverse-worded ones. Its stored values rise with self-esteem, so it points the right way for the sum: reversing it would drop alpha from 0.863 to 0.793. But it doesn't belong to the block the other four reverse-worded items form. Why not?
 
 The likeliest answer is the translation. [Peng et al. (2024)](https://doi.org/10.2147/PRBM.S494452) report that in the Chinese version of the scale item 8 is understood in a positive sense, and so is scored as a forward item. Read that way the item isn't reverse-worded at all, and respondents who think well of themselves agree with it; here 798 + 330 = 1,128 of the 1,238 stored responses are 3 or 4. The IRW's own check of this table's item text reaches the same reading ([`verify_song_2023_rses.R`](https://github.com/ben-domingue/irw/blob/main/itemtext/itemtables/batch_177/verify_song_2023_rses.R)). Song et al. list item 8 among the reverse-worded items, following Rosenberg, while the stored scores appear to follow the Chinese version. The mismatch is a question of documentation, not a fault in the data, which reproduce the published results exactly. And the data can't settle it: whether a stored 4 means "strongly agree" or "strongly disagree", every correlation is the same, and only the wording respondents read settles which. The respondent answers the item they read, not the item we wrote.
 
 ## Problems
 
-1. **Two factors in a correlation.** Let each keyed item be $y_i = \lambda f + \gamma_i w + e_i$, with trait $f$ and wording factor $w$ of variance 1, everything uncorrelated, $\gamma_i = \gamma$ for reverse-worded items and 0 otherwise, and $\text{Var}(y_i) = 1$. Derive the correlation between two forward items, two reverse-worded items, and one of each. What $\lambda$ and $\gamma$ would the RSES block averages (0.71, 0.61, 0.23) need? What goes wrong, and what does that suggest?
-2. **Alpha if deleted.** Compute alpha for the RSES with each item removed in turn. Which item's removal raises alpha? Read its wording on the [UMD page](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale): does anything about how it is worded suggest why? Would you drop it, and does your answer depend on what the scale is used for?
-3. **Choose a format.** For a construct of your choice, sketch one selected-response and one constructed-response item. For each, what does it cost to write, to administer and to score? What would a rater have to decide, and how could two raters disagree?
-4. **Write six items.** Take the construct map you drew in [Constructs and construct maps](constructs.qmd) (its problem 4), or draw one. Write six rating-scale items for it, two of them reverse-worded as opposites in meaning rather than negations. For each, say which level of the map it targets and which item-writing rules it follows.
-5. **A cognitive interview.** Choose two of your items from problem 4, one of them reverse-worded. Write the questions you would ask in a cognitive interview to find out whether respondents read them as intended. What answer would make you rewrite the reverse-worded item?
-6. **Challenge: nuisance or construct?** Is the RSES's second dimension a nuisance of wording, or a real distinction between feeling good about oneself and feeling bad about oneself? [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) proposes ways to test which it is. What data would decide it: a translation experiment, a version with every item worded forward, relations with other variables, change over time? The question is open.
+1. **Alpha if deleted.** Compute alpha for the RSES with each item removed in turn. Which item's removal raises alpha? Read its wording on the [UMD page](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale): does anything about how it is worded suggest why? Would you drop it, and does your answer depend on what the scale is used for?
+2. **Choose a format.** For a construct of your choice, sketch one selected-response and one constructed-response item. For each, what does it cost to write, to administer and to score? What would a rater have to decide, and how could two raters disagree?
+3. **Write six items.** Take the construct map you drew in [Constructs and construct maps](constructs.qmd) (its problem 4), or draw one. Write six rating-scale items for it, two of them reverse-worded as opposites in meaning rather than negations. For each, say which level of the map it targets and which item-writing rules it follows.
+4. **A cognitive interview.** Choose two of your items from problem 3, one of them reverse-worded. Write the questions you would ask in a cognitive interview to find out whether respondents read them as intended. What answer would make you rewrite the reverse-worded item?
+5. **Challenge: nuisance or construct?** Is the RSES's second dimension a nuisance of wording, or a real distinction between feeling good about oneself and feeling bad about oneself? [Marsh (1996)](https://doi.org/10.1037/0022-3514.70.4.810) proposes ways to test which it is. What data would decide it: a translation experiment, a version with every item worded forward, relations with other variables, change over time? The question is open.
 
 ```{r}
 #| output: asis
@@ -464,7 +393,7 @@ data_sources("instrument-building")
 ## For instructors
 
 - **Source:** EDUC 252 class 2 (slides c2, "Constructs to items" and "Items & responses", slides 18–25). The point that every response must end up in a fixed set of ordered categories comes from the slides, in new words; the item-writing rules, the reverse-wording material and the RSES analysis are new.
-- **Timing:** about 40 minutes for the core ideas and widgets; the RSES analysis works as a 20-minute lab. Problems 4 and 5 work as a small-group activity, with partners interviewing each other.
+- **Timing:** about 40 minutes for the core ideas and widgets; the RSES analysis works as a 20-minute lab. Problems 3 and 4 work as a small-group activity, with partners interviewing each other.
 - **Held back:** raters and constructed-response scoring (in [Many sources of error](g-theory.qmd)); wording direction as a dimension, modelled (in [Factor analysis I](fa-exploratory.qmd), [Factor analysis II](fa-confirmatory.qmd) and [Dimensionality and multidimensional IRT](dimensionality.qmd)); response styles such as acquiescence and extreme responding, modelled (in [IRTree models](irtrees.qmd)); distractors as information (in [Nominal response and multiple-choice models](nominal.qmd)); item features that predict difficulty (in [What is an item?](explanatory-irt.qmd)); content evidence (in [Gathering validity evidence](validity-evidence.qmd)); items that work differently across groups (in [Differential item functioning](dif.qmd)).
 - **Item text:** the RSES is in the public domain according to the [University of Maryland Department of Sociology](https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale), which publishes it. The lesson still quotes only items 3 and 8, the two the argument needs. The Chinese wording respondents saw is in the IRW's item-text table (`irw::irw_itemtext("song_2023_rses")`) and is not reproduced.
-- **Solutions:** held back in `solutions/instrument-building.qmd` (not published). Problem 6 is open.
+- **Solutions:** held back in `solutions/instrument-building.qmd` (not published). Problem 5 is open.
