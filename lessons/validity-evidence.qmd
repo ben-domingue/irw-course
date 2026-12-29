@@ -255,13 +255,11 @@ When a score classifies, the resulting empirical evidence takes the form of a cr
 
 The bold cells are the patients the screener gets right. Reading down each column gives us two important words. **Sensitivity** is the share of cases flagged, here 36 of 41, or 88%. **Specificity** is the share of non-cases not flagged, here 472 of 539, or 88%. That the two match is a coincidence: they are computed from different patients.
 
-::: {.callout-tip appearance="simple"}
-**Recall** from [Validity as an argument](validity-argument.qmd): in the Children's Attention Project tables, six or more symptoms in either domain matched the ADHD indicator for all 355 children, because the indicator was that rule applied to the same parent reports. A criterion built from the test's own items makes agreement certain, and is no evidence about extrapolation.
-:::
-
-A classification study requires a criterion independent of the test; an example in the context of a screener for a medical issue may be an assessment by a clinician. Against the ADHD indicator, sensitivity and specificity were both 1 by construction. The box "What is the AUC?" in [that lesson](validity-argument.qmd) defines the ROC curve, sensitivity against $1 - \text{specificity}$ as the cut moves, and the AUC, the chance that a random case outscores a random non-case ([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747); [Swets, 1988](https://doi.org/10.1126/science.3287615)).
+It matters that the interviewer hadn't seen the PHQ-9 scores. In [Validity as an argument](validity-argument.qmd), a symptom count matched an ADHD diagnosis for all 355 children, because the diagnosis was made from the same parent reports. Sensitivity and specificity were both 100%, and told us nothing about how the count would do against an independent diagnosis.
 
 Neither sensitivity nor specificity tells us how many flagged respondents are cases. For that we read across the first row of the PHQ-9 table: of the 103 patients flagged, 36 had major depression, or 35%. This is the **positive predictive value** (PPV). Why so low, when sensitivity and specificity are both 88%? Only 41 of the 580 patients were cases, so even a small share of the many non-cases outnumbers them. The PPV depends on this **base rate**, the share of cases in the population screened ([Meehl & Rosen, 1955](https://doi.org/10.1037/h0048070)).
+
+Why a cut of 10? Any cut trades one kind of error for the other. In the same study, a cut of 9 had a sensitivity of 95% and a specificity of 84%; a cut of 15 had 68% and 95% (Table 3). Plotting sensitivity against $1 - \text{specificity}$ for every possible cut gives the **ROC curve**. The area under it, the **AUC**, summarizes how well the scores separate cases from non-cases whatever the cut: it is the chance that a random case outscores a random non-case, ties counting half ([Hanley & McNeil, 1982](https://doi.org/10.1148/radiology.143.1.7063747); [Swets, 1988](https://doi.org/10.1126/science.3287615)). For the PHQ-9 it was 0.95. The box "What is the AUC?" in [Validity as an argument](validity-argument.qmd) has more.
 
 #### Try it: a cut, a curve and a base rate
 
